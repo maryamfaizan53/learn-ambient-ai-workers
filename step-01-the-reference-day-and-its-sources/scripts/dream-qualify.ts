@@ -2,7 +2,7 @@
 // experience (synthetic, no real customer) and keeps the cheapest model whose proposals are valid JSON, cite only
 // real evidence, pass the code checks and pass the full gate (5 of 5 held-out, a different judge).
 // Run on the founder's machine: npm run dream-qualify   (needs GROQ_API_KEY in .env; costs a few cents at most)
-import { groqBody } from "../src/learning/groq-body.ts";
+import { groqBody, providerRequest, servedModels } from "../src/models/index.ts";
 import { codeChecks, dream, runGate, createLearningStore, type Complete, type Experience } from "../src/learning/learning.ts";
 import { pgliteTenantDb } from "../test/contract/pglite-db.ts";
 
@@ -12,18 +12,14 @@ const WORKER = process.env.MODEL_ID ?? "openai/gpt-oss-120b";
 // llama-3.3-70b-versatile answered 404 to her key on 17 Dec), so the judge is the first of these that the key can use.
 const JUDGE_PREFERENCE = ["llama-3.3-70b-versatile", "meta-llama/llama-4-maverick-17b-128e-instruct", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3.8-27b", "qwen/qwen3-32b", "moonshotai/kimi-k2-instruct", "openai/gpt-oss-120b"];
 if (!process.env.GROQ_API_KEY) { console.error("GROQ_API_KEY missing in .env"); process.exit(1); }
-const served: string[] = await fetch("https://api.groq.com/openai/v1/models", { headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}` } })
-  .then(async (r) => r.ok ? ((await r.json()) as any).data.map((m: any) => String(m.id)) : []).catch(() => []);
+const served: string[] = await servedModels(process.env.GROQ_API_KEY);
 if (served.length) console.log(`models this key can use: ${served.sort().join(", ")}`);
 const JUDGE = process.env.JUDGE_MODEL_ID ?? JUDGE_PREFERENCE.find((m) => served.includes(m)) ?? "openai/gpt-oss-120b";
 const ctx = { companyId: "made-up-shop", userId: "qualify" };
 const now = new Date();
 
 let lastAnswer = "";
-const ask = (model: string, system: string, user: string) => fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST", headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify(groqBody(model, system, user)),
-  });
+const ask = (model: string, system: string, user: string) => providerRequest(process.env.GROQ_API_KEY!, "/chat/completions", groqBody(model, system, user));
 const complete: Complete = async (model, system, user) => {
   let r = await ask(model, system, user);
   for (let tries = 0; r.status === 429 && tries < 6; tries++) { // free plan: wait as Groq asks, then try again

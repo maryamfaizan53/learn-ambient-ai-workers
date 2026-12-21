@@ -3,6 +3,7 @@
 // evals/tool-selection.jsonl to the model with those tools, and scores the FIRST tool it chooses
 // ("none" = it answers without a tool). The cases are the co-founder's drafts: the founder decides which
 // to keep, and a miss is a reason to rewrite a tool description, never to change the expected answer quietly.
+import { providerRequest } from "../src/models/index.ts";
 import { readFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
@@ -50,14 +51,10 @@ if (replay) {
   }
 } else {
   for (const c of cases) {
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL, temperature: 0, tools: fnTools, messages: [
+    const r = await providerRequest(process.env.GROQ_API_KEY ?? "", "/chat/completions", { model: MODEL, temperature: 0, tools: fnTools, messages: [
         { role: "system", content: "You help a small shop owner with their udhaar book. Use a tool only when it fits." },
         { role: "user", content: c.request },
-      ] }),
-    }).catch((e) => ({ ok: false, status: String(e?.cause?.code ?? e) }) as any);
+      ] }).catch((e) => ({ ok: false, status: String(e?.cause?.code ?? e) }) as any);
     if (!r.ok) { console.log(`#${c.id} HTTP ${r.status}`); failedCalls++; continue; }
     const j: any = await r.json();
     const chosen = j.choices?.[0]?.message?.tool_calls?.[0]?.function?.name ?? "none";

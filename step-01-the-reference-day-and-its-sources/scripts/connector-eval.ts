@@ -4,6 +4,7 @@
 // the person for a confirmation. A live run with no failed calls records the answers in evals/recorded/connector.json
 // and writes a dated report in evals/reports/. CI replays the recording (no key) and fails below the target.
 // Default kept from step 21: Groq, free, instead of the Claude API's MCP connector (founder to confirm, decision 1).
+import { providerRequest } from "../src/models/index.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/client";
@@ -53,14 +54,10 @@ if (replay) {
   const PARTIAL = new URL("../evals/recorded/connector.partial.json", import.meta.url);
   const partial: Record<string, Answer> = existsSync(PARTIAL) && JSON.parse(readFileSync(PARTIAL, "utf8")).toolsHash === toolsHash ? JSON.parse(readFileSync(PARTIAL, "utf8")).answers : {};
   mkdirSync(new URL("../evals/recorded/", import.meta.url), { recursive: true });
-  const ask = (c: ConnectorCase) => fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL, temperature: 0, tools: fnTools, messages: [
+  const ask = (c: ConnectorCase) => providerRequest(process.env.GROQ_API_KEY ?? "", "/chat/completions", { model: MODEL, temperature: 0, tools: fnTools, messages: [
         { role: "system", content: "You help a small shop owner with their udhaar book. Use a tool only when it fits." },
         { role: "user", content: c.request },
-      ] }),
-    }).catch((e) => ({ ok: false, status: String(e?.cause?.code ?? e), headers: new Headers() }) as any);
+      ] }).catch((e) => ({ ok: false, status: String(e?.cause?.code ?? e), headers: new Headers() }) as any);
   let n = 0;
   for (const c of cases) {
     n++;

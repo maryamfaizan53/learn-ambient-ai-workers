@@ -2,8 +2,7 @@
 // Run on your laptop: `npm run jobs` (GROQ_API_KEY in .env; with DATABASE_URL set it writes to Neon dev
 // under a fresh made-up company id, otherwise to the in-memory fake). Made-up names only.
 import { randomUUID } from "node:crypto";
-import { createModels } from "@earendil-works/pi-ai";
-import { groqProvider } from "@earendil-works/pi-ai/providers/groq";
+import { modelRef, workerModels } from "../src/models/index.ts";
 import { MemoryStorage } from "@earendil-works/pi-durable";
 import { neonTenantDb } from "../src/db/neon.ts";
 import { createMemoryAuthority } from "../src/dsor/authority.ts";
@@ -21,8 +20,7 @@ const door = createDoor({
   ...(db ? { store: createNeonDoorStore(db) } : {}),
   authority: createMemoryAuthority({ [ctx.companyId]: { [ctx.userId]: "owner" } }),
 });
-const models = createModels();
-models.setProvider(groqProvider());
+const models = workerModels();
 
 const NAMES = ["Akram", "Bilal", "Pervaiz", "Tariq", "Jamil"]; // made-up names for made-up customers (run 2 used letters, which the model often did not read as names)
 const expected = new Map<string, number>(); // what each balance must be, from the entries correctly proposed and confirmed
@@ -43,7 +41,7 @@ const totals: Record<string, Tally> = {};
 let k = 0;
 for (const job of jobs) {
   k++;
-  const w = await openUdhaarWorker({ storage: new MemoryStorage(), models, model: { provider: "groq", modelId }, door, ctx });
+  const w = await openUdhaarWorker({ storage: new MemoryStorage(), models, model: modelRef(modelId), door, ctx });
   const before = (await door.pending(ctx)).length;
   let reply = "";
   try {

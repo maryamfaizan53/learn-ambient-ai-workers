@@ -3,11 +3,9 @@
 // API (/api/v1/*), the WhatsApp webhook (/webhook/whatsapp) and signed approval links (/approve).
 // The company always comes from the verified session or the linked WhatsApp number, never from input.
 // Deploying needs the founder's yes.
-import { groqBody } from "../learning/groq-body.ts";
 import { DurableObject, WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai";
-import { groqProvider } from "@earendil-works/pi-ai/providers/groq";
+import { meteredComplete, modelRef, workerModels } from "../models/index.ts";
 import type { Wake } from "@earendil-works/pi-durable";
 import { openDurableObjectSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/cloudflare";
 import { neonTenantDb } from "../db/neon.ts";
@@ -243,18 +241,9 @@ function experienceSink(db: ReturnType<typeof neonTenantDb>): ExperienceSink {
   };
 }
 
-/** Step 43: one model call through Groq's OpenAI-compatible API (the key is a Worker secret). */
+/** Step 43: one metered model call, through the model port (the key is a Worker secret). */
 function groqComplete(env: Env): MeteredComplete {
-  return async (model, system, user) => {
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${env.GROQ_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify(groqBody(model, system, user)),
-    });
-    if (!r.ok) throw new Error(`model call failed: ${r.status}`);
-    const j = (await r.json()) as any;
-    return { text: j.choices?.[0]?.message?.content ?? "", inputTokens: j.usage?.prompt_tokens ?? 0, outputTokens: j.usage?.completion_tokens ?? 0 };
-  };
+  return meteredComplete(env.GROQ_API_KEY);
 }
 
 /** Step 43: the models the weekly learning run uses. The proposer is the cheapest that passed the qualifying eval. */
@@ -440,8 +429,7 @@ export class Conversation extends DurableObject<Env> {
   }
 
   async #open(tenant: TenantContext) {
-    const models = createModels();
-    models.setProvider(groqProvider());
+    const models = workerModels();
     const db = neonTenantDb(this.env.DATABASE_URL);
     const port = udhaarPortFor(this.env, db);
     const door = createDoor({ port, store: createNeonDoorStore(db), authority: authorityFor(db), paid: paidGate(db), experience: experienceSink(db), names: createReleaseStore(db) });
@@ -449,7 +437,7 @@ export class Conversation extends DurableObject<Env> {
     this.#worker = await openUdhaarWorker({
       storage: await openDurableObjectSqliteStorage(this.ctx.storage),
       models,
-      model: { provider: "groq", modelId: this.env.MODEL_ID },
+      model: modelRef(this.env.MODEL_ID),
       door,
       ctx: tenant,
       privacy: createPrivacy(() => port.listCustomers(tenant)), // step 31 (c): masked before the model

@@ -1,6 +1,6 @@
 // The first worker on the OpenAI Agents SDK (step 16, foundation B). Same tool, same rules as the Pi version.
 // The SDK keeps the run in memory: there is no store to resume from after a crash (see the kill test).
-import { Agent, Runner, setTracingDisabled, tool, type Model } from "@openai/agents";
+import { Agent, Runner, setTracingDisabled, tool, type Model } from "../models/openai-agents.ts";
 import { countEntriesToday, type Entry } from "../count-entries-today.ts";
 import { INSTRUCTIONS } from "../pi/worker.ts";
 

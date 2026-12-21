@@ -1,8 +1,7 @@
 // Five golden questions on made-up records (step 16): the Pi worker on a main model and an economy model,
 // switched only through its model setting. Scored by code: the answer must be exactly "Aaj N entries hui."
 // Run on your laptop: `npm run golden` (needs GROQ_API_KEY in .env).
-import { createModels } from "@earendil-works/pi-ai";
-import { groqProvider } from "@earendil-works/pi-ai/providers/groq";
+import { modelRef, workerModels } from "../src/models/index.ts";
 import { MemoryStorage } from "@earendil-works/pi-durable";
 import { openWorker } from "../src/pi/worker.ts";
 import type { Entry } from "../src/count-entries-today.ts";
@@ -19,13 +18,12 @@ const CASES: { id: string; question: string; records: Entry[]; expected: number 
 ];
 const MODELS = (process.argv[2] ?? "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",");
 
-const models = createModels();
-models.setProvider(groqProvider());
+const models = workerModels();
 for (const modelId of MODELS) {
   let right = 0;
   let cost = 0;
   for (const c of CASES) {
-    const w = await openWorker({ storage: new MemoryStorage(), models, model: { provider: "groq", modelId }, companyId: "shop", readEntries: async () => c.records, now: () => NOW });
+    const w = await openWorker({ storage: new MemoryStorage(), models, model: modelRef(modelId), companyId: "shop", readEntries: async () => c.records, now: () => NOW });
     const answer = await w.ask(c.question, `golden-${c.id}`);
     const usage = Object.values((await w.usage()).models)[0] as { cost?: { total?: number } } | undefined;
     cost += usage?.cost?.total ?? 0;

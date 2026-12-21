@@ -13,3 +13,15 @@ Every prompt I sent for this step, in order.
 > 5. Code se pehle plan batao. Commit ya push mat karna.
 
 Claude drafted this brief from the step's work list at my request; I read it and accepted it as written.
+
+## Work item 5: the model port, the architecture check and ARCHITECTURE.md
+
+> `step-01-the-reference-day-and-its-sources/` mein kaam karo. AGENTS.md ka qaida 2 lagu hai: model se sirf `src/models/` baat kare.
+>
+> 1. Pehle mujhe list do ke model ki calls kahan kahan hain. Mujhe yeh nazar aayi hain: `src/worker/index.ts` (pi-ai aur Groq ki seedhi `fetch`), `src/openai/worker.ts` (`@openai/agents`) aur `src/learning/`.
+> 2. Pehle `scripts/check-architecture.sh` likho, jo `src/models/` ke bahar kisi model client ke import ya provider URL par fail ho. Use abhi chala kar dikhao ke yeh fail hota hai.
+> 3. Phir ek port banao, `src/models/` mein, jo is step mein ek hi provider rakhe. Saari calls us ke peeche le jao, behaviour badle baghair, jab tak check aur saare tests pass na hon.
+> 4. `ARCHITECTURE.md` likho: har hissa kahan rehta hai, aur model wali lakeer kyun hai.
+> 5. Code se pehle plan batao. Commit ya push mat karna.
+
+Claude drafted this brief from the step's work list at my request; I read it and accepted it as written.
