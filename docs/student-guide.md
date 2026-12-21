@@ -75,6 +75,8 @@ Where you are in the bootcamp. Each class's [workspace](classes/README.md) says 
 > [!IMPORTANT]
 > **The world's two biggest AI labs have changed what software is.** OpenAI launched [Dots](https://openai.com/index/introducing-dots/). Anthropic launched [Claude Duet](https://claude.com/product/claude-duet). Neither waits for you to type a prompt. They watch your work, notice what needs doing, prepare it in the background on their own computer, and ask you only before what matters. **In this bootcamp you build one of your own:** a Proactive, Always-on, and Ambient Vertical AI Worker.
 
+**Our mission.** We are developing Proactive, Always-on, and Ambient Vertical AI Workers using an open technology stack. Our ambitious goal is to build industry-specific AI products that meet or beat Anthropic’s Claude Duet and OpenAI Dots in their respective verticals, offering businesses greater flexibility, lower costs, and full control over their AI infrastructure.
+
 In the Academy you built Ledger Desk's AI Worker: it does good work when someone asks. Clients now expect more: every Ledger Desk customer will compare your worker with Duet and Dots. We call the kind of worker you build a **Proactive, Always-on, and Ambient Vertical AI Worker**, or a **Digital Chief of Staff**. This class teaches you to make the worker **ambient**: it keeps standing duties, wakes on schedules and events, speaks only when something matters, acts under its own name with its own browser and computer, and asks before anything that moves money or speaks for the owner. And it teaches you to keep the worker while you **change the model**: every model call behind one port, a second provider, a live switch, a league that promotes a model only on evidence, and a price on the workload. You prove it on one shared day, Sunrise Bakery's Wednesday 3 March 2027, with an answer key you write by hand before any run.
 
 The class teaches three things at once:
@@ -158,13 +160,13 @@ That is why the classes follow the steps, not the book's chapters. The reading m
 
 **Ledger Desk** keeps the books for small shops and closes them every month. In this bootcamp its worker starts watching bills, deadlines and the bank balance on its own. Its reference customer is **Sunrise Bakery** in Lahore (owner Nadia Hussain, reviewing accountant Imran Qadir, supplier Metro Flour). On Wednesday 3 March 2027, two days before payroll and February's close, Metro Flour demands earlier payment of MF-2291 (84,000); the worker finds the conflict with the approved payment run, prepares options checked by code, survives a duplicate email at 08:01 and a restart at 08:15, and changes its advice when an oven repair (60,000) drains the account at 08:30. **Crescent Sweets** in Karachi is the second customer, whose look-alike data must never reach Sunrise Bakery's. [Ledger Desk's reference day](reference-day.md) has the day, the quiet days and the numbers. Each step opens with **🧾 Ledger Desk's ask**, the business reason for the step. Read it first.
 
-**Everything here is simulated:** Ledger Desk, its customers and their data are made up, and no real money moves. Your own company comes after Part III, with the Domain Switch Fork.
+**Everything here is simulated:** Ledger Desk, its customers and their data are made up, and no real money moves. Your own company comes after Part IV, with the Domain Switch Fork.
 
 **Multi-tenancy runs through everything.** Any way for one customer to reach another's data, drafts, memory or traces fails a step outright, on every provider.
 
 ## How you work: your own fork, on your own computer
 
-You work in your own copy of the bootcamp, on your own computer, with two apps side by side: **Claude Code** in the **Code** tab of Claude Desktop (Codex or OpenCode if you prefer), where Claude writes and runs the code, and **GitHub Desktop**, where you read every change and keep it. Claude never commits or pushes; you do. It is the way of working from the Academy, set up again in class 1 by [Step 00](../step-00-readiness-check/) and [Work with your coding agent and GitHub Desktop](your-coding-agent-and-github-desktop.md), which also has a prompt for each moment of a step. Your Academy fork sits beside this one, at `../learn-ai-native-startup/`, and Claude reads it without changing it ([how the three parts connect](../README.md#the-academy-path-three-parts-one-company)).
+You work in your own copy of the bootcamp, on your own computer, with two apps side by side: **Claude Code** in the **Code** tab of Claude Desktop (Codex or OpenCode if you prefer), where Claude writes and runs the code, and **GitHub Desktop**, where you read every change and keep it. Claude never commits or pushes; you do. It is the way of working from the Academy, set up again in class 1 by [Step 00](../step-00-readiness-check/) and [Work with your coding agent and GitHub Desktop](your-coding-agent-and-github-desktop.md), which also has a prompt for each moment of a step. Your Academy fork sits beside this one, at `../learn-ai-native-startup/`, and Claude reads it without changing it ([how the parts connect](../README.md#the-academy-path-four-parts-one-company)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-fork-and-step-loop-dark.png">
@@ -409,7 +411,7 @@ Each class below is a short entry: its steps, its job, its design calls, what yo
 
 **In class:** Step 09: work items 1 and 2; also an AI-free challenge.
 
-**At home:** Step 09: work items 3 to 6; the run evidence, the practice questions and `NOTES.md`. Plan about 8 to 12 hours at home ([budget](semester-edition.md#your-home-work-budget)).
+**At home:** Step 09: work items 3 to 7; the run evidence, the practice questions and `NOTES.md`. Plan about 8 to 12 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Submit after this class:** milestone 2, to step 9, through the submission form (in a class only; on your own you submit once, at the end).
 

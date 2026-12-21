@@ -29,7 +29,7 @@ The semester edition is a timetable for this bootcamp: **17 classes of 3 hours**
 | [5](classes/class-05.md) | 06 | Step 06: work items 1 to 3 | Step 06: work items 4 to 6 | 10 to 14 hours |  |
 | [6](classes/class-06.md) | 07 | Step 07: work items 1 and 2 | Step 07: work items 3 to 5 | 8 to 12 hours |  |
 | [7](classes/class-07.md) | 08 | Step 08: work items 1 to 3; the client role-play | Step 08: work item 4 | 8 to 12 hours |  |
-| [8](classes/class-08.md) | 09 | Step 09: work items 1 and 2; an AI-free challenge and a defence rehearsal | Step 09: work items 3 to 6, with **defence 2** recorded | 10 to 14 hours | Milestone 2 (to step 9) |
+| [8](classes/class-08.md) | 09 | Step 09: work items 1 and 2; an AI-free challenge and a defence rehearsal | Step 09: work items 3 to 7, with **defence 2** recorded | 10 to 14 hours | Milestone 2 (to step 9) |
 | [9](classes/class-09.md) | 10, 11 | Meeting 1: Step 10: work items 1 to 4; the client role-play. Meeting 2: Step 11: work items 1 to 3 | Step 10: work items 5 to 9. Step 11: work items 4 and 5 | 18 to 26 hours |  |
 | [10](classes/class-10.md) | 12 | Step 12: work items 1 and 2 | Step 12: work items 3 and 4 | 10 to 14 hours |  |
 | [11](classes/class-11.md) | 13 | Step 13: work items 1 to 4; an AI-free challenge | Step 13: work items 5 to 9 | 12 to 16 hours |  |

@@ -6,7 +6,7 @@ Now the whole day runs as one. In this step you replay Sunrise Bakery's Wednesda
 
 > 🏁 **Meet or beat Duet and Dots:** This is your first full meet-or-beat run: the same day, a restart in the middle, nothing lost and nothing sent twice. How the vendors handle a restart is not published. Yours is tested, and anyone can rerun the test.
 
-> 🎓 **In a class?** This step is part of **class 8 of 17**. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan and the brief. In class: work items 1 and 2. At home: work items 3 to 6, the run evidence, the practice questions and `NOTES.md`. Record defence 2 at home, then submit milestone 2. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 8 of 17**. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan and the brief. In class: work items 1 and 2. At home: work items 3 to 7, the run evidence, the practice questions and `NOTES.md`. Record defence 2 at home, then submit milestone 2. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 ## Learn first
 
@@ -52,6 +52,7 @@ Each part passing its own suite doesn't prove the day works: the hard failures a
 - The `memory` suite, including a supplier email that tries to plant a preference
 - The day's exact token bill per provider, from the outbound log, checked against AI Gateway
 - The first matched run of the reference product on the reference day, or its unavailable record
+- `VERIFICATION.md`: an evidence package for the commit you tag, covering all four levels of [verification](../docs/agentic-app-verification.md), with your oracle cases in `verification/oracle.md` and the browser's screenshots of the inbox in `verification/browser/`
 
 ## Key concepts
 
@@ -98,11 +99,12 @@ Yours: which kinds of correction the worker may keep (about suppliers? about tim
 3. The `memory` suite, then `src/memory/`, with the replay of earlier cases before a correction is used.
 4. The day's token bill, reconciled with AI Gateway.
 5. The matched run with the reference product, recorded with its permissions and evidence label.
-6. Record your defence.
+6. Verify at four levels ([how](../docs/agentic-app-verification.md)): write your own oracle cases first, then have Claude replay the day on staging, drive a real browser to the inbox at 07:30, 08:30 and after a restart as your test user (you sign in), compare it and the records with the answer key and your cases, and stop at the mismatches before changing code. Write `VERIFICATION.md`.
+7. Record your defence.
 
 ### Evidence to commit
 
-`scripts/replay.ts`, decision logs for the day on both providers, `src/memory/`, the `memory` suite and report, the token bill, the matched-run record, the defence video link, and `PROMPTS.md`.
+`scripts/replay.ts`, decision logs for the day on both providers, `src/memory/`, the `memory` suite and report, the token bill, the matched-run record, `VERIFICATION.md` with `verification/`, the defence video link, and `PROMPTS.md`.
 
 ## Acceptance: tests and evals
 
@@ -250,6 +252,7 @@ Yours: which kinds of correction the worker may keep (about suppliers? about tim
 - [ ] The day's exact token bill, reconciled
 - [ ] The first matched run, or the reference product's unavailable record
 - [ ] `run.md` and `trace.png` for the full day
+- [ ] `VERIFICATION.md` covers all four levels of [verification](../docs/agentic-app-verification.md) for the commit you tag: what ran, the result and the evidence for each, with the answer key and at least three oracle cases you worked out yourself in `verification/oracle.md`, browser screenshots of the inbox in `verification/browser/`, what failed and what you changed, and what this does not prove
 - [ ] **Evals:** `reference-day` fully on, and `memory`
 - [ ] **Tenant isolation:** the cross-tenant suite passes, including a correction made for Crescent Sweets that must never apply to Sunrise Bakery
 - [ ] **Benchmark records:** the first matched run in the product record; the day's cost per provider in the model record

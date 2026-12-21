@@ -29,6 +29,8 @@ Some work needs more than tools and a browser: parse a bank's CSV export, turn a
 
 ## Why this step matters
 
+This is the other half of **layer 3, hands-on** (see step 13): where OpenAI's [Skydive](https://openai.com/index/meet-skydive/) operates a person's own desktop, your worker gets a computer of its own, one per company, that holds no person's sign-ins.
+
 Duet and Dots both describe their own cloud computer as what lets them do real work. It is also where a worker can do the most damage: code the model writes can read anything on the machine, reach anything on the network and produce a confident number nobody checked. An ambient worker runs that code with nobody watching. So the computer must be fenced by code you own (one per company, no network, no keys, no shell for the model), its outputs must be checked before a person relies on them, and it must not run, and bill, while it waits.
 
 ## The part you build: the worker's computer

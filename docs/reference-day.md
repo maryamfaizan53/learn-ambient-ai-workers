@@ -8,7 +8,7 @@ You build the fixtures yourself in [step 1](../step-01-the-reference-day-and-its
 
 **Why one shared day.** The reference product can be given exactly the same inputs, so the matched comparison is fair (steps 2, 9 and 17). A classmate can reproduce your results on the same day (step 19). And it tests dates, money, duplicates and restarts the same way for everyone. It is also your own venture's day: you don't learn a new domain, you take the one you know further.
 
-**Your own company comes after Part III.** Everyone runs this day in Part II, founders included: the Domain Switch Fork comes once the whole worked example is done. On the Part II route, Sunrise Bakery is one of the companies your accounts payable desk serves.
+**Your own company comes after Part IV.** Everyone runs this day in Part II, founders included: the Domain Switch Fork comes once the whole worked example is done. On the Part II route, Sunrise Bakery is one of the companies your accounts payable desk serves.
 
 ## The customer: Sunrise Bakery
 
