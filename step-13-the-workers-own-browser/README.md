@@ -33,6 +33,8 @@ Many of the companies your worker deals with have no API and no agent: suppliers
 
 ## Why this step matters
 
+In the three layers of AI product that OpenAI and Anthropic both ship (December 2026), this is **layer 3, hands-on**: OpenAI's [Skydive](https://openai.com/index/meet-skydive/) and Anthropic's [Claude in Chrome](https://claude.com/chrome) work a computer or browser for a person, signed in as that person. Your worker's browser differs on purpose: it is the worker's own, never a person's ([three layers](../README.md#the-goal-build-a-vertical-ai-worker-like-claude-duet-and-openai-dots)).
+
 A browser is the most powerful tool you will give a worker and the easiest to misuse. It reaches anything with a URL, it reads text anyone can write, and it can press buttons that move money. An ambient worker uses it with nobody watching. So the question isn't whether the model is clever enough to browse; it is whether the worker is built so that a page can't change its orders, a session can't carry one bakery's sign-in into another's, a restart can't submit a form twice, a submit can't happen without the approval a payment needs, and a person can step in without the worker ever holding their password.
 
 ## The part you build: the worker's browser

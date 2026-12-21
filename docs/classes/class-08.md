@@ -43,7 +43,7 @@ The times are a plan, not a rule: if a block runs over, finish its checks and mo
 
 ### Step 09: The Reference Day, End to End
 
-Today: work items 1 and 2 of the brief's **The work, in order**; work items 3 to 6 at home. The [step itself](../../step-09-the-reference-day-end-to-end/README.md) has the reading, the acceptance tests and evals, the practice questions and the full submission checklist.
+Today: work items 1 and 2 of the brief's **The work, in order**; work items 3 to 7 at home. The [step itself](../../step-09-the-reference-day-end-to-end/README.md) has the reading, the acceptance tests and evals, the practice questions and the full submission checklist.
 
 > 🚀 **For your venture:** for Ledger Desk, this is the demo a shop owner would believe: the email arrives, the worker finds the problem, survives a restart, changes its advice when the oven repair lands, and Nadia decides in a minute. When she says "never suggest paying Metro Flour late, find the money elsewhere", the worker asks whether she means always, and remembers only what she confirms.
 
@@ -80,7 +80,8 @@ Yours: which kinds of correction the worker may keep (about suppliers? about tim
 3. The `memory` suite, then `src/memory/`, with the replay of earlier cases before a correction is used.
 4. The day's token bill, reconciled with AI Gateway.
 5. The matched run with the reference product, recorded with its permissions and evidence label.
-6. Record your defence.
+6. Verify at four levels ([how](../docs/agentic-app-verification.md)): write your own oracle cases first, then have Claude replay the day on staging, drive a real browser to the inbox at 07:30, 08:30 and after a restart as your test user (you sign in), compare it and the records with the answer key and your cases, and stop at the mismatches before changing code. Write `VERIFICATION.md`.
+7. Record your defence.
 
 #### Evidence to commit
 
@@ -113,7 +114,7 @@ Tick each box before you leave. A box you can't tick is the first thing you do a
 
 Plan about 8 to 12 hours. Short of time? See [what to cut first](../semester-edition.md#your-home-work-budget).
 
-**1. Finish the work** from the brief above, writing your own prompts and keeping them in `PROMPTS.md`. Step 09: work items 3 to 6, then tag `step-09-done` and push. Then go through each step's **Acceptance: tests and evals** and **Submission checklist** in its README. Record defence 2 in one take ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)) and put its link in `NOTES.md`.
+**1. Finish the work** from the brief above, writing your own prompts and keeping them in `PROMPTS.md`. Step 09: work items 3 to 7, then tag `step-09-done` and push. Then go through each step's **Acceptance: tests and evals** and **Submission checklist** in its README. Record defence 2 in one take ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)) and put its link in `NOTES.md`.
 
 **2. Practice questions,** with the practice-questions skill, in a new session of Claude Code (or Codex, or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the objective of each miss).
 

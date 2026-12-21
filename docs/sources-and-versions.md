@@ -32,6 +32,14 @@ Checked 13 December 2026 on [Introducing Dots](https://openai.com/index/introduc
 
 If you can use Dots, record it as a second reference in step 17, under the same evidence labels. [The always-on shift](the-always-on-shift.md) compares the two products and maps their functions to the steps.
 
+## Three layers of AI product
+
+As of December 2026, OpenAI and Anthropic ship the same three layers of product: **chat** (ChatGPT, Claude), **proactive** (Dots, Claude Duet) and **hands-on** (Skydive, Claude in Chrome). The layers overlap: one product can sit in more than one. The vendor facts behind the hands-on layer, checked 21 December 2026:
+
+- [Meet Skydive](https://openai.com/index/meet-skydive/) (OpenAI, 14 December 2026): "a new interface for your computer that turns words into actions", typed or spoken, in the ChatGPT desktop app on macOS, and on Windows from 18 December 2026. It rolled out to Pro users outside the EEA, the UK and Switzerland and to Business Premium users. It "will also ask for your review and pause for a few seconds before taking certain actions", such as sending a message or permanently deleting files.
+- [Claude in Chrome](https://claude.com/chrome) (Anthropic): a browser extension that "lets Claude work on the web pages you have open", reading, clicking, typing and filling forms. It is on all paid plans. You can have it ask before each action or approve one site at a time; purchases, financial actions and anything irreversible wait for your approval.
+- Dots, checked 21 December 2026 on [Introducing dots](https://openai.com/index/introducing-dots/): a 14 December 2026 update says dots are available on ChatGPT Plus, Pro and all Business plans.
+
 ## The runtime: Pi Durable on Cloudflare
 
 Checked 13 December 2026 on [Pi on Cloudflare](https://developers.cloudflare.com/agents/harnesses/pi/) and [Pi AI models](https://developers.cloudflare.com/agents/models/pi-ai/):

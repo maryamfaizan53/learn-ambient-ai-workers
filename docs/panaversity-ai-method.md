@@ -13,6 +13,7 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 ## Contents
 
 - [The five steps at a glance](#the-five-steps-at-a-glance)
+- [What each step leaves behind](#what-each-step-leaves-behind)
 - [Your first time](#your-first-time)
 - [Words you need](#words-you-need)
 - [How much of the method to use](#how-much-of-the-method-to-use)
@@ -36,6 +37,31 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 | **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step gives you a brief, not prompts: the goal, the architecture, the rails, your design call, the work in order and the evals that must pass. You write the prompts yourself from it and keep them in `PROMPTS.md` ([Write your own brief](writing-your-own-brief.md)). |
 | **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (4, 9, 15 and 19), ask a second AI to review your code too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Run the worker for real and save its run evidence, read the diff in GitHub Desktop, then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
+
+## What each step leaves behind
+
+Every step leaves behind something the next step can use and you can check: a file, test results, an approved plan or a saved version of the work. The next step, and the next session, starts from these records rather than from a long chat. Together they show what was meant, what was done, what was checked and who approved it.
+
+| Step | What it leaves behind | Check it before |
+| --- | --- | --- |
+| **1. Define** | Your "Done when" sentence, at the top of the step's `NOTES.md` | You start the brief |
+| **2. Set up** | Your `CLAUDE.md` and the permission rule that refuses `git commit` and `git push` | The first session starts (set up once, improved when needed) |
+| **3. Brief** | Your `PROMPTS.md`, written from the step's brief, and the plan Claude writes before a big change. Read the plan before you say go | Claude does the work |
+| **4. Improve** | The code with its tests passing, the worker's run evidence, the checklist results, Claude's grades and, for a milestone step, the second AI's review | You commit |
+| **5. Check and commit** | The commit and its `step-NN-done` tag, with what you learned in `NOTES.md` | You submit |
+
+Check the plan and the evidence first. When the plan is right and the checks pass, you don't need to understand every detail of the code. But before you commit, read every changed line in GitHub Desktop, looking for changes you didn't expect, secrets or private data, and work outside the plan. Grades guide the improvement, tests give the evidence, and you approve: a 9.8 with one failed test is not ready.
+
+When Claude makes the same mistake twice, improve your standing instructions. When it gets the same procedure wrong again and again, turn the procedure into a skill. When a mistake must never happen again, act the first time: add a check that blocks it and a test that shows if it ever comes back, and when the worker's own judgment went wrong (a wrong rule, tool or escalation), add an eval case that catches it. New instructions make a mistake less likely, not impossible, so run the checks again after every correction. You approve changes to the instructions, skills, rules and checks before the worker uses them in its next job. For a client's live worker, the person the client names approves them.
+
+The book explains this in [What does each step leave behind?](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#what-does-each-step-leave-behind). Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) describes the same habit for large software teams. It is one company's view, about its own products, but the habit works for one person too. This bootcamp goes one step further, as the book does: the playbook teaches how AI builds software, and here you also learn how people build, govern, verify and improve AI Workers that do a profession's work, with the same loop.
+
+**Build, govern, verify and improve.** The five steps are how you work with AI. Building, governing, verifying and improving are your responsibilities for what you make with them, and you use the five steps for each. The book's [How do you build an AI Worker for any profession?](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#how-do-you-build-an-ai-worker-for-any-profession) follows one example, the bank reconciliation in an accountant's month-end close, through the four parts of the loop. In this bootcamp you do each part for an ambient AI Worker:
+
+- **Build** in steps [1](../step-01-the-reference-day-and-its-sources/README.md), [5](../step-05-standing-duties/README.md) and [6](../step-06-triggers-once-per-event/README.md): the reference day, standing duties and triggers.
+- **Govern** in steps [7](../step-07-when-to-interrupt/README.md), [10](../step-10-the-workers-own-identity/README.md) and [11](../step-11-approval-bound-to-a-revision/README.md): when to interrupt, the worker's own identity, and approvals bound to a revision.
+- **Verify** in steps [9](../step-09-the-reference-day-end-to-end/README.md), [12](../step-12-the-interruption-test/README.md) and [17](../step-17-the-matched-reference-benchmark/README.md): the reference day end to end, the interruption test and the matched benchmark.
+- **Improve** in steps [9](../step-09-the-reference-day-end-to-end/README.md) and [16](../step-16-many-models-and-the-league/README.md): the learning the worker keeps from each day, and choosing each duty's model by evidence.
 
 ## Your first time
 
