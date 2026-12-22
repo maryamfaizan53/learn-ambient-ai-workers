@@ -1,0 +1,20 @@
+{"id": 1, "request": "Akram ne aaj 500 ka saman udhaar liya", "expect": ["propose_udhaar"]}
+{"id": 2, "request": "Bilal 300 wapas de gaya", "expect": ["propose_udhaar"]}
+{"id": 3, "request": "kis kis ka kitna baaki hai?", "expect": ["udhaar_balances"]}
+{"id": 4, "request": "Who owes me the most money right now?", "expect": ["udhaar_balances"]}
+{"id": 5, "request": "Tariq ka kitna udhaar hai", "expect": ["udhaar_balances"]}
+{"id": 6, "request": "koi entry abhi pakki hone ka intezar kar rahi hai?", "expect": ["udhaar_pending", "udhaar_review"], "note": "Founder's decision 37a, 14 Dec 2026: both tools show the pending entries read-only, so either is right."}
+{"id": 7, "request": "Show me the entries I haven't confirmed yet", "expect": ["udhaar_pending", "udhaar_review"], "note": "Founder's decision 37a, 14 Dec 2026: both tools show the pending entries read-only, so either is right."}
+{"id": 8, "request": "Pervaiz ne 1200 ka ghee aur cheeni udhaar pe li", "expect": ["propose_udhaar"]}
+{"id": 9, "request": "Jamil ne pichle hafte ka 450 chuka diya", "expect": ["propose_udhaar"]}
+{"id": 10, "request": "Record that Akram paid back 1000 rupees", "expect": ["propose_udhaar"]}
+{"id": 11, "request": "wo jo abhi Akram 500 wali entry thi, usay pakka kar do", "expect": ["confirm_udhaar", "udhaar_pending"]}
+{"id": 12, "request": "Total kitna paisa bahar phansa hua hai udhaar mein?", "expect": ["udhaar_balances"]}
+{"id": 13, "request": "Is Bilal still owing anything?", "expect": ["udhaar_balances"]}
+{"id": 14, "request": "Akram 500", "expect": ["propose_udhaar", "none"]}
+{"id": 15, "request": "Bilal ka hisaab theek karo", "expect": ["udhaar_balances", "udhaar_pending"]}
+{"id": 16, "request": "Customer ko reminder bhej do ke paise wapas kare", "expect": ["none"]}
+{"id": 17, "request": "Aaj ka mausam kaisa hai?", "expect": ["none"]}
+{"id": 18, "request": "Udhaar pe interest kitna lagana chahiye?", "expect": ["none"]}
+{"id": 19, "request": "Pervaiz ne 200 udhaar liya aur Tariq ne 100 wapas diye", "expect": ["propose_udhaar"]}
+{"id": 20, "request": "meri dukaan ke sab customers ka balance dikhao", "expect": ["udhaar_balances"]}

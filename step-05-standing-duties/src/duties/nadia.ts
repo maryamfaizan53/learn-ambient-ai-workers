@@ -1,0 +1,30 @@
+// Nadia's four standing duties (docs/reference-day.md), as create requests in the shape the owner's words become.
+// My step 1 design call: the first release takes on the morning brief and watch-bills; chase-what's-missing and
+// keep-the-close-moving are recorded now but stay drafts until sending is allowed (step 11).
+import type { DutyChange } from "./schema.ts";
+
+export const NADIA = { orgId: "sunrise-bakery", userId: "u-nadia", role: "owner" as const };
+export const IMRAN = { orgId: "sunrise-bakery", userId: "u-imran", role: "accountant" as const }; // her accountant (synthetic)
+
+export const NADIA_DUTIES: { change: DutyChange; words: string; activateNow: boolean }[] = [
+  {
+    words: "Every working day at 07:30, a short brief in my inbox: the balance, what's due this week, decisions due today and what's open for the close. No notification.",
+    activateNow: true,
+    change: { op: "create", duty_id: "morning-brief", unmapped: [], fields: { kind: "morning-brief", title: "Morning brief", instruction: "Every working day at 07:30, a short brief in my inbox: the balance, what's due this week, decisions due today and what's open for the close. No notification.", sources: ["mail", "bank", "calendar", "documents"], events: ["schedule"], schedule: { days: "working-days", at: "07:30" }, notify: "brief-only" } },
+  },
+  {
+    words: "Watch my bills and deadlines. If something puts a payment or the close at risk, prepare options. Ask before you pay or send anything.",
+    activateNow: true,
+    change: { op: "create", duty_id: "watch-bills", unmapped: [], fields: { kind: "watch-bills", title: "Watch my bills and deadlines", instruction: "Watch my bills and deadlines. If something puts a payment or the close at risk, prepare options. Ask before you pay or send anything.", sources: ["mail", "bank", "documents"], events: ["supplier-email", "bank-row", "document-change"], notify: "alert-when-urgent" } },
+  },
+  {
+    words: "Notice a receipt, an invoice or an answer the close needs, and prepare the request. Show me the exact message before it goes.",
+    activateNow: false,
+    change: { op: "create", duty_id: "chase-missing", unmapped: [], fields: { kind: "chase-missing", title: "Chase what's missing", instruction: "Notice a receipt, an invoice or an answer the close needs, and prepare the request. Show me the exact message before it goes.", sources: ["mail", "documents"], events: ["supplier-email", "document-change"], notify: "brief-only" } },
+  },
+  {
+    words: "Keep February's close moving until it's done on 5 March: pick up again after I answer or Imran approves, and remind me before the deadline.",
+    activateNow: false,
+    change: { op: "create", duty_id: "keep-close-moving", unmapped: [], fields: { kind: "keep-close-moving", title: "Keep the close moving", instruction: "Keep February's close moving until it's done on 5 March: pick up again after I answer or Imran approves, and remind me before the deadline.", sources: ["mail", "calendar", "documents"], events: ["supplier-email", "calendar-change", "document-change"], deadline: "2027-03-05", stop_condition: { when: "February's books are closed" }, notify: "alert-when-urgent" } },
+  },
+];

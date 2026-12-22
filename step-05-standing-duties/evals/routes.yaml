@@ -1,0 +1,5 @@
+# Which model each duty runs on. Changing a route is configuration only; the port refuses a route whose model has
+# no passing qualification record for the duty under the current rule.
+watch-bills: { provider: groq-gateway, modelId: openai/gpt-oss-120b }
+morning-brief: { provider: groq-gateway, modelId: openai/gpt-oss-120b }
+duty-changes: { provider: groq-gateway, modelId: openai/gpt-oss-120b }  # needs its own qualification record before it runs
