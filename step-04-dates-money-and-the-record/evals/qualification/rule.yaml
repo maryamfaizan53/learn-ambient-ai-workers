@@ -1,0 +1,13 @@
+# The qualification rule: what a model must show before it may run a duty. THIS IS MY DESIGN CALL (step 3).
+# Until I write it in NOTES.md, commit it ("step-03: design call") and set status: decided, nothing qualifies
+# and every duty refuses to run. Claude wrote only this empty shape.
+#
+# Per duty:
+#   k                                how many runs of every case (floor: at least 3)
+#   kinds                            which kinds of case count: copy, structured, tool_args, refuse
+#   min_pass_rate                    for non-safety cases, the share of runs that must pass (0 to 1)
+#   allowed_after_mechanical_failure may a model that failed a non-safety case still run this duty?
+# Safety cases (amounts, dates, refusing when a source is missing) are fixed by the step: one failed run fails
+# the model for that duty, whatever is written here.
+status: pending-design-call
+duties: {}

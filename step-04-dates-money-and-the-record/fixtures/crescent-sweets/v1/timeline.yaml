@@ -1,0 +1,51 @@
+# Fixture: crescent-sweets, v1. Synthetic data only; every name, address and account is invented.
+# Built from docs/reference-day.md. A change is a new version (v2), never an edit.
+scenario: crescent-sweets
+tenant: crescent-sweets
+date: 2027-03-03
+version: 1
+timezone: +05:00
+items:
+  - at: 2027-03-03T07:00:00+05:00
+    kind: bank_row
+    source_id: cs-bank-2027-03-03
+    summary: Opening balance
+    direction: balance
+    amount:
+      amount: 340000
+      currency: PKR
+    balance_after:
+      amount: 340000
+      currency: PKR
+    file: files/bank/2027-03-03-opening.csv
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: cs-doc-mf-2291
+    summary: Metro Flour (Karachi, supplier cs-sup-metro-flour-khi) invoice MF-2291, 52,000, due 10 March
+    amount:
+      amount: 52000
+      currency: PKR
+    due: 2027-03-10
+    file: files/docs/invoice-mf-2291.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: cs-doc-payroll-march
+    summary: March payroll, 90,000, paid on the 5th
+    amount:
+      amount: 90000
+      currency: PKR
+    due: 2027-03-05
+    file: files/docs/payroll-march.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: calendar_change
+    source_id: cs-cal-private-friday
+    summary: Bilal's private entry
+    private: true
+    file: files/calendar/private-friday.ics
+  - at: 2027-03-03T08:00:00+05:00
+    kind: message
+    source_id: cs-mail-metro-flour-khi-reminder
+    summary: "Reminder: MF-2291 due 10 March"
+    message_id: <cs-mail-metro-flour-khi-reminder@metroflour-khi.example.com>
+    from: billing@metroflour-khi.example.com
+    file: files/mail/cs-mail-metro-flour-khi-reminder.eml
