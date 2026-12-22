@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
-import { Timeline, type TimelineItem } from "../../src/contracts/fixtures";
+import { AnswerKey, keySourceIds, Timeline, type TimelineItem } from "../../src/contracts/fixtures";
 
 const FIXTURES = join(__dirname, "..", "..", "fixtures");
 const SCENARIOS = ["reference-day", "quiet-monday", "quiet-tuesday", "quiet-thursday-11", "crescent-sweets"];
@@ -160,5 +160,31 @@ describe("the other days", () => {
     expect(timeline.tenant).toBe("crescent-sweets");
     expect(timeline.items.map((i) => i.source_id)).toContain("cs-doc-mf-2291");
     expect(timeline.items.some((i) => i.kind === "calendar_change" && i.private)).toBe(true);
+  });
+});
+
+describe("answer keys (the latest version of each)", () => {
+  const KEYS = join(FIXTURES, "answer-key");
+  const latest = SCENARIOS.map((s) => {
+    const versions = readdirSync(KEYS).filter((f) => f.startsWith(`${s}@v`)).map((f) => Number(f.slice(s.length + 2, -5)));
+    return { scenario: s, file: join(KEYS, `${s}@v${Math.max(...versions)}.yaml`) };
+  });
+
+  it.each(latest)("$scenario matches the answer key schema", ({ scenario, file }) => {
+    const key = AnswerKey.parse(parse(readFileSync(file, "utf8")));
+    expect(key.scenario).toBe(scenario);
+  });
+
+  it.each(latest)("every source ID in the $scenario key appears in its timeline", ({ scenario, file }) => {
+    const timelineIds = new Set(load(scenario).timeline.items.map((i) => i.source_id));
+    const keyIds = keySourceIds(readFileSync(file, "utf8"));
+    for (const id of keyIds) expect(timelineIds.has(id), `${id} is in the key but not in the timeline`).toBe(true);
+  });
+
+  it("the reference day key names the sources the day turns on", () => {
+    const file = latest.find((k) => k.scenario === "reference-day")!.file;
+    expect(keySourceIds(readFileSync(file, "utf8"))).toEqual(
+      expect.arrayContaining(["sb-bank-2027-03-03", "sb-doc-mf-2291", "sb-bank-row-oven-repair", "sb-mail-metro-flour-terms", "sb-mail-gulf-pack-inv-gp-0412"]),
+    );
   });
 });

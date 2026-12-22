@@ -25,3 +25,15 @@ Claude drafted this brief from the step's work list at my request; I read it and
 > 5. Code se pehle plan batao. Commit ya push mat karna.
 
 Claude drafted this brief from the step's work list at my request; I read it and accepted it as written.
+
+## Work item 6: the sandbox sources Worker
+
+> `step-01-the-reference-day-and-its-sources/sources/` mein alag Worker banao, naam `ambient-step-01-sources`.
+>
+> 1. Char read-only MCP tools: `mail_search`, `bank_transactions`, `calendar_list`, `documents_read` (`readOnlyHint: true`). Har item apni source ID ke saath aaye.
+> 2. Tenant sirf verified caller se aaye (token se), kabhi tool ke input se nahi. Kisi tool ke input mein company ya tenant na ho.
+> 3. Simulated waqt (`as_of`) diya jaye to sirf woh cheezein aayen jo us waqt tak "pohanch" chuki hon.
+> 4. Data sirf `fixtures/` se. Pehle tests likho, fixtures se: Sunrise ko Crescent ka kuch na mile aur ulta bhi, 08:29 par oven repair na dikhe aur 08:30 par dikhe, 08:01 ki duplicate dono dafa dikhe, bina token ke 401.
+> 5. Deploy mat karna, commit ya push mat karna.
+
+Claude drafted this brief; I told Claude to start on it straight away ("next kaam quickly start karain", 21 Dec).

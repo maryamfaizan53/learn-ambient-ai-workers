@@ -15,9 +15,11 @@
     ]
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "sources/**/*.ts"
   ],
   "exclude": [
-    "src/screens/review/**", "src/screens/dashboard/**"
+    "src/screens/review/**",
+    "src/screens/dashboard/**"
   ]
 }

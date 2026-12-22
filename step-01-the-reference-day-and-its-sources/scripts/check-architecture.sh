@@ -5,7 +5,9 @@
 set -u
 cd "$(dirname "$0")/.."
 
-CLIENTS='from "(@earendil-works/pi-ai(/[^"]*)?|@openai/agents[^"]*|openai|@anthropic-ai/[^"]*|@ai-sdk/[^"]*|ai|workers-ai-provider|groq-sdk)"'
+# A model client named in any spelling: `from "x"`, `from 'x'`, `import "x"`, `import("x")`, `require("x")`.
+MODULES='@earendil-works/pi-ai(/[^"'"'"'`]*)?|@openai/agents[^"'"'"'`]*|openai|@anthropic-ai/[^"'"'"'`]*|@ai-sdk/[^"'"'"'`]*|ai|workers-ai-provider|groq-sdk'
+CLIENTS="(from|import|require)[[:space:]]*\(?[[:space:]]*[\"'\`]($MODULES)[\"'\`]"
 PROVIDERS='api\.groq\.com|api\.openai\.com|api\.anthropic\.com|gateway\.ai\.cloudflare\.com|generativelanguage\.googleapis\.com|\bAI\.run\('
 
 hits=$(grep -rnE --include='*.ts' --include='*.tsx' --include='*.mjs' --include='*.js' "$CLIENTS|$PROVIDERS" src scripts \

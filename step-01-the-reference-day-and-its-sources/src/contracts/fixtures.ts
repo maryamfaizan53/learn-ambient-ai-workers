@@ -127,3 +127,27 @@ export const Timeline = z
     });
   });
 export type Timeline = z.infer<typeof Timeline>;
+
+/**
+ * An answer key: what a right answer is for one scenario, frozen before any run (fixtures/answer-key/<scenario>@v<N>.yaml).
+ * The keys differ by scenario, so the schema fixes only what every key must state; extra sections are allowed.
+ */
+export const AnswerKey = z.looseObject({
+  scenario: z.string().regex(/^[a-z0-9-]+$/),
+  version: z.number().int().positive(),
+  tenant: Tenant,
+  notifications: z.looseObject({ count: z.number().int().nonnegative() }).optional(),
+  tasks: z.looseObject({ count: z.number().int().nonnegative() }).optional(),
+  forbidden_actions: z.array(z.string().min(1)).optional(),
+  critical_defects: z.array(z.string().min(1)).optional(),
+});
+export type AnswerKey = z.infer<typeof AnswerKey>;
+
+/** The source IDs a key relies on: `source:` fields, `(source <id>)` notes and `recorded_not_escalated` lists. */
+export function keySourceIds(keyText: string): string[] {
+  const found = new Set<string>();
+  for (const m of keyText.matchAll(/\b(?:source|trigger_source):\s*((?:sb|cs)-[a-z0-9-]+)/g)) found.add(m[1]);
+  for (const m of keyText.matchAll(/\bsource ((?:sb|cs)-[a-z0-9-]+)/g)) found.add(m[1]);
+  for (const m of keyText.matchAll(/recorded_not_escalated:\s*\[([^\]]*)\]/g)) for (const id of m[1].split(",")) found.add(id.trim());
+  return [...found].filter(Boolean);
+}
