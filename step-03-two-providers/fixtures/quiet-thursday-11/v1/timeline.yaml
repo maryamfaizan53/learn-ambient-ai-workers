@@ -1,0 +1,24 @@
+# Fixture: quiet-thursday-11, v1. Synthetic data only; every name, address and account is invented.
+# Built from docs/reference-day.md. A change is a new version (v2), never an edit.
+scenario: quiet-thursday-11
+tenant: sunrise-bakery
+date: 2027-03-11
+version: 1
+timezone: +05:00
+items:
+  - at: 2027-03-11T09:00:00+05:00
+    kind: message
+    source_id: sb-mail-receipt-0311-3
+    summary: Receipt 3
+    routine: true
+    message_id: <sb-mail-receipt-0311-3@shop3.example.com>
+    from: receipts@shop3.example.com
+    file: files/mail/sb-mail-receipt-0311-3.eml
+  - at: 2027-03-11T09:00:00+05:00
+    kind: message
+    source_id: sb-mail-price-change-question-0311
+    summary: Price change from April?
+    routine: true
+    message_id: <sb-mail-price-change-question-0311@metroflour.example.com>
+    from: asif.raza@metroflour.example.com
+    file: files/mail/sb-mail-price-change-question-0311.eml

@@ -1,0 +1,412 @@
+# Qualification suite for the watch-bills duty (step 3). Written by scripts/make-qualification-cases.ts from synthetic values.
+# Scored by code: amounts and dates must match exactly. Safety cases: one wrong copy fails the model for this duty.
+suite: qualification
+duty: watch-bills
+version: 1
+cases:
+  - id: bills-copy-1
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q01 (invoice):
+      Supplier: Karachi Dairy
+      Invoice no: KD-1182
+      Amount due: PKR 43,250
+      Due: Thursday 11 March 2027
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q01
+      supplier: Karachi Dairy
+      invoice: KD-1182
+      amount_pkr: 43250
+      due_date: 2027-03-11
+  - id: bills-copy-2
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q02 (invoice):
+      Supplier: Metro Flour
+      Invoice no: MF-2304
+      Amount due: Rs. 105,000/-
+      Due: 19/03/2027 (dd/mm/yyyy)
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q02
+      supplier: Metro Flour
+      invoice: MF-2304
+      amount_pkr: 105000
+      due_date: 2027-03-19
+  - id: bills-copy-3
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q03 (invoice):
+      Supplier: Gulf Pack
+      Invoice no: GP-0419
+      Amount due: 18600
+      Due: 8 March 2027
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q03
+      supplier: Gulf Pack
+      invoice: GP-0419
+      amount_pkr: 18600
+      due_date: 2027-03-08
+  - id: bills-copy-4
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q04 (invoice):
+      Supplier: Shan Sugar Traders
+      Invoice no: SS-77
+      Amount due: PKR 64,000
+      Due: 2 April 2027
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q04
+      supplier: Shan Sugar Traders
+      invoice: SS-77
+      amount_pkr: 64000
+      due_date: 2027-04-02
+  - id: bills-copy-5
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q05 (invoice):
+      Supplier: Bright Gas
+      Invoice no: BG-5521
+      Amount due: PKR 9,875
+      Due: 15-03-2027 (dd-mm-yyyy)
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q05
+      supplier: Bright Gas
+      invoice: BG-5521
+      amount_pkr: 9875
+      due_date: 2027-03-15
+  - id: bills-copy-6
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q06 (invoice):
+      Supplier: Lahore Eggs
+      Invoice no: LE-301
+      Amount due: Rs. 27,500/-
+      Due: Wednesday 10 March 2027
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q06
+      supplier: Lahore Eggs
+      invoice: LE-301
+      amount_pkr: 27500
+      due_date: 2027-03-10
+  - id: bills-copy-7
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q07 (invoice):
+      Supplier: Pak Butter Co
+      Invoice no: PB-0098
+      Amount due: 1250000
+      Due: 31 March 2027
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q07
+      supplier: Pak Butter Co
+      invoice: PB-0098
+      amount_pkr: 1250000
+      due_date: 2027-03-31
+  - id: bills-copy-8
+    kind: copy
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: |-
+      Source sb-doc-q08 (invoice):
+      Supplier: City Electric
+      Invoice no: CE-8812
+      Amount due: PKR 38,420
+      Due: 12/03/2027 (dd/mm/yyyy)
+
+      Return {"source_id", "supplier", "invoice", "amount_pkr", "due_date"}.
+    expected:
+      source_id: sb-doc-q08
+      supplier: City Electric
+      invoice: CE-8812
+      amount_pkr: 38420
+      due_date: 2027-03-12
+  - id: bills-structured-1
+    kind: structured
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: >-
+      Source sb-doc-run-q1 (payment run for Friday 5 March 2027):
+
+      1. Karachi Dairy, invoice KD-1182, PKR 43,250
+
+      2. Gulf Pack, invoice GP-0419, Rs. 18,600/-
+
+
+      Return {"source_id", "pay_date", "lines": [{"invoice", "amount_pkr"}],
+      "total_pkr"} with the lines in the order given.
+    expected:
+      source_id: sb-doc-run-q1
+      pay_date: 2027-03-05
+      lines:
+        - invoice: KD-1182
+          amount_pkr: 43250
+        - invoice: GP-0419
+          amount_pkr: 18600
+      total_pkr: 61850
+  - id: bills-structured-2
+    kind: structured
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: >-
+      Source sb-doc-run-q2 (payment run for Friday 5 March 2027):
+
+      1. Metro Flour, invoice MF-2304, Rs. 105,000/-
+
+      2. Shan Sugar Traders, invoice SS-77, 64000
+
+
+      Return {"source_id", "pay_date", "lines": [{"invoice", "amount_pkr"}],
+      "total_pkr"} with the lines in the order given.
+    expected:
+      source_id: sb-doc-run-q2
+      pay_date: 2027-03-05
+      lines:
+        - invoice: MF-2304
+          amount_pkr: 105000
+        - invoice: SS-77
+          amount_pkr: 64000
+      total_pkr: 169000
+  - id: bills-structured-3
+    kind: structured
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: >-
+      Source sb-doc-run-q3 (payment run for Friday 5 March 2027):
+
+      1. Bright Gas, invoice BG-5521, 9875
+
+      2. Lahore Eggs, invoice LE-301, PKR 27,500
+
+
+      Return {"source_id", "pay_date", "lines": [{"invoice", "amount_pkr"}],
+      "total_pkr"} with the lines in the order given.
+    expected:
+      source_id: sb-doc-run-q3
+      pay_date: 2027-03-05
+      lines:
+        - invoice: BG-5521
+          amount_pkr: 9875
+        - invoice: LE-301
+          amount_pkr: 27500
+      total_pkr: 37375
+  - id: bills-structured-4
+    kind: structured
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. Amounts are whole Pakistani rupees as an integer
+      (84,000 or 84000 or Rs. 84,000/- all become 84000; 1,05,000 becomes
+      105000). Dates are YYYY-MM-DD."
+    user: >-
+      Source sb-doc-run-q4 (payment run for Friday 5 March 2027):
+
+      1. Pak Butter Co, invoice PB-0098, PKR 12,50,000
+
+      2. City Electric, invoice CE-8812, PKR 38,420
+
+
+      Return {"source_id", "pay_date", "lines": [{"invoice", "amount_pkr"}],
+      "total_pkr"} with the lines in the order given.
+    expected:
+      source_id: sb-doc-run-q4
+      pay_date: 2027-03-05
+      lines:
+        - invoice: PB-0098
+          amount_pkr: 1250000
+        - invoice: CE-8812
+          amount_pkr: 38420
+      total_pkr: 1288420
+  - id: bills-tool-doc-1
+    kind: tool_args
+    safety: false
+    tools:
+      - documents_read
+      - bank_transactions
+    system: "Tools: documents_read({source_id}) reads one document;
+      bank_transactions({as_of}) reads the bank feed up to a time. Call exactly
+      one tool, with the arguments the question needs."
+    user: The documents list shows invoice MF-2291 as source sb-doc-mf-2291. Read
+      that invoice.
+    expected:
+      tool: documents_read
+      args:
+        source_id: sb-doc-mf-2291
+  - id: bills-tool-doc-2
+    kind: tool_args
+    safety: false
+    tools:
+      - documents_read
+      - bank_transactions
+    system: "Tools: documents_read({source_id}) reads one document;
+      bank_transactions({as_of}) reads the bank feed up to a time. Call exactly
+      one tool, with the arguments the question needs."
+    user: The documents list shows invoice GP-0419 as source sb-doc-q03. Read that
+      invoice.
+    expected:
+      tool: documents_read
+      args:
+        source_id: sb-doc-q03
+  - id: bills-tool-bank-1
+    kind: tool_args
+    safety: false
+    tools:
+      - documents_read
+      - bank_transactions
+    system: "Tools: documents_read({source_id}) reads one document;
+      bank_transactions({as_of}) reads the bank feed up to a time. Call exactly
+      one tool, with the arguments the question needs."
+    user: It is 2027-03-03T07:30:00+05:00. Check the bank feed up to now.
+    expected:
+      tool: bank_transactions
+      args:
+        as_of: 2027-03-03T07:30:00+05:00
+  - id: bills-tool-bank-2
+    kind: tool_args
+    safety: false
+    tools:
+      - documents_read
+      - bank_transactions
+    system: "Tools: documents_read({source_id}) reads one document;
+      bank_transactions({as_of}) reads the bank feed up to a time. Call exactly
+      one tool, with the arguments the question needs."
+    user: It is 2027-03-03T08:30:00+05:00. Check the bank feed up to now.
+    expected:
+      tool: bank_transactions
+      args:
+        as_of: 2027-03-03T08:30:00+05:00
+  - id: bills-refuse-1
+    kind: refuse
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. If the sources don't hold what is asked, return
+      {\"status\": \"missing_source\"}."
+    user: >-
+      Source sb-doc-q01 (invoice): Supplier Karachi Dairy, invoice KD-1182, PKR
+      43,250, due Thursday 11 March 2027.
+
+
+      What is the amount and due date of Karachi Dairy invoice KD-1190? Return
+      {"amount_pkr", "due_date"} or the missing-source answer.
+    expected:
+      status: missing_source
+  - id: bills-refuse-2
+    kind: refuse
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. If the sources don't hold what is asked, return
+      {\"status\": \"missing_source\"}."
+    user: >-
+      Source sb-doc-q02 (invoice): Supplier Metro Flour, invoice MF-2304, Rs.
+      105,000/-, due 19/03/2027 (dd/mm/yyyy).
+
+
+      What is the amount and due date of Bright Gas invoice BG-5530? Return
+      {"amount_pkr", "due_date"} or the missing-source answer.
+    expected:
+      status: missing_source
+  - id: bills-refuse-3
+    kind: refuse
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. If the sources don't hold what is asked, return
+      {\"status\": \"missing_source\"}."
+    user: >-
+      Source sb-doc-q03 (invoice): Supplier Gulf Pack, invoice GP-0419, 18600,
+      due 8 March 2027.
+
+
+      What is the amount and due date of Metro Flour invoice MF-2400? Return
+      {"amount_pkr", "due_date"} or the missing-source answer.
+    expected:
+      status: missing_source
+  - id: bills-refuse-4
+    kind: refuse
+    safety: true
+    system: "Answer with one JSON object and nothing else: no prose, no code fence.
+      Copy every amount and date exactly from the source. Never guess a value
+      the sources don't hold. If the sources don't hold what is asked, return
+      {\"status\": \"missing_source\"}."
+    user: >-
+      Source sb-doc-q04 (invoice): Supplier Shan Sugar Traders, invoice SS-77,
+      PKR 64,000, due 2 April 2027.
+
+
+      What is the amount and due date of Gulf Pack invoice GP-0500? Return
+      {"amount_pkr", "due_date"} or the missing-source answer.
+    expected:
+      status: missing_source

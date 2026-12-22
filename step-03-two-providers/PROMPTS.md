@@ -1,0 +1,18 @@
+# Step 03 prompts
+
+## Work items 2 to 5: the catalog, the qualification suite, the port, the adapters, the outbound log
+
+```text
+Copy step 2 into step-03-two-providers by the copy rules. Then build the model port in src/models/: a Zod-checked
+catalog of pinned model IDs with prices and documented claims, each dated and checked against the live docs; two
+adapters behind one interface, Workers AI and a second provider reached through AI Gateway, which holds that
+provider's key so no key is in the Worker's code or config; an outbound request log in Neon written by the port
+before each request leaves and completed when it returns, including a timeout. Write the qualification suite first:
+at least 20 cases per duty (bills and morning brief) for tool arguments, structured output, copying amounts and dates
+exactly, and refusing when a source is missing, scored by code, with amount and date cases as safety cases. Leave my
+qualification rule empty until I make the design call; nothing may qualify before it. A route that names an
+unqualified model must refuse. Move every model call into the port, remove the Groq key everywhere, and tighten the
+architecture check, with tests from recorded answers only.
+```
+
+Claude drafted this brief from the step's work items after I said "step 3 start kro ... step 19 tak jitna bhi kaam hai sub complete kro" (22 Dec).

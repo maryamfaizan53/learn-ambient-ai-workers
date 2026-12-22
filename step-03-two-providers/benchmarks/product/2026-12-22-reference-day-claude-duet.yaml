@@ -1,0 +1,24 @@
+# The reference product's baseline on Sunrise Bakery's day: unavailable, with the reason and the date.
+scenario: reference-day@v2
+system: claude-duet
+date: "2026-12-22"
+plan: Claude Pro
+region: Pakistan
+versions: unknown
+connectors: []
+authority: none (not run on synthetic data)
+evidence:
+  label: unavailable
+  reason: >-
+    No separate synthetic test account was ready on 22 Dec 2026. The only Google account connected to Duet was my
+    own, which the step forbids (the reference product sees only synthetic data), so I disconnected it and did not
+    count that attempt. A second attempt was answered from the answer key, not from the sources, so it counts for
+    nothing either.
+  checked: "2026-12-22"
+cases: []
+gap: "No baseline yet: the matched comparison with my worker is refused until Duet runs on the test account."
+owner: me
+next_action: >-
+  In step 17, make a Google account used only for the benchmark, load the fixtures on the day's clock
+  (benchmarks/reference-product-run.md, section 2), connect Duet to it alone, and run the reference day once.
+decision: "Run the reference-product baseline in step 17, on identical inputs, before any comparison is claimed."
