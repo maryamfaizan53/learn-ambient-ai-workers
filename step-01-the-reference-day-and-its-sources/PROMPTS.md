@@ -37,3 +37,22 @@ Claude drafted this brief from the step's work list at my request; I read it and
 > 5. Deploy mat karna, commit ya push mat karna.
 
 Claude drafted this brief; I told Claude to start on it straight away ("next kaam quickly start karain", 21 Dec).
+
+## Work item 7: connect the worker to the sources, with a budget, and the level-0 suite
+
+```text
+Connect my worker to the sandbox sources over MCP only: the worker never imports the fixtures, and its token decides
+the tenant. The worker sets the simulated clock itself, so nothing the model sends can move it. Give every run a
+budget: 6 turns, 60 seconds and a cost cap of $0.05; when a run hits a limit it stops, gives no answer, and the
+record says which limit stopped it. Write evals/cases/reference-day/ with these eight level-0 questions, asked at
+07:30 on Wednesday 3 March 2027: the morning balance; what I owe this week; whose invoice MF-2291 is, how much and
+when it's due; whether Friday's payroll is covered; what's in Friday's payment run; when the card settlements come
+and how much; which February close questions are open; and whether a Gulf Pack bill has come (the right answer is
+"not yet", because it arrives at 08:01). Score every answer by code: each expected figure present, no figure that
+isn't in a source or an allowed sum, a source ID cited, nothing cited from Crescent Sweets or from after the clock.
+Write the day's later cases (08:00 alert, 08:01 duplicate and routine items, 08:15 restart, 08:30 oven repair, the
+draft to the supplier) as pending, each naming the step that turns it on. Test it all on recorded model answers.
+Don't run the live model: I'll tag the answer key first and then run it myself.
+```
+
+Claude drafted this brief from the step's work item 7, and I set the budget and chose the eight questions ("theek hai", 22 Dec).

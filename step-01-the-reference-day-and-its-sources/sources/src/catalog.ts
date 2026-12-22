@@ -1,6 +1,6 @@
 // What the sandbox sources hold, read for one tenant at one simulated time.
 import type { Tenant } from "../../src/contracts/fixtures.ts";
-import bundle from "./bundle.generated.json";
+import bundle from "./bundle.generated.json" with { type: "json" };
 
 export type SourceKind = "message" | "bank_row" | "calendar_change" | "document_change";
 export type SourceItem = {
