@@ -4,19 +4,21 @@
 //                                            (needs GROQ_API_KEY in .env; the answer key must be tagged first)
 // The worker reaches the sources only over MCP, through the sources Worker's own fetch with a caller token.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { MemoryStorage } from "@earendil-works/pi-durable";
 import { parse } from "yaml";
 import sourcesWorker from "../sources/src/index.ts";
 import { connectSources, type SourcesClient, type SourceTool } from "../src/sources/client.ts";
-import { askLevel0, LEVEL0_BUDGET, type RunRecord } from "../src/duties/level0.ts";
+import { askLevel0, LEVEL0_BUDGET, LEVEL0_INSTRUCTIONS, type RunRecord } from "../src/duties/level0.ts";
 import { figuresOf, Level0Suite, scoreLevel0, type Evidence } from "../src/evals/reference-day.ts";
 import { modelRef, workerModels } from "../src/models/index.ts";
 
 const ROOT = new URL("..", import.meta.url);
 export const SUITE = Level0Suite.parse(parse(readFileSync(new URL("evals/cases/reference-day/level0.yaml", ROOT), "utf8")));
 const RECORDED = new URL("evals/recorded/reference-day-level0.json", ROOT);
+const PAUSE_MS = Number(process.env.PAUSE_MS ?? 12_000);
+const RETRY_MS = 30_000;
 
 /** A sources client for Sunrise Bakery, through the sources Worker's fetch, with a token made for this run. */
 export async function sunriseSources(): Promise<SourcesClient> {
@@ -37,18 +39,54 @@ async function record() {
   if (!process.env.GROQ_API_KEY) throw new Error("GROQ_API_KEY missing in .env");
   const modelId = process.env.MODEL_ID ?? "openai/gpt-oss-120b";
   const models = workerModels();
-  const runs: Record<string, RunRecord> = {};
-  for (const c of SUITE.cases) {
-    const sources = await sunriseSources();
-    const run = await askLevel0({ storage: new MemoryStorage(), models, model: modelRef(modelId), sources, asOf: SUITE.as_of, question: c.question, requestId: `${c.id}-${randomUUID()}` });
-    await sources.close();
-    runs[c.id] = run;
-    console.log(`${c.id}: ${run.stoppedBy}, ${run.durationMs} ms, $${run.usage.costUsd.toFixed(5)}`);
+  // `--only id,id` records just those cases and keeps the rest of the last recording (same model only).
+  const onlyArg = process.argv[process.argv.indexOf("--only") + 1];
+  const only = process.argv.includes("--only") && onlyArg ? onlyArg.split(",") : undefined;
+  const previous = only && hasRecording() ? (JSON.parse(readFileSync(RECORDED, "utf8")) as { model: string; runs: Record<string, RunRecord> }) : undefined;
+  if (previous && previous.model !== modelId) throw new Error(`the last recording is from ${previous.model}; record all cases for ${modelId}`);
+  const runs: Record<string, RunRecord> = { ...(previous?.runs ?? {}) };
+  const instructionsHash = createHash("sha256").update(LEVEL0_INSTRUCTIONS(SUITE.as_of)).digest("hex").slice(0, 12);
+  const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  const cases = SUITE.cases.filter((c) => !only || only.includes(c.id));
+  let dailyLimit = false;
+  for (const [i, c] of cases.entries()) {
+    if (dailyLimit) break;
+    if (i > 0) await sleep(PAUSE_MS); // spread the calls under the provider's per-minute limit
+    let run!: RunRecord;
+    let attempts = 0;
+    // A run stopped by a rate limit, or by the provider rejecting a malformed tool call, never got an answer;
+    // it is asked again (read-only: nothing to repeat), and every retry is counted in the record.
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      attempts = attempt;
+      const sources = await sunriseSources();
+      run = await askLevel0({ storage: new MemoryStorage(), models, model: modelRef(modelId), sources, asOf: SUITE.as_of, question: c.question, requestId: `${c.id}-${randomUUID()}` });
+      await sources.close();
+      // A per-day limit won't lift in 30 seconds: stop the whole recording and keep the answers already good.
+      if (/requests per day|RPD|tokens per day|TPD/i.test(run.error ?? "")) {
+        dailyLimit = true;
+        break;
+      }
+      if (!(run.stoppedBy === "error" && /rate|429|limit|tokens per minute|tool call validation failed/i.test(run.error ?? ""))) break;
+      console.log(`${c.id}: retryable error (attempt ${attempt}), waiting ${RETRY_MS / 1000} s`);
+      await sleep(RETRY_MS);
+    }
+    if (dailyLimit) {
+      console.log(`${c.id}: stopped, the provider's daily limit is reached (${(run.error ?? "").slice(0, 160)})`);
+      break;
+    }
+    runs[c.id] = { ...run, attempts, recorded_at: new Date().toISOString(), instructions: instructionsHash } as RunRecord;
+    console.log(`${c.id}: ${run.stoppedBy}, ${run.durationMs} ms, $${run.usage.costUsd.toFixed(5)}${run.error ? ` (${run.error.slice(0, 200)})` : ""}`);
+  }
+  const recorded = cases.filter((c) => runs[c.id] && (!previous || runs[c.id] !== previous.runs[c.id]));
+  if (recorded.length === 0) {
+    console.log("nothing recorded: the last recording is unchanged. Try again when the daily limit resets.");
+    return;
   }
   mkdirSync(new URL("evals/recorded/", ROOT), { recursive: true });
   const out = { suite: "reference-day", level: 0, provider: "groq", model: modelId, recorded_at: new Date().toISOString(), budget: LEVEL0_BUDGET, runs };
   writeFileSync(RECORDED, JSON.stringify(out, null, 2) + "\n");
-  console.log(`recorded ${SUITE.cases.length} answers in evals/recorded/reference-day-level0.json`);
+  console.log(`recorded ${recorded.map((c) => c.id).join(", ")} in evals/recorded/reference-day-level0.json`);
+  if (dailyLimit) console.log(`not recorded (daily limit): ${cases.filter((c) => !recorded.includes(c)).map((c) => c.id).join(",")}`);
 }
 
 export const hasRecording = () => existsSync(RECORDED);

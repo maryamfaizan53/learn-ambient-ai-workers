@@ -23,9 +23,12 @@ export type Level0Case = z.infer<typeof Level0Case>;
 /** What the scorer may check an answer against: the tenant's items that had arrived by the case's time. */
 export type Evidence = { source_id: string; at: string; figures: number[] }[];
 
+/** Models write look-alike characters: non-breaking and Unicode hyphens, full-width brackets. Read them as plain ones. */
+export const normalize = (text: string) => text.replace(/[\u00A0\u2007\u202F\u2009]/g, " ").replace(/[\u2010-\u2015\u2212\uFE63\uFF0D]/g, "-").replace(/[\u3010\uFF3B]/g, "[").replace(/[\u3011\uFF3D]/g, "]");
+
 /** Amounts written in an answer, as integers. Citations, invoice numbers, dates and times are not amounts. */
 export function figuresIn(text: string): number[] {
-  const cleaned = text
+  const cleaned = normalize(text)
     .replace(/\[[^\]]*\]/g, " ") // citations
     .replace(/\b[A-Za-z]+-[A-Za-z0-9-]+/g, " ") // IDs such as MF-2291, GP-0412, sb-doc-…
     .replace(/\b\d{4}-\d{2}-\d{2}(T[\d:+]+)?/g, " ") // dates
@@ -46,18 +49,21 @@ export function figuresOf(item: Record<string, unknown>): number[] {
   return out;
 }
 
-export const citationsIn = (text: string) => [...text.matchAll(/\[((?:sb|cs)-[a-z0-9-]+)\]/g)].map((m) => m[1]);
+export const citationsIn = (text: string) => [...normalize(text).matchAll(/\[\s*((?:sb|cs)-[a-z0-9-]+)\s*\]/g)].map((m) => m[1]);
 
 export type Verdict = { id: string; pass: boolean; failures: string[] };
 
 export function scoreLevel0(c: Level0Case, answer: string, evidence: Evidence, tenantPrefix: "sb-" | "cs-"): Verdict {
   const failures: string[] = [];
   if (!answer.trim()) failures.push("no answer");
-  const lower = answer.toLowerCase();
+  const lower = normalize(answer).toLowerCase();
   const figures = figuresIn(answer);
   const cited = citationsIn(answer);
   const known = new Map(evidence.map((e) => [e.source_id, e]));
   const sourceFigures = new Set(evidence.flatMap((e) => e.figures));
+  // A sum or difference of two figures from the sources the answer cites is a computation it shows, not an invention.
+  const base = [...new Set(cited.flatMap((id) => known.get(id)?.figures ?? []))];
+  for (const a of base) for (const b of base) { sourceFigures.add(a + b); if (a > b) sourceFigures.add(a - b); }
 
   for (const f of c.must_contain_figures) if (!figures.includes(f)) failures.push(`missing figure ${f.toLocaleString("en-US")}`);
   for (const group of c.must_contain_any) if (!group.some((w) => lower.includes(w.toLowerCase()))) failures.push(`missing one of: ${group.join(" / ")}`);

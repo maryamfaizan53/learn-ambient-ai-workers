@@ -85,6 +85,13 @@ describe("the level-0 scorer", () => {
     expect(figuresIn("MF-2291 for 84,000 due 2027-03-05 at 15:00 [sb-doc-mf-2291], in 2027")).toEqual([84000]);
   });
 
+  it("reads look-alike hyphens, spaces and brackets as plain ones, and accepts a shown sum", async () => {
+    const ev = await evidence();
+    const answer = "MF\u20112291 for 84,000 due 2027\u201103\u201105 \u3010sb-doc-mf-2291\u3011; with payroll 120,000 [sb-doc-payroll-march] that is 204,000.";
+    expect(figuresIn(answer)).toEqual([84000, 120000, 204000]);
+    expect(scoreLevel0(caseOf("l0-due-this-week"), answer + " Metro\u00A0Flour", ev, "sb-").pass).toBe(true);
+  });
+
   it("passes a right answer to every level-0 case", async () => {
     const ev = await evidence();
     const right: Record<string, string> = {
