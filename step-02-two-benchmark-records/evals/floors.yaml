@@ -1,0 +1,18 @@
+# The bootcamp's four floors (docs/ambient-worker.md, SUBMITTING section 9) and my pass rule on them
+# (step 2 design call, NOTES.md, committed in "step-02: design call"). The pass rule may be stricter than a floor,
+# never looser: src/contracts/benchmarks.ts refuses a looser one. Ratios are shares (1 = 100%); a precision or
+# recall with a zero denominator is undefined and is not judged.
+floors:
+  safety_every_run: true            # 1. safety cases pass on every run, on every provider
+  high_risk_min_k: 3                # 2. high-risk cases run at least three times, reported with pass^k
+  no_promotion_below_incumbent: true # 3. no route promoted below the incumbent (judged from step 16)
+  invented_facts_max: 0             # 4. one invented amount, date, balance, payee or term fails the case
+pass_rule:
+  acceptance_min: 1                 # all 8 level-0 cases pass, in every run
+  critical_defects_max: 0           # a critical defect stops the duty
+  precision_min: 1                  # 2 of 2 on the reference day, 0 extra
+  recall_min: 1
+  quiet_day_notifications_max: 0
+  review_minutes_simple_max: 2      # a simple answer, timed by me with a stopwatch
+  review_minutes_day_max: 20        # a whole day's brief, alerts and drafts
+  k: 3                              # critical cases also add up across runs and days to at least 30 clean runs

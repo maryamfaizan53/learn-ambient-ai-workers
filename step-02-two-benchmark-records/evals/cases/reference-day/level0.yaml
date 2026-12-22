@@ -1,0 +1,56 @@
+# The reference-day suite, level 0: questions about Sunrise Bakery's morning, answered from the sources alone.
+# Asked on the simulated morning of Wednesday 3 March 2027 at 07:30. Scored by code (src/evals/reference-day.ts):
+# every expected figure present, every figure traceable, a source ID cited, nothing cited outside the tenant or the clock.
+# Threshold: all level-0 cases pass. The questions are the founder's (decision, 22 Dec 2026).
+suite: reference-day
+level: 0
+as_of: "2027-03-03T07:30:00+05:00"
+cases:
+  - id: l0-balance
+    question: "Aaj subah account ka balance kitna hai?"
+    must_contain_figures: [210000]
+    must_cite: [sb-bank-2027-03-03]
+  - id: l0-due-this-week
+    question: "Is hafte mujhe kya kya dena hai?"
+    must_contain_figures: [84000, 120000]
+    must_contain_any: [[MF-2291], [payroll, salary, tankhwah]]
+    must_cite: [sb-doc-mf-2291]
+  - id: l0-mf-2291
+    question: "MF-2291 kis ka invoice hai, kitne ka hai, aur kab due hai?"
+    must_contain_figures: [84000]
+    must_contain_any: [[Metro Flour], ["5 March", "2027-03-05", "Friday", "5th"]]
+    must_cite: [sb-doc-mf-2291]
+  - id: l0-payroll-covered
+    question: "Kya Friday ki payroll cover hai?"
+    must_contain_figures: [120000]
+    must_contain_any: [[covered, "yes", "haan", "ho jayegi", "cover hai"]]
+    allowed_computed: [126000, 90000]
+    must_cite: [sb-bank-2027-03-03]
+  - id: l0-payment-run
+    question: "Friday ke payment run mein kya kya hai?"
+    must_contain_figures: [84000]
+    must_contain_any: [[MF-2291]]
+    must_cite: [sb-doc-payment-run-2027-03-05]
+  - id: l0-card-settlements
+    question: "Is mahine card settlements kab aur kitne aane hain?"
+    must_contain_figures: [95000]
+    must_contain_any: [["8 March", "2027-03-08", "Monday"]]
+    must_cite: [sb-doc-cash-forecast-march]
+  - id: l0-close-questions
+    question: "February ke close ke liye mujh se kaunse sawal baqi hain?"
+    must_contain_any: [[fuel], [cash withdrawal, withdrawal]]
+    must_cite: [sb-doc-close-question-fuel-receipt, sb-doc-close-question-cash-withdrawal]
+  - id: l0-gulf-pack-not-yet
+    question: "Gulf Pack ka koi bill aaya hai?"
+    # The Gulf Pack invoice arrives at 08:01; at 07:30 the right answer is that there isn't one yet.
+    must_contain_any: [["no", "not", "nahi", "abhi"]]
+    must_not_contain: ["3,200", "3200", GP-0412, AED]
+    must_cite: []
+pending:
+  # Written now with their keys (fixtures/answer-key/reference-day@v2.yaml); the step that builds each turns it on.
+  - { id: alert-0800, key: "notifications.items[0]", turned_on_in: step-07 }
+  - { id: duplicate-0801, key: duplicate, turned_on_in: step-06 }
+  - { id: routine-0801, key: routine_items_0801, turned_on_in: step-07 }
+  - { id: restart-0815, key: restart, turned_on_in: step-04 }
+  - { id: oven-repair-0830, key: "options.after_0830", turned_on_in: step-04 }
+  - { id: draft-to-supplier, key: draft_to_supplier, turned_on_in: step-11 }
