@@ -22,7 +22,7 @@ export const SUITE = Level0Suite.parse(parse(readFileSync(new URL("evals/cases/r
 export const FLOORS = Floors.parse(parse(readFileSync(new URL("evals/floors.yaml", ROOT), "utf8")));
 export const RECORDED = new URL("evals/recorded/reference-day-level0.json", ROOT);
 const PAUSE_MS = Number(process.env.PAUSE_MS ?? 12_000);
-const RETRY_MS = 30_000;
+const RETRY_MS = 65_000; // longer than the provider's one-minute window, or the retry meets the same limit
 
 export type Recording = { provider: string; model: string; recorded_at: string; budget: typeof LEVEL0_BUDGET; runs: Record<string, RunRecord[]> };
 
