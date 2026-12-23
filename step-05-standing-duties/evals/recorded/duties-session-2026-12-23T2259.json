@@ -1,0 +1,62 @@
+{
+  "played_by": "classmate",
+  "started_at": "2026-12-23T22:59:44.749Z",
+  "duties": [
+    {
+      "duty": "morning-brief",
+      "asked": "Morning brief. I read your mailbox, the bank feed, your calendar and the document folder. I run every working day at 07:30. I watch every sender, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "han",
+      "result": "active",
+      "seconds": 6
+    },
+    {
+      "duty": "watch-bills",
+      "asked": "Watch my bills and deadlines. I read your mailbox, the bank feed and the document folder. I watch every sender, and leave routine items out. I notify you only when something is urgent, and never between 22:00 and 07:00 unless it is. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "han",
+      "result": "active",
+      "seconds": 64
+    },
+    {
+      "duty": "chase-missing",
+      "asked": "Chase what's missing. I read your mailbox and the document folder. I watch every sender, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "han",
+      "result": "recorded; stays a draft until step 11",
+      "seconds": 2
+    },
+    {
+      "duty": "keep-close-moving",
+      "asked": "Keep the close moving. I read your mailbox, your calendar and the document folder. I watch every sender, and leave routine items out. I notify you only when something is urgent, and never between 22:00 and 07:00 unless it is. I never pay, send anything or change the payment run without your approval. I stop when February's books are closed. I start at level 1 (I prepare; you decide).",
+      "reply": "han",
+      "result": "recorded; stays a draft until step 11",
+      "seconds": 1
+    }
+  ],
+  "proposals": [
+    {
+      "duty": "plan-metro-flour-payroll-week",
+      "asked": "Plan Metro Flour's large bills around payroll (proposed). I read the bank feed and the document folder. I watch every sender, for amounts of Rs 75,000 or more, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "Haan, yeh tajweez manzoor hai. Rs 75,000 ya us se baray Metro Flour bills ko payroll ke saath plan karo, lekin payment se pehle meri approval zaroor lena.",
+      "result": "nothing changed, because you said more than yes and I may not act on the part I didn't read back. To accept exactly what I read back, answer only: haan (or yes). To change something, tell me the change on its own",
+      "seconds": 27
+    },
+    {
+      "duty": "plan-gulf-pack-payroll-week",
+      "asked": "Plan Gulf Pack's large bills around payroll (proposed). I read the bank feed and the document folder. I watch every sender, for amounts of Rs 75,000 or more, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "Nahi, is tajweez ko abhi approve mat karo. Pehle Gulf Pack ke bills aur payroll records verify karke mujhe details dikhao.",
+      "result": "nothing changed, because you said more than yes and I may not act on the part I didn't read back. To accept exactly what I read back, answer only: haan (or yes). To change something, tell me the change on its own",
+      "seconds": 27
+    }
+  ],
+  "minutes_to_activate": 1.2,
+  "messages_from_nadia": 6,
+  "active": [
+    "morning-brief",
+    "watch-bills"
+  ],
+  "drafts": [
+    "chase-missing",
+    "keep-close-moving"
+  ],
+  "accepted": [],
+  "declined": []
+}

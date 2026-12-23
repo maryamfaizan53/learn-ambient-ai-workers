@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { createModels, fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
 import { MemoryStorage } from "@earendil-works/pi-durable";
-import { askLevel0, type Budget } from "../../src/duties/level0.ts";
+import { askLevel0, paymentsDue, type Budget } from "../../src/duties/level0.ts";
 import { citationsIn, datesIn, figuresIn, scoreLevel0 } from "../../src/evals/reference-day.ts";
 import { evidenceAt, hasRecording, replay, SUITE, sunriseSources } from "../../scripts/reference-day-level0.ts";
 
@@ -65,6 +65,48 @@ describe("the level-0 worker", () => {
     });
     await sources.close();
     expect(run.calls.flatMap((c) => c.returned)).not.toContain("sb-bank-row-oven-repair");
+  });
+
+  // What the model was given back by each tool call: the last request the scripted model saw.
+  async function seen(steps: ReturnType<typeof fauxAssistantMessage>[], question: string) {
+    const contexts: string[] = [];
+    const watched = steps.map((m) => (c: unknown) => (contexts.push(JSON.stringify(c)), m));
+    const sources = await sunriseSources();
+    const run = await askLevel0({ storage: new MemoryStorage(), ...fake(watched as never), sources, asOf: AS_OF, question, requestId: `t-${question}` });
+    await sources.close();
+    return { run, last: contexts.at(-1)! };
+  }
+  const call = (tool: string, args: Record<string, string>) => fauxAssistantMessage([fauxToolCall(tool, args)], { stopReason: "toolUse" });
+  const SUM = "due on or before 2027-03-05: 84,000 [sb-doc-mf-2291] + 120,000 [sb-doc-payroll-march] = 204,000";
+
+  it("a guessed document ID gets the real documents, so the run that spent six turns on 23 Dec answers in three", async () => {
+    const { run, last } = await seen([call("documents_read", { source_id: "sb-doc-payroll" }), call("bank_transactions", {}), fauxAssistantMessage([fauxText("Haan, covered: 210,000 [sb-bank-2027-03-03] - 84,000 [sb-doc-mf-2291] - 120,000 [sb-doc-payroll-march] = 6,000.")])], caseOf("l0-payroll-covered").question);
+    expect(last).toContain('No document has the ID \\"sb-doc-payroll\\"');
+    expect(run.calls[0].returned).toContain("sb-doc-payroll-march");
+    expect(run).toMatchObject({ stoppedBy: "answered" });
+    expect(scoreLevel0(caseOf("l0-payroll-covered"), run.answer, await evidenceAt(await sunriseSources(), AS_OF), "sb-", AS_OF).pass).toBe(true);
+  });
+
+  it("reading the documents, all of them or one, comes with every payment due added up by code", async () => {
+    for (const args of [{} as Record<string, string>, { source_id: "" }, { source_id: "sb-doc-payroll-march" }]) {
+      const { run, last } = await seen([call("documents_read", args), fauxAssistantMessage([fauxText("done")])], `q ${JSON.stringify(args)}`);
+      expect(last).toContain(SUM);
+      expect(last.split("Added up by code")[1]).not.toMatch(/95,000|payment-run|168,000/); // not the forecast, and no invoice twice
+      expect(run.calls[0].returned).toHaveLength("source_id" in args && args.source_id ? 1 : 6);
+    }
+  });
+
+  it("the sum counts only invoices and payroll, in rupees, up to each date", () => {
+    const doc = (source_id: string, title: string, amount: number, due: string, currency = "PKR") => ({ source_id, at: AS_OF, summary: "", content: `# ${title}\n`, amount: { amount, currency }, due });
+    const text = paymentsDue([doc("b", "Payroll, March", 100, "2027-03-05"), doc("a", "Invoice X-1", 20, "2027-03-02"), doc("c", "Cash forecast", 900, "2027-03-02"), doc("d", "Invoice Y", 3200, "2027-03-02", "AED")]);
+    expect(text.split("\n").filter((l) => l.startsWith("- "))).toEqual(["- due on or before 2027-03-02: 20 [a]", "- due on or before 2027-03-05: 20 [a] + 100 [b] = 120", "- not in these sums, another currency: AED 3,200 due 2027-03-02 [d]"]);
+    expect(paymentsDue([doc("c", "Cash forecast", 900, "2027-03-02")])).toBe("");
+  });
+
+  it("the other tools answer exactly as before, so an answer recorded from them alone still stands", async () => {
+    const { last } = await seen([call("mail_search", { query: "payroll" }), call("bank_transactions", {}), fauxAssistantMessage([fauxText("done")])], "unchanged");
+    expect(last).toContain("Nothing found.");
+    expect(last).not.toContain("Added up by code");
   });
 
   it("stops on the turn budget and gives no answer", async () => {

@@ -12,8 +12,10 @@ export type LocalDate = string; // YYYY-MM-DD, a Pakistan calendar date
 export type Figure = { value: Money; sources: string[]; how: string };
 
 export class Refused extends Error {
-  constructor(public reason: string) {
+  readonly reason: string; // a plain field: Node's strip-only mode refuses a parameter property
+  constructor(reason: string) {
     super(reason);
+    this.reason = reason;
   }
 }
 

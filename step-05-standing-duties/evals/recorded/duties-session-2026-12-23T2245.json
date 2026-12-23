@@ -1,0 +1,46 @@
+{
+  "played_by": "classmate",
+  "started_at": "2026-12-23T22:45:25.182Z",
+  "duties": [
+    {
+      "duty": "morning-brief",
+      "asked": "Morning brief. I read your mailbox, the bank feed, your calendar and the document folder. I run every working day at 07:30. I watch every sender, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "Haan, yeh duty theek hai. Roz 07:30 par morning brief banao, routine emails brief mein rakho aur bina meri approval ke koi payment, email ya payment run change mat karna.",
+      "result": "that isn't a yes; nothing changed",
+      "seconds": 65
+    },
+    {
+      "duty": "watch-bills",
+      "asked": "Watch my bills and deadlines. I read your mailbox, the bank feed and the document folder. I watch every sender, and leave routine items out. I notify you only when something is urgent, and never between 22:00 and 07:00 unless it is. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "Haan, bills aur deadlines monitor karo. Sirf urgent maslay par alert dena. Raat 22:00 se subah 07:00 tak sirf critical emergency mein notify karna. Bina meri approval ke payment ya payment run change mat karna.",
+      "result": "that isn't a yes; nothing changed",
+      "seconds": 27
+    },
+    {
+      "duty": "chase-missing",
+      "asked": "Chase what's missing. I read your mailbox and the document folder. I watch every sender, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "Haan, missing invoices aur documents identify karo aur morning brief mein batao. Yeh duty abhi sirf record karo; sending ki permission milne ke baad hi shuru karna. Bina meri approval ke kuch send mat karna.",
+      "result": "recorded; stays a draft until step 11",
+      "seconds": 24
+    },
+    {
+      "duty": "keep-close-moving",
+      "asked": "Keep the close moving. I read your mailbox, your calendar and the document folder. I watch every sender, and leave routine items out. I notify you only when something is urgent, and never between 22:00 and 07:00 unless it is. I never pay, send anything or change the payment run without your approval. I stop when February's books are closed. I start at level 1 (I prepare; you decide).",
+      "reply": "Haan, February ki books close karne mein madad karo. Sirf urgent maslay par alert dena. Yeh duty abhi record karo; Step 11 mein sending ki permission milne ke baad shuru karna. February ki books close hote hi duty rok dena. Bina meri approval ke koi cheez send ya change mat karna",
+      "result": "recorded; stays a draft until step 11",
+      "seconds": 30
+    }
+  ],
+  "proposals": [],
+  "minutes_to_activate": 2.4,
+  "messages_from_nadia": 4,
+  "active": [],
+  "drafts": [
+    "morning-brief",
+    "watch-bills",
+    "chase-missing",
+    "keep-close-moving"
+  ],
+  "accepted": [],
+  "declined": []
+}

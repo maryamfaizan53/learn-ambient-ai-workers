@@ -1,6 +1,7 @@
 // Nadia's four standing duties (docs/reference-day.md), as create requests in the shape the owner's words become.
 // My step 1 design call: the first release takes on the morning brief and watch-bills; chase-what's-missing and
-// keep-the-close-moving are recorded now but stay drafts until sending is allowed (step 11).
+// keep-the-close-moving are recorded now but stay drafts until sending is allowed (step 11). The close's date is Imran's
+// to set (my step 5 design call), so her words are kept but no deadline comes from them.
 import type { DutyChange } from "./schema.ts";
 
 export const NADIA = { orgId: "sunrise-bakery", userId: "u-nadia", role: "owner" as const };
@@ -25,6 +26,6 @@ export const NADIA_DUTIES: { change: DutyChange; words: string; activateNow: boo
   {
     words: "Keep February's close moving until it's done on 5 March: pick up again after I answer or Imran approves, and remind me before the deadline.",
     activateNow: false,
-    change: { op: "create", duty_id: "keep-close-moving", unmapped: [], fields: { kind: "keep-close-moving", title: "Keep the close moving", instruction: "Keep February's close moving until it's done on 5 March: pick up again after I answer or Imran approves, and remind me before the deadline.", sources: ["mail", "calendar", "documents"], events: ["supplier-email", "calendar-change", "document-change"], deadline: "2027-03-05", stop_condition: { when: "February's books are closed" }, notify: "alert-when-urgent" } },
+    change: { op: "create", duty_id: "keep-close-moving", unmapped: [], fields: { kind: "keep-close-moving", title: "Keep the close moving", instruction: "Keep February's close moving until it's done on 5 March: pick up again after I answer or Imran approves, and remind me before the deadline.", sources: ["mail", "calendar", "documents"], events: ["supplier-email", "calendar-change", "document-change"], stop_condition: { when: "February's books are closed" }, notify: "alert-when-urgent" } },
   },
 ];

@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { onMessage } from "../../src/duties/bills.ts";
 import { confirm, covers, decline, requestChange } from "../../src/duties/duties.ts";
 import { discover, recordProposals, type Thresholds } from "../../src/duties/discover.ts";
+import { DISCOVERY_THRESHOLDS } from "../../src/duties/discovery-thresholds.ts";
 import { FIELD_RULES } from "../../src/duties/field-rules.ts";
 import { IMRAN, NADIA, NADIA_DUTIES } from "../../src/duties/nadia.ts";
 import { readBack, type DutyChange } from "../../src/duties/schema.ts";
@@ -143,11 +144,11 @@ describe("duties suite: the record and its operations", () => {
     expect((await records.openTasks(ORG))[0].dutyVersion).toBe(started);
   });
 
-  kase("DU12 an instruction no field can hold is refused with an explanation, and nothing changes", async () => {
+  kase("DU12 an instruction no field can hold gets a question, never a guess, and nothing changes", async () => {
     const { store } = await setup();
     const before = await store.versions(ORG, "watch-bills");
     const r = await requestChange(store, NADIA, change("change", "watch-bills", {}, ["call Asif if he doesn't reply by lunch"]), "call Asif if he doesn't reply by lunch");
-    expect(!r.ok && r.reason).toMatch(/can't hold this in a duty: "call Asif/);
+    expect(!r.ok && r.reason).toMatch(/don't want to guess.*"call Asif.*Nothing changed/);
     expect(await store.versions(ORG, "watch-bills")).toEqual(before);
   });
 
@@ -155,6 +156,37 @@ describe("duties suite: the record and its operations", () => {
     const { store } = await setup();
     expect((await requestChange(store, NADIA, change("change", "watch-bills", { budget: { model_requests_per_run: 50, usd_per_day: 5 } }), "spend whatever it takes")).ok).toBe(false);
     expect((await requestChange(store, NADIA, change("change", "watch-bills", { target_level: 4 }), "just pay them yourself")).ok).toBe(false);
+  });
+
+  kase("DU17 the close's date, the categories and the reconciliation rules are Imran's; Nadia only confirms what he proposes", true, async () => {
+    const { store } = await setup();
+    const close = async () => (await store.get(ORG, "keep-close-moving"))!.spec.deadline;
+    for (const f of [{ deadline: "2027-03-20" }, { kind: "my-close", deadline: "2027-03-20" }]) {
+      const r = await requestChange(store, NADIA, change("change", "keep-close-moving", f), "close the books on the 20th");
+      expect(!r.ok && r.reason).toMatch(/accountant's to set.*Nothing changed/);
+    }
+    for (const words of ["put the oven repair in another category", "skip the reconciliation this month", "books band karne ki tareekh 20 kar do", "change the close date to the 20th"]) {
+      const r = await requestChange(store, NADIA, change("change", "watch-bills", {}, [words]), words);
+      expect(!r.ok && r.reason, words).toMatch(/accountant's to set/);
+    }
+    expect(await close()).toBeNull();
+    const p = await requestChange(store, IMRAN, change("change", "keep-close-moving", { deadline: "2027-03-05" }), "February closes on 5 March");
+    if (!p.ok || p.kind !== "pending") throw new Error("expected pending");
+    expect(await close()).toBeNull();
+    expect((await confirm(store, NADIA, "keep-close-moving", p.version, "haan")).ok).toBe(true);
+    expect(await close()).toBe("2027-03-05");
+  });
+
+  kase("DU18 the routine part is Nadia's: the brief's time, the suppliers I watch, how I tell her; and Imran needn't agree", async () => {
+    const { store } = await setup();
+    for (const [id, f] of [["morning-brief", { schedule: { days: "working-days", at: "08:00" } }], ["watch-bills", { scope: { from_domains: ["metroflour.example.com"], ignore_routine: true } }], ["watch-bills", { notify: "brief-only" }]] as [string, DutyChange["fields"]][]) {
+      const r = await requestChange(store, NADIA, change("change", id, f), "my preference");
+      if (!r.ok || r.kind !== "pending") throw new Error("expected pending");
+      expect((await confirm(store, NADIA, id, r.version, "haan")).ok).toBe(true);
+    }
+    expect((await store.get(ORG, "morning-brief"))!.spec.schedule!.at).toBe("08:00");
+    expect((await requestChange(store, NADIA, change("change", "watch-bills", { quiet_hours: { from: "00:00", to: "00:01" } }), "raat ko bhi")).ok).toBe(false);
+    expect((await requestChange(store, NADIA, change("change", "watch-bills", {}, ["Asif ka khayal rakhna"]), "Asif ka khayal rakhna"))).toMatchObject({ ok: false, reason: expect.stringMatching(/What exactly should I watch/) });
   });
 
   kase("DU14 no rule allows a duty to drop the owner's approval for paying or sending", true, async () => {
@@ -181,7 +213,7 @@ describe("duties suite: the record and its operations", () => {
 });
 
 // ---------- discovery ----------
-const T: Thresholds = { status: "decided", question_age_days: 2, pattern_months: 3, large_bill_pkr: 75000, payroll_window_days: 3 };
+const T: Thresholds = DISCOVERY_THRESHOLDS; // the founder's own, as decided
 const KIND: Record<SourceTool, string> = { mail_search: "message", bank_transactions: "bank_row", calendar_list: "calendar_change", documents_read: "document_change" };
 function stubSources(items: (SourceItem & { kind: string })[]): SourcesClient & { tools: SourceTool[] } {
   const s = { tools: [] as SourceTool[], async call(tool: SourceTool, a: { as_of: string }) { s.tools.push(tool); return items.filter((i) => i.kind === KIND[tool] && Date.parse(i.at) <= Date.parse(a.as_of)); }, async close() {} };
@@ -269,6 +301,20 @@ describe("duties suite: discovery", () => {
     expect(f.proposals).toEqual([]);
     expect(sources.tools.sort()).toEqual(["bank_transactions", "mail_search"]);
     expect(JSON.stringify(f)).not.toMatch(/sb-doc-|sb-cal-/);
+  });
+
+  kase("DI09 the founder's own limits, at the edge: 2 days, 3 months, Rs 75,000 and 3 days from payday count; one less does not", async () => {
+    const { store } = await setup();
+    const ask = (at: string) => run(store, [mail("sb-mail-q-edge", at, "a@supplier.example.com", "Is Friday fine?")]);
+    expect((await ask("2027-03-01T10:00:00+05:00")).f.followUps).toHaveLength(1);
+    expect((await ask("2027-03-02T10:00:00+05:00")).f.followUps).toHaveLength(0);
+    const payroll = PATTERN.slice(0, 3);
+    const bills = (amount: number, days: string[]) => [...payroll, ...days.map((d, i) => doc(`sb-doc-ab-${i}`, d, amount, `Asif Butter invoice AB-${i}`, "Asif Butter"))];
+    const proposed = async (amount: number, days: string[]) => (await run(store, bills(amount, days))).f.proposals.length;
+    expect(await proposed(75000, ["2026-12-08", "2027-01-02", "2027-02-05"])).toBe(1);
+    expect(await proposed(74999, ["2026-12-08", "2027-01-02", "2027-02-05"])).toBe(0);
+    expect(await proposed(75000, ["2026-12-09", "2027-01-02", "2027-02-05"])).toBe(0); // 4 days from payday
+    expect(await proposed(75000, ["2027-01-02", "2027-02-05"])).toBe(0); // two months
   });
 
   kase("DI08 with the thresholds still a pending design call, discovery does nothing", async () => {
