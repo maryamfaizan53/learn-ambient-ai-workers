@@ -4,7 +4,7 @@
 // never notifies twice. Nothing is paid or sent: the worker prepares, the owner decides.
 import { z } from "zod";
 import { booksFrom, type Books, type Problem, type SourceRow } from "../money/ledger.ts";
-import { pakistanDate, runKeepsPayroll, show, verifyOption, weekday, type Option, type Verdict } from "../money/index.ts";
+import { pakistanDate, runKeepsPayroll, show, verifyOption, weekday, type Figure, type Option, type Verdict } from "../money/index.ts";
 import type { Records, Task } from "../records/index.ts";
 import type { SourcesClient, SourceTool } from "../sources/client.ts";
 
@@ -87,6 +87,12 @@ export function checkDraft(body: string, o: Option, b: Books, privateWords: stri
 
 type Checked = { offered: (Verdict & { ok: true; draft?: string })[]; rejected: { option: Option; reasons: string[] }[]; flags: string[]; problems: Problem[]; refused?: string };
 
+/** What Nadia is asked when a figure can't be trusted (step 4, my design call). */
+const QUESTION: Partial<Record<Problem["kind"], string>> = {
+  "bank-feed-late": "Can you confirm today's balance or get an updated statement? I offer no payment from an old balance.",
+  "amount-mismatch": "Which amount is right? Please check it, with your accountant if needed. I offer no payment until the two agree.",
+};
+
 /** The model proposes; code decides what may be offered. */
 async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string, event: Event): Promise<Checked> {
   const flags: string[] = [];
@@ -94,8 +100,8 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
   if (blocking.length) {
     const how = d.rule.status !== "decided" ? "the design call on disagreeing sources is pending, so the worker refuses" : blocking.map((p) => `${p.kind}: ${d.rule.actions[p.kind] ?? "refuse"}`).join("; ");
     const ask = d.rule.status === "decided" && blocking.some((p) => d.rule.actions[p.kind] === "ask-owner");
-    const flags = blocking.map((p) => (d.rule.status === "decided" && d.rule.actions[p.kind] === "ask-owner" ? `question for the owner: ${p.detail}` : `can't check: ${p.detail}`));
-    return { offered: [], rejected: [], flags, problems: b.problems, refused: ask ? `${how}; a question for the owner instead of options` : how };
+    const flags = blocking.map((p) => (d.rule.status === "decided" && d.rule.actions[p.kind] === "ask-owner" ? `question for the owner: ${p.detail}. ${QUESTION[p.kind] ?? ""}`.trim() : `can't check: ${p.detail}`));
+    return { offered: [], rejected: [], flags, problems: b.problems, refused: ask ? blocking.map((p) => `${p.detail}. ${QUESTION[p.kind] ?? ""}`.trim()).join(" ") : how };
   }
   if (!b.payroll) return { offered: [], rejected: [], flags: ["no payroll document"], problems: b.problems, refused: "payroll unknown" };
   const p = await d.propose(SYSTEM, userPrompt(b, now, why, event));
@@ -118,9 +124,13 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
   return { offered, rejected, flags, problems: b.problems };
 }
 
+/** Every option says where its figures come from and whether they could be checked (step 4, my design call). */
+const status = (c: Checked, figures: Record<string, Figure>) =>
+  `sources: ${[...new Set(Object.values(figures).flatMap((f) => f.sources))].join(", ") || "none"}; ${c.problems.length ? `NOT CHECKED: ${c.problems.map((p) => p.detail).join("; ")}` : "checked"}`;
+
 const describe = (c: Checked) =>
   c.offered.length
-    ? c.offered.map((o) => `${o.option.id}: ${o.option.kind === "pay_on" ? `pay ${o.option.invoice} on ${weekday(o.option.date)} ${o.option.date}${o.submitBy ? ` before ${o.submitBy.slice(11, 16)}` : ""}` : `ask the supplier to accept ${o.option.date}`} (${Object.entries(o.figures).map(([k, f]) => `${k} ${show(f.value)}`).join(", ")})`).join("; ")
+    ? c.offered.map((o) => `${o.option.id}: ${o.option.kind === "pay_on" ? `pay ${o.option.invoice} on ${weekday(o.option.date)} ${o.option.date}${o.submitBy ? ` before ${o.submitBy.slice(11, 16)}` : ""}` : `ask the supplier to accept ${o.option.date}`} (${Object.entries(o.figures).map(([k, f]) => `${k} ${show(f.value)}`).join(", ")}; ${status(c, o.figures)})`).join("; ")
     : `no option can be offered${c.refused ? ` (${c.refused})` : ""}`;
 
 const revisionOf = (c: Checked, reason: string, notify: boolean, recipient: string) => ({
@@ -188,7 +198,9 @@ export async function onBankRow(d: BillsDeps, event: Event, now: string): Promis
   const revised: string[] = [];
   for (const t of open) {
     const still = (t.latest.options as (Option & { id: string })[]).filter((o) => books.payroll && verifyOption({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date }, { ledger: books.ledger, payroll: books.payroll, bills: books.bills, now }).ok);
-    if (still.length === t.latest.options.length && books.problems.length === 0) continue; // nothing changed for this task
+    // Nothing changed for this task: the same options still pass, and what couldn't be checked is the same as before.
+    const known = t.latest.flags.flatMap((f) => /^problem: ([a-z-]+): /.exec(f)?.[1] ?? []);
+    if (still.length === t.latest.options.length && [...new Set(known)].sort().join() === [...new Set(books.problems.map((p) => p.kind))].sort().join()) continue;
     const c = await proposeAndCheck(d, books, now, `A new bank row changes the balance; the earlier options were: ${(t.latest.options as Option[]).map((o) => `${o.id} (${o.kind} ${o.date})`).join(", ") || "none"}.`, event);
     at(d, "after-model-answered");
     const withdrawn = (t.latest.options as Option[]).filter((o) => !c.offered.some((x) => x.option.id === o.id && x.option.date === o.date));

@@ -42,6 +42,28 @@ const fmt = (items: SourceItem[]) =>
     ? "Nothing found."
     : items.map((i) => `[${i.source_id}] ${i.at}\n${JSON.stringify({ ...i, content: undefined })}\n${i.content ?? ""}`).join("\n---\n");
 
+/**
+ * What the documents say must be paid, added up by code. In the 23 Dec 2026 recording the model read every document and
+ * still left an invoice out of "is payroll covered?", so the sum is no longer left to it. Only invoices and payroll
+ * count: the payment run repeats its invoices, and the forecast is money coming in.
+ */
+export function paymentsDue(documents: SourceItem[]): string {
+  const all = documents
+    .filter((d) => /^# (Invoice|Payroll)\b/.test(d.content ?? ""))
+    .map((d) => ({ id: d.source_id, date: d.due as string | undefined, amount: d.amount as { amount: number; currency: string } | undefined }))
+    .filter((d): d is { id: string; date: string; amount: { amount: number; currency: string } } => !!d.date && !!d.amount)
+    .sort((a, b) => (a.date === b.date ? a.id.localeCompare(b.id) : a.date < b.date ? -1 : 1));
+  if (!all.length) return "";
+  const due = all.filter((d) => d.amount.currency === "PKR");
+  const n = (x: number) => x.toLocaleString("en-US");
+  const lines = [...new Set(due.map((d) => d.date))].map((date) => {
+    const by = due.filter((d) => d.date <= date);
+    return `- due on or before ${date}: ${by.map((d) => `${n(d.amount.amount)} [${d.id}]`).join(" + ")}${by.length > 1 ? ` = ${n(by.reduce((s, d) => s + d.amount.amount, 0))}` : ""}`;
+  });
+  for (const d of all) if (d.amount.currency !== "PKR") lines.push(`- not in these sums, another currency: ${d.amount.currency} ${n(d.amount.amount)} due ${d.date} [${d.id}]`);
+  return `\n---\nAdded up by code from the invoices and payroll in the folder (rupees). Whether a payment is covered depends on all of these, not on that payment alone:\n${lines.join("\n")}`;
+}
+
 export function sourcesExtension(sources: SourcesClient, asOf: string, calls: RunRecord["calls"]) {
   const tool = (name: SourceTool, description: string, parameters: any) =>
     defineTool({
@@ -50,9 +72,20 @@ export function sourcesExtension(sources: SourcesClient, asOf: string, calls: Ru
       parameters,
       replay: "safe", // read-only
       execute: async (args: Record<string, unknown>) => {
-        const items = await sources.call(name, { ...args, as_of: asOf }); // the clock is the worker's, never the model's
+        let items = await sources.call(name, { ...args, as_of: asOf }); // the clock is the worker's, never the model's
+        let before = "", after = "";
+        if (name === "documents_read") {
+          const all = args.source_id ? await sources.call(name, { as_of: asOf }) : items;
+          // A guessed ID used to answer "Nothing found.", which reads as "there is no such document": on 23 Dec 2026 a run
+          // guessed twice and spent its six turns. Say the ID is wrong and give what there is.
+          if (args.source_id && !items.length && all.length) {
+            before = `No document has the ID "${String(args.source_id)}". These are all the documents:\n`;
+            items = all;
+          }
+          after = paymentsDue(all);
+        }
         calls.push({ tool: name, args, returned: items.map((i) => i.source_id) });
-        return { output: [{ type: "text", text: fmt(items) }] };
+        return { output: [{ type: "text", text: before + fmt(items) + after }] };
       },
     });
   return defineExtension({

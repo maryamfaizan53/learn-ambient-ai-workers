@@ -41,6 +41,8 @@ export type Refusal =
   | { kind: "log-failed"; detail: string }
   | { kind: "timeout"; detail: string }
   | { kind: "provider-error"; detail: string }
+  /** The answer reached the output limit and was cut off: what came back is not an answer. */
+  | { kind: "cut-off"; detail: string; raw: string }
   | { kind: "schema"; detail: string; raw: string };
 
 export type Routes = Record<string, ModelRef>;
@@ -55,7 +57,10 @@ type Usage = { input?: number; output?: number };
  * logged as a timeout.
  */
 function logged(inner: Streams, provider: Provider, tag: RunTag, log: OutboundLog, catalog: CatalogEntry[], newId: () => string, timeoutMs: number): Streams {
-  const wrap = (method: "stream" | "streamSimple") => (model: any, context: any, options: any = {}) => {
+  const wrap = (method: "stream" | "streamSimple") => (model: any, context: any, given: any = {}) => {
+    // Every request states its output limit. Without one the provider's own default applies: 256 tokens for gpt-oss-20b
+    // on Workers AI, thinking included, which cut 29 of 120 qualification answers off (23 Dec 2026).
+    const options = { ...given, maxTokens: Math.min(given.maxTokens ?? model.maxTokens, model.maxTokens) };
     const out = createAssistantMessageEventStream();
     const id = newId();
     const entry = catalogEntry(provider, model.id, catalog);
@@ -114,12 +119,14 @@ export const MAX_OUTPUT_TOKENS = 4096;
 function piModel(e: CatalogEntry, baseUrl: string) {
   const known = e.provider === "workers-ai" ? Object.values(CLOUDFLARE_WORKERS_AI_MODELS).find((m: any) => m.id === e.model_id) : Object.values(GROQ_MODELS).find((m: any) => m.id === e.model_id);
   const base: any = known ?? { name: e.model_id, api: "openai-completions", reasoning: false, input: ["text"], contextWindow: e.claims.context_tokens, maxTokens: 8192 };
-  return { ...base, maxTokens: Math.min(base.maxTokens, MAX_OUTPUT_TOKENS), id: e.model_id, provider: e.provider, baseUrl, cost: { input: e.price_usd_per_mtok.input, output: e.price_usd_per_mtok.output, cacheRead: 0, cacheWrite: 0 } };
+  return { ...base, maxTokens: Math.min(base.maxTokens, MAX_OUTPUT_TOKENS), id: e.model_id, provider: e.provider, baseUrl, ...(e.provider === "workers-ai" ? { compat: { ...base.compat, maxTokensField: "max_tokens" } } : {}), cost: { input: e.price_usd_per_mtok.input, output: e.price_usd_per_mtok.output, cacheRead: 0, cacheWrite: 0 } };
 }
 
 const bearer = (name: string, token: string | undefined, headers: (t: string) => Record<string, string | null>) => ({
   apiKey: { name, resolve: async () => (token ? { auth: { headers: headers(token) } as any, source: name } : undefined) },
 });
+
+const cutOff = (raw: string, u: Usage): Refusal => ({ kind: "cut-off", detail: `the answer was cut off at ${u.output ?? 0} tokens`, raw });
 
 export type PortOptions = {
   config: AdapterConfig;
@@ -200,6 +207,7 @@ export function createPort(opts: PortOptions) {
       return { ok: false, refusal: { kind: /^timeout|refused: the outbound log/.test(detail) ? (detail.startsWith("timeout") ? "timeout" : "log-failed") : "provider-error", detail } };
     }
     const raw = msg.content.filter((c: any) => c.type === "text").map((c: any) => c.text).join("").trim();
+    if (msg.stopReason === "length") return { ok: false, refusal: cutOff(raw, msg.usage) };
     const json = raw.replace(/^```(?:json)?\s*|\s*```$/g, "");
     let parsed: unknown;
     try {
@@ -216,7 +224,7 @@ export function createPort(opts: PortOptions) {
    * One raw answer from a named model, for qualification: its text and its first tool call, unscored. Tools are
    * declared to the model but never run here.
    */
-  async function ask(tag: RunTag, ref: ModelRef, system: string, user: string, tools: { name: string; description: string; parameters: object }[] = []): Promise<{ ok: true; text: string; toolCall?: { name: string; args: unknown }; usage: Usage } | { ok: false; refusal: Refusal }> {
+  async function ask(tag: RunTag, ref: ModelRef, system: string, user: string, tools: { name: string; description: string; parameters: object }[] = []): Promise<{ ok: true; text: string; toolCall?: { name: string; args: unknown }; usage: Usage } | { ok: false; refusal: Refusal; usage?: Usage }> {
     if (!catalogEntry(ref.provider, ref.modelId, catalog)) return { ok: false, refusal: { kind: "not-in-catalog", detail: `${ref.provider}:${ref.modelId}` } };
     if (!configured(ref.provider)) return { ok: false, refusal: { kind: "not-configured", detail: ref.provider } };
     const models = modelsFor(tag);
@@ -227,6 +235,7 @@ export function createPort(opts: PortOptions) {
       return { ok: false, refusal: { kind: detail.startsWith("timeout") ? "timeout" : detail.startsWith("refused: the outbound log") ? "log-failed" : "provider-error", detail } };
     }
     const text = msg.content.filter((c: any) => c.type === "text").map((c: any) => c.text).join("").trim();
+    if (msg.stopReason === "length") return { ok: false, refusal: cutOff(text, msg.usage), usage: msg.usage };
     const call = msg.content.find((c: any) => c.type === "toolCall") as any;
     return { ok: true, text, ...(call ? { toolCall: { name: call.name, args: call.arguments } } : {}), usage: msg.usage };
   }

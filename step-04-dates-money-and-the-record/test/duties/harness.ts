@@ -1,6 +1,7 @@
 // Test harness for the bills duty: sandbox sources read from the generated bundle for one tenant (the token decides
 // the tenant, as in the sources Worker), recorded model proposals, and a notification log. No key, no network.
 import bundle from "../../sources/src/bundle.generated.json" with { type: "json" };
+import { DISAGREEMENT_RULE } from "../../src/duties/disagreement-rule.ts";
 import type { BillsDeps, DisagreementRule, Event, Proposal } from "../../src/duties/bills.ts";
 import type { Records } from "../../src/records/index.ts";
 import type { SourcesClient, SourceItem, SourceTool } from "../../src/sources/client.ts";
@@ -62,5 +63,5 @@ export const OVEN: Event = { key: "sb-bank-row-oven-repair", source_id: "sb-bank
 export const PENDING: DisagreementRule = { status: "pending-design-call", actions: {} };
 
 export function deps(over: Partial<BillsDeps> & { records: Records; propose: BillsDeps["propose"] }, notes: { taskId: string; revision: number; text: string }[]): BillsDeps {
-  return { orgId: "sunrise-bakery", sources: fakeSources("sunrise-bakery"), rule: PENDING, notify: (n) => notes.push(n), privateWords: ["Dr. Haroon", "Haroon"], ...over };
+  return { orgId: "sunrise-bakery", sources: fakeSources("sunrise-bakery"), rule: DISAGREEMENT_RULE, notify: (n) => notes.push(n), privateWords: ["Dr. Haroon", "Haroon"], ...over };
 }

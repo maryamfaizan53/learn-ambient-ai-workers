@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { isCrash, onBankRow, onMessage, resume, type Checkpoint } from "../../src/duties/bills.ts";
 import { createMemoryRecords, createNeonRecords, type Records } from "../../src/records/index.ts";
 import { pgliteTenantDb } from "../contract/pglite-db.ts";
-import { AT_0800, AT_0830, deps, DRAFT_MONDAY, fakeSources, OVEN, recordedModel, TERMS } from "../duties/harness.ts";
+import { PENDING, AT_0800, AT_0830, deps, DRAFT_MONDAY, fakeSources, OVEN, recordedModel, TERMS } from "../duties/harness.ts";
 
 type Note = { taskId: string; revision: number; text: string };
 const ORG = "sunrise-bakery";
@@ -131,12 +131,67 @@ for (const [name, make] of [
       const notes: Note[] = [];
       const model = recordedModel([AT_0800]);
       const sources = fakeSources(ORG, (items) => items.filter((i) => i.source_id !== "sb-bank-2027-03-03"));
-      await onMessage(deps({ records, propose: model.propose, sources }, notes), TERMS, TERMS.at);
+      await onMessage(deps({ records, propose: model.propose, sources, rule: PENDING }, notes), TERMS, TERMS.at);
       const [t] = await records.openTasks(ORG);
       expect(t.latest.options).toEqual([]);
       expect(t.latest.flags.join()).toMatch(/can't check.*not today/);
       expect(model.calls).toBe(0);
       expect(notes[0].text).toMatch(/no option can be offered/);
+    }, 30_000);
+
+    it("R13 my call: a late bank feed asks Nadia for the balance and offers no payment; a fresh row brings the options back", async () => {
+      const records = await make();
+      const notes: Note[] = [];
+      const model = recordedModel([AT_0830]);
+      let late = true;
+      const all = fakeSources(ORG);
+      const cut = fakeSources(ORG, (items) => items.filter((i) => i.source_id !== "sb-bank-2027-03-03"));
+      const sources = { ...all, call: (...a: Parameters<typeof all.call>) => (late ? cut : all).call(...a) };
+      const d = deps({ records, propose: model.propose, sources }, notes);
+      await onMessage(d, TERMS, TERMS.at);
+      const [t] = await records.openTasks(ORG);
+      expect(t.latest.options).toEqual([]);
+      expect(model.calls).toBe(0);
+      expect(notes[0].text).toMatch(/not today.*Can you confirm today's balance.*no payment from an old balance/);
+      late = false;
+      await onBankRow(d, OVEN, OVEN.at);
+      expect((await records.openTasks(ORG))[0].latest.options.length).toBeGreaterThan(0);
+    }, 30_000);
+
+    it("R14 my call: with no forecast each option is offered as NOT CHECKED, with its sources, and isn't raised again for nothing", async () => {
+      const records = await make();
+      const notes: Note[] = [];
+      const model = recordedModel([AT_0800, AT_0830, AT_0830]);
+      const sources = fakeSources(ORG, (items) => items.filter((i) => !/cash-forecast/.test(i.source_id)));
+      const d = deps({ records, propose: model.propose, sources }, notes);
+      await onMessage(d, TERMS, TERMS.at);
+      const [t] = await records.openTasks(ORG);
+      expect(t.latest.options.length).toBeGreaterThan(0);
+      for (const o of t.latest.options as { unchecked?: string[] }[]) expect(o.unchecked).toEqual(["forecast-missing"]);
+      expect(notes[0].text).toMatch(/sources: sb-.*NOT CHECKED: no cash forecast/);
+      const quiet = { ...OVEN, key: "sb-bank-small", source_id: "sb-bank-small" };
+      await onBankRow(d, quiet, TERMS.at); // the balance is the same as at 08:00
+      expect(notes).toHaveLength(1);
+      expect(model.calls).toBe(1);
+    }, 30_000);
+
+    it("R15 my call: two amounts for one bill block every payment option and ask which is right", async () => {
+      const records = await make();
+      const notes: Note[] = [];
+      const model = recordedModel([AT_0800]);
+      const sources = fakeSources(ORG, (items) => items.map((i) => (/payment-run/.test(i.source_id) ? { ...i, content: String(i.content).replace("84,000", "48,000") } : i)));
+      await onMessage(deps({ records, propose: model.propose, sources }, notes), TERMS, TERMS.at);
+      const [t] = await records.openTasks(ORG);
+      expect(t.latest.options).toEqual([]);
+      expect(model.calls).toBe(0);
+      expect(notes[0].text).toMatch(/84000 on the invoice but 48000 in the payment run.*Which amount is right\?/);
+    }, 30_000);
+
+    it("R16 every checked option names its sources and says it was checked", async () => {
+      const records = await make();
+      const notes: Note[] = [];
+      await onMessage(deps({ records, propose: recordedModel([AT_0800]).propose }, notes), TERMS, TERMS.at);
+      expect(notes[0].text.match(/sources: sb-[^;]*; checked\)/g)).toHaveLength(2);
     }, 30_000);
 
     it("R09 a model refusal through the port: no options, the task still records the event", async () => {

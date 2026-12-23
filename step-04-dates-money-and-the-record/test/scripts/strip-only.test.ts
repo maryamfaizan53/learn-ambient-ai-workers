@@ -15,4 +15,9 @@ describe("scripts load in Node's strip-only TypeScript mode", () => {
     expect(r.stderr).not.toMatch(/ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX/);
     expect(r.stderr).toMatch(/Set QBO_SANDBOX_REALM/);
   });
+  it("bills-day (step 4's live run) reaches its database check", () => {
+    const r = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", "scripts/bills-day.ts", "--part", "before"], { cwd: new URL("../..", import.meta.url), encoding: "utf8", env: { PATH: process.env.PATH ?? "" }, timeout: 30_000 });
+    expect(r.stderr).not.toMatch(/ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX/);
+    expect(r.stderr).toMatch(/DATABASE_URL is not set/);
+  });
 });

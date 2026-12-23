@@ -127,6 +127,9 @@ export function limitOf(refusal: { kind: string; detail: string }): { daily: tru
   return { daily: false, waitMs: Math.min(300_000, (ms || 60_000) + 1000) };
 }
 
+/** A wrong or missing token, account or model ID says nothing about the model either: stop, so no run is scored. */
+export const setupProblem = (refusal: { kind: string; detail: string }) => refusal.kind === "not-configured" || (refusal.kind === "provider-error" && /^(401|403|404)\b/.test(refusal.detail));
+
 export type Collected = { runs: RawRun[]; /** Why it stopped early; the same command goes on from here. */ stopped?: string };
 
 /**
@@ -146,6 +149,7 @@ export async function collect(port: Port, ref: ModelRef, suite: QualSuite, k: nu
       let r = await ask(c);
       for (let waits = 0; !r.ok; waits++) {
         const limit = limitOf(r.refusal);
+        if (setupProblem(r.refusal)) return { runs: out, stopped: `the account, token or model ID is not accepted: ${r.refusal.detail.slice(0, 200)}` };
         if (!limit) break;
         if (limit.daily) return { runs: out, stopped: `the provider's daily limit: ${r.refusal.detail.slice(0, 200)}` };
         if (waits === 5) return { runs: out, stopped: `still rate limited after ${waits} waits: ${r.refusal.detail.slice(0, 200)}` };
@@ -153,7 +157,7 @@ export async function collect(port: Port, ref: ModelRef, suite: QualSuite, k: nu
         r = await ask(c);
       }
       const entry = port.catalog.find((e) => e.provider === ref.provider && e.model_id === ref.modelId)!;
-      const tin = r.ok ? (r.usage.input ?? 0) : 0, tout = r.ok ? (r.usage.output ?? 0) : 0;
+      const tin = r.usage?.input ?? 0, tout = r.usage?.output ?? 0; // a cut-off answer was still paid for
       const run: RawRun = { case_id: c.id, run: n, answer: r.ok ? { text: r.text, ...(r.toolCall ? { toolCall: r.toolCall } : {}) } : { refused: `${r.refusal.kind}: ${r.refusal.detail}` }, tokens_in: tin, tokens_out: tout, cost_usd: (tin * entry.price_usd_per_mtok.input + tout * entry.price_usd_per_mtok.output) / 1e6 };
       out.push(run);
       const stop = opts.onRun?.(run);
