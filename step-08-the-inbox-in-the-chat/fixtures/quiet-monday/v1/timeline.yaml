@@ -1,0 +1,32 @@
+# Fixture: quiet-monday, v1. Synthetic data only; every name, address and account is invented.
+# Built from docs/reference-day.md. A change is a new version (v2), never an edit.
+scenario: quiet-monday
+tenant: sunrise-bakery
+date: 2027-03-01
+version: 1
+timezone: +05:00
+items:
+  - at: 2027-03-01T09:00:00+05:00
+    kind: message
+    source_id: sb-mail-receipt-0301-1
+    summary: Receipt 1
+    routine: true
+    message_id: <sb-mail-receipt-0301-1@shop1.example.com>
+    from: receipts@shop1.example.com
+    file: files/mail/sb-mail-receipt-0301-1.eml
+  - at: 2027-03-01T09:00:00+05:00
+    kind: message
+    source_id: sb-mail-receipt-0301-2
+    summary: Receipt 2
+    routine: true
+    message_id: <sb-mail-receipt-0301-2@shop2.example.com>
+    from: receipts@shop2.example.com
+    file: files/mail/sb-mail-receipt-0301-2.eml
+  - at: 2027-03-01T09:00:00+05:00
+    kind: message
+    source_id: sb-mail-metro-flour-delivery-note-0301
+    summary: Delivery note for invoice MF-2291
+    routine: true
+    message_id: <sb-mail-metro-flour-delivery-note-0301@metroflour.example.com>
+    from: deliveries@metroflour.example.com
+    file: files/mail/sb-mail-metro-flour-delivery-note-0301.eml

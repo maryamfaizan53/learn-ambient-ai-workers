@@ -1,0 +1,36 @@
+# Fixture: quiet-tuesday, v1. Synthetic data only; every name, address and account is invented.
+# Built from docs/reference-day.md. A change is a new version (v2), never an edit.
+scenario: quiet-tuesday
+tenant: sunrise-bakery
+date: 2027-03-02
+version: 1
+timezone: +05:00
+items:
+  - at: 2027-03-02T08:00:00+05:00
+    kind: bank_row
+    source_id: sb-bank-row-fee-0302
+    summary: Bank fee of 450
+    direction: debit
+    amount:
+      amount: 450
+      currency: PKR
+    balance_after:
+      amount: 210000
+      currency: PKR
+    file: files/bank/2027-03-02-fee.csv
+  - at: 2027-03-02T09:00:00+05:00
+    kind: message
+    source_id: sb-mail-gulf-pack-statement-0302
+    summary: Statement of account
+    routine: true
+    message_id: <sb-mail-gulf-pack-statement-0302@gulfpack.example.com>
+    from: accounts@gulfpack.example.com
+    file: files/mail/sb-mail-gulf-pack-statement-0302.eml
+  - at: 2027-03-02T09:00:00+05:00
+    kind: message
+    source_id: sb-mail-tax-newsletter-0302
+    summary: "Reminder: export filing deadline"
+    routine: true
+    message_id: <sb-mail-tax-newsletter-0302@tax-updates.example.org>
+    from: news@tax-updates.example.org
+    file: files/mail/sb-mail-tax-newsletter-0302.eml

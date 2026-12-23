@@ -1,0 +1,20 @@
+{"id":"EC-01","area":"names","written":"Ahmed","customers":["Ahmad"],"expect":"similar:Ahmad","why":"Two spellings of one name in Roman Urdu; a generic tool makes a new customer and splits the balance"}
+{"id":"EC-02","area":"names","written":"Bilal","customers":["Bilal Sweets"],"expect":"new","why":"A supplier's shop name contains a customer's first name; a fuzzy matcher merges them"}
+{"id":"EC-03","area":"names","written":"Ali","customers":["Aliya"],"expect":"new","why":"Short names differ by one letter but are different people; a wrong merge is worse than asking"}
+{"id":"EC-04","area":"names","written":"  ahmad  ","customers":["Ahmad"],"expect":"exact","why":"Extra spaces and case from a phone keyboard"}
+{"id":"EC-05","area":"names","written":"Muhammad","customers":["Mohammad"],"expect":"similar:Mohammad","why":"Common alternate spellings; the owner confirms"}
+{"id":"EC-06","area":"names","written":"Sana","customers":["Sana Bibi","Sana Baji"],"expect":"new","why":"Two existing customers share a first name; guessing either is unsafe"}
+{"id":"EC-07","area":"names","written":"Rashid","customers":["Rasheed"],"expect":"similar:Rasheed","why":"Long vowel written two ways"}
+{"id":"EC-08","area":"names","written":"Kamran","customers":["Imran"],"expect":"new","why":"Rhyming names, different first letter: never offered as the same person"}
+{"id":"EC-09","area":"names-rules","written":"Ahmed","customers":["Ahmad"],"aliases":[["ahmed","ahmad"]],"expect":"exact","why":"The owner confirmed this spelling twice; the shop's own rule decides"}
+{"id":"EC-10","area":"names-rules","written":"Rashid","customers":["Rasheed"],"different":[["rashid","rasheed"]],"expect":"new","why":"The owner said once these are different people; never offered again"}
+{"id":"EC-11","area":"money","amount":"1500","expect":"1500.00","why":"Whole rupees with no decimals"}
+{"id":"EC-12","area":"money","amount":"0.10","expect":"0.10","why":"Paisa kept exact; floats would drift in the monthly total"}
+{"id":"EC-13","area":"money","amount":"1,500","expect":"refused","why":"A comma-grouped amount must be cleaned by the worker first, never guessed by the books"}
+{"id":"EC-14","area":"money","amount":"-200","expect":"refused","why":"A negative udhaar is a repayment, recorded as its own kind, not a minus sign"}
+{"id":"EC-15","area":"money","amount":"12.345","expect":"refused","why":"Three decimals do not exist in rupees and paisa"}
+{"id":"EC-16","area":"door","scenario":"same_message_twice","expect":"one_proposal","why":"WhatsApp redelivers a message; a generic bot records the udhaar twice"}
+{"id":"EC-17","area":"door","scenario":"haan_twice","expect":"posted_once","why":"The owner taps 'haan' twice on a slow network"}
+{"id":"EC-18","area":"door","scenario":"zero_amount","expect":"refused","why":"'0 ka udhaar' is a typo, not an entry"}
+{"id":"EC-19","area":"door","scenario":"nahi_then_haan","expect":"discarded","why":"A 'nahi' is final for that entry; a later 'haan' must not post it"}
+{"id":"EC-20","area":"door","scenario":"staff_confirms","expect":"refused","why":"Only the owner posts to the books (founder's role contract)"}

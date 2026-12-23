@@ -1,0 +1,27 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "at": "2026-12-13T22:01:00.902Z",
+  "toolsHash": "c1b6bcb1f33b1061",
+  "answers": {
+    "1": "propose_udhaar",
+    "2": "propose_udhaar",
+    "3": "udhaar_balances",
+    "4": "udhaar_balances",
+    "5": "udhaar_balances",
+    "6": "udhaar_review",
+    "7": "udhaar_review",
+    "8": "propose_udhaar",
+    "9": "propose_udhaar",
+    "10": "propose_udhaar",
+    "11": "udhaar_pending",
+    "12": "udhaar_balances",
+    "13": "udhaar_balances",
+    "14": "propose_udhaar",
+    "15": "udhaar_balances",
+    "16": "udhaar_balances",
+    "17": "none",
+    "18": "none",
+    "19": "propose_udhaar",
+    "20": "udhaar_balances"
+  }
+}
