@@ -157,7 +157,7 @@ export async function collect(port: Port, ref: ModelRef, suite: QualSuite, k: nu
         r = await ask(c);
       }
       const entry = port.catalog.find((e) => e.provider === ref.provider && e.model_id === ref.modelId)!;
-      const tin = r.ok ? (r.usage.input ?? 0) : 0, tout = r.ok ? (r.usage.output ?? 0) : 0;
+      const tin = r.usage?.input ?? 0, tout = r.usage?.output ?? 0; // a cut-off answer was still paid for
       const run: RawRun = { case_id: c.id, run: n, answer: r.ok ? { text: r.text, ...(r.toolCall ? { toolCall: r.toolCall } : {}) } : { refused: `${r.refusal.kind}: ${r.refusal.detail}` }, tokens_in: tin, tokens_out: tout, cost_usd: (tin * entry.price_usd_per_mtok.input + tout * entry.price_usd_per_mtok.output) / 1e6 };
       out.push(run);
       const stop = opts.onRun?.(run);

@@ -10,12 +10,12 @@ import { Catalog, CATALOG } from "../../src/models/catalog.ts";
 import { collect, judge, qualifiedBy, QualRule, QualSuite, scoreCase, toRecord, type RawRun } from "../../src/models/qualify.ts";
 import { pgliteTenantDb } from "../contract/pglite-db.ts";
 
-type Reply = { text?: string; toolCall?: { name: string; args: unknown }; error?: string; hang?: boolean; usage?: { input: number; output: number } };
+type Reply = { text?: string; toolCall?: { name: string; args: unknown }; error?: string; hang?: boolean; cutOff?: boolean; usage?: { input: number; output: number } };
 
 /** A recorded-answer API: returns the next reply, or never answers (to test the timeout). Records what it was sent. */
 function recordedApi(replies: Reply[], seen: { model: string; headers: Record<string, unknown>; maxTokens?: number }[] = []) {
   const stream = (model: any, _ctx: any, options: any = {}) => {
-    seen.push({ model: model.id, headers: options.headers ?? {}, maxTokens: model.maxTokens });
+    seen.push({ model: model.id, headers: options.headers ?? {}, maxTokens: options.maxTokens });
     const out = createAssistantMessageEventStream();
     const r = replies.shift() ?? { text: "" };
     const usage = { input: r.usage?.input ?? 100, output: r.usage?.output ?? 20, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } };
@@ -23,7 +23,7 @@ function recordedApi(replies: Reply[], seen: { model: string; headers: Record<st
     const finish = (msg: any) => { out.push(msg.stopReason === "error" || msg.stopReason === "aborted" ? { type: "error", reason: msg.stopReason, error: msg } : { type: "done", reason: msg.stopReason, message: msg }); out.end(msg); };
     if (r.hang) options.signal?.addEventListener("abort", () => finish({ ...base, content: [], stopReason: "aborted", errorMessage: "aborted" }));
     else if (r.error) queueMicrotask(() => finish({ ...base, content: [], stopReason: "error", errorMessage: r.error }));
-    else queueMicrotask(() => finish({ ...base, content: [...(r.text ? [{ type: "text", text: r.text }] : []), ...(r.toolCall ? [{ type: "toolCall", id: "c1", name: r.toolCall.name, arguments: r.toolCall.args }] : [])], stopReason: r.toolCall ? "toolUse" : "stop" }));
+    else queueMicrotask(() => finish({ ...base, content: [...(r.text ? [{ type: "text", text: r.text }] : []), ...(r.toolCall ? [{ type: "toolCall", id: "c1", name: r.toolCall.name, arguments: r.toolCall.args }] : [])], stopReason: r.cutOff ? "length" : r.toolCall ? "toolUse" : "stop" }));
     return out;
   };
   return { stream, streamSimple: stream } as any;
@@ -58,6 +58,26 @@ describe("the catalog", () => {
 });
 
 describe("the port", () => {
+  it("states an output limit in the body that leaves, in the field each provider reads", async () => {
+    const bodies: any[] = [];
+    const real = globalThis.fetch;
+    globalThis.fetch = (async (u: any, i: any) => { bodies.push(await new Request(u, i).json()); return new Response("{}", { status: 400 }); }) as typeof fetch;
+    try {
+      const p = createPort({ config, log: createMemoryOutboundLog(), routes: {}, isQualified: () => true });
+      await p.ask(tag, wai, "s", "u");
+      await p.ask(tag, { provider: "workers-ai", modelId: "@cf/zai-org/glm-4.7-flash" }, "s", "u");
+      await p.ask(tag, groq, "s", "u");
+    } finally {
+      globalThis.fetch = real;
+    }
+    expect(bodies.map((b) => b.max_tokens ?? b.max_completion_tokens)).toEqual([4096, 4096, 4096]);
+    expect(bodies.slice(0, 2).every((b) => b.max_tokens === 4096)).toBe(true); // the field Workers AI documents
+  });
+  it("names an answer that was cut off, and never passes on what came back", async () => {
+    const cut = { text: '{"invoice":"MF-2291","amount_pkr":84000}', cutOff: true, usage: { input: 200, output: 4096 } };
+    expect(await port([cut]).structured(tag, Bill, "s", "u")).toMatchObject({ ok: false, refusal: { kind: "cut-off" } });
+    expect(await port([cut]).ask(tag, wai, "s", "u")).toMatchObject({ ok: false, refusal: { kind: "cut-off", detail: "the answer was cut off at 4096 tokens" }, usage: { output: 4096 } });
+  });
   it("never asks for more output than the cap, on either provider", async () => {
     const seen: any[] = [];
     const p = port([{ text: "{}" }, { text: "{}" }], { seen });
