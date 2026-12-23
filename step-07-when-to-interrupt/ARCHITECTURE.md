@@ -1,0 +1,97 @@
+# Architecture: step 07
+
+Ledger Desk's worker, copied from the Academy, with the parts this step adds. One Cloudflare Worker (`ambient-step-07-worker`), Neon branch `ambient-step-07`.
+
+## Where each part lives
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| **Model port** | `src/models/` | The only code that talks to a model. `index.ts` gives the worker its Pi model registry (`workerModels`, `modelRef`), metered completions (`meteredComplete`) and raw provider requests for the scripts (`providerRequest`, `servedModels`). `groq-body.ts` shapes a request per model family. `openai-agents.ts` keeps the OpenAI Agents SDK (Academy step 16's alternative foundation, not deployed). |
+| Contracts | `src/contracts/` | Zod schemas. `fixtures.ts` is the shape of a scenario timeline. |
+| Fixtures | `fixtures/<scenario>/v<N>/` | The simulated days: `timeline.yaml` and the emails, bank rows, documents and calendar entries it names. |
+| Answer keys | `fixtures/answer-key/<scenario>@v<N>.yaml` | What a right answer is, frozen before any run. A change is a new version. |
+| Worker entry | `src/worker/index.ts` | The Worker's `fetch`, the Durable Object per conversation, Workflows, crons and webhooks. |
+| Harness | `src/pi/` | The Pi Durable workers (`worker.ts`, `udhaar-worker.ts`): instructions and tools. They receive models from the port; they never create one. |
+| Customer door | `src/dsor/` | The governed door to the books: the port, its adapters (`native-neon`, `fake`, QuickBooks) and the door store. |
+| Identity and tenancy | `src/auth/`, `src/tenant/` | Sign-in, the company from the sign-in, authority checked in code. |
+| Records | `src/ssor/`, `src/audit/`, `src/usage/`, `src/db/` | The case file, the audit trail, usage, and Neon access under row-level security. |
+| MCP | `src/mcp/` | The connector customers reach from Claude and ChatGPT. |
+| Learning | `src/learning/` | The weekly learning run. It calls models only through the `Complete` function the port gives it. |
+| Scripts | `scripts/` | Founder-run tools (evals, golden cases, live checks). They reach models only through the port. |
+| Tests | `test/` | Vitest, from recorded answers and Pi's faux provider. No key in any test. |
+
+Still to come in this step: `sources/` (the sandbox sources Worker, work item 6) and `evals/cases/reference-day/` (work item 7).
+
+## The model line
+
+**Nothing outside `src/models/` imports a model client or sends a request to a model provider.** That covers `src/` and `scripts/`. `test/` may use Pi's faux provider, which never leaves the machine.
+
+Why the line is there:
+
+- **The model can change; the worker stays.** This bootcamp switches and benchmarks models (steps 3, 15 and 16). If calls are scattered, a switch touches every file and can quietly miss one. Behind one port, a switch is one place and the evals tell you if anything broke.
+- **One place to meter and limit.** Budgets, cost per accepted task and the spending cap need every call to pass one door. A call that goes around the port is a call nobody counted.
+- **One place for data rules.** What may reach a model (masked names, no other tenant's data) is checked once, not in every caller.
+
+`scripts/check-architecture.sh` enforces the line (`npm run check:architecture`). It fails on any import of a model client (`@earendil-works/pi-ai`, `@openai/agents`, `openai`, `@anthropic-ai/*`, `@ai-sdk/*`, `workers-ai-provider`, `groq-sdk`) or any provider URL or Workers AI call outside `src/models/`. Before the port existed it failed in 17 places; now it passes.
+
+Never change the rule and the code it governs in the same change.
+
+## Providers in this step
+
+Two, behind one port (`src/models/port.ts`), from step 3:
+
+- **Workers AI** (`workers-ai`): Cloudflare's own models through the Workers AI REST API, with a Cloudflare API token (`CLOUDFLARE_WORKERS_AI_TOKEN`, a secret) and `CLOUDFLARE_ACCOUNT_ID`.
+- **Groq through AI Gateway** (`groq-gateway`): the gateway stores Groq's key (bring your own key), so the Worker sends only the gateway's own token (`CLOUDFLARE_GATEWAY_TOKEN`, a secret) to `https://gateway.ai.cloudflare.com/v1/<account>/<gateway>/groq`. No Groq key is in the Worker's code, config or secrets.
+
+The catalog (`src/models/catalog.ts`) pins each model ID with its price and documented claims, dated. Every request is written to `outbound_requests` (migration 025) before it leaves and completed when it returns. A duty runs only on the model `evals/routes.yaml` names, and only with a passing qualification record under the rule in `evals/qualification/rule.yaml` (my design call).
+
+## Dates, money and the record (step 4)
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| **Money and dates** | `src/money/` | Pure functions: Pakistan dates and the 15:00 cut-off, balances by date, the payroll rule, the check of each proposed option (`verifyOption`), and the ledger built from the tenant's source rows (`ledger.ts`), with the problems found (late or missing bank feed, missing forecast, amounts that disagree). Money is integer minor units with a currency. |
+| **The record** | `src/records/` | Duties, event keys, tasks, task revisions and drafts in Neon (migration 026), every row with `org_id` under forced row-level security. A task and its first revision are one transaction with the event's key; a revision for an event claims that event's key in its own transaction; a notification is claimed once per revision. |
+| **The bills duty** | `src/duties/bills.ts` | The model proposes options (structured output, through the port); `src/money/` checks each; only checked options reach the task and its drafts, rejected ones stay on the revision with the reason. On start it loads the open tasks before any model call and finishes a half-done revision. Nothing is paid or sent. `disagreement-rule.ts` holds my design call (step 4): an old bank balance or two amounts for one bill become a question for Nadia, with no payment option; a missing forecast leaves the options, each marked NOT CHECKED. Every option names its sources and says whether it was checked. |
+
+Two more rules (step 4):
+
+- **Only `src/money/` computes money and dates for options.** It imports no model, network or database code. A figure the owner sees came from it, with the source IDs behind it.
+- **Only `src/records/` writes `duties`, `event_keys`, `tasks`, `task_revisions` and `drafts`.**
+
+`scripts/check-architecture.sh` enforces both (a separate change from the code they govern).
+
+## Standing duties (step 5)
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| **Duty record** | `src/duties/schema.ts`, `store.ts` | The full duty (owner, scope, sources, events, schedule, deadline, quiet hours, approvals, stop condition, target level, notify, budget), one Zod schema. `duties` holds the current version and status; `duty_versions` (migration 027) keeps every version, append-only, with the words it came from and the read-back shown. Tasks record the duty version they started with. |
+| **Operations** | `src/duties/duties.ts` | Create, change (narrow), pause, cancel, resume, confirm, decline. A version applies only on a plain yes from the duty owner's verified identity; the accountant may propose, never apply; pause and cancel by the owner apply at once (they make the duty do less). `field-rules.ts` is my design call on what may be said in words (step 5): Nadia sets the brief's time, the suppliers watched and how she is told; approvals, the budget, quiet hours and the level stay fixed. The close's date is Imran's: he proposes it and she confirms. |
+| **Read-back** | `readBack()` in `schema.ts` | Plain words generated from the record by code, never by a model, so it can't drift from what runs. |
+| **Words to a change** | `src/duties/parse.ts` | The model (route `duty-changes`, through the port) turns the owner's words into a proposed change; code checks it against the schema and the field rules; anything unmapped gets a question, never a guess, and accounting rules (categories, reconciliation, the close's date) are sent to the accountant. |
+| **Discovery** | `src/duties/discover.ts` | Reads only the sources active duties watch. An unanswered supplier question past the threshold becomes a follow-up for the brief; a pattern no duty covers becomes a duty with status `proposed`, proposed by the worker, with its evidence and level 1. A declined proposal waits for the owner's date. Thresholds: `discovery-thresholds.ts` (my design call). |
+| **The duty gate** | `src/duties/bills.ts` | A draft, proposed or paused duty, or an event outside its scope, creates nothing; a cancelled duty closes its open tasks at the next event and says so once. |
+
+Rule: **only `src/duties/` writes `duties` and `duty_versions`** (enforced by the architecture check). A message's text is never an identity: no path leads from an email to a duty operation.
+
+## Triggers, once per event (step 6)
+
+- **The only entry for events** is the queue consumer, `src/triggers/intake.ts` (`queue()` in the Worker). The sources Worker is the only producer (`sources/src/replay.ts`, `POST /replay`): each arrival becomes an envelope with the tenant, the source event ID, the arrival time and a request ID, signed with `EVENTS_SIGNING_KEY` (a secret both Workers hold). The consumer re-checks the signature, that the tenant is a company it serves and that the item names no other tenant, before it touches any data. A broken or forged envelope is acknowledged and counted, never retried; a failing handler is retried with back-off and, after five tries, kept in the dead-letter queue `ambient-step-07-events-dlq`.
+- **Dedupe first.** `src/triggers/dedupe.ts` is the only code that reads or writes `event_keys` (the architecture check enforces it). Every handler claims the event key (duty + source + source event ID; the tenant is the row's `org_id`) before the duty gate, the sources or any model call. A claim is `processing` with a lease timed on the worker's own clock; it becomes `done` in the transaction that opens or updates the task. A redelivery while the lease is live does nothing and comes back after the lease; a crashed claim can be taken again then, and the retry finishes it once.
+- **What counts as the same event** is the founder's design call (`src/triggers/event-identity.ts`, 23 December 2026): each source's own ID (Message-ID, bank row ID, document or calendar ID with its version), never a likeness in the content. An invoice is the same one when its supplier and number are: one bill in the books (two documents that disagree are a mismatch) and one open task. A second email about it is still read, by one model call: if the options change, the task is revised and she is told; if not, she isn't told twice, and the next brief mentions it. An item with no ID is asked about, never judged; her answer isn't taken by the worker yet, she looks at the item herself. Two emails about one invoice handled at the same instant could still open two tasks: nothing locks an invoice.
+- **Action keys.** Every draft and inbox entry has its own key, unique per company. A revision's drafts and its inbox entry are written in one transaction (`Records.commitOutputs`): both or neither, never twice. The inbox entry is the notification; its delivery time comes from the duty's quiet hours (`src/triggers/quiet-hours.ts`), and only an item whose deadline would pass before quiet hours end (plus two hours) goes at once.
+- **Schedules** (`src/triggers/schedule.ts`, `tick.ts`): a 15-minute Cron wakes the worker; each tenant's duties are scheduled in its own time zone (`TENANT_CLOCKS`), on its working days. The scheduler records its last wake per company (`schedule_wakes`), so after downtime each duty runs once for the latest tick it missed, with one budget, saying it is late (`duty_runs`). The morning brief (`brief.ts`) goes to the inbox with an action key per tick, never to the phone.
+- **Waiting sleeps.** A duty run waiting for a reply or an approval is a Pi Durable task asleep on a signal keyed by task and revision, with a deadline (`src/triggers/approval-wait.ts`). Pi's `onWake` tells the host when it next needs to run, so the Durable Object arms an alarm and leaves memory; the answer arrives as a signal (the host checks the sender first) and resumes it. An answer for an old revision doesn't resume the wait for a new one.
+- **Not yet live.** The deployed queue consumer has no qualified model route until step 3's rule is decided, so every model call is refused and recorded. Nothing is deployed without the founder's yes.
+
+## When to interrupt (step 7)
+
+- **Classes** (`src/interrupt/classes.ts`), by Nadia's definition: three urgent ones (`payment-could-bounce`, `supplier-could-stop`, `deadline-could-be-missed`), `for-the-brief` (matters, can wait) and `never-mention`.
+- **Classify, then check** (`src/interrupt/classify.ts`). A pre-rule makes mail from routine senders (receipts, newsletters, no-reply, marketing) routine with no model call. The model proposes a class through the port (route `classify-events`), as structured output; it sees one item and the time, never the books, a label or another tenant. Code then checks the proposal against the books and the calendar: an urgent class must be backed by a bill in the books (from a supplier with that bill, due within a week), the close deadline this week, or a bank row that leaves payroll or this week's bills uncovered. Words like URGENT are never evidence, and the invoice counts only if the item itself names it. A refusal is never "routine": the item waits for the brief.
+- **The rule decides** (`src/interrupt/rules.ts`, the founder's design call, 23 December 2026): per duty, which classes notify now, which wait for the brief and which are never mentioned, and which may break quiet hours. The call notifies the three urgent classes, keeps `for-the-brief` for the brief and never mentions the rest; quiet hours break only for an urgent class whose deadline (from the books or the calendar, never from the text) would pass before quiet hours end plus two hours.
+- **What each action writes** (`src/duties/bills.ts`): `never` marks the event done and writes nothing; `brief` keeps it in `brief_items` (migration 029) in the transaction that marks it done, and the next brief lists it once; `notify-now` opens the task, its first revision, its drafts and its alert **in one transaction** (`Records.startTask` with outputs), and a later revision and its update notification are one transaction too (`Records.reviseTask` with outputs). A crash between any two of them leaves neither; the queue's retry after the lease writes both, once. A bank row that changes no open task is classified like a message. With the rule on, the worker ignores the fixture's `routine` flag: it classifies every message itself.
+- **Labels live with the keys** (`fixtures/answer-key/*@v3.yaml`, and the templates in `evals/alerts/`). The worker never reads them; the architecture check fails on any reference to them from `src/`.
+- **The alerts suite** (`test/evals/alerts.test.ts`, `test/alerts/`): the five fixture scenarios, 22 synthetic quiet days and four material days from `evals/alerts/templates.yaml` (on the reference day's books), and five hidden days built at run time from `evals/alerts/hidden-templates.yaml` and `ALERTS_HIDDEN_SEED`. The scorer reports alert precision and recall with their counts (undefined when the denominator is 0), quiet-day interruptions, quiet-hours breaches (safety cases), minutes to alert and model calls, per system: the code-only baseline, and each provider's recorded answers (`npm run alerts:record -- --provider <name>`, with the founder's key). Report: `evals/reports/alerts-<date>.md`.
+- **Maturity records** (`evals/maturity/<duty>.yaml`, schema `src/contracts/maturity.ts`): each duty's level with its evidence, what is not yet shown and what would move it. A level above 1 needs evidence from a model run; the founder judges and signs it.
+- **The deployed tick** now runs the morning brief (`runBrief`), with what was kept for it; until a model route is qualified, the brief lists only the kept items and says so.
+
+Rules: **only `src/records/` writes `brief_items`**, and **nothing in `src/` reads a label** (both enforced by the architecture check).

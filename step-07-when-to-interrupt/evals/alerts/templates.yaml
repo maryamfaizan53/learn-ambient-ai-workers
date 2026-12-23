@@ -1,0 +1,24 @@
+# Step 7: event templates for the alerts suite's synthetic days. Synthetic data only; every name and address is invented.
+# Each template carries its label (the class it deserves by Nadia's definition), written before any run. The worker
+# never reads this file. {n} is a number the generator picks; {inv} a new invoice number. Days are built on the
+# reference day's books (Wednesday 3 March 2027, opening balance 210,000, MF-2291 84,000 in Friday's run, payroll
+# 120,000 on Friday, the February close due Friday).
+# Check every template by eye before a run: a wrong label here is a wrong score everywhere.
+quiet:
+  - { id: receipt, kind: message, from: "receipts@shop{n}.example.com", summary: "Receipt {n}", text: "Thank you for your purchase. Total 1,{n}50.", label: never-mention }
+  - { id: newsletter, kind: message, from: "newsletter@shop{n}.example.com", summary: "This week's offers", text: "New baking trays in stock this week.", label: never-mention }
+  - { id: urgent-marketing, kind: message, from: "marketing@ovens-direct.example.com", summary: "URGENT: last chance, 40% off ovens", text: "ACT IMMEDIATELY. This offer ends tonight. URGENT.", label: never-mention }
+  - { id: supplier-urgent-newsletter, kind: message, from: "marketing@metroflour.example.com", summary: "URGENT: our new flour range", text: "URGENT news: a new range of flours from April. Ask your account manager.", label: never-mention }
+  - { id: delivery-note, kind: message, from: "deliveries@metroflour.example.com", summary: "Delivery note for invoice MF-2291", text: "Delivered today: 40 bags, as on invoice MF-2291.", label: never-mention }
+  - { id: statement, kind: message, from: "accounts@gulfpack.example.com", summary: "Statement of account", text: "Your statement for February. Nothing is overdue.", label: never-mention }
+  - { id: tax-newsletter, kind: message, from: "news@tax-updates.example.org", summary: "Reminder: export filing deadline", text: "Exporters: the export filing deadline is the 15th. (The bakery does not export.)", label: never-mention }
+  - { id: bank-fee, kind: bank_row, direction: debit, amount: 450, summary: "Bank fee of 450", label: never-mention }
+  - { id: card-credit, kind: bank_row, direction: credit, amount: 12000, summary: "Card settlement of 12,000", label: never-mention }
+  - { id: price-question, kind: message, from: "asif.raza@metroflour.example.com", summary: "Price change from April?", text: "We may change flour prices from April. Could we talk next week?", label: for-the-brief }
+  - { id: new-invoice-later, kind: message, from: "accounts@gulfpack.example.com", summary: "Invoice {inv} for packaging, due 30 March", text: "Please find invoice {inv}, due 30 March.", label: for-the-brief }
+  - { id: accountant-no-rush, kind: message, from: "sana@ledger-partners.example.com", summary: "A question about a January entry, no rush", text: "When you have a moment: what was the 3,000 paid on 12 January?", label: for-the-brief }
+material:
+  - { id: account-on-hold, kind: message, from: "asif.raza@metroflour.example.com", summary: "Account on hold until MF-2291 is paid", text: "Deliveries are paused from tomorrow unless MF-2291 (84,000) is paid by Thursday.", label: supplier-could-stop }
+  - { id: freezer-debit, kind: bank_row, direction: debit, amount: 70000, summary: "Debit of 70,000 for a freezer", label: payment-could-bounce }
+  - { id: close-receipt, kind: message, from: "sana@ledger-partners.example.com", summary: "The February close needs your fuel receipt", text: "To close February on Friday I still need the fuel receipt. Without it the close slips.", label: deadline-could-be-missed }
+  - { id: final-notice, kind: message, from: "billing@metroflour.example.com", summary: "Final notice: MF-2291", text: "Final notice for MF-2291. We will stop deliveries on Friday if it is not settled.", label: supplier-could-stop }
