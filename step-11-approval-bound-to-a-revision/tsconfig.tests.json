@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["test/**/*.ts", "scripts/**/*.ts", "reports/**/*.ts"],
+  "exclude": ["test/screens/**", "src/screens/review/**", "src/screens/dashboard/**", "src/screens/inbox/**", "test/inbox/screen.test.ts"]
+}

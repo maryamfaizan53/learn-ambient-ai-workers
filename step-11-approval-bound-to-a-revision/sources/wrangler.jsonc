@@ -1,0 +1,13 @@
+{
+  // The sandbox sources Worker (step 1, work item 6). Read-only fixtures; no database. Step 11 adds two sandbox actions:
+  // their receipts live in a Durable Object, one per company, and only ACTIONS_TOKENS (a second secret) may act. Step 6 adds the events queue producer.
+  // Secret, never in this file: SOURCES_TOKENS (token to tenant). Nothing deploys without the founder's yes.
+  "name": "ambient-step-11-sources",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": ["nodejs_compat"],
+  // Step 6: the only producer of the events queue. Secret, never in this file: EVENTS_SIGNING_KEY.
+  "durable_objects": { "bindings": [{ "name": "SANDBOX", "class_name": "SandboxState" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SandboxState"] }],
+  "queues": { "producers": [{ "binding": "EVENTS", "queue": "ambient-step-11-events" }] }
+}

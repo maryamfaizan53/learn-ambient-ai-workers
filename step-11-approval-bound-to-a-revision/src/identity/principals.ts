@@ -1,0 +1,54 @@
+// Step 10: the worker's principal at a company: who it is there, who answers for it, its address, the names of its keys
+// and its limits. Read under the company's row-level security; the app role can't write one.
+import { z } from "zod";
+import type { Query, TenantDb } from "../db/types.ts";
+import { STARTING_LIMITS } from "./introduction.ts";
+import { keyName, type Service } from "./keys.ts";
+
+const usd = z.number().min(0).max(1000);
+export const Principal = z.strictObject({
+  orgId: z.string().regex(/^[a-z0-9-]{3,64}$/),
+  id: z.string().regex(/^worker:[a-z0-9-]{3,64}$/),
+  name: z.string().min(3).max(80),
+  accountable: z.strictObject({ userId: z.string(), name: z.string(), email: z.email() }),
+  address: z.email().toLowerCase().nullable(),
+  recipients: z.array(z.email().toLowerCase()),
+  keyRefs: z.record(z.string(), z.string().regex(/^KEY_[A-Z0-9_]+$/)),
+  limits: z.strictObject({ task_usd: usd, duty_day_usd: usd, company_month_usd: usd }),
+  status: z.enum(["on", "off"]),
+});
+export type Principal = z.infer<typeof Principal>;
+
+const row = (r: any): Principal => Principal.parse({ orgId: r.org_id, id: r.id, name: r.name, accountable: r.accountable, address: r.address, recipients: r.recipients, keyRefs: r.key_refs, limits: r.own_limits ?? r.limits, status: r.status });
+
+/** Inside a transaction whose company is set: that company's principal, with the limits its owner set, if she has. */
+export async function principalTx(q: Query): Promise<Principal | undefined> {
+  const r = (await q(`SELECT p.*, (SELECT l.limits FROM spending_limits l WHERE l.org_id = p.org_id ORDER BY l.seq DESC LIMIT 1) AS own_limits FROM worker_principals p WHERE p.org_id = current_setting('app.company_id', true)`)).rows[0];
+  return r && row(r);
+}
+export const principalOf = (db: TenantDb, orgId: string) => db.withTenant(orgId, principalTx);
+
+/** The database owner loads a principal (never the app role, which may only read one). */
+export async function savePrincipal(q: Query, p: Principal): Promise<void> {
+  const x = Principal.parse(p);
+  await q(
+    `INSERT INTO worker_principals (org_id, id, name, accountable, address, recipients, key_refs, limits, status) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     ON CONFLICT (org_id) DO UPDATE SET name = $3, accountable = $4, address = $5, recipients = $6, key_refs = $7, limits = $8, status = $9`,
+    [x.orgId, x.id, x.name, JSON.stringify(x.accountable), x.address, JSON.stringify(x.recipients), JSON.stringify(x.keyRefs), JSON.stringify(x.limits), x.status],
+  );
+}
+
+const SERVICES: Service[] = ["sources", "actions", "workers-ai", "ai-gateway"];
+const refs = (orgId: string) => Object.fromEntries(SERVICES.map((s) => [s, keyName(orgId, s)]));
+
+/** Both sandbox bakeries' principals (synthetic people). One address per company (my design call); the domain comes from the seed command. */
+export function samplePrincipals(domain?: string): Principal[] {
+  const make = (orgId: string, short: string, who: Principal["accountable"], others: string[]): Principal => ({
+    orgId, id: `worker:${orgId}`, name: "Ledger Desk bookkeeping worker", accountable: who, address: domain ? `worker@${short}.${domain}` : null,
+    recipients: [who.email, ...others], keyRefs: refs(orgId), limits: { ...STARTING_LIMITS }, status: "on",
+  });
+  return [
+    make("sunrise-bakery", "sunrise", { userId: "u-nadia", name: "Nadia", email: "nadia@sunrise-bakery.example.com" }, ["imran@accounts.example.com"]),
+    make("crescent-sweets", "crescent", { userId: "u-sana", name: "Sana", email: "sana@crescent-sweets.example.com" }, []),
+  ];
+}

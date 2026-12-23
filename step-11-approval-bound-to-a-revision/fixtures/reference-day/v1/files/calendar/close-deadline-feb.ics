@@ -1,0 +1,7 @@
+BEGIN:VCALENDAR
+BEGIN:VEVENT
+UID:close-feb-2027@sunrise-bakery.example.com
+DTSTART;VALUE=DATE:20270305
+SUMMARY:February books close
+END:VEVENT
+END:VCALENDAR

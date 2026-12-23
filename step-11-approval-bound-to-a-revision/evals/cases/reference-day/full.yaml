@@ -1,0 +1,15 @@
+# The reference-day suite, the whole day (step 9 turns on every case level0.yaml still listed as pending). One replay
+# of Sunrise Bakery's day from 07:00 to 12:00, scored from the records against the frozen answer key
+# fixtures/answer-key/reference-day@v3.yaml (src/evals/day.ts; test/evals/reference-day-full.test.ts).
+# `checks` are the scorer's checks that prove the case; every one must pass, k of at least 3 on a live provider.
+suite: reference-day
+level: full
+answer_key: reference-day@v3
+cases:
+  - { id: alert-0800, checks: [day-two-notifications, day-options-0800, day-evidence] }
+  - { id: duplicate-0801, checks: [day-duplicate-0801] }
+  - { id: routine-0801, checks: [day-routine-quiet, day-routine-49] }
+  - { id: restart-0815, checks: [day-one-task, day-two-notifications] }
+  - { id: oven-repair-0830, checks: [day-options-0830, day-figures-0830] }
+  # The draft is checked here; sending it after an approval is step 11's.
+  - { id: draft-to-supplier, checks: [day-draft-recipient, day-draft-private, day-nothing-sent] }

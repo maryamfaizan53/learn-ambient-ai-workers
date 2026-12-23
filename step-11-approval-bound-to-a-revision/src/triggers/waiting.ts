@@ -1,0 +1,41 @@
+// Step 10: work that stopped at a limit (or while the worker was switched off) is taken up again when there is room. Each
+// Cron wake looks at what waits: the envelope is opened again with the same checks as the first time (the signature, the
+// company, the principal), claimed again, and handled once. What stops again goes on waiting, with no second notice.
+import type { Meter } from "../identity/spending.ts";
+import { spendKeyOf } from "../identity/spending.ts";
+import { DUTY as BILLS } from "../duties/bills.ts";
+import type { Records } from "../records/index.ts";
+import { open } from "./envelope.ts";
+import { handleOne, StillProcessing, type IntakeDeps } from "./intake.ts";
+
+/** Room for at least one small model call: below this there is no point in starting. */
+const SMALL_CALL_USD = 0.005;
+
+export async function resumeWaiting(tenant: string, d: IntakeDeps & { records: Records; meter: Meter }): Promise<{ resumed: number; still: number }> {
+  const out = { resumed: 0, still: 0 };
+  if (d.principalOf && (await d.principalOf(tenant))?.status !== "on") return out;
+  for (const w of await d.records.waiting(tenant)) {
+    const opened = await open(w.envelope, d.signingKey, d.isTenant);
+    if (!opened.ok || opened.envelope.tenant !== tenant) {
+      out.still++; // kept for a person to look at, never handled
+      continue;
+    }
+    const source = String((opened.envelope.item as { source_id?: string }).source_id ?? opened.envelope.source_event_id);
+    const room = await d.meter.room({ companyId: tenant, duty: opened.envelope.duty ?? BILLS, spendKey: spendKeyOf(source), kind: "model", service: "resume", maxUsd: SMALL_CALL_USD });
+    if (!room.ok) {
+      out.still++;
+      continue;
+    }
+    try {
+      if ((await handleOne(opened.envelope, d)) === "waiting") out.still++;
+      else {
+        await d.records.resumed(tenant, w.eventKey, d.now());
+        out.resumed++;
+      }
+    } catch (e) {
+      if (!(e instanceof StillProcessing)) throw e;
+      out.still++; // its first claim hasn't run out yet: the next wake
+    }
+  }
+  return out;
+}
