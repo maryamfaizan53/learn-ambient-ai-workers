@@ -2,14 +2,14 @@
 // activates nothing, and it never runs without a person at the keyboard. The answers here are a test's, not evidence.
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
-import { runSession, type Io } from "../../scripts/duties-session.ts";
+import { runSession, type Io, type Session } from "../../scripts/duties-session.ts";
 import { createNeonDutyStore } from "../../src/duties/store.ts";
 import { pgliteTenantDb } from "../contract/pglite-db.ts";
 
-async function play(replies: string[]) {
+async function play(replies: string[], earlier?: { file: string; session: Session }) {
   let t = 0;
   const io: Io = { say: () => {}, ask: async () => { t += 30_000; return replies.shift()!; }, now: () => t };
-  return runSession(createNeonDutyStore(await pgliteTenantDb()), io, "founder-practice");
+  return runSession(createNeonDutyStore(await pgliteTenantDb()), io, "founder-practice", earlier);
 }
 
 describe("the duties session", () => {
@@ -38,6 +38,17 @@ describe("the duties session", () => {
     expect([s.accepted.length, s.declined.length, s.proposals.length, s.messages_from_nadia]).toEqual([1, 1, 3, 7]);
     expect(s.proposals[0].result).toMatch(/more than yes/);
     expect(s.proposals[2]).toMatchObject({ reply: expect.stringMatching(/details dikhao/), result: expect.stringMatching(/^declined.*kept the rest/) });
+  }, 60_000);
+
+  it("the proposals alone: duties come from her earlier session, and only the two proposals are asked", async () => {
+    const first = await play(["haan", "han", "haan", "haan", "haan", "haan"]);
+    const s = await play(["haan", "nahi"], { file: "duties-session-x.json", session: first });
+    expect([s.duties_from, s.duties.length, s.messages_from_nadia]).toEqual(["duties-session-x.json", 0, 2]);
+    expect(s.active.sort()).toEqual(["morning-brief", "watch-bills"]);
+    expect([s.accepted.length, s.declined.length]).toEqual([1, 1]);
+    // A duty she never activated isn't set up.
+    const none = { ...first, duties: first.duties.map((d) => ({ ...d, result: "you said no; it stays a draft" })) };
+    expect((await play([], { file: "y", session: none })).active).toEqual([]);
   }, 60_000);
 
   it("refuses to run without a keyboard", () => {

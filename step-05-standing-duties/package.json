@@ -37,6 +37,7 @@
     "bills-day": "node --env-file-if-exists=.env --experimental-strip-types scripts/bills-day.ts",
     "evals:dates": "vitest run test/evals/dates.test.ts test/evals/resume.test.ts test/evals/reference-day-events.test.ts",
     "session:duties": "node --experimental-strip-types scripts/duties-session.ts",
+    "session:proposals": "node --experimental-strip-types scripts/duties-session.ts --proposals-only",
     "duties:readback": "node --experimental-strip-types scripts/duties-readback.ts",
     "evals:duties": "vitest run test/evals/duties.test.ts"
   },

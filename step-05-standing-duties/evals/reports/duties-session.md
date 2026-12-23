@@ -6,6 +6,7 @@ Evidence: **a person's session**, on a local copy of the database with synthetic
 | --- | --- | --- | --- | --- |
 | 24 December 2026, 03:45 Pakistan time | 2.4 | 4 | none | none shown |
 | 24 December 2026, 03:59 Pakistan time | 1.2 | 6 | morning brief, watch my bills | two shown, none accepted or declined |
+| 24 December 2026, 04:04 Pakistan time | 0.4 | 6 | morning brief, watch my bills | two recorded as accepted; one of them wrongly, see below |
 
 **The first session activated nothing.** Every answer began with "Haan" and went on with conditions ("Sirf urgent maslay par alert dena", "sirf critical emergency mein notify karna"). The worker applies a duty only on a plain yes to exactly what it read back, so it applied none of the four. With no active duty that reads the documents, discovery had nothing to propose, so the accept and decline part didn't happen.
 
@@ -20,4 +21,8 @@ Evidence: **a person's session**, on a local copy of the database with synthetic
 
 **What changed after it.** A clear no now declines a proposal even with more words, because refusing changes nothing; the words are kept in the record. A no that also sounds like a yes ("nahi nahi, theek hai kar do") counts as neither. Each reply is now answered for what it was, and a proposal can be answered again, three times at most.
 
-These two answers were not counted afterwards: the record stands as it ran. A session with one proposal accepted and one declined is still to come.
+These two answers were not counted afterwards: the record stands as it ran.
+
+**The third session holds a wrong entry.** It recorded "han" to both proposals, so both were accepted. The founder says that her classmate gave the answers and decided to accept Metro Flour and decline Gulf Pack, which agrees with the "Nahi" to Gulf Pack in the second session. That is the founder's statement, not something the file shows. The file is unchanged, and its acceptance of Gulf Pack is not counted as her decision. It ran in 0.4 minutes for four duties, so its times say little about reading them.
+
+**Still to come:** the two proposals once more, on their own (`npm run session:proposals`), so that the decline is on record in her own words. That run sets up the duties from her last session and says so in its file.

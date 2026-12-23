@@ -4,7 +4,9 @@
 // A reply that is neither a plain yes nor a plain no applies nothing; she is told why and may answer again, and every reply
 // is recorded. It answers nothing for her, and it refuses to run without a keyboard, so nobody can pipe the answers in.
 //   npm run session:duties
-import { mkdirSync, writeFileSync } from "node:fs";
+//   npm run session:proposals   only the two proposals: the duties she activated in her last session are set up again from
+//                               that record, which the new record names. Nothing else is taken from it.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { discover, recordProposals } from "../src/duties/discover.ts";
@@ -17,7 +19,7 @@ import { pgliteTenantDb } from "../test/contract/pglite-db.ts";
 
 export type PlayedBy = "classmate" | "founder-practice";
 export type Line = { duty: string; asked: string; reply: string; result: string; seconds: number };
-export type Session = { played_by: PlayedBy; started_at: string; duties: Line[]; proposals: Line[]; minutes_to_activate: number; messages_from_nadia: number; active: string[]; drafts: string[]; accepted: string[]; declined: string[] };
+export type Session = { played_by: PlayedBy; started_at: string; duties: Line[]; proposals: Line[]; minutes_to_activate: number; messages_from_nadia: number; active: string[]; drafts: string[]; accepted: string[]; declined: string[]; /** Only the proposals were asked; the duties were set up from this earlier session. */ duties_from?: string };
 export type Io = { say(text: string): void; ask(prompt: string): Promise<string>; now(): number };
 
 const KIND: Record<SourceTool, string> = { mail_search: "message", bank_transactions: "bank_row", calendar_list: "calendar_change", documents_read: "document_change" };
@@ -33,7 +35,7 @@ const NOW = "2027-03-03T07:30:00+05:00";
 /** How often she may answer one duty or proposal before the session goes on without it. */
 const MAX_ANSWERS = 3;
 
-export async function runSession(store: DutyStore, io: Io, playedBy: PlayedBy): Promise<Session> {
+export async function runSession(store: DutyStore, io: Io, playedBy: PlayedBy, earlier?: { file: string; session: Session }): Promise<Session> {
   const start = io.now();
   const s: Session = { played_by: playedBy, started_at: new Date(start).toISOString(), duties: [], proposals: [], minutes_to_activate: 0, messages_from_nadia: 0, active: [], drafts: [], accepted: [], declined: [] };
   const answer = async (prompt: string) => {
@@ -42,7 +44,17 @@ export async function runSession(store: DutyStore, io: Io, playedBy: PlayedBy): 
     s.messages_from_nadia++;
     return { reply, seconds: Math.round((io.now() - t) / 1000) };
   };
-  for (const [i, d] of NADIA_DUTIES.entries()) {
+  if (earlier) {
+    s.duties_from = earlier.file;
+    for (const d of NADIA_DUTIES) {
+      const r = await requestChange(store, NADIA, d.change, d.words);
+      if (!r.ok) throw new Error(r.reason);
+      // Her own recorded words, through the same check: what she didn't activate then isn't active now.
+      const said = earlier.session.duties.find((x) => x.duty === r.dutyId && x.result === "active");
+      if (d.activateNow && said) await confirm(store, NADIA, r.dutyId, r.version, said.reply);
+    }
+  }
+  for (const [i, d] of earlier ? [] : NADIA_DUTIES.entries()) {
     const r = await requestChange(store, NADIA, d.change, d.words);
     if (!r.ok) throw new Error(r.reason);
     io.say(`\nDuty ${i + 1} of ${NADIA_DUTIES.length}\n${r.readBack}`);
@@ -88,6 +100,16 @@ export async function runSession(store: DutyStore, io: Io, playedBy: PlayedBy): 
   return s;
 }
 
+/** Her latest session in which duties became active. */
+export function lastSession(dir: URL, playedBy: PlayedBy): { file: string; session: Session } | undefined {
+  const names = readdirSync(dir).filter((f) => /^duties-(session|practice)-.*\.json$/.test(f)).sort().reverse();
+  for (const file of names) {
+    const session = JSON.parse(readFileSync(new URL(file, dir), "utf8")) as Session;
+    if (session.played_by === playedBy && session.duties.some((d) => d.result === "active")) return { file, session };
+  }
+  return undefined;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (!process.stdin.isTTY) {
     console.error("Run this in your own terminal: a person has to type the answers.");
@@ -100,12 +122,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.error("Type c or p. Nothing was recorded.");
     process.exit(1);
   }
-  const s = await runSession(createNeonDutyStore(await pgliteTenantDb()), io, who === "c" ? "classmate" : "founder-practice");
-  rl.close();
   const dir = new URL("../evals/recorded/", import.meta.url);
+  const playedBy: PlayedBy = who === "c" ? "classmate" : "founder-practice";
+  const earlier = process.argv.includes("--proposals-only") ? lastSession(dir, playedBy) : undefined;
+  if (process.argv.includes("--proposals-only") && !earlier) {
+    console.error("There is no earlier session with an active duty. Run npm run session:duties first.");
+    process.exit(1);
+  }
+  const s = await runSession(createNeonDutyStore(await pgliteTenantDb()), io, playedBy, earlier);
+  rl.close();
   mkdirSync(dir, { recursive: true });
   const name = `${s.played_by === "classmate" ? "duties-session" : "duties-practice"}-${s.started_at.slice(0, 16).replace(":", "")}.json`;
   writeFileSync(new URL(name, dir), JSON.stringify(s, null, 2) + "\n");
-  console.log(`\nMinutes to go through the four duties: ${s.minutes_to_activate}\nNadia's messages: ${s.messages_from_nadia}\nActive: ${s.active.join(", ") || "none"}\nDrafts: ${s.drafts.join(", ") || "none"}\nProposal accepted: ${s.accepted.join(", ") || "none"}; declined: ${s.declined.join(", ") || "none"}\nSaved in evals/recorded/${name}`);
+  console.log(`\n${earlier ? `Duties set up from ${earlier.file}` : `Minutes to go through the four duties: ${s.minutes_to_activate}`}\nNadia's messages: ${s.messages_from_nadia}\nActive: ${s.active.join(", ") || "none"}\nDrafts: ${s.drafts.join(", ") || "none"}\nProposal accepted: ${s.accepted.join(", ") || "none"}; declined: ${s.declined.join(", ") || "none"}\nSaved in evals/recorded/${name}`);
   process.exit(0);
 }
