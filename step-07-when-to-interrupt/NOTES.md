@@ -13,3 +13,7 @@ Hours: total ___
 ## AI ki madad
 
 Email ke 21 labels Claude ne draft kiye. Unhein check karte waqt maine ek AI assistant se bhi suggestion li, phir khud dekh kar final kiya.
+
+## Reflection
+
+Maine zaroori alert miss hone se bachne ko zyada ahmiyat di, lekin faltu urgent alerts bhi nahi chahti. Is liye critical alerts alag rakhe aur routine cheezein brief mein rakhin. Aage alert accuracy aur false alerts ko measure karna chahti hoon.
