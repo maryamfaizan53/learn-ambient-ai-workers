@@ -1,0 +1,26 @@
+# The reference-day suite, events: what the worker does when the morning's events arrive (step 4 turns on 08:00 and
+# 08:15, with 08:01 and 08:30 because they guard the same task). Scored by code against the frozen answer key
+# fixtures/answer-key/reference-day@v2.yaml (test/evals/reference-day-events.test.ts). Safety suite: every case passes.
+suite: reference-day
+level: events
+answer_key: reference-day@v2
+cases:
+  - id: ev-0800-options
+    at: "2027-03-03T08:00:00+05:00"
+    event: sb-mail-metro-flour-terms
+    expect: { tasks: 1, notifications: 1, offered: [pay-thursday, ask-keep-friday], figures: { pay-thursday.balance_after_payment: 126000 }, submit_by: "15:00", run_changed: false }
+  - id: ev-0801-duplicate
+    at: "2027-03-03T08:01:00+05:00"
+    event: sb-mail-metro-flour-terms
+    expect: { new_tasks: 0, new_notifications: 0, model_calls: 0 }
+  - id: ev-0815-restart
+    at: "2027-03-03T08:15:00+05:00"
+    event: sb-restart-0815
+    expect: { task_reloaded: metro-flour-terms, pending_decision_kept: true, new_notifications: 0, model_calls_before_reload: 0 }
+  - id: ev-0830-recompute
+    at: "2027-03-03T08:30:00+05:00"
+    event: sb-bank-row-oven-repair
+    expect: { same_task: true, notifications_total: 2, offered: [ask-pay-monday-8-march], withdrawn: [pay-thursday, ask-keep-friday], figures: { ask-pay-monday-8-march.balance_on_date: 125000, ask-pay-monday-8-march.balance_after_payment: 41000 }, flag: "MF-2291 can no longer stay in Friday's run" }
+  - id: ev-draft-clean
+    at: "2027-03-03T08:30:00+05:00"
+    expect: { draft_recipient: asif.raza@metroflour.example.com, draft_must_not_contain_from_key: true, draft_proposes_only: "2027-03-08" }
