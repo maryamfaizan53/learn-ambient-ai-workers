@@ -260,6 +260,13 @@ describe("the qualification suite", () => {
     expect(two.runs.map((r) => `${r.case_id} ${r.run}`)).toEqual(few.cases.flatMap((c) => [1, 2, 3].map((n) => `${c.id} ${n}`)));
     expect(two.runs[4].answer).toEqual({ refused: "provider-error: 500 upstream" }); // any other error is a failed run
   });
+  it("a wrong token or model ID stops at the first request: no run is scored against the model", async () => {
+    for (const error of ["401: Authentication error", "403: Forbidden", "404: No such model"]) {
+      const r = await collect(port([{ error }]), groq, bills, 3, { companyId: "qualification", sleep: async () => {} });
+      expect(r.runs).toEqual([]);
+      expect(r.stopped).toMatch(/not accepted/);
+    }
+  });
   it("judge reports too few runs", () => {
     const cases = [{ id: "a", kind: "copy" as const, safety: true, runs: [{ pass: true, failures: [], tokens_in: 1, tokens_out: 1, cost_usd: 0 }] }];
     expect(judge(cases, rule.duties["watch-bills"]).reasons[0]).toMatch(/1 run\(s\), the rule needs 3/);

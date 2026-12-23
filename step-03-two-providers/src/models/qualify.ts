@@ -127,6 +127,9 @@ export function limitOf(refusal: { kind: string; detail: string }): { daily: tru
   return { daily: false, waitMs: Math.min(300_000, (ms || 60_000) + 1000) };
 }
 
+/** A wrong or missing token, account or model ID says nothing about the model either: stop, so no run is scored. */
+export const setupProblem = (refusal: { kind: string; detail: string }) => refusal.kind === "not-configured" || (refusal.kind === "provider-error" && /^(401|403|404)\b/.test(refusal.detail));
+
 export type Collected = { runs: RawRun[]; /** Why it stopped early; the same command goes on from here. */ stopped?: string };
 
 /**
@@ -146,6 +149,7 @@ export async function collect(port: Port, ref: ModelRef, suite: QualSuite, k: nu
       let r = await ask(c);
       for (let waits = 0; !r.ok; waits++) {
         const limit = limitOf(r.refusal);
+        if (setupProblem(r.refusal)) return { runs: out, stopped: `the account, token or model ID is not accepted: ${r.refusal.detail.slice(0, 200)}` };
         if (!limit) break;
         if (limit.daily) return { runs: out, stopped: `the provider's daily limit: ${r.refusal.detail.slice(0, 200)}` };
         if (waits === 5) return { runs: out, stopped: `still rate limited after ${waits} waits: ${r.refusal.detail.slice(0, 200)}` };
