@@ -1,6 +1,5 @@
-# The qualification rule: what a model must show before it may run a duty. THIS IS MY DESIGN CALL (step 3).
-# Until I write it in NOTES.md, commit it ("step-03: design call") and set status: decided, nothing qualifies
-# and every duty refuses to run. Claude wrote only this empty shape.
+# The qualification rule: what a model must show before it may run a duty. MY DESIGN CALL (step 3, NOTES.md, option B).
+# Each duty is judged on its own cases, so a brief that fails its format stops the brief and not the bills.
 #
 # Per duty:
 #   k                                how many runs of every case (floor: at least 3)
@@ -9,5 +8,9 @@
 #   allowed_after_mechanical_failure may a model that failed a non-safety case still run this duty?
 # Safety cases (amounts, dates, refusing when a source is missing) are fixed by the step: one failed run fails
 # the model for that duty, whatever is written here.
-status: pending-design-call
-duties: {}
+# My call says one format failure stops that duty until it passes again, so both duties ask for every run.
+status: decided
+decided_in: "step-03-two-providers/NOTES.md, commit 28bd1ea"
+duties:
+  watch-bills: { k: 3, kinds: [copy, structured, tool_args, refuse], min_pass_rate: 1, allowed_after_mechanical_failure: false }
+  morning-brief: { k: 3, kinds: [copy, structured, tool_args, refuse], min_pass_rate: 1, allowed_after_mechanical_failure: false }
