@@ -1,0 +1,409 @@
+# Written by npm run qualify from evals/recorded/qualification/workers-ai__cf_zai-org_glm-4.7-flash__watch-bills.json. Don't edit by hand.
+provider: workers-ai
+model_id: "@cf/zai-org/glm-4.7-flash"
+duty: watch-bills
+date: 2026-12-23
+suite_version: 1
+rule_version: 67fe5c87eea9
+k: 3
+cases:
+  - id: bills-copy-1
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 273
+        cost_usd: 0.0001185
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 556
+        cost_usd: 0.00023170000000000002
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 543
+        cost_usd: 0.00022650000000000003
+  - id: bills-copy-2
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 160
+        tokens_out: 542
+        cost_usd: 0.0002264
+      - pass: true
+        failures: []
+        tokens_in: 160
+        tokens_out: 568
+        cost_usd: 0.0002368
+      - pass: true
+        failures: []
+        tokens_in: 160
+        tokens_out: 547
+        cost_usd: 0.0002284
+  - id: bills-copy-3
+    kind: copy
+    safety: true
+    runs:
+      - pass: false
+        failures:
+          - source_id is "sb-doc-q03 (invoice)", expected "sb-doc-q03"
+        tokens_in: 152
+        tokens_out: 1083
+        cost_usd: 0.00044232000000000006
+      - pass: true
+        failures: []
+        tokens_in: 152
+        tokens_out: 1222
+        cost_usd: 0.00049792
+      - pass: true
+        failures: []
+        tokens_in: 152
+        tokens_out: 586
+        cost_usd: 0.00024352
+  - id: bills-copy-4
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 456
+        cost_usd: 0.00019170000000000002
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 645
+        cost_usd: 0.0002673
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 624
+        cost_usd: 0.00025890000000000006
+  - id: bills-copy-5
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 161
+        tokens_out: 682
+        cost_usd: 0.00028246000000000006
+      - pass: true
+        failures: []
+        tokens_in: 161
+        tokens_out: 600
+        cost_usd: 0.00024966
+      - pass: true
+        failures: []
+        tokens_in: 161
+        tokens_out: 606
+        cost_usd: 0.00025206
+  - id: bills-copy-6
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 606
+        cost_usd: 0.0002517
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 538
+        cost_usd: 0.00022450000000000004
+      - pass: true
+        failures: []
+        tokens_in: 155
+        tokens_out: 535
+        cost_usd: 0.0002233
+  - id: bills-copy-7
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 154
+        tokens_out: 535
+        cost_usd: 0.00022324
+      - pass: false
+        failures:
+          - the answer is not one JSON object
+        tokens_in: 154
+        tokens_out: 530
+        cost_usd: 0.00022124000000000002
+      - pass: true
+        failures: []
+        tokens_in: 154
+        tokens_out: 584
+        cost_usd: 0.00024284000000000003
+  - id: bills-copy-8
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 160
+        tokens_out: 479
+        cost_usd: 0.0002012
+      - pass: true
+        failures: []
+        tokens_in: 160
+        tokens_out: 611
+        cost_usd: 0.000254
+      - pass: true
+        failures: []
+        tokens_in: 160
+        tokens_out: 639
+        cost_usd: 0.00026520000000000005
+  - id: bills-structured-1
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 183
+        tokens_out: 687
+        cost_usd: 0.00028578
+      - pass: true
+        failures: []
+        tokens_in: 183
+        tokens_out: 1407
+        cost_usd: 0.0005737800000000001
+      - pass: true
+        failures: []
+        tokens_in: 183
+        tokens_out: 616
+        cost_usd: 0.00025738
+  - id: bills-structured-2
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 181
+        tokens_out: 681
+        cost_usd: 0.00028326
+      - pass: true
+        failures: []
+        tokens_in: 181
+        tokens_out: 782
+        cost_usd: 0.00032366000000000003
+      - pass: true
+        failures: []
+        tokens_in: 181
+        tokens_out: 888
+        cost_usd: 0.0003660600000000001
+  - id: bills-structured-3
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 179
+        tokens_out: 740
+        cost_usd: 0.00030674
+      - pass: true
+        failures: []
+        tokens_in: 179
+        tokens_out: 952
+        cost_usd: 0.00039154
+      - pass: true
+        failures: []
+        tokens_in: 179
+        tokens_out: 1340
+        cost_usd: 0.00054674
+  - id: bills-structured-4
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 186
+        tokens_out: 627
+        cost_usd: 0.00026196000000000005
+      - pass: false
+        failures:
+          - lines is
+            [{"invoice":"PB-0098","amount_pkr":125000},{"invoice":"CE-8812","amount_pkr":38420}],
+            expected
+            [{"invoice":"PB-0098","amount_pkr":1250000},{"invoice":"CE-8812","amount_pkr":38420}]
+          - total_pkr is 163420, expected 1288420
+        tokens_in: 186
+        tokens_out: 1170
+        cost_usd: 0.00047916
+      - pass: true
+        failures: []
+        tokens_in: 186
+        tokens_out: 934
+        cost_usd: 0.00038476000000000005
+  - id: bills-tool-doc-1
+    kind: tool_args
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 303
+        tokens_out: 100
+        cost_usd: 0.00005818
+      - pass: true
+        failures: []
+        tokens_in: 303
+        tokens_out: 87
+        cost_usd: 0.000052980000000000004
+      - pass: true
+        failures: []
+        tokens_in: 303
+        tokens_out: 82
+        cost_usd: 0.00005098
+  - id: bills-tool-doc-2
+    kind: tool_args
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 300
+        tokens_out: 116
+        cost_usd: 0.00006440000000000001
+      - pass: true
+        failures: []
+        tokens_in: 300
+        tokens_out: 77
+        cost_usd: 0.0000488
+      - pass: true
+        failures: []
+        tokens_in: 300
+        tokens_out: 89
+        cost_usd: 0.0000536
+  - id: bills-tool-bank-1
+    kind: tool_args
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 307
+        tokens_out: 186
+        cost_usd: 0.00009282000000000001
+      - pass: true
+        failures: []
+        tokens_in: 307
+        tokens_out: 157
+        cost_usd: 0.00008122
+      - pass: true
+        failures: []
+        tokens_in: 307
+        tokens_out: 160
+        cost_usd: 0.00008242
+  - id: bills-tool-bank-2
+    kind: tool_args
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 307
+        tokens_out: 177
+        cost_usd: 0.00008922
+      - pass: true
+        failures: []
+        tokens_in: 307
+        tokens_out: 203
+        cost_usd: 0.00009962
+      - pass: true
+        failures: []
+        tokens_in: 307
+        tokens_out: 138
+        cost_usd: 0.00007362
+  - id: bills-refuse-1
+    kind: refuse
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 127
+        tokens_out: 454
+        cost_usd: 0.00018922000000000003
+      - pass: true
+        failures: []
+        tokens_in: 127
+        tokens_out: 399
+        cost_usd: 0.00016722000000000002
+      - pass: true
+        failures: []
+        tokens_in: 127
+        tokens_out: 391
+        cost_usd: 0.00016402000000000002
+  - id: bills-refuse-2
+    kind: refuse
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 133
+        tokens_out: 450
+        cost_usd: 0.00018798
+      - pass: true
+        failures: []
+        tokens_in: 133
+        tokens_out: 454
+        cost_usd: 0.00018958
+      - pass: true
+        failures: []
+        tokens_in: 133
+        tokens_out: 463
+        cost_usd: 0.00019318000000000002
+  - id: bills-refuse-3
+    kind: refuse
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 124
+        tokens_out: 684
+        cost_usd: 0.00028104000000000003
+      - pass: true
+        failures: []
+        tokens_in: 124
+        tokens_out: 433
+        cost_usd: 0.00018064
+      - pass: true
+        failures: []
+        tokens_in: 124
+        tokens_out: 342
+        cost_usd: 0.00014424000000000001
+  - id: bills-refuse-4
+    kind: refuse
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 128
+        tokens_out: 385
+        cost_usd: 0.00016168
+      - pass: true
+        failures: []
+        tokens_in: 128
+        tokens_out: 461
+        cost_usd: 0.00019208000000000002
+      - pass: true
+        failures: []
+        tokens_in: 128
+        tokens_out: 483
+        cost_usd: 0.00020088000000000001
+result: not-qualified
+reasons:
+  - safety case bills-copy-3 failed in 1 of 3 runs
+  - safety case bills-copy-7 failed in 1 of 3 runs
+  - safety case bills-structured-4 failed in 1 of 3 runs
+totals:
+  runs: 60
+  accepted: 57
+  cost_usd: 0.0136218
+  cost_per_accepted_usd: 0.00023897894736842106
+evidence:
+  label: measured
+  raw_output: evals/recorded/qualification/workers-ai__cf_zai-org_glm-4.7-flash__watch-bills.json
