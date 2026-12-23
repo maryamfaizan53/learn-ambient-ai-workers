@@ -1,12 +1,12 @@
-// The founder's step 5 thresholds for discovery, each with a reason in NOTES.md: how old an unanswered supplier
-// question must be before it reaches the brief, how many months make a pattern, what counts as a large bill, and how
-// close to payday is "payroll week". Until they are written down and committed, discovery doesn't run.
+// The founder's step 5 thresholds for discovery (NOTES.md, step 5, 24 December 2026): an unanswered supplier question
+// reaches the brief after 2 days, 3 months make a pattern, a large bill is Rs 75,000 or more, and "payroll week" is within
+// 3 days of payday. They change only when testing or real use shows they are wrong.
 import type { Thresholds } from "./discover.ts";
 
 export const DISCOVERY_THRESHOLDS: Thresholds = {
-  status: "pending-design-call",
-  question_age_days: 0,
-  pattern_months: 0,
-  large_bill_pkr: 0,
-  payroll_window_days: 0,
+  status: "decided",
+  question_age_days: 2,
+  pattern_months: 3,
+  large_bill_pkr: 75000,
+  payroll_window_days: 3,
 };
