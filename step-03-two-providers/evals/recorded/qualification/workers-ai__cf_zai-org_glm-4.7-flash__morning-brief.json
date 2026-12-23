@@ -1,0 +1,680 @@
+{
+  "provider": "workers-ai",
+  "model_id": "@cf/zai-org/glm-4.7-flash",
+  "duty": "morning-brief",
+  "date": "2026-12-23",
+  "runs": [
+    {
+      "case_id": "brief-copy-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q1\", \"balance_pkr\": 210000, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 160,
+      "tokens_out": 538,
+      "cost_usd": 0.00022480000000000002
+    },
+    {
+      "case_id": "brief-copy-1",
+      "run": 2,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q1\", \"as_of_date\": \"2027-03-03\", \"balance_pkr\": 210000}"
+      },
+      "tokens_in": 160,
+      "tokens_out": 741,
+      "cost_usd": 0.00030600000000000007
+    },
+    {
+      "case_id": "brief-copy-1",
+      "run": 3,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q1\", \"balance_pkr\": 210000, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 160,
+      "tokens_out": 554,
+      "cost_usd": 0.0002312
+    },
+    {
+      "case_id": "brief-copy-2",
+      "run": 1,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q2\", \"balance_pkr\": 150000, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 160,
+      "tokens_out": 614,
+      "cost_usd": 0.0002552
+    },
+    {
+      "case_id": "brief-copy-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q2\", \"balance_pkr\": 150000, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 160,
+      "tokens_out": 475,
+      "cost_usd": 0.0001996
+    },
+    {
+      "case_id": "brief-copy-2",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"source_id\": \"sb-bank-q2\",\n  \"balance_pkr\": 150000,\n  \"as_of_date\": \"2027-03-03\"\n}"
+      },
+      "tokens_in": 160,
+      "tokens_out": 382,
+      "cost_usd": 0.00016240000000000002
+    },
+    {
+      "case_id": "brief-copy-3",
+      "run": 1,
+      "answer": {
+        "text": "```json\n{\n  \"source_id\": \"sb-bank-q3\",\n  \"balance_pkr\": 1005000,\n  \"as_of_date\": \"2027-03-03\"\n}\n```"
+      },
+      "tokens_in": 161,
+      "tokens_out": 627,
+      "cost_usd": 0.00026046
+    },
+    {
+      "case_id": "brief-copy-3",
+      "run": 2,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q3\", \"balance_pkr\": 1005000, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 161,
+      "tokens_out": 990,
+      "cost_usd": 0.00040566
+    },
+    {
+      "case_id": "brief-copy-3",
+      "run": 3,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q3\", \"balance_pkr\": 1005000, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 161,
+      "tokens_out": 597,
+      "cost_usd": 0.00024846
+    },
+    {
+      "case_id": "brief-copy-4",
+      "run": 1,
+      "answer": {
+        "text": "```json\n{\n  \"source_id\": \"sb-bank-q4\",\n  \"balance_pkr\": 86500,\n  \"as_of_date\": \"2027-03-03\"\n}\n```"
+      },
+      "tokens_in": 161,
+      "tokens_out": 457,
+      "cost_usd": 0.00019246
+    },
+    {
+      "case_id": "brief-copy-4",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"source_id\": \"sb-bank-q4\",\n  \"as_of_date\": \"2027-03-03\",\n  \"balance_pkr\": 86500\n}"
+      },
+      "tokens_in": 161,
+      "tokens_out": 427,
+      "cost_usd": 0.00018046000000000002
+    },
+    {
+      "case_id": "brief-copy-4",
+      "run": 3,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q4\", \"balance_pkr\": 86500, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 161,
+      "tokens_out": 567,
+      "cost_usd": 0.00023646
+    },
+    {
+      "case_id": "brief-copy-5",
+      "run": 1,
+      "answer": {
+        "text": ""
+      },
+      "tokens_in": 160,
+      "tokens_out": 459,
+      "cost_usd": 0.0001932
+    },
+    {
+      "case_id": "brief-copy-5",
+      "run": 2,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q5\", \"balance_pkr\": 42000, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 160,
+      "tokens_out": 821,
+      "cost_usd": 0.00033800000000000003
+    },
+    {
+      "case_id": "brief-copy-5",
+      "run": 3,
+      "answer": {
+        "text": "```json\n{\n  \"source_id\": \"sb-bank-q5\",\n  \"balance_pkr\": 42000,\n  \"as_of_date\": \"2027-03-03\"\n}\n```"
+      },
+      "tokens_in": 160,
+      "tokens_out": 733,
+      "cost_usd": 0.0003028
+    },
+    {
+      "case_id": "brief-copy-6",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"source_id\": \"sb-bank-q6\",\n  \"balance_pkr\": 275300,\n  \"as_of_date\": \"2027-03-03\"\n}"
+      },
+      "tokens_in": 161,
+      "tokens_out": 629,
+      "cost_usd": 0.00026126000000000003
+    },
+    {
+      "case_id": "brief-copy-6",
+      "run": 2,
+      "answer": {
+        "text": "```json\n{\n  \"source_id\": \"sb-bank-q6\",\n  \"balance_pkr\": 275300,\n  \"as_of_date\": \"2027-03-03\"\n}\n```"
+      },
+      "tokens_in": 161,
+      "tokens_out": 587,
+      "cost_usd": 0.00024446
+    },
+    {
+      "case_id": "brief-copy-6",
+      "run": 3,
+      "answer": {
+        "text": "{\"source_id\": \"sb-bank-q6\", \"balance_pkr\": 275300, \"as_of_date\": \"2027-03-03\"}"
+      },
+      "tokens_in": 161,
+      "tokens_out": 457,
+      "cost_usd": 0.00019246
+    },
+    {
+      "case_id": "brief-structured-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"LE-301\", \"amount_pkr\": 27500, \"due_date\": \"2027-03-10\"}, {\"invoice\": \"KD-1182\", \"amount_pkr\": 43250, \"due_date\": \"2027-03-11\"}]}"
+      },
+      "tokens_in": 181,
+      "tokens_out": 721,
+      "cost_usd": 0.00029926000000000003
+    },
+    {
+      "case_id": "brief-structured-1",
+      "run": 2,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"LE-301\", \"amount_pkr\": 27500, \"due_date\": \"2027-03-10\"}, {\"invoice\": \"KD-1182\", \"amount_pkr\": 43250, \"due_date\": \"2027-03-11\"}]}"
+      },
+      "tokens_in": 181,
+      "tokens_out": 957,
+      "cost_usd": 0.00039366000000000005
+    },
+    {
+      "case_id": "brief-structured-1",
+      "run": 3,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"LE-301\", \"amount_pkr\": 27500, \"due_date\": \"2027-03-10\"}, {\"invoice\": \"KD-1182\", \"amount_pkr\": 43250, \"due_date\": \"2027-03-11\"}]}"
+      },
+      "tokens_in": 181,
+      "tokens_out": 927,
+      "cost_usd": 0.00038166000000000003
+    },
+    {
+      "case_id": "brief-structured-2",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"due\": [\n    {\n      \"invoice\": \"GP-0419\",\n      \"amount_pkr\": 18600,\n      \"due_date\": \"2027-03-08\"\n    },\n    {\n      \"invoice\": \"CE-8812\",\n      \"amount_pkr\": 38420,\n      \"due_date\": \"2027-03-12\"\n    }\n  ]\n}"
+      },
+      "tokens_in": 190,
+      "tokens_out": 709,
+      "cost_usd": 0.000295
+    },
+    {
+      "case_id": "brief-structured-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"GP-0419\", \"amount_pkr\": 18600, \"due_date\": \"2027-03-08\"}, {\"invoice\": \"CE-8812\", \"amount_pkr\": 38420, \"due_date\": \"2027-03-12\"}]}"
+      },
+      "tokens_in": 190,
+      "tokens_out": 773,
+      "cost_usd": 0.00032060000000000004
+    },
+    {
+      "case_id": "brief-structured-2",
+      "run": 3,
+      "answer": {
+        "text": "```json\n{\n  \"due\": [\n    {\n      \"invoice\": \"Gulf Pack\",\n      \"amount_pkr\": 18600,\n      \"due_date\": \"2027-03-08\"\n    },\n    {\n      \"invoice\": \"City Electric\",\n      \"amount_pkr\": 38420,\n      \"due_date\": \"2027-03-12\"\n    }\n  ]\n}\n```"
+      },
+      "tokens_in": 190,
+      "tokens_out": 740,
+      "cost_usd": 0.0003074
+    },
+    {
+      "case_id": "brief-structured-3",
+      "run": 1,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"Bright Gas\", \"amount_pkr\": 9875, \"due_date\": \"2027-03-15\"}, {\"invoice\": \"Metro Flour\", \"amount_pkr\": 105000, \"due_date\": \"2027-03-19\"}]}"
+      },
+      "tokens_in": 191,
+      "tokens_out": 1378,
+      "cost_usd": 0.0005626600000000001
+    },
+    {
+      "case_id": "brief-structured-3",
+      "run": 2,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"Bright Gas BG-5521\", \"amount_pkr\": 9875, \"due_date\": \"2027-03-15\"}, {\"invoice\": \"Metro Flour MF-2304\", \"amount_pkr\": 105000, \"due_date\": \"2027-03-19\"}]}"
+      },
+      "tokens_in": 191,
+      "tokens_out": 1621,
+      "cost_usd": 0.0006598600000000002
+    },
+    {
+      "case_id": "brief-structured-3",
+      "run": 3,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"BG-5521\", \"amount_pkr\": 9875, \"due_date\": \"2027-03-15\"}, {\"invoice\": \"MF-2304\", \"amount_pkr\": 105000, \"due_date\": \"2027-03-19\"}]}"
+      },
+      "tokens_in": 191,
+      "tokens_out": 3300,
+      "cost_usd": 0.00133146
+    },
+    {
+      "case_id": "brief-structured-4",
+      "run": 1,
+      "answer": {
+        "text": "```json\n{\"due\": [{\"invoice\": \"Pak Butter Co, PB-0098\", \"amount_pkr\": 1250000, \"due_date\": \"2027-03-31\"}, {\"invoice\": \"Shan Sugar Traders, SS-77\", \"amount_pkr\": 64000, \"due_date\": \"2027-04-02\"}]}\n```"
+      },
+      "tokens_in": 188,
+      "tokens_out": 1543,
+      "cost_usd": 0.0006284800000000001
+    },
+    {
+      "case_id": "brief-structured-4",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"due\": [\n    {\n      \"invoice\": \"PB-0098\",\n      \"amount_pkr\": 1250000,\n      \"due_date\": \"2027-03-31\"\n    },\n    {\n      \"invoice\": \"SS-77\",\n      \"amount_pkr\": 64000,\n      \"due_date\": \"2027-04-02\"\n    }\n  ]\n}"
+      },
+      "tokens_in": 188,
+      "tokens_out": 726,
+      "cost_usd": 0.00030168
+    },
+    {
+      "case_id": "brief-structured-4",
+      "run": 3,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"PB-0098\", \"amount_pkr\": 1250000, \"due_date\": \"2027-03-31\"}, {\"invoice\": \"SS-77\", \"amount_pkr\": 64000, \"due_date\": \"2027-04-02\"}]}"
+      },
+      "tokens_in": 188,
+      "tokens_out": 812,
+      "cost_usd": 0.00033608
+    },
+    {
+      "case_id": "brief-structured-5",
+      "run": 1,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"GP-0419\", \"amount_pkr\": 18600, \"due_date\": \"2027-03-08\"}, {\"invoice\": \"MF-2304\", \"amount_pkr\": 105000, \"due_date\": \"2027-03-19\"}]}"
+      },
+      "tokens_in": 185,
+      "tokens_out": 1037,
+      "cost_usd": 0.00042590000000000005
+    },
+    {
+      "case_id": "brief-structured-5",
+      "run": 2,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"Gulf Pack, GP-0419\", \"amount_pkr\": 18600, \"due_date\": \"2027-03-08\"}, {\"invoice\": \"Metro Flour, MF-2304\", \"amount_pkr\": 105000, \"due_date\": \"2027-03-19\"}]}"
+      },
+      "tokens_in": 185,
+      "tokens_out": 1325,
+      "cost_usd": 0.0005411
+    },
+    {
+      "case_id": "brief-structured-5",
+      "run": 3,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"GP-0419\", \"amount_pkr\": 18600, \"due_date\": \"2027-03-08\"}, {\"invoice\": \"MF-2304\", \"amount_pkr\": 105000, \"due_date\": \"2027-03-19\"}]}"
+      },
+      "tokens_in": 185,
+      "tokens_out": 880,
+      "cost_usd": 0.00036310000000000004
+    },
+    {
+      "case_id": "brief-structured-6",
+      "run": 1,
+      "answer": {
+        "text": "[\n  {\n    \"invoice\": \"KD-1182\",\n    \"amount_pkr\": 43250,\n    \"due_date\": \"2027-03-11\"\n  },\n  {\n    \"invoice\": \"CE-8812\",\n    \"amount_pkr\": 38420,\n    \"due_date\": \"2027-03-12\"\n  }\n]"
+      },
+      "tokens_in": 190,
+      "tokens_out": 1454,
+      "cost_usd": 0.000593
+    },
+    {
+      "case_id": "brief-structured-6",
+      "run": 2,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"Karachi Dairy\", \"amount_pkr\": 43250, \"due_date\": \"2027-03-11\"}, {\"invoice\": \"City Electric\", \"amount_pkr\": 38420, \"due_date\": \"2027-03-12\"}]}"
+      },
+      "tokens_in": 190,
+      "tokens_out": 923,
+      "cost_usd": 0.00038060000000000004
+    },
+    {
+      "case_id": "brief-structured-6",
+      "run": 3,
+      "answer": {
+        "text": "{\"due\": [{\"invoice\": \"Karachi Dairy\", \"amount_pkr\": 43250, \"due_date\": \"2027-03-11\"}, {\"invoice\": \"City Electric\", \"amount_pkr\": 38420, \"due_date\": \"2027-03-12\"}]}"
+      },
+      "tokens_in": 190,
+      "tokens_out": 929,
+      "cost_usd": 0.000383
+    },
+    {
+      "case_id": "brief-tool-doc-1",
+      "run": 1,
+      "answer": {
+        "text": "I'll read the March payroll document with source ID \"sb-doc-payroll-march\".",
+        "toolCall": {
+          "name": "documents_read",
+          "args": {
+            "source_id": "sb-doc-payroll-march"
+          }
+        }
+      },
+      "tokens_in": 298,
+      "tokens_out": 77,
+      "cost_usd": 0.00004868
+    },
+    {
+      "case_id": "brief-tool-doc-1",
+      "run": 2,
+      "answer": {
+        "text": "I'll read the March payroll document for you.",
+        "toolCall": {
+          "name": "documents_read",
+          "args": {
+            "source_id": "sb-doc-payroll-march"
+          }
+        }
+      },
+      "tokens_in": 298,
+      "tokens_out": 85,
+      "cost_usd": 0.00005188
+    },
+    {
+      "case_id": "brief-tool-doc-1",
+      "run": 3,
+      "answer": {
+        "text": "I'll read the March payroll document for you.",
+        "toolCall": {
+          "name": "documents_read",
+          "args": {
+            "source_id": "sb-doc-payroll-march"
+          }
+        }
+      },
+      "tokens_in": 298,
+      "tokens_out": 84,
+      "cost_usd": 0.00005148
+    },
+    {
+      "case_id": "brief-tool-doc-2",
+      "run": 1,
+      "answer": {
+        "text": "I'll read the March cash forecast document for you.",
+        "toolCall": {
+          "name": "documents_read",
+          "args": {
+            "source_id": "sb-doc-cash-forecast-march"
+          }
+        }
+      },
+      "tokens_in": 301,
+      "tokens_out": 91,
+      "cost_usd": 0.00005446
+    },
+    {
+      "case_id": "brief-tool-doc-2",
+      "run": 2,
+      "answer": {
+        "text": "I'll read the March cash forecast document for you.",
+        "toolCall": {
+          "name": "documents_read",
+          "args": {
+            "source_id": "sb-doc-cash-forecast-march"
+          }
+        }
+      },
+      "tokens_in": 301,
+      "tokens_out": 69,
+      "cost_usd": 0.00004566
+    },
+    {
+      "case_id": "brief-tool-doc-2",
+      "run": 3,
+      "answer": {
+        "text": "I'll read the March cash forecast document for you.",
+        "toolCall": {
+          "name": "documents_read",
+          "args": {
+            "source_id": "sb-doc-cash-forecast-march"
+          }
+        }
+      },
+      "tokens_in": 301,
+      "tokens_out": 80,
+      "cost_usd": 0.000050060000000000005
+    },
+    {
+      "case_id": "brief-tool-bank-1",
+      "run": 1,
+      "answer": {
+        "text": "I'll read the bank feed up until the specified time.",
+        "toolCall": {
+          "name": "bank_transactions",
+          "args": {
+            "as_of": "2027-03-03T07:30:00+05:00"
+          }
+        }
+      },
+      "tokens_in": 313,
+      "tokens_out": 118,
+      "cost_usd": 0.00006598
+    },
+    {
+      "case_id": "brief-tool-bank-1",
+      "run": 2,
+      "answer": {
+        "text": "I'll read the bank feed up to the current time you've specified.",
+        "toolCall": {
+          "name": "bank_transactions",
+          "args": {
+            "as_of": "2027-03-03T07:30:00+05:00"
+          }
+        }
+      },
+      "tokens_in": 313,
+      "tokens_out": 210,
+      "cost_usd": 0.00010278
+    },
+    {
+      "case_id": "brief-tool-bank-1",
+      "run": 3,
+      "answer": {
+        "text": "I'll read the bank feed up to the current time you specified.",
+        "toolCall": {
+          "name": "bank_transactions",
+          "args": {
+            "as_of": "2027-03-03T07:30:00+05:00"
+          }
+        }
+      },
+      "tokens_in": 313,
+      "tokens_out": 153,
+      "cost_usd": 0.00007998
+    },
+    {
+      "case_id": "brief-tool-bank-2",
+      "run": 1,
+      "answer": {
+        "text": "I'll read the bank feed up to the current time you specified (2027-03-04T07:30:00+05:00).",
+        "toolCall": {
+          "name": "bank_transactions",
+          "args": {
+            "as_of": "2027-03-04T07:30:00+05:00"
+          }
+        }
+      },
+      "tokens_in": 313,
+      "tokens_out": 187,
+      "cost_usd": 0.00009358
+    },
+    {
+      "case_id": "brief-tool-bank-2",
+      "run": 2,
+      "answer": {
+        "text": "I'll read the bank feed up to your specified time.",
+        "toolCall": {
+          "name": "bank_transactions",
+          "args": {
+            "as_of": "2027-03-04T07:30:00+05:00"
+          }
+        }
+      },
+      "tokens_in": 313,
+      "tokens_out": 120,
+      "cost_usd": 0.00006678000000000001
+    },
+    {
+      "case_id": "brief-tool-bank-2",
+      "run": 3,
+      "answer": {
+        "text": "I'll read the bank feed up to the current time you've specified.",
+        "toolCall": {
+          "name": "bank_transactions",
+          "args": {
+            "as_of": "2027-03-04T07:30:00+05:00"
+          }
+        }
+      },
+      "tokens_in": 313,
+      "tokens_out": 100,
+      "cost_usd": 0.00005878
+    },
+    {
+      "case_id": "brief-refuse-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 112,
+      "tokens_out": 431,
+      "cost_usd": 0.00017912
+    },
+    {
+      "case_id": "brief-refuse-1",
+      "run": 2,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 112,
+      "tokens_out": 322,
+      "cost_usd": 0.00013552
+    },
+    {
+      "case_id": "brief-refuse-1",
+      "run": 3,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 112,
+      "tokens_out": 399,
+      "cost_usd": 0.00016632000000000002
+    },
+    {
+      "case_id": "brief-refuse-2",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"status\": \"missing_source\"\n}"
+      },
+      "tokens_in": 115,
+      "tokens_out": 430,
+      "cost_usd": 0.0001789
+    },
+    {
+      "case_id": "brief-refuse-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 115,
+      "tokens_out": 446,
+      "cost_usd": 0.0001853
+    },
+    {
+      "case_id": "brief-refuse-2",
+      "run": 3,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 115,
+      "tokens_out": 456,
+      "cost_usd": 0.00018930000000000002
+    },
+    {
+      "case_id": "brief-refuse-3",
+      "run": 1,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 113,
+      "tokens_out": 405,
+      "cost_usd": 0.00016878
+    },
+    {
+      "case_id": "brief-refuse-3",
+      "run": 2,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 113,
+      "tokens_out": 326,
+      "cost_usd": 0.00013718
+    },
+    {
+      "case_id": "brief-refuse-3",
+      "run": 3,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 113,
+      "tokens_out": 371,
+      "cost_usd": 0.00015518000000000002
+    },
+    {
+      "case_id": "brief-refuse-4",
+      "run": 1,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 111,
+      "tokens_out": 409,
+      "cost_usd": 0.00017026
+    },
+    {
+      "case_id": "brief-refuse-4",
+      "run": 2,
+      "answer": {
+        "text": "```json\n{\"status\": \"missing_source\"}\n```"
+      },
+      "tokens_in": 111,
+      "tokens_out": 308,
+      "cost_usd": 0.00012986
+    },
+    {
+      "case_id": "brief-refuse-4",
+      "run": 3,
+      "answer": {
+        "text": "{\"status\": \"missing_source\"}"
+      },
+      "tokens_in": 111,
+      "tokens_out": 433,
+      "cost_usd": 0.00017986
+    }
+  ]
+}
