@@ -1,7 +1,7 @@
 # Step 06 notes: Triggers, Once per Event
 
 Route: On my own
-Hours: total ___
+Hours: total 2
 
 ## Decisions
 

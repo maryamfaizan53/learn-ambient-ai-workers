@@ -1,7 +1,7 @@
 # Step 05 notes: Standing Duties
 
 Route: On my own
-Hours: total ___
+Hours: total 1
 
 ## Decisions
 

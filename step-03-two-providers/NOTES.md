@@ -1,7 +1,7 @@
 # Step 03 notes: Two Providers
 
 Route: On my own
-Hours: total ___
+Hours: total 1.5
 
 ## Decisions
 

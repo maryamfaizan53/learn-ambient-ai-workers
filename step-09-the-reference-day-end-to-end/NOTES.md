@@ -1,7 +1,7 @@
 # Step 09 notes: The Reference Day End to End
 
 Route: On my own
-Hours: total ___
+Hours: total 4
 
 ## Decisions
 

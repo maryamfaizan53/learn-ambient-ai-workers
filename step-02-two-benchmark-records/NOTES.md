@@ -1,7 +1,7 @@
 # Step 02 notes: Two Benchmark Records
 
 Route: On my own
-Hours: in class ___ · at home ___ · total ___
+Hours: total 1
 
 ## Decisions
 

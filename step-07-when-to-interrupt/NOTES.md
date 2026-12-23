@@ -1,7 +1,7 @@
 # Step 07 notes: When to Interrupt
 
 Route: On my own
-Hours: total ___
+Hours: total 2.5
 
 ## Decisions
 

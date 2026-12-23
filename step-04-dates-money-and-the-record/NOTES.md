@@ -1,7 +1,7 @@
 # Step 04 notes: Dates, Money and the Record
 
 Route: On my own
-Hours: total ___
+Hours: total 2
 
 ## Decisions
 

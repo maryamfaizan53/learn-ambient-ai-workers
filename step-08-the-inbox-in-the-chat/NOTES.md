@@ -1,7 +1,7 @@
 # Step 08 notes: The Inbox in the Chat
 
 Route: On my own
-Hours: total ___
+Hours: total 2
 
 ## Decisions
 
