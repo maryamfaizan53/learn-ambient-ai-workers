@@ -1,0 +1,10 @@
+{
+  // The sandbox sources Worker (step 1, work item 6). Read-only fixtures; no database. Step 6 adds the events queue producer.
+  // Secret, never in this file: SOURCES_TOKENS (token to tenant). Nothing deploys without the founder's yes.
+  "name": "ambient-step-06-sources",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-22",
+  "compatibility_flags": ["nodejs_compat"],
+  // Step 6: the only producer of the events queue. Secret, never in this file: EVENTS_SIGNING_KEY.
+  "queues": { "producers": [{ "binding": "EVENTS", "queue": "ambient-step-06-events" }] }
+}

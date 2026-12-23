@@ -1,0 +1,339 @@
+// Step 4: the bills duty ("Watch my bills and deadlines"). The model proposes options as structured output, through
+// the port; src/money/ checks every one and drops those that fail, with the reason kept on the task revision. Tasks,
+// revisions and drafts live in Neon (src/records/), so a restart reloads the open task before any model call and
+// never notifies twice. Nothing is paid or sent: the worker prepares, the owner decides.
+import { z } from "zod";
+import { booksFrom, type Books, type Problem, type SourceRow } from "../money/ledger.ts";
+import { atPakistan, pakistanDate, runKeepsPayroll, show, verifyOption, weekday, type Bill, type Figure, type Option, type Verdict } from "../money/index.ts";
+import type { Records, Task } from "../records/index.ts";
+import type { SourcesClient, SourceTool } from "../sources/client.ts";
+import { covers } from "./duties.ts";
+import { LEASE_MS } from "../triggers/dedupe.ts";
+import { deliverAfterQuietHours } from "../triggers/quiet-hours.ts";
+import type { DutyStore } from "./store.ts";
+
+export const DUTY = "watch-bills";
+
+/** What the founder decided to do when the figures can't be checked (step 4 design call). Pending = refuse. */
+export type DisagreementRule = { status: "pending-design-call" | "decided"; actions: Partial<Record<Problem["kind"], "refuse" | "offer-unchecked" | "ask-owner">> };
+
+/** The model's proposal: options and, for each "ask the supplier" option, a draft reply. */
+export const Proposal = z.strictObject({
+  options: z.array(
+    z.strictObject({
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      kind: z.enum(["pay_on", "ask_supplier_to_accept"]),
+      invoice: z.string(),
+      date: z.string(),
+      draft: z.string().optional(),
+    }),
+  ).max(5),
+});
+export type Proposal = z.infer<typeof Proposal>;
+
+export type Event = { key: string; source_id: string; kind: "message" | "bank_row"; summary: string; at: string; from?: string; routine?: boolean; amountPkr?: number; text?: string };
+export type Checkpoint = "after-task-written" | "after-notified" | "after-model-answered" | "after-revision-written" | "after-drafts-written";
+
+export type BillsDeps = {
+  orgId: string; // from the verified identity, never from the event
+  records: Records;
+  sources: SourcesClient;
+  /** Asks the model for a proposal through the port; returns undefined when the port refused. */
+  propose: (system: string, user: string) => Promise<{ ok: true; value: Proposal } | { ok: false; refusal: { kind: string; detail: string } }>;
+  rule: DisagreementRule;
+  /** Called once per notification the record claimed. */
+  notify?: (n: { taskId: string; revision: number; text: string; deliverAt?: string }) => void;
+  /** Tests only: crash at a point, to prove the restart. */
+  crashAt?: Checkpoint;
+  /** The duty record (step 5). When given, the duty must be active and the event inside its scope. */
+  duties?: DutyStore;
+  /** The lease on a claimed event (step 6), on the worker's clock. */
+  leaseMs?: number;
+  /** The worker's clock, for a restart that finishes a half-done revision (simulated in tests). */
+  clock?: () => string;
+  /** Words a draft to a supplier must never hold (the private entry, internal figures). */
+  privateWords?: string[];
+};
+
+class Crash extends Error {}
+const at = (d: BillsDeps, c: Checkpoint) => {
+  if (d.crashAt === c) throw new Crash(`crashed at ${c}`);
+};
+export const isCrash = (e: unknown) => e instanceof Crash;
+
+const TOOLS: SourceTool[] = ["mail_search", "bank_transactions", "calendar_list", "documents_read"];
+async function readBooks(d: BillsDeps, now: string): Promise<{ books: Books; rows: SourceRow[] }> {
+  const rows = (await Promise.all(TOOLS.map((t) => d.sources.call(t, { as_of: now })))).flat() as SourceRow[];
+  return { books: booksFrom(rows, now), rows };
+}
+
+export const SYSTEM = `You help a small business owner keep her bills, payroll and close on time. You propose options; code checks every
+figure and date, so never compute balances yourself. Answer with one JSON object only: {"options": [...]}.
+Each option: {"id": short-kebab-id, "kind": "pay_on" | "ask_supplier_to_accept", "invoice": the invoice number, "date": YYYY-MM-DD,
+"draft": for ask_supplier_to_accept only, a short polite reply to the supplier proposing that date}.
+Never change or remove anything from an approved payment run; an option only proposes. A draft to a supplier must never mention
+the owner's balance, payroll, forecasts, other payments, repairs or private appointments: only the invoice and the date.`;
+
+function userPrompt(b: Books, now: string, why: string, event: Event): string {
+  const bills = b.bills.map((x) => `- ${x.invoice} (${x.supplier}), ${show(x.amount)} PKR, due ${weekday(x.due)} ${x.due} [${x.source}]`).join("\n");
+  const run = b.ledger.movements.filter((m) => m.kind === "payment").map((m) => `- ${m.label} on ${m.date} [${m.source}]`).join("\n");
+  return `Now: ${now} (Pakistan time). ${why}\nEvent [${event.source_id}]: ${event.summary}\nBills:\n${bills}\nApproved payment run:\n${run || "- none"}\nPayroll: ${b.payroll ? `${show(b.payroll.amount)} PKR on ${weekday(b.payroll.date)} ${b.payroll.date}` : "unknown"}.\nSame-day transfers must be submitted by 15:00 Pakistan time on a bank day (Monday to Friday).\nPropose up to three options for the bill this event concerns.`;
+}
+
+/** Checks a draft: only the option's invoice and date, and none of the words that must stay in the bakery. */
+export function checkDraft(body: string, o: Option, b: Books, privateWords: string[]): string[] {
+  const f: string[] = [];
+  const lower = body.toLowerCase();
+  for (const w of ["balance", "payroll", "salary", "forecast", "repair", "oven", "settlement", ...privateWords.map((x) => x.toLowerCase())]) if (lower.includes(w)) f.push(`the draft mentions "${w}"`);
+  const internal = [b.ledger.balance, ...b.ledger.movements.filter((m) => m.kind !== "payment").map((m) => m.amount)].map((m) => show({ ...m, minor: Math.abs(m.minor) }));
+  for (const n of internal) if (body.replace(/\s/g, "").includes(n)) f.push(`the draft shows an internal figure (${n})`);
+  const dates = [...body.matchAll(/\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b/gi)];
+  const day = Number(o.date.slice(8, 10));
+  const month = new Date(`${o.date}T00:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  for (const m of dates) if (Number(m[1]) !== day || m[2].toLowerCase() !== month.toLowerCase()) f.push(`the draft proposes ${m[0]}, not the option's date`);
+  if (!body.includes(o.invoice)) f.push(`the draft doesn't name ${o.invoice}`);
+  return f;
+}
+
+type Checked = { offered: (Verdict & { ok: true; draft?: string })[]; rejected: { option: Option; reasons: string[] }[]; flags: string[]; problems: Problem[]; refused?: string };
+
+/** What Nadia is asked when a figure can't be trusted (step 4, my design call). */
+const QUESTION: Partial<Record<Problem["kind"], string>> = {
+  "bank-feed-late": "Can you confirm today's balance or get an updated statement? I offer no payment from an old balance.",
+  "amount-mismatch": "Which amount is right? Please check it, with your accountant if needed. I offer no payment until the two agree.",
+};
+
+/** The model proposes; code decides what may be offered. */
+async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string, event: Event): Promise<Checked> {
+  const flags: string[] = [];
+  const blocking = b.problems.filter((p) => d.rule.status !== "decided" || (d.rule.actions[p.kind] ?? "refuse") !== "offer-unchecked");
+  if (blocking.length) {
+    const how = d.rule.status !== "decided" ? "the design call on disagreeing sources is pending, so the worker refuses" : blocking.map((p) => `${p.kind}: ${d.rule.actions[p.kind] ?? "refuse"}`).join("; ");
+    const ask = d.rule.status === "decided" && blocking.some((p) => d.rule.actions[p.kind] === "ask-owner");
+    const flags = blocking.map((p) => (d.rule.status === "decided" && d.rule.actions[p.kind] === "ask-owner" ? `question for the owner: ${p.detail}. ${QUESTION[p.kind] ?? ""}`.trim() : `can't check: ${p.detail}`));
+    return { offered: [], rejected: [], flags, problems: b.problems, refused: ask ? blocking.map((p) => `${p.detail}. ${QUESTION[p.kind] ?? ""}`.trim()).join(" ") : how };
+  }
+  if (!b.payroll) return { offered: [], rejected: [], flags: ["no payroll document"], problems: b.problems, refused: "payroll unknown" };
+  const p = await d.propose(SYSTEM, userPrompt(b, now, why, event));
+  if (!p.ok) return { offered: [], rejected: [], flags: [`the model gave no usable proposal (${p.refusal.kind})`], problems: b.problems, refused: p.refusal.detail };
+  const offered: Checked["offered"] = [];
+  const rejected: Checked["rejected"] = [];
+  for (const raw of p.value.options) {
+    const o: Option = { id: raw.id, kind: raw.kind, invoice: raw.invoice, date: raw.date };
+    const v = verifyOption(o, { ledger: b.ledger, payroll: b.payroll, bills: b.bills, now });
+    const reasons = v.ok ? [] : [...v.reasons];
+    if (o.kind === "ask_supplier_to_accept") {
+      if (!raw.draft) reasons.push("no draft for an ask-the-supplier option");
+      else reasons.push(...checkDraft(raw.draft, o, b, d.privateWords ?? []));
+    }
+    if (v.ok && !reasons.length) offered.push({ ...v, ...(raw.draft ? { draft: raw.draft } : {}) });
+    else rejected.push({ option: o, reasons });
+  }
+  const run = runKeepsPayroll({ ledger: b.ledger, payroll: b.payroll });
+  if (!run.ok) for (const inv of new Set(b.ledger.movements.filter((m) => m.kind === "payment").map((m) => m.invoice))) flags.push(`${inv} can no longer stay in ${weekday(b.payroll.date)}'s run without breaking the payroll rule (payday balance ${show(run.payday.value)}, payroll ${show(b.payroll.amount)})`);
+  return { offered, rejected, flags, problems: b.problems };
+}
+
+/** Every option says where its figures come from and whether they could be checked (step 4, my design call). */
+const status = (c: Checked, figures: Record<string, Figure>) =>
+  `sources: ${[...new Set(Object.values(figures).flatMap((f) => f.sources))].join(", ") || "none"}; ${c.problems.length ? `NOT CHECKED: ${c.problems.map((p) => p.detail).join("; ")}` : "checked"}`;
+
+const describe = (c: Checked) =>
+  c.offered.length
+    ? c.offered.map((o) => `${o.option.id}: ${o.option.kind === "pay_on" ? `pay ${o.option.invoice} on ${weekday(o.option.date)} ${o.option.date}${o.submitBy ? ` before ${o.submitBy.slice(11, 16)}` : ""}` : `ask the supplier to accept ${o.option.date}`} (${Object.entries(o.figures).map(([k, f]) => `${k} ${show(f.value)}`).join(", ")}; ${status(c, o.figures)})`).join("; ")
+    : `no option can be offered${c.refused ? ` (${c.refused})` : ""}`;
+
+const revisionOf = (c: Checked, reason: string, notify: boolean, recipient: string) => ({
+  reason,
+  options: c.offered.map((o) => ({ ...o.option, ...(c.problems.length ? { unchecked: c.problems.map((p) => p.kind) } : {}), figures: o.figures, ...(o.submitBy ? { submitBy: o.submitBy } : {}), ...(o.draft ? { draft: o.draft, recipient } : {}) })),
+  rejected: c.rejected,
+  flags: [...c.flags, ...c.problems.map((p) => `problem: ${p.kind}: ${p.detail}`)],
+  notify,
+});
+
+type StoredOption = Option & { draft?: string; recipient?: string };
+
+/**
+ * A revision's drafts and the owner's inbox entry, each with an action key, written together (src/records/): both or
+ * neither, and never twice. The inbox entry is the notification; `notify` is told after it is stored. The duty's quiet
+ * hours decide when it is delivered; a bills notification is urgent by Nadia's definition (a supplier that could stop
+ * deliveries, a payment that could bounce), so it goes at once.
+ */
+async function deliver(d: BillsDeps, taskId: string, revision: number, options: unknown[], text: string, now: string) {
+  const drafts = (options as StoredOption[]).filter((o) => o.draft).map((o) => ({ actionKey: `${DUTY}:${taskId}:r${revision}:draft:${o.id}`, id: `${taskId}-r${revision}-${o.id}`, recipient: o.recipient ?? "supplier", body: o.draft! }));
+  const duty = d.duties ? await d.duties.get(d.orgId, DUTY) : undefined;
+  const quiet = duty?.spec.quiet_hours ?? { from: "22:00", to: "07:00" };
+  const deliverAt = deliverAfterQuietHours(now, quiet, urgentNow(options, now, quiet));
+  const { newEntry } = await d.records.commitOutputs(d.orgId, { taskId, revision, drafts, entry: { actionKey: `${DUTY}:${taskId}:r${revision}:notify`, taskId, revision, kind: "notification", text, deliverAt } });
+  at(d, "after-drafts-written");
+  if (newEntry) d.notify?.({ taskId, revision, text, deliverAt });
+}
+
+/**
+ * Urgent means waiting would cost the owner the choice: an offered option's deadline (its submit-by time, or the
+ * bank's 15:00 cut-off, on its date) falls before the end of quiet hours plus two hours to act. Anything else waits.
+ */
+export function urgentNow(options: unknown[], now: string, quiet: { from: string; to: string }): boolean {
+  const deadlines = (options as (StoredOption & { submitBy?: string })[]).filter((o) => o.date).map((o) => (o.submitBy ? Date.parse(o.submitBy) : atPakistan(o.date, "15:00")));
+  if (!deadlines.length) return false;
+  return Math.min(...deadlines) < Date.parse(deliverAfterQuietHours(now, quiet, false)) + 2 * 3600_000;
+}
+
+export const taskIdFor = (sourceId: string) => sourceId.replace(/^[a-z]+-mail-/, "");
+
+/**
+ * On start: load the open tasks from the record, before any model call or new event, and finish what a crash left
+ * half done (a revision written but not yet notified).
+ */
+export async function resume(d: BillsDeps): Promise<Task[]> {
+  const open = (await d.records.openTasks(d.orgId)).filter((t) => t.duty === DUTY);
+  for (const t of open) {
+    const r = t.latest;
+    if (r.notify && !r.notifiedAt) await deliver(d, t.id, r.revision, r.options, `${t.title}: ${r.reason}`, d.clock?.() ?? new Date().toISOString());
+  }
+  return open;
+}
+
+/** A material email about a bill: one task, checked options, one notification. A seen email changes nothing. */
+/**
+ * The duty's say over this event: undefined means go on. A paused duty or an event outside its scope creates nothing;
+ * a cancelled duty stops at this event: its open tasks close, and the owner is told once.
+ */
+async function dutyGate(d: BillsDeps, event: Event): Promise<{ skipped: string } | { version: number } | undefined> {
+  if (!d.duties) return undefined;
+  const duty = await d.duties.get(d.orgId, DUTY);
+  if (!duty) return { skipped: "no watch-bills duty" };
+  if (duty.status === "cancelled") {
+    for (const t of (await d.records.openTasks(d.orgId)).filter((t) => t.duty === DUTY)) {
+      if (!(await d.records.closeTask(d.orgId, t.id))) continue;
+      const text = `Stopped: "${duty.spec.title}" was cancelled, so I closed this task (${t.title}). Nothing was paid or sent.`;
+      // Every draft of the task is withdrawn with the entry that says so.
+      const { newEntry } = await d.records.commitOutputs(d.orgId, { taskId: t.id, revision: t.currentRevision + 1, drafts: [], entry: { actionKey: `${DUTY}:${t.id}:stopped`, taskId: t.id, revision: null, kind: "stopped", text, deliverAt: new Date().toISOString() } });
+      if (newEntry) d.notify?.({ taskId: t.id, revision: t.currentRevision, text });
+    }
+    return { skipped: "the duty is cancelled" };
+  }
+  const c = covers(duty, event);
+  return c.ok ? { version: duty.currentVersion } : { skipped: c.reason };
+}
+
+const letters = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+const names = (text: string, invoice: string) => new RegExp(`(?<![A-Z0-9-])${invoice}(?![0-9-])`).test(text);
+
+/**
+ * Step 6 design call: the bill an email is about. Only when it names exactly one bill in the books and its sender's
+ * domain is that bill's supplier, and no other supplier used the same number; otherwise the worker doesn't guess.
+ */
+export function billNamedIn(e: Event, b: Books): Bill | undefined {
+  const domain = letters(e.from?.split("@")[1] ?? "");
+  const named = b.bills.filter((x) => names(`${e.summary} ${e.text ?? ""}`, x.invoice));
+  const bill = named.length === 1 ? named[0] : undefined;
+  return bill && letters(bill.supplier) && domain.includes(letters(bill.supplier)) ? bill : undefined;
+}
+
+/** The open task already about this bill. */
+const taskOn = async (d: BillsDeps, bill: Bill) =>
+  (await d.records.openTasks(d.orgId)).find((t) => t.duty === DUTY && [...(t.latest.options as Option[]), ...(t.latest.rejected as { option: Option }[]).map((r) => r.option)].some((o) => o.invoice === bill.invoice));
+
+/** A supplier saying in so many words that deliveries will stop, in English or Roman Urdu. A false hit costs one alert. */
+export const saysDeliveriesStop = (e: { summary: string; text?: string }) =>
+  /\b(stop|stopping|suspend\w*|halt\w*|hold\w*|cancel\w*|no more|no further|cannot continue|can't continue)\b[^.!?\n]{0,40}\b(deliver\w*|suppl(y|ies|ying)|shipments?)\b|\b(deliver\w*|suppl(y|ies)|shipments?|maal)\b[^.!?\n]{0,40}\b(stop\w*|suspend\w*|on hold|halt\w*|band|rok\w*|ruk\w*|nahi (bhej|aye|ayega)\w*)\b/i.test(`${e.summary}\n${e.text ?? ""}`);
+
+/**
+ * Step 6 design call: the same invoice from the same supplier is one piece of work, so a second email about it never
+ * opens a second task. It is still a new email and is read: if it changes the options, the task gets a
+ * revision and the owner is told; if not, she isn't told twice. One exception, also her call (23 Dec 2026): a supplier who
+ * threatens to stop deliveries is always told at once, even when the invoice is known and the options are the same.
+ */
+async function writtenAgain(d: BillsDeps, event: Event, now: string, books: Books, bill: Bill, t: Task): Promise<{ taskId: string; created: false; skipped?: string; revised?: true }> {
+  const before = t.latest.options as StoredOption[];
+  const c = await proposeAndCheck(d, books, now, `${bill.supplier} wrote again about ${bill.invoice}; the earlier options were: ${before.map((o) => `${o.id} (${o.kind} ${o.date})`).join(", ") || "none"}.`, event);
+  const key = (os: Option[]) => os.map((o) => `${o.kind} ${o.invoice} ${o.date}`).sort().join("; ");
+  // No usable answer from the model says nothing about the options: those that still pass stay, and she is told.
+  const noAnswer = !!c.refused && !books.problems.length && !!books.payroll;
+  const threat = saysDeliveriesStop(event);
+  const same = !noAnswer && key(before) === key(c.offered.map((o) => o.option));
+  if (same && !threat) {
+    await d.records.events.done(d.orgId, event.key, t.id);
+    return { taskId: t.id, created: false, skipped: `nothing new about ${bill.invoice}` };
+  }
+  const passes = (o: Option) => !!books.payroll && verifyOption({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date }, { ledger: books.ledger, payroll: books.payroll, bills: books.bills, now }).ok;
+  const reason = `${event.summary} [${event.source_id}]; again about ${bill.invoice}`;
+  const recipient = event.from ?? before.find((o) => o.recipient)?.recipient ?? "supplier";
+  const rev = noAnswer ? { reason, options: before.filter(passes), rejected: t.latest.rejected, flags: c.flags, notify: true } : revisionOf(c, reason, true, recipient);
+  const n = await d.records.reviseTask(d.orgId, t.id, event.key, rev);
+  if (n === undefined) return { taskId: t.id, created: false };
+  await deliver(d, t.id, n, rev.options, `${event.summary}. This is about ${bill.invoice} again, so it joins the task you have.${threat ? " They say deliveries could stop." : ""}${same ? " The options are the same." : ""} Now: ${noAnswer ? `the earlier options that still pass (${rev.options.map((o) => (o as Option).id).join(", ") || "none"}); I got no new ones` : describe(c)}.`, now);
+  return { taskId: t.id, created: false, revised: true };
+}
+
+export async function onMessage(d: BillsDeps, event: Event, now: string): Promise<{ taskId: string; created: boolean; revised?: true; skipped?: string; duplicate?: "done" | "processing" }> {
+  const id = taskIdFor(event.source_id);
+  // Once per event: the claim comes first, before the duty gate, the sources or any model call.
+  const claim = await d.records.events.claim(d.orgId, event.key, DUTY, Date.parse(now), d.leaseMs ?? LEASE_MS);
+  if (claim.kind === "duplicate") return { taskId: claim.taskId ?? id, created: false, duplicate: claim.status };
+  const gate = await dutyGate(d, event);
+  if (gate && "skipped" in gate) {
+    await d.records.events.done(d.orgId, event.key);
+    return { taskId: id, created: false, skipped: gate.skipped };
+  }
+  await resume(d);
+  const { books } = await readBooks(d, now);
+  const bill = billNamedIn(event, books);
+  const open = bill && (await taskOn(d, bill));
+  if (bill && open) return writtenAgain(d, event, now, books, bill, open);
+  const c = await proposeAndCheck(d, books, now, "A supplier's email may conflict with the approved run.", event);
+  const rev = revisionOf(c, `${event.summary} [${event.source_id}]`, true, event.from ?? "supplier");
+  const r = await d.records.startTask(d.orgId, event.key, { id, duty: DUTY, title: event.summary, ...(gate ? { dutyVersion: gate.version } : {}) }, rev);
+  if (!r.created) return { taskId: r.taskId, created: false };
+  at(d, "after-task-written");
+  await deliver(d, id, 1, rev.options, `${event.summary}. Options: ${describe(c)}.`, now);
+  at(d, "after-notified");
+  return { taskId: id, created: true };
+}
+
+/**
+ * A new bank row: re-check every open task's options against the new balance. When an offered option no longer
+ * passes, ask for new options, write a new revision, withdraw the old drafts and notify once that the options changed.
+ */
+export async function onBankRow(d: BillsDeps, event: Event, now: string): Promise<{ revised: string[]; skipped?: string; duplicate?: "done" | "processing" }> {
+  const claim = await d.records.events.claim(d.orgId, event.key, DUTY, Date.parse(now), d.leaseMs ?? LEASE_MS);
+  if (claim.kind === "duplicate") return { revised: [], duplicate: claim.status };
+  const gate = await dutyGate(d, event);
+  if (gate && "skipped" in gate) {
+    await d.records.events.done(d.orgId, event.key);
+    return { revised: [], skipped: gate.skipped };
+  }
+  const open = await resume(d);
+  const { books } = await readBooks(d, now);
+  const revised: string[] = [];
+  for (const t of open) {
+    const still = (t.latest.options as (Option & { id: string })[]).filter((o) => books.payroll && verifyOption({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date }, { ledger: books.ledger, payroll: books.payroll, bills: books.bills, now }).ok);
+    // Nothing changed for this task: the same options still pass, and what couldn't be checked is the same as before.
+    const known = t.latest.flags.flatMap((f) => /^problem: ([a-z-]+): /.exec(f)?.[1] ?? []);
+    if (still.length === t.latest.options.length && [...new Set(known)].sort().join() === [...new Set(books.problems.map((p) => p.kind))].sort().join()) continue;
+    const c = await proposeAndCheck(d, books, now, `A new bank row changes the balance; the earlier options were: ${(t.latest.options as Option[]).map((o) => `${o.id} (${o.kind} ${o.date})`).join(", ") || "none"}.`, event);
+    at(d, "after-model-answered");
+    const withdrawn = (t.latest.options as Option[]).filter((o) => !c.offered.some((x) => x.option.id === o.id && x.option.date === o.date));
+    const recipient = (t.latest.options as StoredOption[]).find((o) => o.recipient)?.recipient ?? "supplier";
+    const rev = revisionOf(c, `${event.summary} [${event.source_id}]; withdrawn: ${withdrawn.map((o) => o.id).join(", ") || "none"}`, true, recipient);
+    rev.rejected = [...withdrawn.map((o) => ({ option: o, reasons: ["withdrawn: " + (verifyOption(o, { ledger: books.ledger, payroll: books.payroll!, bills: books.bills, now }) as any).reasons?.join("; ")] })), ...rev.rejected];
+    const n = await d.records.reviseTask(d.orgId, t.id, `${event.key}#${t.id}`, rev);
+    if (n === undefined) continue; // this bank row was already applied to this task
+    at(d, "after-revision-written");
+    await deliver(d, t.id, n, rev.options, `The options changed: ${event.summary}. Withdrawn: ${withdrawn.map((o) => o.id).join(", ") || "none"}. Now: ${describe(c)}.${c.flags.length ? ` ${c.flags.join(" ")}` : ""}`, now);
+    revised.push(t.id);
+  }
+  await d.records.events.done(d.orgId, event.key);
+  return { revised };
+}
+
+export const pakistanDay = pakistanDate;
+
+/** The live proposer: the bills duty's structured call through the model port (route `watch-bills`). */
+export function portProposer(port: { structured: <T>(tag: { companyId: string; duty: string }, schema: z.ZodType<T>, system: string, user: string) => Promise<{ ok: true; value: T } | { ok: false; refusal: { kind: string; detail: string } }> }, companyId: string): BillsDeps["propose"] {
+  return async (system, user) => {
+    const r = await port.structured({ companyId, duty: DUTY }, Proposal, system, user);
+    return r.ok ? { ok: true, value: r.value } : { ok: false, refusal: { kind: r.refusal.kind, detail: r.refusal.detail } };
+  };
+}
