@@ -8,7 +8,7 @@
   "compatibility_flags": ["nodejs_compat"],
   // Run the Worker next to the database (Neon is in AWS ap-southeast-1; "targeted" was refused for this account and the hint takes a Cloudflare region name, 17 Dec). Without this, a request from Claude's or
   // ChatGPT's servers ran far from Neon and each /mcp call took 5 to 6 seconds of round trips, past their timeout.
-  "placement": { "mode": "smart", "hint": "apac" },
+  "placement": { "mode": "smart" },
   "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation", "WorkerCoordinator"] }],
   "workflows": [
@@ -16,7 +16,9 @@
     { "name": "ambient-step-01-worker-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
     { "name": "ambient-step-01-worker-dream", "binding": "DREAM", "class_name": "Dream" }
   ],
-  "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
+  // No schedule in this step: nothing here runs on a clock yet (step 6 adds triggers), and the Free plan allows five
+  // Cron Triggers per account, which ledger-desk-dev and ledger-desk-prod already use four of by their own configs.
+  "triggers": { "crons": [] },
   "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" },
   // The deployed version's id, shown on /status (bindings are not inherited, so each environment repeats it).
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
