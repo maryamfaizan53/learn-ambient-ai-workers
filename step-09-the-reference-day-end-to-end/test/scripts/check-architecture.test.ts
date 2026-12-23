@@ -1,0 +1,105 @@
+// Work item 5: the architecture check catches a model client outside src/models/ in every spelling,
+// and accepts the same import inside the port.
+import { spawnSync } from "node:child_process";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+const ROOT = join(__dirname, "..", "..");
+const PROBE_OUTSIDE = join(ROOT, "src", "zz-architecture-probe.ts");
+const PROBE_INSIDE = join(ROOT, "src", "models", "zz-architecture-probe.ts");
+const check = () => spawnSync("bash", ["scripts/check-architecture.sh"], { cwd: ROOT, encoding: "utf8" });
+
+afterEach(() => {
+  rmSync(PROBE_OUTSIDE, { force: true });
+  rmSync(PROBE_INSIDE, { force: true });
+});
+
+describe("scripts/check-architecture.sh", () => {
+  it("passes on the code as it is", () => {
+    const r = check();
+    expect(r.stdout + r.stderr).toContain("passed");
+    expect(r.status).toBe(0);
+  });
+
+  it.each([
+    ['double quotes', 'import { createModels } from "@earendil-works/pi-ai";'],
+    ["single quotes", "import { createModels } from '@earendil-works/pi-ai';"],
+    ["a dynamic import()", 'const pi = await import("@earendil-works/pi-ai");'],
+    ["a require()", 'const OpenAI = require("openai");'],
+    ["a side-effect import", "import 'openai';"],
+    ["a provider URL", 'await fetch("https://api.groq.com/openai/v1/models");'],
+    ["a Workers AI call", 'await env.AI.run("@cf/meta/llama", {});'],
+    ["the AI binding passed on", "const ai = env.AI;"],
+    ["an AI Gateway URL", 'await fetch("https://gateway.ai.cloudflare.com/v1/a/g/groq/chat/completions");'],
+    ["the Workers AI REST API", 'await fetch(`https://api.cloudflare.com/client/v4/accounts/${id}/ai/v1/chat/completions`);'],
+    ["a provider key", "const key = env.GROQ_API_KEY;"],
+    ["an OpenAI subpath import", 'import { x } from "openai/resources";'],
+    ["a write to the outbound log", 'await q("INSERT INTO outbound_requests (id) VALUES ($1)", [id]);'],
+    ["a task written outside src/records/", 'await q("INSERT INTO tasks (org_id, id) VALUES ($1, $2)", [a, b]);'],
+    ["a duty written outside src/duties/", "await q(`UPDATE duties SET status = 'active'`);"],
+    ["a duty version written outside src/duties/", 'await q("INSERT INTO duty_versions (org_id) VALUES ($1)", [a]);'],
+    ["a draft updated outside src/records/", "await q(`UPDATE drafts SET status = 'withdrawn'`);"],
+    ["event_keys read outside src/triggers/dedupe.ts", 'const seen = await q("SELECT 1 FROM event_keys WHERE key = $1", [k]);'],
+    ["event_keys written outside src/triggers/dedupe.ts", "await q(`INSERT INTO event_keys (org_id, key) VALUES ($1, $2)`);"],
+    ["an inbox entry written outside src/records/", "await q(`INSERT INTO inbox_entries (org_id) VALUES ($1)`);"],
+    ["a scheduled run written outside src/triggers/", "await q(`INSERT INTO duty_runs (org_id) VALUES ($1)`);"],
+    ["a brief item written outside src/records/", "await q(`INSERT INTO brief_items (org_id) VALUES ($1)`);"],
+    ["a review time written outside src/records/", "await q(`UPDATE inbox_reviews SET decided_at = now()`);"],
+    ["a label read from the answer keys in src/", 'const key = readFileSync("fixtures/answer-key/reference-day@v3.yaml", "utf8");'],
+    ["a correction written outside src/memory/", "await q(`INSERT INTO corrections (org_id) VALUES ($1)`);"],
+    ["another table's rows removed outside the company deletion", 'const p = { store: "tasks", run: "DELETE FROM tasks WHERE org_id = $1" };'],
+    ["the alerts templates read in src/", 'const t = readFileSync("evals/alerts/templates.yaml", "utf8");'],
+  ])("fails on %s outside src/models/", (_label, line) => {
+    writeFileSync(PROBE_OUTSIDE, `${line}\n`);
+    const r = check();
+    expect(r.status).toBe(1);
+    expect(r.stdout).toContain("zz-architecture-probe.ts");
+  });
+
+  it.each([["duties"], ["triggers"], ["interrupt"], ["models"]])("fails when src/%s can reach the code that keeps a correction", (dir) => {
+    const probe = join(ROOT, "src", dir, "zz-architecture-probe.ts");
+    try {
+      writeFileSync(probe, 'import { choose } from "../memory/corrections.ts";\n');
+      const r = check();
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("zz-architecture-probe.ts");
+    } finally {
+      rmSync(probe, { force: true });
+    }
+  });
+
+  it.each([
+    ["innerHTML", "root.innerHTML = item.summary;"],
+    ["insertAdjacentHTML", 'root.insertAdjacentHTML("beforeend", row);'],
+    ["outerHTML", "el.outerHTML += draft.body;"],
+  ])("fails on a screen writing HTML from a string (%s)", (_label, line) => {
+    const probe = join(ROOT, "src", "screens", "inbox", "zz-architecture-probe.ts");
+    try {
+      writeFileSync(probe, `${line}\n`);
+      const r = check();
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("zz-architecture-probe.ts");
+    } finally {
+      rmSync(probe, { force: true });
+    }
+  });
+
+  it("fails on I/O in src/money/", () => {
+    const probe = join(ROOT, "src", "money", "zz-architecture-probe.ts");
+    try {
+      writeFileSync(probe, 'import { neonTenantDb } from "../db/neon.ts";\n');
+      const r = check();
+      expect(r.status).toBe(1);
+      expect(r.stdout).toContain("src/money/zz-architecture-probe.ts");
+    } finally {
+      rmSync(probe, { force: true });
+    }
+  });
+
+  it("accepts the same import inside src/models/", () => {
+    mkdirSync(join(ROOT, "src", "models"), { recursive: true });
+    writeFileSync(PROBE_INSIDE, 'import { createModels } from "@earendil-works/pi-ai";\n');
+    expect(check().status).toBe(0);
+  });
+});
