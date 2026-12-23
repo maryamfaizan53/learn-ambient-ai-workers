@@ -1,0 +1,10 @@
+# Step 11 notes: Approval Bound to a Revision
+
+Route: On my own
+Hours: total ___
+
+## Decisions
+
+| Decision | Options I considered | Who decided | Why | What would change it |
+| --- | --- | --- | --- | --- |
+| Which actions may ever run on a standing grant (design call) | **A:** Har kaam ke liye Nadia se har dafa nayi ijazat li jaye. **B (chosen):** Sirf read-only kaam, jaise emails chhantna, brief banana aur duplicate pehchanna, ek dafa approval ke baad ho sakein. Koi email send, payment ya financial change bina nayi ijazat ke na ho. | Me | Routine kaam baar baar poochne ki zaroorat nahi, lekin paison aur bahar communication ke mamle mein risk zyada hai. Nadia budget limit set karegi. Limit par worker foran ruk kar poochega. Bank ya email ki information ghalat ho to bhi worker koi financial action nahi kar sakega. | Agar read-only permission se bhi privacy ya security ka risk nikle, to main us permission ko bhi limited kar dungi. |
