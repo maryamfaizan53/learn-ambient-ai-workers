@@ -1,7 +1,7 @@
 ﻿# Step 01 notes: The Reference Day and Its Sources
 
 Route: On my own
-Hours: in class ___ · at home ___ · total ___
+Hours: total 3
 
 ## Decisions
 
@@ -44,3 +44,9 @@ Yeh option pass hota hai kyun ke Friday payday par supplier ko koi payment nahi 
 ### Khud se check
 
 Agar oven repair 30,000 ka hota to balance 180,000 rehta. Thursday ya Friday ko 84,000 dene ke baad 96,000 bachne the, jo 120,000 se kam hain. Is liye dono options phir bhi fail hote.
+
+## Reflection
+
+1. Maine seekha ke financial kaam mein chhoti si ghalti bhi bara issue bana sakti hai, is liye worker ke answers ko verify karna zaroori hai.
+2. Payroll wale case mein pehle 7/8 result aaya tha. Mujhe samajhne mein mushkil hui ke payday par balance kaise check karna hai, lekin dobara hisaab aur rules samajh kar 8/8 tak pohanchi.
+3. Aage main khud testing, safety rules aur worker ke decisions ko behtar samajhna seekhna chahti hoon, taake har result par blindly trust na karoon.
