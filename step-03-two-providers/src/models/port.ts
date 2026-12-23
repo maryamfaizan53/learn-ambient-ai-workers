@@ -104,11 +104,17 @@ function logged(inner: Streams, provider: Provider, tag: RunTag, log: OutboundLo
   return { stream: wrap("stream"), streamSimple: wrap("streamSimple") } as Streams;
 }
 
+/**
+ * The most one answer may be, thinking included. Pi otherwise asks for the model's own maximum (65,536 for gpt-oss on
+ * Groq), and Groq refused a small prompt as over its 8,000 tokens a minute (413, "Requested 11698", 22 Dec 2026).
+ */
+export const MAX_OUTPUT_TOKENS = 4096;
+
 /** A model as Pi needs it, built from Pi's own entry for the ID (its API quirks) and our catalog (price, pin). */
 function piModel(e: CatalogEntry, baseUrl: string) {
   const known = e.provider === "workers-ai" ? Object.values(CLOUDFLARE_WORKERS_AI_MODELS).find((m: any) => m.id === e.model_id) : Object.values(GROQ_MODELS).find((m: any) => m.id === e.model_id);
   const base: any = known ?? { name: e.model_id, api: "openai-completions", reasoning: false, input: ["text"], contextWindow: e.claims.context_tokens, maxTokens: 8192 };
-  return { ...base, id: e.model_id, provider: e.provider, baseUrl, cost: { input: e.price_usd_per_mtok.input, output: e.price_usd_per_mtok.output, cacheRead: 0, cacheWrite: 0 } };
+  return { ...base, maxTokens: Math.min(base.maxTokens, MAX_OUTPUT_TOKENS), id: e.model_id, provider: e.provider, baseUrl, cost: { input: e.price_usd_per_mtok.input, output: e.price_usd_per_mtok.output, cacheRead: 0, cacheWrite: 0 } };
 }
 
 const bearer = (name: string, token: string | undefined, headers: (t: string) => Record<string, string | null>) => ({

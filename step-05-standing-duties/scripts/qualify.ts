@@ -1,8 +1,9 @@
 // Step 3: qualify a model for a duty. Live runs go through the model port and need the adapter's settings in .env:
 //   npm run qualify -- --provider workers-ai --model @cf/openai/gpt-oss-120b --duty watch-bills --budget 0.10
 //   npm run qualify -- --rescore           re-score every recorded run under the current rule (no network)
-// A live run stops before it would spend more than --budget (USD, list price). It refuses to start while the rule
-// in evals/qualification/rule.yaml is still pending my design call.
+// A live run stops when it has spent --budget (USD, list price), or at the provider's daily limit. The answers so far
+// are kept in a .partial.json file, and the same command goes on from there. It refuses to start while the rule in
+// evals/qualification/rule.yaml is still pending my design call.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parse, stringify } from "yaml";
@@ -23,6 +24,8 @@ export function loadRecords(): QualRecord[] {
 const slug = (provider: string, model: string, duty: string) => `${provider}__${model.replace(/[@/]/g, "_").replace(/^_+/, "")}__${duty}`;
 
 type RawFile = { provider: Provider; model_id: string; duty: string; date: string; runs: RawRun[] };
+/** A stopped collection. Once it is complete, `runs` is emptied, so the next one starts again. */
+type PartialFile = RawFile & { suite_version: number; k: number; outbound: unknown[] };
 
 function writeRecord(raw: RawFile, rule = loadRule()) {
   const s = slug(raw.provider, raw.model_id, raw.duty);
@@ -51,27 +54,42 @@ async function live() {
   if (worst > budget) throw new Error(`the worst case $${worst.toFixed(4)} is over the limit $${budget}: raise --budget or lower --k`);
   const log = createMemoryOutboundLog();
   const port = createPort({ config: adapterConfigFromEnv(process.env), log, routes: {}, isQualified: () => false });
-  let spent = 0;
-  const runs = await collect(port, { provider, modelId }, suite, k, {
+  const s = slug(provider, modelId, duty);
+  const partial = new URL(`evals/recorded/qualification/${s}.partial.json`, ROOT);
+  const kept = existsSync(partial) ? (JSON.parse(readFileSync(partial, "utf8")) as PartialFile) : undefined;
+  const before = kept?.runs.length ? kept : undefined;
+  if (before && (before.suite_version !== suite.version || before.k !== k)) throw new Error(`${fileURLToPath(partial)} is from another version of the cases or another k: move it away to start again`);
+  if (before) console.log(`going on from ${before.runs.length} runs already recorded`);
+  let spent = before ? before.runs.reduce((n, r) => n + r.cost_usd, 0) : 0;
+  const { runs, stopped } = await collect(port, { provider, modelId }, suite, k, {
     companyId: "qualification",
-    pauseMs: Number(process.env.PAUSE_MS ?? (provider === "groq-gateway" ? 2500 : 500)),
+    // Groq's free plan allows 10 requests a minute (console.groq.com/docs/rate-limits, 23 Dec 2026).
+    pauseMs: Number(process.env.PAUSE_MS ?? (provider === "groq-gateway" ? 6500 : 500)),
+    done: before?.runs,
     onRun: (r) => {
       spent += r.cost_usd;
       console.log(`${r.case_id} run ${r.run}: ${"refused" in r.answer ? r.answer.refused.slice(0, 120) : "answered"} ($${spent.toFixed(5)})`);
-      if (spent > budget) throw new Error(`spending limit $${budget} reached; the runs so far are not recorded`);
+      if (spent > budget) return `the spending limit of $${budget} is reached`;
     },
   });
-  const s = slug(provider, modelId, duty);
   mkdirSync(new URL("evals/recorded/qualification/", ROOT), { recursive: true });
   const raw: RawFile = { provider, model_id: modelId, duty, date: new Date().toISOString().slice(0, 10), runs };
+  const outbound = [...(before?.outbound ?? []), ...log.rows];
+  const keep = (p: PartialFile) => writeFileSync(partial, JSON.stringify(p, null, 2) + "\n");
+  if (stopped && runs.length < suite.cases.length * k) {
+    keep({ ...raw, suite_version: suite.version, k, outbound });
+    console.log(`Stopped: ${stopped}.\n${runs.length} of ${suite.cases.length * k} runs are kept and nothing is judged yet. Run the same command again to go on.`);
+    return;
+  }
   writeFileSync(new URL(`evals/recorded/qualification/${s}.json`, ROOT), JSON.stringify(raw, null, 2) + "\n");
-  writeFileSync(new URL(`evals/recorded/qualification/${s}.outbound.json`, ROOT), JSON.stringify(log.rows, null, 2) + "\n");
+  writeFileSync(new URL(`evals/recorded/qualification/${s}.outbound.json`, ROOT), JSON.stringify(outbound, null, 2) + "\n");
+  if (before) keep({ ...raw, suite_version: suite.version, k, runs: [], outbound: [] });
   writeRecord(raw, rule);
 }
 
 export function rescore() {
   const dir = new URL("evals/recorded/qualification/", ROOT);
-  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && !f.endsWith(".outbound.json")) : [];
+  const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && !/\.(outbound|partial)\.json$/.test(f)) : [];
   if (!files.length) console.log("no recorded qualification runs yet");
   return files.map((f) => writeRecord(JSON.parse(readFileSync(new URL(f, dir), "utf8")) as RawFile));
 }

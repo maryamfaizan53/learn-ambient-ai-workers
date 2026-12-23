@@ -16,3 +16,13 @@ architecture check, with tests from recorded answers only.
 ```
 
 Claude drafted this brief from the step's work items after I said "step 3 start kro ... step 19 tak jitna bhi kaam hai sub complete kro" (22 Dec).
+
+## After my design call: the qualification rule
+
+```text
+Write evals/qualification/rule.yaml from the Decisions table of NOTES.md, not from a summary: each duty is judged on
+its own cases, three runs of every case, no invented amount or date, a missing source refused, and one format failure
+stops that duty until it passes again without stopping the other duty. Test the rule file itself with made-up runs.
+```
+
+Claude drafted this brief from my design call (commit 28bd1ea).

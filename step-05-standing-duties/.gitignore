@@ -10,3 +10,4 @@ exports/
 mcp-log.txt
 *.log.txt
 evals/recorded/connector.partial.json
+evals/recorded/qualification/*.partial.json

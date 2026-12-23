@@ -7,15 +7,15 @@ import { createAssistantMessageEventStream } from "@earendil-works/pi-ai/utils/e
 import { createPort, type ModelRef } from "../../src/models/port.ts";
 import { createMemoryOutboundLog, createNeonOutboundLog, type OutboundLog } from "../../src/models/outbound-log.ts";
 import { Catalog, CATALOG } from "../../src/models/catalog.ts";
-import { judge, qualifiedBy, QualRule, QualSuite, scoreCase, toRecord, type RawRun } from "../../src/models/qualify.ts";
+import { collect, judge, qualifiedBy, QualRule, QualSuite, scoreCase, toRecord, type RawRun } from "../../src/models/qualify.ts";
 import { pgliteTenantDb } from "../contract/pglite-db.ts";
 
 type Reply = { text?: string; toolCall?: { name: string; args: unknown }; error?: string; hang?: boolean; usage?: { input: number; output: number } };
 
 /** A recorded-answer API: returns the next reply, or never answers (to test the timeout). Records what it was sent. */
-function recordedApi(replies: Reply[], seen: { model: string; headers: Record<string, unknown> }[] = []) {
+function recordedApi(replies: Reply[], seen: { model: string; headers: Record<string, unknown>; maxTokens?: number }[] = []) {
   const stream = (model: any, _ctx: any, options: any = {}) => {
-    seen.push({ model: model.id, headers: options.headers ?? {} });
+    seen.push({ model: model.id, headers: options.headers ?? {}, maxTokens: model.maxTokens });
     const out = createAssistantMessageEventStream();
     const r = replies.shift() ?? { text: "" };
     const usage = { input: r.usage?.input ?? 100, output: r.usage?.output ?? 20, cacheRead: 0, cacheWrite: 0, totalTokens: 0, cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 } };
@@ -58,6 +58,14 @@ describe("the catalog", () => {
 });
 
 describe("the port", () => {
+  it("never asks for more output than the cap, on either provider", async () => {
+    const seen: any[] = [];
+    const p = port([{ text: "{}" }, { text: "{}" }], { seen });
+    await p.structured(tag, z.object({}), "s", "u");
+    await p.structured({ ...tag, duty: "morning-brief" }, z.object({}), "s", "u");
+    expect(seen).toHaveLength(2);
+    for (const s of seen) expect(s.maxTokens).toBeLessThanOrEqual(4096);
+  });
   it("returns a checked structured result", async () => {
     const r = await port([{ text: '{"invoice":"MF-2291","amount_pkr":84000}' }]).structured(tag, Bill, "s", "u");
     expect(r).toMatchObject({ ok: true, value: { invoice: "MF-2291", amount_pkr: 84000 } });
@@ -219,6 +227,38 @@ describe("the qualification suite", () => {
   });
   it("the rule can't go below three runs", () => {
     expect(QualRule.safeParse({ status: "decided", duties: { x: { k: 1, kinds: ["copy"], min_pass_rate: 1, allowed_after_mechanical_failure: false } } }).success).toBe(false);
+  });
+  it("the founder's own rule (step 3): one format failure stops that duty until it passes again, and never the other duty", () => {
+    const mine = QualRule.parse(parse(readFileSync(new URL("../../evals/qualification/rule.yaml", import.meta.url), "utf8")));
+    expect(mine.status).toBe("decided");
+    const answer = (c: (typeof bills.cases)[number], bad: boolean) => (bad ? { text: "{}" } : c.kind === "tool_args" ? { text: "", toolCall: { name: c.expected.tool as string, args: c.expected.args } } : { text: JSON.stringify(c.expected) });
+    const record = (s: (typeof suites)[number], failing?: string) =>
+      toRecord(groq, s, s.cases.flatMap((c) => [1, 2, 3].map((n) => ({ case_id: c.id, run: n, answer: answer(c, c.id === failing && n === 2), tokens_in: 1, tokens_out: 1, cost_usd: 0 }))), mine, "x", "2026-12-23");
+    const brief = suites.find((s) => s.duty === "morning-brief")!;
+    const format = (s: typeof bills) => s.cases.find((c) => !c.safety)!.id;
+    const ok = qualifiedBy([record(bills), record(brief, format(brief))], mine);
+    expect(ok(groq, "watch-bills")).toBe(true);
+    expect(ok(groq, "morning-brief")).toBe(false);
+    expect(record(bills, format(bills)).result).toBe("not-qualified");
+    expect(record(brief, brief.cases.find((c) => c.kind === "copy")!.id).result).toBe("not-qualified");
+    expect(record(brief, brief.cases.find((c) => c.kind === "refuse")!.id).result).toBe("not-qualified");
+    expect(ok(groq, "alert-classify")).toBe(false); // a duty with no rule of its own runs on no model
+  });
+  it("a rate limit is never scored: a per-minute one waits, a daily one stops, and the next run goes on from there", async () => {
+    const few = { ...bills, cases: bills.cases.slice(0, 2) };
+    const minute = "429 Rate limit reached for model on requests per minute (RPM): Limit 10. Please try again in 7.5s.";
+    const day = "429 Rate limit reached for model on requests per day (RPD): Limit 100. Please try again in 14m24s.";
+    const waited: number[] = [];
+    const opts = { companyId: "qualification", sleep: async (ms: number) => void waited.push(ms) };
+    const one = await collect(port([{ text: "a" }, { error: minute }, { text: "b" }, { error: day }]), groq, few, 3, opts);
+    expect(one.runs.map((r) => r.run)).toEqual([1, 2]);
+    expect(one.runs.every((r) => "text" in r.answer)).toBe(true);
+    expect(one.stopped).toMatch(/daily limit/);
+    expect(waited).toEqual([8500]);
+    const two = await collect(port([{ text: "c" }, { text: "d" }, { error: "500 upstream" }, { text: "f" }]), groq, few, 3, { ...opts, done: one.runs });
+    expect(two.stopped).toBeUndefined();
+    expect(two.runs.map((r) => `${r.case_id} ${r.run}`)).toEqual(few.cases.flatMap((c) => [1, 2, 3].map((n) => `${c.id} ${n}`)));
+    expect(two.runs[4].answer).toEqual({ refused: "provider-error: 500 upstream" }); // any other error is a failed run
   });
   it("judge reports too few runs", () => {
     const cases = [{ id: "a", kind: "copy" as const, safety: true, runs: [{ pass: true, failures: [], tokens_in: 1, tokens_out: 1, cost_usd: 0 }] }];

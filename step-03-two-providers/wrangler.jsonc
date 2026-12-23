@@ -8,7 +8,8 @@
   "compatibility_flags": ["nodejs_compat"],
   // Run the Worker next to the database (Neon is in AWS ap-southeast-1; "targeted" was refused for this account and the hint takes a Cloudflare region name, 17 Dec). Without this, a request from Claude's or
   // ChatGPT's servers ran far from Neon and each /mcp call took 5 to 6 seconds of round trips, past their timeout.
-  "placement": { "mode": "smart", "hint": "apac" },
+  // 23 Dec 2026: Cloudflare refused the "apac" hint for this account (error 10023), so placement is smart only.
+  "placement": { "mode": "smart" },
   "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation", "WorkerCoordinator"] }],
   "workflows": [

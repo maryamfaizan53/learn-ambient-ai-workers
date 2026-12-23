@@ -115,20 +115,51 @@ export function qualifiedBy(records: QualRecord[], rule: QualRule): (ref: ModelR
 
 export type RawRun = { case_id: string; run: number; answer: Answer; tokens_in: number; tokens_out: number; cost_usd: number };
 
-/** Asks a model every case of a duty k times (live, through the port). Returns the raw answers, unscored. */
-export async function collect(port: Port, ref: ModelRef, suite: QualSuite, k: number, opts: { companyId: string; pauseMs?: number; onRun?: (r: RawRun) => void }): Promise<RawRun[]> {
-  const out: RawRun[] = [];
+/**
+ * A provider's rate limit is not an answer, so it says nothing about the model and is never scored: a per-minute limit
+ * waits and asks again, a daily one stops the collection so it can go on tomorrow. Any other error is a failed run.
+ */
+export function limitOf(refusal: { kind: string; detail: string }): { daily: true } | { daily: false; waitMs: number } | undefined {
+  if (refusal.kind !== "provider-error" || !/\b429\b|rate.?limit|daily free allocation/i.test(refusal.detail)) return undefined;
+  if (/per day|\b(RPD|TPD)\b|daily/i.test(refusal.detail)) return { daily: true };
+  const m = /try again in (?:(\d+)m(?!s))?(?:([\d.]+)(ms|s))?/i.exec(refusal.detail);
+  const ms = m ? Number(m[1] ?? 0) * 60_000 + Number(m[2] ?? 0) * (m[3] === "ms" ? 1 : 1000) : 0;
+  return { daily: false, waitMs: Math.min(300_000, (ms || 60_000) + 1000) };
+}
+
+export type Collected = { runs: RawRun[]; /** Why it stopped early; the same command goes on from here. */ stopped?: string };
+
+/**
+ * Asks a model every case of a duty k times (live, through the port), going on from the runs of an earlier, stopped
+ * collection. Returns the raw answers, unscored.
+ */
+export async function collect(port: Port, ref: ModelRef, suite: QualSuite, k: number, opts: { companyId: string; pauseMs?: number; done?: RawRun[]; onRun?: (r: RawRun) => string | void; sleep?: (ms: number) => Promise<void> }): Promise<Collected> {
+  const out: RawRun[] = [...(opts.done ?? [])];
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((d) => setTimeout(d, ms)));
+  const ask = async (c: QualSuite["cases"][number]) => port.ask({ companyId: opts.companyId, duty: `qualify:${suite.duty}` }, ref, c.system, c.user, (c.tools ?? []).map((t) => TOOL_SCHEMAS[t]));
+  let first = true;
   for (const c of suite.cases)
     for (let n = 1; n <= k; n++) {
-      if (out.length && opts.pauseMs) await new Promise((d) => setTimeout(d, opts.pauseMs));
-      const r = await port.ask({ companyId: opts.companyId, duty: `qualify:${suite.duty}` }, ref, c.system, c.user, (c.tools ?? []).map((t) => TOOL_SCHEMAS[t]));
+      if (out.some((r) => r.case_id === c.id && r.run === n)) continue;
+      if (!first && opts.pauseMs) await sleep(opts.pauseMs);
+      first = false;
+      let r = await ask(c);
+      for (let waits = 0; !r.ok; waits++) {
+        const limit = limitOf(r.refusal);
+        if (!limit) break;
+        if (limit.daily) return { runs: out, stopped: `the provider's daily limit: ${r.refusal.detail.slice(0, 200)}` };
+        if (waits === 5) return { runs: out, stopped: `still rate limited after ${waits} waits: ${r.refusal.detail.slice(0, 200)}` };
+        await sleep(limit.waitMs);
+        r = await ask(c);
+      }
       const entry = port.catalog.find((e) => e.provider === ref.provider && e.model_id === ref.modelId)!;
       const tin = r.ok ? (r.usage.input ?? 0) : 0, tout = r.ok ? (r.usage.output ?? 0) : 0;
       const run: RawRun = { case_id: c.id, run: n, answer: r.ok ? { text: r.text, ...(r.toolCall ? { toolCall: r.toolCall } : {}) } : { refused: `${r.refusal.kind}: ${r.refusal.detail}` }, tokens_in: tin, tokens_out: tout, cost_usd: (tin * entry.price_usd_per_mtok.input + tout * entry.price_usd_per_mtok.output) / 1e6 };
       out.push(run);
-      opts.onRun?.(run);
+      const stop = opts.onRun?.(run);
+      if (stop) return { runs: out, stopped: stop };
     }
-  return out;
+  return { runs: out };
 }
 
 /** Scores raw answers into a qualification record under the rule. */
