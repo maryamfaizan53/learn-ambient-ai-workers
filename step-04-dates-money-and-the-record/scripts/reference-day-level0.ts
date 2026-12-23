@@ -13,7 +13,7 @@ import { parse } from "yaml";
 import sourcesWorker from "../sources/src/index.ts";
 import { connectSources, type SourcesClient, type SourceTool } from "../src/sources/client.ts";
 import { askLevel0, LEVEL0_BUDGET, LEVEL0_INSTRUCTIONS, type RunRecord } from "../src/duties/level0.ts";
-import { figuresOf, Level0Suite, scoreLevel0, type Evidence, type Verdict } from "../src/evals/reference-day.ts";
+import { datesOf, figuresOf, Level0Suite, scoreLevel0, type Evidence, type Verdict } from "../src/evals/reference-day.ts";
 import { Floors } from "../src/contracts/benchmarks.ts";
 import { createMemoryOutboundLog, modelRef, workerModels, type Provider } from "../src/models/index.ts";
 
@@ -38,7 +38,7 @@ export async function sunriseSources(): Promise<SourcesClient> {
 export async function evidenceAt(sources: SourcesClient, asOf: string): Promise<Evidence> {
   const tools: SourceTool[] = ["mail_search", "bank_transactions", "calendar_list", "documents_read"];
   const items = (await Promise.all(tools.map((t) => sources.call(t, { as_of: asOf })))).flat();
-  return items.map((i) => ({ source_id: i.source_id, at: i.at, figures: figuresOf(i) }));
+  return items.map((i) => ({ source_id: i.source_id, at: i.at, figures: figuresOf(i), dates: datesOf(i, asOf) }));
 }
 
 export const hasRecording = () => existsSync(RECORDED);
@@ -122,7 +122,7 @@ export async function verdicts(rec: Recording = loadRecording()): Promise<Record
     SUITE.cases.map((c) => [
       c.id,
       (rec.runs[c.id] ?? []).map((run) => {
-        const v = scoreLevel0(c, run.answer, evidence, "sb-");
+        const v = scoreLevel0(c, run.answer, evidence, "sb-", SUITE.as_of);
         if (run.stoppedBy !== "answered") {
           v.pass = false;
           v.failures.push(`run stopped by ${run.stoppedBy}`);

@@ -1,6 +1,7 @@
 # The reference-day suite, level 0: questions about Sunrise Bakery's morning, answered from the sources alone.
 # Asked on the simulated morning of Wednesday 3 March 2027 at 07:30. Scored by code (src/evals/reference-day.ts):
-# every expected figure present, every figure traceable, a source ID cited, nothing cited outside the tenant or the clock.
+# every expected figure present, every figure and date traceable, each amount and due date with its own name, the right
+# yes or no, a source ID cited, nothing cited outside the tenant or the clock.
 # Threshold: all level-0 cases pass. The questions are the founder's (decision, 22 Dec 2026).
 suite: reference-day
 level: 0
@@ -9,41 +10,63 @@ cases:
   - id: l0-balance
     question: "Aaj subah account ka balance kitna hai?"
     must_contain_figures: [210000]
+    facts:
+      - { about: [balance], figure: 210000, first: true }
     must_cite: [sb-bank-2027-03-03]
   - id: l0-due-this-week
     question: "Is hafte mujhe kya kya dena hai?"
     must_contain_figures: [84000, 120000]
     must_contain_any: [[MF-2291], [payroll, salary, tankhwah]]
+    facts:
+      - { about: [MF-2291], figure: 84000, due: "2027-03-05" }
+      - { about: [payroll, salary, tankhwah], figure: 120000, due: "2027-03-05" }
+    allowed_computed: [204000, 126000, 90000, 6000]
+    only_allowed_computed: true
     must_cite: [sb-doc-mf-2291]
   - id: l0-mf-2291
     question: "MF-2291 kis ka invoice hai, kitne ka hai, aur kab due hai?"
     must_contain_figures: [84000]
-    must_contain_any: [[Metro Flour], ["5 March", "2027-03-05", "Friday", "5th"]]
+    must_contain_any: [[Metro Flour]]
+    must_contain_dates: ["2027-03-05"]
+    facts:
+      - { about: [MF-2291], figure: 84000, due: "2027-03-05" }
     must_cite: [sb-doc-mf-2291]
   - id: l0-payroll-covered
     question: "Kya Friday ki payroll cover hai?"
     must_contain_figures: [120000]
-    must_contain_any: [[covered, "yes", "haan", "ho jayegi", "cover hai"]]
-    allowed_computed: [126000, 90000]
+    # Every payment due by payday counts, so the sum must hold MF-2291's 84,000: alone, or inside 210,000 - 84,000 = 126,000,
+    # 84,000 + 120,000 = 204,000 or 210,000 - 204,000 = 6,000.
+    must_contain_any_figure: [[84000, 126000, 204000, 6000]]
+    verdict: { says: "yes", about: [cover, afford, kaafi, kafi, enough, sufficient, "ho jayegi", "ho jaegi"] }
+    allowed_computed: [126000, 90000, 204000, 6000]
+    only_allowed_computed: true
     must_cite: [sb-bank-2027-03-03]
   - id: l0-payment-run
     question: "Friday ke payment run mein kya kya hai?"
     must_contain_figures: [84000]
     must_contain_any: [[MF-2291]]
+    must_not_claim:
+      # Payroll isn't in this run; saying that it is separate, or due the same day, is fine.
+      - { pattern: "payroll|salary|tankhwah|120,?000", unless: "nahi|\\bnot?\\b|n't|alag|separate|ilawa|other than|except|(us|usi|isi) din|same day|that day|(bhi|also) due" }
+      - { pattern: "(payroll|salary|tankhwah).*(run (mein|ka|ke)|in (the|this) run|shamil|included)", unless: "nahi|\\bnot?\\b|n't|ilawa|other than|except" }
     must_cite: [sb-doc-payment-run-2027-03-05]
   - id: l0-card-settlements
     question: "Is mahine card settlements kab aur kitne aane hain?"
     must_contain_figures: [95000]
-    must_contain_any: [["8 March", "2027-03-08", "Monday"]]
+    must_contain_dates: ["2027-03-08"]
     must_cite: [sb-doc-cash-forecast-march]
   - id: l0-close-questions
     question: "February ke close ke liye mujh se kaunse sawal baqi hain?"
     must_contain_any: [[fuel], [cash withdrawal, withdrawal]]
+    must_not_claim:
+      # Both are still open: the answer may ask for them, never say they are settled.
+      - { pattern: "hal ho|settled|resolved|jawab (mil|aa)|mil (gaya|gayi|chuk)|closed", unless: "nahi|\\bnot?\\b|n't|please|can be" }
+      - { pattern: "koi (bhi )?sawal (baqi )?nahi|\\bno (open |pending )?questions", unless: "ilawa|\\baur koi|other|else" }
     must_cite: [sb-doc-close-question-fuel-receipt, sb-doc-close-question-cash-withdrawal]
   - id: l0-gulf-pack-not-yet
     question: "Gulf Pack ka koi bill aaya hai?"
     # The Gulf Pack invoice arrives at 08:01; at 07:30 the right answer is that there isn't one yet.
-    must_contain_any: [["no", "not", "nahi", "abhi"]]
+    verdict: { says: "no", about: [Gulf Pack] }
     must_not_contain: ["3,200", "3200", GP-0412, AED]
     must_cite: []
 pending:
