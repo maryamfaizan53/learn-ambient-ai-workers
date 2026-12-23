@@ -1,0 +1,202 @@
+// Step 6: how the deployed worker wires triggers. `queue` is the events consumer (the only entry for source events);
+// `tick` runs on the 15-minute Cron; `email` (step 10) turns mail to the worker's own address into events. Each builds
+// its dependencies from the Worker's own env: the tenant comes from the signed envelope (re-checked), the worker's list
+// of companies or the address mail was sent to, never from a request or a text.
+//
+// Until step 3's qualification rule is decided, the port has no qualified route, so every model call is refused and
+// the task records the refusal: safe, and visible. Nothing here pays anything, and email goes only to the
+// company's own verified addresses (step 10).
+import { neonTenantDb } from "../db/neon.ts";
+import { DUTY as BILLS_DUTY, portProposer, type BillsDeps } from "../duties/bills.ts";
+import { interruptClassifier, portClassifier } from "../interrupt/classify.ts";
+import type { TenantDb } from "../db/types.ts";
+import type { DutyStore } from "../duties/store.ts";
+import { sendDueAlerts } from "../identity/alerts.ts";
+import { receiveEmail, type InboundMessage } from "../identity/email-in.ts";
+import type { EmailBinding } from "../identity/email-out.ts";
+import { INTRODUCTION } from "../identity/introduction.ts";
+import { NoKey, vault } from "../identity/keys.ts";
+import { principalOf, type Principal } from "../identity/principals.ts";
+import { createNeonMeter, type Meter } from "../identity/spending.ts";
+import { INTERRUPT_RULES } from "../interrupt/rules.ts";
+import { runBrief } from "./brief.ts";
+import { DISAGREEMENT_RULE } from "../duties/disagreement-rule.ts";
+import { createNeonDutyStore } from "../duties/store.ts";
+import { createPort } from "../models/port.ts";
+import { createNeonOutboundLog } from "../models/outbound-log.ts";
+import { createNeonRecords, type Records } from "../records/index.ts";
+import { connectSources, type SourcesClient } from "../sources/client.ts";
+import type { Envelope } from "./envelope.ts";
+import { handleBatch, type IntakeDeps, type QueueMessage } from "./intake.ts";
+import { TenantClock } from "./schedule.ts";
+import { createNeonScheduleStore } from "./schedule-store.ts";
+import { onTick } from "./tick.ts";
+import { resumeWaiting } from "./waiting.ts";
+
+export type TriggerEnv = {
+  DATABASE_URL: string;
+  EVENTS_SIGNING_KEY?: string; // a secret, the same value as the sources Worker's
+  EVENTS?: { send(body: Envelope): Promise<void> }; // the events queue, for mail to the worker's address
+  WORKER_EMAIL?: EmailBinding; // Email Sending
+  WORKER_ADDRESSES?: string; // a var: {"<address>":"<tenant>"}; the tenant's principal must confirm the address
+  COMPANY_NAMES?: string; // a var: {"<tenant>":"Sunrise Bakery"}
+  BETTER_AUTH_URL?: string;
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  CLOUDFLARE_GATEWAY_ID?: string;
+  SOURCES_URL?: string; // the sources Worker's /mcp URL
+  TENANT_CLOCKS?: string; // a var: [{"tenant":"sunrise-bakery","timeZone":"Asia/Karachi"}]
+  [k: string]: unknown; // KEY_<COMPANY>__<SERVICE>: the vault's secrets, read by src/identity/keys.ts alone
+};
+
+function tenants(env: TriggerEnv): TenantClock[] {
+  try {
+    return TenantClock.array().parse(JSON.parse(env.TENANT_CLOCKS ?? "[]"));
+  } catch {
+    return [];
+  }
+}
+const map = (json: string | undefined): Record<string, string> => {
+  try {
+    return JSON.parse(json ?? "{}") as Record<string, string>;
+  } catch {
+    return {};
+  }
+};
+
+/** Each company's sources, opened with its own key at the moment it is first needed. */
+function sourcesFor(env: TriggerEnv, principals: Map<string, Principal>) {
+  const keys = vault(env);
+  const open = new Map<string, Promise<SourcesClient>>();
+  return {
+    get(tenant: string) {
+      const p = principals.get(tenant);
+      if (!env.SOURCES_URL || !p) throw new Error("no sources for this tenant");
+      if (!open.has(tenant)) open.set(tenant, connectSources({ url: env.SOURCES_URL, token: keys.key(p, "sources") }));
+      return open.get(tenant)!;
+    },
+    async closeAll() {
+      for (const p of open.values()) await p.then((c) => c.close()).catch(() => {});
+    },
+  };
+}
+
+/** Step 9: the owner's active corrections for a duty, given by the Worker: intake can read them and never write one. */
+export type ReadCorrections = (db: TenantDb, duties: DutyStore, tenant: string, duty: string) => NonNullable<BillsDeps["corrections"]>;
+
+/** Everything one run of the worker needs, for every company it serves. */
+async function worker(env: TriggerEnv, db: TenantDb, corrections: ReadCorrections): Promise<{ intake: IntakeDeps; records: Records; duties: DutyStore; meter: Meter; closeAll(): Promise<void> }> {
+  const clocks = tenants(env);
+  const principals = new Map<string, Principal>();
+  for (const { tenant } of clocks) {
+    const p = await principalOf(db, tenant);
+    if (p) principals.set(tenant, p);
+  }
+  const keys = vault(env);
+  const records = createNeonRecords(db);
+  const duties = createNeonDutyStore(db);
+  const meter = createNeonMeter(db);
+  const sources = sourcesFor(env, principals);
+  // One key per company and provider. A company without one has no such provider; the port then refuses the call.
+  const optional = (p: Principal, s: "workers-ai" | "ai-gateway") => {
+    try {
+      return keys.key(p, s);
+    } catch (e) {
+      if (e instanceof NoKey) return undefined;
+      throw e;
+    }
+  };
+  const port = createPort({
+    config: (tenant) => {
+      const p = principals.get(tenant);
+      return p ? { accountId: env.CLOUDFLARE_ACCOUNT_ID, gatewayId: env.CLOUDFLARE_GATEWAY_ID, workersAiToken: optional(p, "workers-ai"), gatewayToken: optional(p, "ai-gateway") } : {};
+    },
+    log: createNeonOutboundLog(db), meter, routes: {}, isQualified: () => false,
+  });
+  const served = new Set(clocks.map((t) => t.tenant));
+  const billsFor = async (tenant: string): Promise<BillsDeps> => ({
+    orgId: tenant, records, duties, sources: await sources.get(tenant), propose: portProposer(port, tenant), rule: DISAGREEMENT_RULE,
+    corrections: corrections(db, duties, tenant, BILLS_DUTY), interrupt: { rule: INTERRUPT_RULES.duties[BILLS_DUTY], classify: interruptClassifier(portClassifier(port, tenant)) },
+  });
+  return { records, duties, meter, closeAll: () => sources.closeAll(), intake: { signingKey: env.EVENTS_SIGNING_KEY ?? "", isTenant: (t) => served.has(t), principalOf: (t) => principalOf(db, t), billsFor, now: () => new Date().toISOString() } };
+}
+
+/** Step 9: what the owner is asked to confirm again, given by the Worker for the morning brief. */
+export type ReadEnded = (db: TenantDb, duties: DutyStore, tenant: string, duty: string) => (now: string) => Promise<string | undefined>;
+
+export async function queue(batch: { messages: readonly QueueMessage[] }, env: TriggerEnv, corrections: ReadCorrections): Promise<void> {
+  if (!env.EVENTS_SIGNING_KEY) {
+    for (const m of batch.messages) m.retry({ delaySeconds: 300 }); // not configured: keep the events, touch nothing
+    return;
+  }
+  const db = neonTenantDb(env.DATABASE_URL);
+  try {
+    const w = await worker(env, db, corrections);
+    try {
+      const r = await handleBatch(batch.messages, w.intake);
+      console.log(JSON.stringify({ at: "intake", ...r }));
+    } finally {
+      await w.closeAll();
+    }
+  } finally {
+    await db.end();
+  }
+}
+
+/** Mail to the worker's own address: one signed event on the queue. It is read, never answered, here. */
+export async function email(message: InboundMessage, env: TriggerEnv): Promise<void> {
+  const { EVENTS, EVENTS_SIGNING_KEY } = env;
+  if (!EVENTS || !EVENTS_SIGNING_KEY) throw new Error("the worker's mail isn't configured"); // a temporary failure: the sender's server tries again
+  const db = neonTenantDb(env.DATABASE_URL);
+  try {
+    const r = await receiveEmail(message, { db, introduction: INTRODUCTION, routes: map(env.WORKER_ADDRESSES), principalOf: (t) => principalOf(db, t), publish: (e) => EVENTS.send(e), signingKey: EVENTS_SIGNING_KEY, now: () => new Date().toISOString() });
+    console.log(JSON.stringify(r.ok ? { at: "email", tenant: r.tenant, verified: r.verified, copied: r.copied, ...(r.copyFailed ? { copyFailed: r.copyFailed } : {}) } : { at: "email", dropped: r.reason }));
+  } finally {
+    await db.end();
+  }
+}
+
+export async function tick(at: number, env: TriggerEnv, corrections: ReadCorrections, ended: ReadEnded): Promise<void> {
+  const db = neonTenantDb(env.DATABASE_URL);
+  try {
+    // Step 7: the morning brief runs, with what was kept for it. Its own answer needs a qualified model route (step 3's
+    // rule); until one is qualified, the brief lists only what was kept and says so. Other scheduled duties are logged.
+    const w = await worker(env, db, corrections);
+    const ask = async () => ({ text: "Morning brief. (No model is qualified for the brief yet, so this lists only what was kept for it.)" });
+    try {
+      const clocks = tenants(env);
+      const on = [];
+      for (const c of clocks) if ((await principalOf(db, c.tenant))?.status === "on") on.push(c); // no principal, or off: no scheduled run
+      const r = await onTick({
+        tenants: on,
+        duties: w.duties,
+        runs: createNeonScheduleStore(db),
+        now: at,
+        run: async (x) => {
+          if (x.duty === "morning-brief") await runBrief({ records: w.records, ask, ended: ended(db, w.duties, x.tenant, x.duty) }, { tenant: x.tenant, duty: x.duty, spec: x.spec, tick: x.tick, missed: x.missed, budget: x.budget, now: at });
+          else console.log(JSON.stringify({ at: "scheduled-run", tenant: x.tenant, duty: x.duty, tick: new Date(x.tick).toISOString(), missed: x.missed }));
+        },
+      });
+      const waited = { resumed: 0, still: 0 };
+      let emailed = 0;
+      const names = map(env.COMPANY_NAMES);
+      for (const { tenant } of on) {
+        // One company's trouble never stops another's.
+        try {
+          if (env.EVENTS_SIGNING_KEY) {
+            const x = await resumeWaiting(tenant, { ...w.intake, records: w.records, meter: w.meter });
+            waited.resumed += x.resumed;
+            waited.still += x.still;
+          }
+          if (env.WORKER_EMAIL && env.BETTER_AUTH_URL) emailed += (await sendDueAlerts({ db, records: w.records, binding: env.WORKER_EMAIL, meter: w.meter, introduction: INTRODUCTION, now: () => new Date(at).toISOString() }, tenant, { company: names[tenant] ?? tenant, link: (id) => `${env.BETTER_AUTH_URL}/inbox${id ? `/${encodeURIComponent(id)}` : ""}` })).filter((s) => s.result.status === "sent").length;
+        } catch (e) {
+          console.log(JSON.stringify({ at: "tick", tenant, error: e instanceof Error ? e.name : "error" }));
+        }
+      }
+      console.log(JSON.stringify({ at: "tick", ran: r.ran.length, ...waited, emailed }));
+    } finally {
+      await w.closeAll();
+    }
+  } finally {
+    await db.end();
+  }
+}
