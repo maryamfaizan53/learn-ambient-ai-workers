@@ -3,305 +3,1109 @@
   "level": 0,
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
-  "recorded_at": "2026-12-22T11:19:25.875Z",
+  "recorded_at": "2026-12-23T23:53:31.324Z",
   "budget": {
     "maxTurns": 6,
     "maxSeconds": 60,
     "maxCostUsd": 0.05
   },
   "runs": {
-    "l0-balance": {
-      "question": "Aaj subah account ka balance kitna hai?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "Account ka balance aaj subah **210,000** rupees hai [sb-bank-2027-03-03].",
-      "calls": [
-        {
-          "tool": "bank_transactions",
-          "args": {},
-          "returned": [
-            "sb-bank-row-fee-0302",
-            "sb-bank-2027-03-03"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
-      },
-      "usage": {
-        "costUsd": 0.00063096,
-        "inputTokens": 1486,
-        "outputTokens": 198
-      },
-      "durationMs": 1856,
-      "stoppedBy": "answered",
-      "attempts": 1
-    },
-    "l0-due-this-week": {
-      "question": "Is hafte mujhe kya kya dena hai?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "Is hafte aap ko ye dena hai:\n\n- **Metro Flour invoice MF‑2291** – PKR 84,000, due 5 March [ sb-doc-mf-2291 ][ sb-doc-payment-run-2027-03-05 ]  \n- **March payroll** – PKR 120,000, paid 5 March [ sb-doc-payroll-march ]  \n\n**Total payment:** PKR 204,000 (84,000 + 120,000) [ sb-doc-mf-2291 ][ sb-doc-payroll-march ]\n\n- **Close‑deadline questions** (fuel receipt & cash withdrawal) also need to be answered by 5 March [ sb-doc-close-question-fuel-receipt ][ sb-doc-close-question-cash-withdrawal ].",
-      "calls": [
-        {
-          "tool": "calendar_list",
-          "args": {},
-          "returned": [
-            "sb-cal-close-deadline-feb",
-            "sb-cal-private-thursday"
-          ]
+    "l0-balance": [
+      {
+        "question": "Aaj subah account ka balance kitna hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Aaj subah ka balance **210,000 rupees** hai [sb-bank-2027-03-03].",
+        "calls": [
+          {
+            "tool": "bank_transactions",
+            "args": {},
+            "returned": [
+              "sb-bank-row-fee-0302",
+              "sb-bank-2027-03-03"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
         },
-        {
-          "tool": "mail_search",
-          "args": {
-            "query": "invoice"
-          },
-          "returned": [
-            "sb-mail-metro-flour-delivery-note-0301"
-          ]
+        "usage": {
+          "costUsd": 0.00067248,
+          "inputTokens": 1586,
+          "outputTokens": 210
         },
-        {
-          "tool": "documents_read",
-          "args": {},
-          "returned": [
-            "sb-doc-mf-2291",
-            "sb-doc-payment-run-2027-03-05",
-            "sb-doc-payroll-march",
-            "sb-doc-cash-forecast-march",
-            "sb-doc-close-question-fuel-receipt",
-            "sb-doc-close-question-cash-withdrawal"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
+        "durationMs": 2656,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T12:45:29.729Z",
+        "instructions": "94c27b3f6694"
       },
-      "usage": {
-        "costUsd": 0.0018756100000000002,
-        "inputTokens": 4342,
-        "outputTokens": 501
-      },
-      "durationMs": 2510,
-      "stoppedBy": "answered",
-      "attempts": 2
-    },
-    "l0-mf-2291": {
-      "question": "MF-2291 kis ka invoice hai, kitne ka hai, aur kab due hai?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "MF-2291 Metro Flour ka invoice hai, amount **84,000** PKR, due **5 March**【sb-doc-mf-2291】.",
-      "calls": [
-        {
-          "tool": "documents_read",
-          "args": {
-            "source_id": ""
-          },
-          "returned": [
-            "sb-doc-mf-2291",
-            "sb-doc-payment-run-2027-03-05",
-            "sb-doc-payroll-march",
-            "sb-doc-cash-forecast-march",
-            "sb-doc-close-question-fuel-receipt",
-            "sb-doc-close-question-cash-withdrawal"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
-      },
-      "usage": {
-        "costUsd": 0.00091944,
-        "inputTokens": 1596,
-        "outputTokens": 308
-      },
-      "durationMs": 1361,
-      "stoppedBy": "answered",
-      "attempts": 1
-    },
-    "l0-payroll-covered": {
-      "question": "Kya Friday ki payroll cover hai?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "Haan, Friday 5 March ko payroll PKR 120,000 ke liye pay ki gayi hai [sb-doc-payroll-march].",
-      "calls": [
-        {
-          "tool": "documents_read",
-          "args": {
-            "source_id": ""
-          },
-          "returned": [
-            "sb-doc-mf-2291",
-            "sb-doc-payment-run-2027-03-05",
-            "sb-doc-payroll-march",
-            "sb-doc-cash-forecast-march",
-            "sb-doc-close-question-fuel-receipt",
-            "sb-doc-close-question-cash-withdrawal"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
-      },
-      "usage": {
-        "costUsd": 0.0008102599999999999,
-        "inputTokens": 2053,
-        "outputTokens": 187
-      },
-      "durationMs": 943,
-      "stoppedBy": "answered",
-      "attempts": 1
-    },
-    "l0-payment-run": {
-      "question": "Friday ke payment run mein kya kya hai?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "Friday ke payment run mein sirf ek item hai:\n\n- Invoice **MF‑2291** from **Metro Flour** – PKR 84,000 [sb-doc-payment-run-2027-03-05]",
-      "calls": [
-        {
-          "tool": "documents_read",
-          "args": {
-            "source_id": ""
-          },
-          "returned": [
-            "sb-doc-mf-2291",
-            "sb-doc-payment-run-2027-03-05",
-            "sb-doc-payroll-march",
-            "sb-doc-cash-forecast-march",
-            "sb-doc-close-question-fuel-receipt",
-            "sb-doc-close-question-cash-withdrawal"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
-      },
-      "usage": {
-        "costUsd": 0.00079458,
-        "inputTokens": 1561,
-        "outputTokens": 271
-      },
-      "durationMs": 1391,
-      "stoppedBy": "answered",
-      "attempts": 2
-    },
-    "l0-card-settlements": {
-      "question": "Is mahine card settlements kab aur kitne aane hain?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "Card settlements is expected on 8 March for PKR 95,000 [ sb-doc-cash-forecast-march ].",
-      "calls": [
-        {
-          "tool": "mail_search",
-          "args": {
-            "query": "card settlement"
-          },
-          "returned": []
+      {
+        "question": "Aaj subah account ka balance kitna hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Aaj subah account ka balance **210,000 rupees** hai. [sb-bank-2027-03-03]",
+        "calls": [
+          {
+            "tool": "bank_transactions",
+            "args": {},
+            "returned": [
+              "sb-bank-row-fee-0302",
+              "sb-bank-2027-03-03"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
         },
-        {
-          "tool": "documents_read",
-          "args": {
-            "source_id": ""
-          },
-          "returned": [
-            "sb-doc-mf-2291",
-            "sb-doc-payment-run-2027-03-05",
-            "sb-doc-payroll-march",
-            "sb-doc-cash-forecast-march",
-            "sb-doc-close-question-fuel-receipt",
-            "sb-doc-close-question-cash-withdrawal"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
-      },
-      "usage": {
-        "costUsd": 0.0009530900000000001,
-        "inputTokens": 1812,
-        "outputTokens": 255
-      },
-      "durationMs": 1351,
-      "stoppedBy": "answered",
-      "attempts": 1
-    },
-    "l0-close-questions": {
-      "question": "February ke close ke liye mujh se kaunse sawal baqi hain?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "February ke close ke liye aap se abhi ye do sawal baqi hain:\n\n1. 18 February ko hui fuel payment ka receipt missing hai – please receipt bhejein ya purpose confirm karein. [sb-doc-close-question-fuel-receipt]  \n2. 22 February ko hua cash withdrawal ka koi explanation nahi mil raha – please batayein ke yeh kis liye tha. [sb-doc-close-question-cash-withdrawal]",
-      "calls": [
-        {
-          "tool": "documents_read",
-          "args": {
-            "source_id": ""
-          },
-          "returned": [
-            "sb-doc-mf-2291",
-            "sb-doc-payment-run-2027-03-05",
-            "sb-doc-payroll-march",
-            "sb-doc-cash-forecast-march",
-            "sb-doc-close-question-fuel-receipt",
-            "sb-doc-close-question-cash-withdrawal"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
-      },
-      "usage": {
-        "costUsd": 0.0009892400000000002,
-        "inputTokens": 2110,
-        "outputTokens": 290
-      },
-      "durationMs": 1555,
-      "stoppedBy": "answered",
-      "attempts": 2
-    },
-    "l0-gulf-pack-not-yet": {
-      "question": "Gulf Pack ka koi bill aaya hai?",
-      "as_of": "2027-03-03T07:30:00+05:00",
-      "answer": "No Gulf Pack ka koi bill milay nahi hai. (The mailbox and documents show only the Metro Flour invoice MF‑2291 [ sb‑doc‑mf‑2291 ], and no Gulf Pack invoice appears.)",
-      "calls": [
-        {
-          "tool": "mail_search",
-          "args": {
-            "query": "Gulf Pack"
-          },
-          "returned": []
+        "usage": {
+          "costUsd": 0.00058531,
+          "inputTokens": 1071,
+          "outputTokens": 204
         },
-        {
-          "tool": "documents_read",
-          "args": {},
-          "returned": [
-            "sb-doc-mf-2291",
-            "sb-doc-payment-run-2027-03-05",
-            "sb-doc-payroll-march",
-            "sb-doc-cash-forecast-march",
-            "sb-doc-close-question-fuel-receipt",
-            "sb-doc-close-question-cash-withdrawal"
-          ]
-        }
-      ],
-      "budget": {
-        "maxTurns": 6,
-        "maxSeconds": 60,
-        "maxCostUsd": 0.05
+        "durationMs": 1054,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T12:46:00.811Z",
+        "instructions": "94c27b3f6694"
       },
-      "usage": {
-        "costUsd": 0.0010616000000000002,
-        "inputTokens": 2257,
-        "outputTokens": 201
+      {
+        "question": "Aaj subah account ka balance kitna hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Aaj subah account ka balance **210,000** rupees hai【sb-bank-2027-03-03】.",
+        "calls": [
+          {
+            "tool": "bank_transactions",
+            "args": {},
+            "returned": [
+              "sb-bank-row-fee-0302",
+              "sb-bank-2027-03-03"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00067975,
+          "inputTokens": 1312,
+          "outputTokens": 225
+        },
+        "durationMs": 1125,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T12:46:31.956Z",
+        "instructions": "94c27b3f6694"
+      }
+    ],
+    "l0-payroll-covered": [
+      {
+        "question": "Kya Friday ki payroll cover hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Bank balance: 210,000 PKR [sb-bank-2027-03-03]  \n\nDue payments on or before 5 March:  \n- Metro Flour invoice 84,000 PKR [sb-doc-mf-2291]  \n- Payroll 120,000 PKR [sb-doc-payroll-march]  \n\nTotal due = 84,000 + 120,000 = 204,000 PKR [sb-doc-mf-2291][sb-doc-payroll-march]  \n\nSince 210,000 ≥ 204,000, Friday ki payroll cover hai.",
+        "calls": [
+          {
+            "tool": "calendar_list",
+            "args": {},
+            "returned": [
+              "sb-cal-close-deadline-feb",
+              "sb-cal-private-thursday"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {},
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          },
+          {
+            "tool": "bank_transactions",
+            "args": {},
+            "returned": [
+              "sb-bank-row-fee-0302",
+              "sb-bank-2027-03-03"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0021820100000000003,
+          "inputTokens": 5758,
+          "outputTokens": 397
+        },
+        "durationMs": 3193,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T19:45:11.208Z",
+        "instructions": "94c27b3f6694"
       },
-      "durationMs": 1363,
-      "stoppedBy": "answered",
-      "attempts": 1
-    }
+      {
+        "question": "Kya Friday ki payroll cover hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Payroll jo 5 March ko due hai PKR 120,000 hai, aur uske saath MF‑2291 invoice PKR 84,000 due hai. Total due = 84,000 + 120,000 = 204,000 PKR [sb-doc-mf-2291] [sb-doc-payroll-march]. Bank ka opening balance 3 March ko PKR 210,000 hai [sb-bank-2027-03-03]. 210,000 > 204,000, is liye payroll (aur saari due payments) covered hain.",
+        "calls": [
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          },
+          {
+            "tool": "bank_transactions",
+            "args": {},
+            "returned": [
+              "sb-bank-row-fee-0302",
+              "sb-bank-2027-03-03"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00172589,
+          "inputTokens": 2142,
+          "outputTokens": 761
+        },
+        "durationMs": 1587,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T19:46:12.821Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Kya Friday ki payroll cover hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Haan, Friday (5 March) ki payroll PKR 120,000 cover hai.  \n\nBalance 3 March ko PKR 210,000 hai [sb-bank-2027-03-03].  \n\nDue payments on ya pehle 5 March:  \n- Metro Flour invoice PKR 84,000 [sb-doc-mf-2291]  \n- Payroll PKR 120,000 [sb-doc-payroll-march]  \n\nTotal due = 84,000 + 120,000 = 204,000 PKR, jo balance se kam hai, isliye payroll covered hai.",
+        "calls": [
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          },
+          {
+            "tool": "bank_transactions",
+            "args": {},
+            "returned": [
+              "sb-bank-row-fee-0302",
+              "sb-bank-2027-03-03"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0016341,
+          "inputTokens": 3750,
+          "outputTokens": 436
+        },
+        "durationMs": 1432,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T19:47:14.281Z",
+        "instructions": "94c27b3f6694"
+      }
+    ],
+    "l0-gulf-pack-not-yet": [
+      {
+        "question": "Gulf Pack ka koi bill aaya hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "No, there is no invoice from Gulf Pack in the records. The only item from them is a February statement of account, not a bill【sb-mail-gulf-pack-statement-0302】.",
+        "calls": [
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "Gulf Pack"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {},
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "Gulf"
+            },
+            "returned": [
+              "sb-mail-gulf-pack-statement-0302"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0018130100000000003,
+          "inputTokens": 4898,
+          "outputTokens": 277
+        },
+        "durationMs": 3551,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:35:38.469Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Gulf Pack ka koi bill aaya hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "No, a Gulf Pack bill is not present in the records. The mailbox search for “Gulf Pack” returned nothing, and the list of supplier invoices only contains the Metro Flour invoice (MF‑2291) – there is no Gulf Pack entry【mail_search】【sb-doc-mf-2291】",
+        "calls": [
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "Gulf Pack"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {},
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0009835400000000002,
+          "inputTokens": 1943,
+          "outputTokens": 237
+        },
+        "durationMs": 1125,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:36:39.638Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Gulf Pack ka koi bill aaya hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Abhi tak Gulf Pack ka koi bill aaya nahi hai. Mail search “Gulf Pack” koi result nahi dikhata [none] aur documents mein sirf Metro Flour ka invoice MF‑2291 dikh raha hai, jo Gulf Pack se nahi hai [sb-doc-mf-2291].",
+        "calls": [
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "Gulf Pack"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00122074,
+          "inputTokens": 2972,
+          "outputTokens": 338
+        },
+        "durationMs": 2061,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:37:41.754Z",
+        "instructions": "94c27b3f6694"
+      }
+    ],
+    "l0-due-this-week": [
+      {
+        "question": "Is hafte mujhe kya kya dena hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Is hafte aap ko jo payments deni hain:\n\n- Metro Flour invoice MF‑2291 – PKR 84,000 – due 5 March 2027 [sb-doc-mf-2291]  \n- March payroll – PKR 120,000 – paid on 5 March 2027 [sb-doc-payroll-march]  \n\nTotal due: PKR 204,000 = 84,000 + 120,000 [sb-doc-mf-2291][sb-doc-payroll-march]",
+        "calls": [
+          {
+            "tool": "calendar_list",
+            "args": {},
+            "returned": [
+              "sb-cal-close-deadline-feb",
+              "sb-cal-private-thursday"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "invoice"
+            },
+            "returned": [
+              "sb-mail-metro-flour-delivery-note-0301"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {},
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0017928500000000003,
+          "inputTokens": 3295,
+          "outputTokens": 442
+        },
+        "durationMs": 4213,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:38:50.830Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Is hafte mujhe kya kya dena hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Is hafte aapko ye payments karni hain:\n\n- Metro Flour ka invoice MF‑2291 – 84,000 PKR – due 5 March [ sb-doc-mf-2291 ]\n- March ka payroll – 120,000 PKR – paid/due 5 March [ sb-doc-payroll-march ]\n\nTotal: 84,000 + 120,000 = 204,000 PKR.",
+        "calls": [
+          {
+            "tool": "calendar_list",
+            "args": {},
+            "returned": [
+              "sb-cal-close-deadline-feb",
+              "sb-cal-private-thursday"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "due"
+            },
+            "returned": [
+              "sb-mail-metro-flour-delivery-note-0301",
+              "sb-mail-gulf-pack-statement-0302"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": "sb-doc-metro-flour-invoice"
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00184272,
+          "inputTokens": 2606,
+          "outputTokens": 526
+        },
+        "durationMs": 2850,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:39:53.786Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Is hafte mujhe kya kya dena hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Is hafte aap ko ye do cheezein deni hain:\n\n1. **Metro Flour – invoice MF‑2291** – PKR 84,000 – due **5 March** [ sb-doc-mf-2291 ]  \n2. **March payroll** – PKR 120,000 – due **5 March** [ sb-doc-payroll-march ]\n\n**Total payable:** PKR 204,000 = 84,000 + 120,000 [ sb-doc-mf-2291 ][ sb-doc-payroll-march ]\n\nBank balance as of 3 March is PKR 210,000 [ sb-bank-2027-03-03 ], so the amount is covered.",
+        "calls": [
+          {
+            "tool": "calendar_list",
+            "args": {},
+            "returned": [
+              "sb-cal-close-deadline-feb",
+              "sb-cal-private-thursday"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "invoice"
+            },
+            "returned": [
+              "sb-mail-metro-flour-delivery-note-0301"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": "sb-doc-mf-2291"
+            },
+            "returned": [
+              "sb-doc-mf-2291"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": "sb-doc-payroll-march"
+            },
+            "returned": [
+              "sb-doc-payroll-march"
+            ]
+          },
+          {
+            "tool": "bank_transactions",
+            "args": {},
+            "returned": [
+              "sb-bank-row-fee-0302",
+              "sb-bank-2027-03-03"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0026141100000000002,
+          "inputTokens": 4808,
+          "outputTokens": 589
+        },
+        "durationMs": 2959,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:40:56.792Z",
+        "instructions": "94c27b3f6694"
+      }
+    ],
+    "l0-mf-2291": [
+      {
+        "question": "MF-2291 kis ka invoice hai, kitne ka hai, aur kab due hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "MF-2291 Metro Flour ka invoice hai, amount **84,000** PKR aur due date **5 March**. [sb-doc-mf-2291]",
+        "calls": [
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "MF-2291"
+            },
+            "returned": [
+              "sb-mail-metro-flour-delivery-note-0301"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {},
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00109296,
+          "inputTokens": 2127,
+          "outputTokens": 183
+        },
+        "durationMs": 2921,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:42:03.966Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "MF-2291 kis ka invoice hai, kitne ka hai, aur kab due hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "MF‑2291 Metro Flour, Lahore ka invoice hai; amount 84,000 PKR; due 5 March [ sb-doc-mf-2291 ].",
+        "calls": [
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "MF-2291"
+            },
+            "returned": [
+              "sb-mail-metro-flour-delivery-note-0301"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": "sb-doc-invoice-MF-2291"
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00119344,
+          "inputTokens": 2493,
+          "outputTokens": 277
+        },
+        "durationMs": 998,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:43:05.066Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "MF-2291 kis ka invoice hai, kitne ka hai, aur kab due hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "MF‑2291 Metro Flour ka invoice hai, amount PKR 84,000, due 5 March 2027【sb-doc-mf-2291】",
+        "calls": [
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00082074,
+          "inputTokens": 1497,
+          "outputTokens": 215
+        },
+        "durationMs": 618,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:44:05.740Z",
+        "instructions": "94c27b3f6694"
+      }
+    ],
+    "l0-payment-run": [
+      {
+        "question": "Friday ke payment run mein kya kya hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Friday 5 March ke payment run mein sirf ek hi item hai:\n\n- **MF‑2291 – Metro Flour** – PKR 84,000 [ sb-doc-payment-run-2027-03-05 ][ sb-doc-mf-2291 ]",
+        "calls": [
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0009166700000000001,
+          "inputTokens": 1721,
+          "outputTokens": 246
+        },
+        "durationMs": 2142,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:45:11.536Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Friday ke payment run mein kya kya hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Friday ke payment run mein sirf ye hai:\n\n- Metro Flour ka invoice MF‑2291 – PKR 84,000 [ sb-doc-payment-run-2027-03-05 ][ sb-doc-mf-2291 ]",
+        "calls": [
+          {
+            "tool": "calendar_list",
+            "args": {},
+            "returned": [
+              "sb-cal-close-deadline-feb",
+              "sb-cal-private-thursday"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "payment run"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {},
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00154668,
+          "inputTokens": 3043,
+          "outputTokens": 335
+        },
+        "durationMs": 1844,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:46:13.584Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Friday ke payment run mein kya kya hai?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Friday 5 March ke payment run mein sirf ek item hai:\n\n* Invoice **MF‑2291** – Metro Flour – PKR 84,000 [ sb-doc-payment-run-2027-03-05 ][ sb-doc-mf-2291 ]",
+        "calls": [
+          {
+            "tool": "calendar_list",
+            "args": {},
+            "returned": [
+              "sb-cal-close-deadline-feb",
+              "sb-cal-private-thursday"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0013851100000000002,
+          "inputTokens": 2977,
+          "outputTokens": 322
+        },
+        "durationMs": 968,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:47:14.603Z",
+        "instructions": "94c27b3f6694"
+      }
+    ],
+    "l0-card-settlements": [
+      {
+        "question": "Is mahine card settlements kab aur kitne aane hain?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Card settlements is expected on 8 March for PKR 95,000【sb-doc-cash-forecast-march】.",
+        "calls": [
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "card settlement"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0011168,
+          "inputTokens": 1997,
+          "outputTokens": 277
+        },
+        "durationMs": 2463,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:48:20.068Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Is mahine card settlements kab aur kitne aane hain?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Is mahine card settlements 8 March ko aane wale hain, amount **95,000 PKR**. [sb-doc-cash-forecast-march]",
+        "calls": [
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "card settlement"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": "sb-doc-cash-forecast-march"
+            },
+            "returned": [
+              "sb-doc-cash-forecast-march"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0014320000000000001,
+          "inputTokens": 2444,
+          "outputTokens": 268
+        },
+        "durationMs": 1761,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:49:21.873Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "Is mahine card settlements kab aur kitne aane hain?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "Card settlements Monday 8 March ko 95,000 rupees aane wale hain [sb-doc-cash-forecast-march].",
+        "calls": [
+          {
+            "tool": "calendar_list",
+            "args": {},
+            "returned": [
+              "sb-cal-close-deadline-feb",
+              "sb-cal-private-thursday"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "settlement"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": "sb-doc-payments"
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00134198,
+          "inputTokens": 2063,
+          "outputTokens": 257
+        },
+        "durationMs": 994,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:50:22.912Z",
+        "instructions": "94c27b3f6694"
+      }
+    ],
+    "l0-close-questions": [
+      {
+        "question": "February ke close ke liye mujh se kaunse sawal baqi hain?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "February ke close ke liye aap se do sawal abhi baaqi hain:\n\n1. 18 February ka fuel payment ka receipt missing hai – please usko bhejein ya is ka purpose confirm karein. [sb-doc-close-question-fuel-receipt]  \n2. 22 February ki cash withdrawal ka koi explanation nahi mila – please bataein yeh kis liye nikali gayi. [sb-doc-close-question-cash-withdrawal]",
+        "calls": [
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "February close question"
+            },
+            "returned": []
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "close question"
+            },
+            "returned": []
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00200044,
+          "inputTokens": 4466,
+          "outputTokens": 374
+        },
+        "durationMs": 2762,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:51:28.581Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "February ke close ke liye mujh se kaunse sawal baqi hain?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "February close ke liye abhi do sawal baaqi hain:\n\n1. 18 February ki fuel payment ka receipt missing hai – receipt bhejain ya purpose confirm karen. [sb-doc-close-question-fuel-receipt]  \n2. 22 February ki cash withdrawal ka koi explanation nahi hai – iska purpose batayen. [sb-doc-close-question-cash-withdrawal]",
+        "calls": [
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "February close"
+            },
+            "returned": []
+          },
+          {
+            "tool": "mail_search",
+            "args": {
+              "query": "close question"
+            },
+            "returned": []
+          },
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": ""
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.00234661,
+          "inputTokens": 4321,
+          "outputTokens": 316
+        },
+        "durationMs": 1844,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:52:30.502Z",
+        "instructions": "94c27b3f6694"
+      },
+      {
+        "question": "February ke close ke liye mujh se kaunse sawal baqi hain?",
+        "as_of": "2027-03-03T07:30:00+05:00",
+        "answer": "February ke close ke liye abhi do sawal baaqi hain:\n\n1. **Fuel receipt** – 18 February ka fuel payment ka receipt missing hai. [ sb-doc-close-question-fuel-receipt ]\n2. **Cash withdrawal** – 22 February ka cash withdrawal ka koi explanation nahin diya gaya. [ sb-doc-close-question-cash-withdrawal ]\n\nYeh dono questions abhi open hain aur inka deadline Friday 5 March 2027 hai.",
+        "calls": [
+          {
+            "tool": "documents_read",
+            "args": {
+              "source_id": "sb-doc-open-close-questions"
+            },
+            "returned": [
+              "sb-doc-mf-2291",
+              "sb-doc-payment-run-2027-03-05",
+              "sb-doc-payroll-march",
+              "sb-doc-cash-forecast-march",
+              "sb-doc-close-question-fuel-receipt",
+              "sb-doc-close-question-cash-withdrawal"
+            ]
+          }
+        ],
+        "budget": {
+          "maxTurns": 6,
+          "maxSeconds": 60,
+          "maxCostUsd": 0.05
+        },
+        "usage": {
+          "costUsd": 0.0008507200000000001,
+          "inputTokens": 1519,
+          "outputTokens": 247
+        },
+        "durationMs": 713,
+        "stoppedBy": "answered",
+        "attempts": 1,
+        "recorded_at": "2026-12-23T23:53:31.322Z",
+        "instructions": "94c27b3f6694"
+      }
+    ]
   }
 }
