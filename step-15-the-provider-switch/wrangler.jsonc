@@ -1,0 +1,72 @@
+{
+  // Ledger Desk. The top level is the dev Worker (steps 18 and 19, deployed once with the founder's yes).
+  // `--env staging` and `--env production` (step 26) are separate Workers with their own secrets, Durable
+  // Objects and Workflows. Nothing here deploys by itself: every deploy needs the founder's yes (docs/deploy.md).
+  "name": "ambient-step-15-worker",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  // Run the Worker next to the database (Neon is in AWS ap-southeast-1; "targeted" was refused for this account and the hint takes a Cloudflare region name, 17 Dec). Without this, a request from Claude's or
+  // ChatGPT's servers ran far from Neon and each /mcp call took 5 to 6 seconds of round trips, past their timeout.
+  // 23 Dec 2026: Cloudflare refused the "apac" hint for this account (error 10023), so placement is smart only.
+  "placement": { "mode": "smart" },
+  // Step 13: no runtime for code a model writes (src/browser/no-codemode.ts).
+  "alias": { "@cloudflare/codemode": "./src/browser/no-codemode.ts" },
+  "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }, { "name": "BROWSER_RUNNER", "class_name": "BrowserRunner" }, { "name": "COMPUTER", "class_name": "WorkerComputer" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation", "WorkerCoordinator", "BrowserRunner", "WorkerComputer"] }],
+  // Step 14: the worker's computer, for this Worker only. It needs the Workers Paid plan and Docker on the computer that
+  // deploys. Without them, remove this block, the COMPUTER binding above and the bucket below: the worker then has no
+  // computer and starts none. The machine starts only from src/computer/machine.ts, one per company, with no internet.
+  "containers": [{ "class_name": "WorkerComputer", "scheduling_policy": "durable_object", "images": { "workspace": { "dockerfile": "./computer/Dockerfile", "build_context": "." } } }],
+  "r2_buckets": [{ "binding": "WORKING_FOLDERS", "bucket_name": "ambient-step-15-folders" }],
+  "workflows": [
+    { "name": "ambient-step-15-worker-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+    { "name": "ambient-step-15-worker-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
+    { "name": "ambient-step-15-worker-dream", "binding": "DREAM", "class_name": "Dream" }
+  ],
+  "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *", "*/15 * * * *"] },
+  // Step 6: the worker consumes source events; what fails every retry goes to the dead-letter queue, kept for a person.
+  // Secret, never in this file: EVENTS_SIGNING_KEY (the same value as the sources Worker's).
+  // Step 10: mail to the worker's own address (an Email Routing rule to this Worker) goes onto the same queue, and the
+  // worker's own email leaves through Email Sending. On the Free plan it reaches only verified destination addresses.
+  // Secrets, never in this file: KEY_<COMPANY>__<SERVICE>, one per company and service (src/identity/keys.ts).
+  // Step 13: Browser Run. Sessions are opened only in src/browser/session.ts, each with its own company's list of hosts.
+  // Secret, never in this file: KEY_<COMPANY>__PORTAL_METRO_FLOUR, {"user":"...","password":"..."}.
+  "browser": { "binding": "BROWSER" },
+  "send_email": [{ "name": "WORKER_EMAIL" }],
+  "queues": { "producers": [{ "queue": "ambient-step-15-events", "binding": "EVENTS" }], "consumers": [{ "queue": "ambient-step-15-events", "max_batch_size": 25, "max_batch_timeout": 5, "max_retries": 5, "dead_letter_queue": "ambient-step-15-events-dlq" }] },
+  // Step 10, once you have a domain: add WORKER_ADDRESSES ('{"bills@sunrise.<domain>":"sunrise-bakery"}'). COMPANY_NAMES is
+  // what the signature calls each company.
+  "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000", "COMPANY_NAMES": "{\"sunrise-bakery\":\"Sunrise Bakery\",\"crescent-sweets\":\"Crescent Sweets\"}" },
+  // The deployed version's id, shown on /status (bindings are not inherited, so each environment repeats it).
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  // Secrets, never in this file: wrangler secret put <NAME> [--env staging|production] (list in docs/deploy.md)
+  "env": {
+    "staging": {
+      "name": "ambient-step-15-worker-staging",
+      "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }, { "name": "BROWSER_RUNNER", "class_name": "BrowserRunner" }] },
+      "workflows": [
+        { "name": "ambient-step-15-worker-staging-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+        { "name": "ambient-step-15-worker-staging-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
+        { "name": "ambient-step-15-worker-staging-dream", "binding": "DREAM", "class_name": "Dream" }
+      ],
+      "triggers": { "crons": [] }, // staging never messages anyone on a schedule
+      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "60000", "DAILY_TOKEN_CAP_PER_SHOP": "20000" },
+      "browser": { "binding": "BROWSER" },
+      "version_metadata": { "binding": "CF_VERSION_METADATA" }
+    },
+    "production": {
+      "name": "ambient-step-15-worker-prod",
+      "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }, { "name": "BROWSER_RUNNER", "class_name": "BrowserRunner" }] },
+      "workflows": [
+        { "name": "ambient-step-15-worker-prod-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+        { "name": "ambient-step-15-worker-prod-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
+        { "name": "ambient-step-15-worker-prod-dream", "binding": "DREAM", "class_name": "Dream" }
+      ],
+      "triggers": { "crons": ["0,30 18,19 * * *", "0 3 * * *"] },
+      "vars": { "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "180000", "DAILY_TOKEN_CAP_PER_SHOP": "36000" },
+      "browser": { "binding": "BROWSER" },
+      "version_metadata": { "binding": "CF_VERSION_METADATA" }
+    }
+  }
+}

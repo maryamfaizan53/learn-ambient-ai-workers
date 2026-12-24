@@ -1,0 +1,16 @@
+{
+  // The sandbox sources Worker (step 1, work item 6). Read-only fixtures; no database. Step 11 adds two sandbox actions:
+  // their receipts live in a Durable Object, one per company, and only ACTIONS_TOKENS (a second secret) may act. Step 6 adds the events queue producer.
+  // Secret, never in this file: SOURCES_TOKENS (token to tenant). Nothing deploys without the founder's yes.
+  "name": "ambient-step-15-sources",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  // Step 6: the only producer of the events queue. Secret, never in this file: EVENTS_SIGNING_KEY.
+  "durable_objects": { "bindings": [{ "name": "SANDBOX", "class_name": "SandboxState" }, { "name": "PORTAL", "class_name": "PortalState" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SandboxState", "PortalState"] }],
+  // Step 13: the stand-in Metro Flour portal (simulation) lives at /portal. Its day is fixed to the reference week, so its
+  // statement and the books agree. Secret, never in this file: PORTAL_ACCOUNTS (user name to password and customer).
+  "vars": { "PORTAL_NOW": "2027-03-04T09:00:00+05:00" },
+  "queues": { "producers": [{ "binding": "EVENTS", "queue": "ambient-step-15-events" }] }
+}

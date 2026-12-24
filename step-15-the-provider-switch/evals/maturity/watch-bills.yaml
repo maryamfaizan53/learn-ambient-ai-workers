@@ -1,0 +1,25 @@
+# Maturity record: watch-bills ("Watch my bills and deadlines"). Drafted by Claude from the step 7 runs; the founder
+# judges the level and signs it (status: judged, judged_by: me). Evidence makes a level possible; Nadia makes it allowed.
+duty: watch-bills
+status: draft
+judged_by: null
+date: "2026-12-23"
+target_level: 3
+level: 1
+evidence:
+  - what: "Tells a supplier's demand from an agreed term on the reference day: one task, two notifications on it"
+    file: test/evals/alerts.test.ts (AL06), test/evals/resume.test.ts
+    label: code-only
+  - what: "Quiet days: no notification on any quiet day (22 synthetic and 4 fixture days)"
+    file: evals/reports/alerts-<date>.md
+    label: code-only
+    counts: "0 of 26"
+  - what: "Alert precision and recall on the labelled days, code-only baseline (no model)"
+    file: evals/reports/alerts-<date>.md
+    label: code-only
+not_yet:
+  - "No recorded or measured provider run of the alerts suite yet (npm run alerts:record, on both providers)"
+  - "The interruption rule is still the safe default: the design call isn't committed"
+  - "The hidden templates were drafted by Claude; replace them with your own before the run that counts"
+would_move_it: "Level 2: the alerts suite recorded on both providers, at the k your rule sets, passing your pass rule with no quiet-day interruption and no quiet-hours breach, judged by you."
+owner_allows: "Prepare options and alert; never pay or send (Nadia's standing instruction, step 5)."

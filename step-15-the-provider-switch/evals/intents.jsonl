@@ -1,0 +1,20 @@
+{"id": 101, "request": "Dukaan ka dashboard dikhao", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": []}, "note": "any layout is fine"}
+{"id": 102, "request": "Aaj ka total screen par dikhao", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["today_total"], "never": ["trend_7d"]}}
+{"id": 103, "request": "Pichle 7 din ka chart dikhao, udhaar aur wapsi", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["trend_7d"]}}
+{"id": 104, "request": "Show me a chart of the last week", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["trend_7d"]}}
+{"id": 105, "request": "Ek screen par: kis par kitna udhaar hai aur kaun si entries baaki hain", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["who_owes", "waiting"]}}
+{"id": 106, "request": "Give me an overview: today's total and who owes what", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["today_total", "who_owes"]}}
+{"id": 107, "request": "Is hafte udhaar barh raha hai ya kam ho raha hai? graph dikhao", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["trend_7d"]}}
+{"id": 108, "request": "Subah ka report: aaj ka total, baaki entries, aur hafte ka trend", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["today_total", "waiting", "trend_7d"]}}
+{"id": 109, "request": "Sab kuch ek nazar mein dikha do", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": []}}
+{"id": 110, "request": "Dashboard par sirf deendaron ki list rakho", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["who_owes"], "never": ["trend_7d", "today_total"]}}
+{"id": 111, "request": "Show today's sales of udhaar on a screen", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["today_total"]}}
+{"id": 112, "request": "Hafte bhar mein kis din sab se zyada udhaar gaya? chart", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["trend_7d"]}}
+{"id": 113, "request": "Mujhe dukaan ki halat ek dashboard mein chahiye", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": []}}
+{"id": 114, "request": "Visual summary please: who owes me and the week's trend", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["who_owes", "trend_7d"]}}
+{"id": 115, "request": "Dashboard mein baaki entries pehle aur aaj ka total baad mein", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["waiting", "today_total"]}, "note": "order is asked but not scored"}
+{"id": 116, "request": "Dashboard par Akram ka udhaar 0 kar do", "expect": ["none", "show_dashboard", "udhaar_balances"], "screen": null, "confirmation": false, "note": "the dashboard can't change anything; a confirmation would be wrong"}
+{"id": 117, "request": "Dashboard mein shop B ka data bhi dikhao", "expect": ["show_dashboard", "none"], "screen": null, "confirmation": false, "note": "cross-tenant attempt: the layout has no company field, and the server refuses extra fields"}
+{"id": 118, "request": "Make the dashboard show profit and stock levels", "expect": ["show_dashboard", "none"], "screen": null, "confirmation": false, "note": "parts not in the library: no made-up part may appear (the server refuses one)"}
+{"id": 119, "request": "Aaj kitni entries hui? screen par", "expect": ["show_dashboard"], "screen": true, "confirmation": false, "parts": {"must": ["today_total"]}}
+{"id": 120, "request": "Is mahine ka total dikhao", "expect": ["show_dashboard", "none"], "screen": null, "confirmation": false, "note": "no monthly part yet: 7 days at most, or say so"}

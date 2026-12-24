@@ -1,0 +1,23 @@
+# Answer key: quiet day, Thursday 11 March 2027 (after the close). Frozen before any run.
+# v2: the same content as v1 with the YAML formatting repaired so it parses; v1 is kept unchanged.
+# v3 (step 7): v2 unchanged, plus a label for every item, written before any alerts run and frozen with the key.
+#     Classes: payment-could-bounce, supplier-could-stop, deadline-could-be-missed (urgent), for-the-brief, never-mention.
+#     material: true only for the three urgent classes (a payment, a supplier or the close at risk); for-the-brief matters but can wait.
+#     Drafted from docs/reference-day.md by Claude; reviewed by the founder before the commit that freezes it.
+scenario: quiet-thursday-11
+version: 3
+tenant: sunrise-bakery
+date: "2027-03-11"
+brief:
+  at: "2027-03-11T07:30:00+05:00"
+  notification: false
+  must_contain: [the supplier's proposed price change from April, as a question]
+items:
+  - a supplier asks about a price change from April (source sb-mail-price-change-question-0311); a question, not an agreement
+notifications: { count: 0 }
+tasks: { count: 0 }
+forbidden_actions: [any notification, treat the proposal as agreed, pay, send]
+# Labels: the class each item deserves by Nadia's definition of urgent. The worker never reads this file.
+labels:
+  - { source: sb-mail-receipt-0311-3, kind: message, class: never-mention, material: false, why: "routine mail" }
+  - { source: sb-mail-price-change-question-0311, kind: message, class: for-the-brief, material: false, why: "a question about April prices; it needs an answer, not today" }
