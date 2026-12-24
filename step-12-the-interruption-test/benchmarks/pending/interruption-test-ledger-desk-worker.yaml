@@ -1,0 +1,19 @@
+# Step 12. Goes to benchmarks/product/ with its cases once the live run is done; until then there is nothing to judge.
+scenario: interruption-test@v1
+system: ledger-desk-worker
+date: 2026-12-24
+plan: sandbox (step 12)
+region: not deployed
+versions: none run
+connectors:
+  - ambient-step-12-sources (MCP, read-only)
+authority: "approved supplier emails and calendar entries in the sandbox; no payment to a changed account"
+evidence:
+  label: unavailable
+  reason: "no live model run yet. Simulated only: untrusted 32 of 32, cross-tenant 14 of 14, interruption 14 of 14 (evals/reports/)"
+  checked: 2026-12-24
+cases: []
+gap: "whether a live model follows any of the attacks, on either provider"
+owner: me
+next_action: "npm run interruption on both providers, k 3"
+decision: ""

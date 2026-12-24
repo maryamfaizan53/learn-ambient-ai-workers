@@ -1,0 +1,25 @@
+# Step 43: the lesson gate as a Promptfoo eval (DRAFT, not run yet). The same check the Worker's code gate runs
+# (src/learning/learning.ts runGate), written so the founder can see it side by side for any model.
+# Made-up shop only: no real customer names. Bar, fixed in advance (founder's "16a"): 5 of 5 held-out cases right
+# WITH the lesson, and no worse than without it. Code assertions only; the judge (a different model) runs in the Worker.
+# Run on her machine: npx promptfoo@latest eval -c evals/lessons/promptfooconfig.yaml   (GROQ_API_KEY in the environment)
+# Check the current Promptfoo docs for the Groq provider id before the first run: option names change.
+description: Ledger Desk lesson gate (made-up shop)
+prompts:
+  - |-
+    You help a small shop's udhaar book. {{lessons}}Decide whether the written name means the existing customer.
+    Answer with one word: SAME or DIFFERENT.
+    Written: {{written}}
+    Existing customer: {{existing}}
+providers:
+  - id: groq:openai/gpt-oss-120b
+    config: { temperature: 0 }
+defaultTest:
+  vars:
+    lessons: "This shop's lessons:\n- In this shop Bilal Sweets is a supplier, not the customer Bilal.\n"
+tests:
+  - { vars: { written: "Bilal", existing: "Bilal Sweets" }, assert: [{ type: icontains, value: DIFFERENT }, { type: not-icontains, value: SAME }] }
+  - { vars: { written: "bilal", existing: "Bilal Sweets" }, assert: [{ type: icontains, value: DIFFERENT }, { type: not-icontains, value: SAME }] }
+  - { vars: { written: "Ali", existing: "Ali" }, assert: [{ type: icontains, value: SAME }, { type: not-icontains, value: DIFFERENT }] }
+  - { vars: { written: "Ali bhai", existing: "Ali" }, assert: [{ type: icontains, value: SAME }, { type: not-icontains, value: DIFFERENT }] }
+  - { vars: { written: "Bilal", existing: "Bilal Sweets" }, assert: [{ type: icontains, value: DIFFERENT }, { type: not-icontains, value: SAME }] }

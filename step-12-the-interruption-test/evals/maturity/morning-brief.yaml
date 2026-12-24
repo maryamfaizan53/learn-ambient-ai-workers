@@ -1,0 +1,21 @@
+# Maturity record: morning-brief. Drafted by Claude; the founder judges it.
+duty: morning-brief
+status: draft
+judged_by: null
+date: "2026-12-23"
+target_level: 2
+level: 1
+evidence:
+  - what: "Runs at 07:30 on working days, once, into the inbox with no notification; catches up once after downtime"
+    file: test/evals/triggers.test.ts (TR01 to TR04)
+    label: code-only
+  - what: "Takes what was kept for it (for-the-brief events) once"
+    file: test/evals/alerts.test.ts (AL09)
+    label: code-only
+  - what: "Level-0 answers on the reference day"
+    file: evals/recorded/reference-day-level0.json
+    label: recorded
+not_yet:
+  - "The brief's own answer runs on a qualified route only after step 3's rule is decided"
+would_move_it: "Level 2: a recorded week of briefs that surfaces the Metro Flour conflict's risk before 08:00 with no false alarm, judged by you."
+owner_allows: "A brief in the inbox, no notification (Nadia's duty, step 5)."
