@@ -118,6 +118,9 @@ describe("08:30 when the model's first answer can't be offered", () => {
     expect(model.prompts[1]).toMatch(/Money expected:\n- 95,000 PKR, expected card settlements, on Monday 2027-03-08/);
     expect(SYSTEM).toContain("must be a bank day");
     expect(`${SYSTEM}${model.prompts[1]}`).not.toMatch(/ask.{0,60}(8 March|2027-03-08)/i);
+    // The third rehearsal: the model asked for Tuesday, because it couldn't know which days code accepts. Now it is told, for every bill.
+    expect(model.prompts[0]).toContain("- MF-2291: Wednesday 2027-03-03, Thursday 2027-03-04, Friday 2027-03-05, Monday 2027-03-08, Tuesday 2027-03-09\n");
+    expect(model.prompts[1]).toContain("- MF-2291: Monday 2027-03-08, Tuesday 2027-03-09, Wednesday 2027-03-10, Thursday 2027-03-11, Friday 2027-03-12\n");
   }, 30_000);
 
   // The rehearsal of 24 December: Monday was already offered at 08:00, the model didn't name it again at 08:30, and it was lost.
@@ -132,6 +135,17 @@ describe("08:30 when the model's first answer can't be offered", () => {
       expect(JSON.stringify(latest.rejected)).not.toContain("undefined");
     }
   }, 60_000);
+
+  // The second rehearsal of 24 December, run 3: Friday's bill, and the model asked the supplier to accept Thursday.
+  it("asking a supplier to take its money before the bill is due is a payment on that day; on the due date or later it stays a question", async () => {
+    const ask = (date: string, day: string) => ({ id: `ask-${date}`, kind: "ask_supplier_to_accept" as const, invoice: "MF-2291", date, draft: `Could you accept payment of MF-2291 on ${day}?` });
+    const { records, model } = { records: createNeonRecords(await pgliteTenantDb()), model: recordedModel([{ options: [ask("2027-03-04", "4 March"), ask("2027-03-05", "5 March"), ask("2027-03-08", "8 March")] }]) };
+    await onMessage(deps({ records, propose: model.propose }, []), TERMS, TERMS.at);
+    const { options } = (await records.openTasks(ORG))[0].latest as { options: any[] };
+    expect(options.map((o) => [o.kind, o.date])).toEqual([["pay_on", "2027-03-04"], ["ask_supplier_to_accept", "2027-03-05"], ["ask_supplier_to_accept", "2027-03-08"]]);
+    expect(options[0].draft).toBeUndefined();
+    expect(model.calls).toBe(1);
+  }, 30_000);
 
   it("the bank row isn't taken for a bill: the prompt names the one the task is about", async () => {
     const { model } = await day([AT_0800, AT_0830]);

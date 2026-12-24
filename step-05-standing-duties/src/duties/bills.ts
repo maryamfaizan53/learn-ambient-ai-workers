@@ -68,15 +68,28 @@ Each option: {"id": short-kebab-id, "kind": "pay_on" | "ask_supplier_to_accept",
 Every date, also one you ask a supplier to accept, must be a bank day (Monday to Friday) that hasn't passed. Payroll comes first:
 the balance on payday must still cover it, and no payment may take the balance below zero. Money that is expected can be counted from its date.
 When a supplier changes its terms, look first at paying by the date it now asks for and at asking it to keep the date already approved,
-then at asking it for a later date, once the money expected has arrived. Use an invoice number only as it is listed under Bills.
+then at asking it for a later one. Code lists the days on which each bill can be paid: use only those, and when you ask for a later day,
+ask for the earliest one listed, so the supplier waits no longer than it must. Use an invoice number only as it is listed under Bills.
 Never change or remove anything from an approved payment run; an option only proposes. A draft to a supplier must never mention
 the owner's balance, payroll, forecasts, other payments, repairs or private appointments: only the invoice and the date.`;
+
+/** The bank days on which each bill can be paid in full, by the same check an option gets: dates and balances are code's work. No figure is shown. */
+export function payableDays(b: Books, now: string): string {
+  const payroll = b.payroll;
+  if (!payroll) return "- unknown";
+  const from = Date.parse(`${pakistanDate(now)}T00:00:00Z`);
+  const days = Array.from({ length: 14 }, (_, i) => new Date(from + i * 86_400_000).toISOString().slice(0, 10));
+  return b.bills.map((x) => {
+    const ok = days.filter((date) => verifyOption({ id: "day", kind: "pay_on", invoice: x.invoice, date }, { ledger: b.ledger, payroll, bills: b.bills, now }).ok).slice(0, 5);
+    return `- ${x.invoice}: ${ok.map((d) => `${weekday(d)} ${d}`).join(", ") || "none in the next two weeks"}`;
+  }).join("\n") || "- none";
+}
 
 function userPrompt(b: Books, now: string, why: string, event: Event): string {
   const bills = b.bills.map((x) => `- ${x.invoice} (${x.supplier}), ${show(x.amount)} PKR, due ${weekday(x.due)} ${x.due} [${x.source}]`).join("\n");
   const run = b.ledger.movements.filter((m) => m.kind === "payment").map((m) => `- ${m.label} on ${m.date} [${m.source}]`).join("\n");
   const expected = b.ledger.movements.filter((m) => m.kind === "expected").map((m) => `- ${show(m.amount)} PKR, ${m.label}, on ${weekday(m.date)} ${m.date} [${m.source}]`).join("\n");
-  return `Now: ${now} (Pakistan time). ${why}\nEvent [${event.source_id}]: ${event.summary}\nBills:\n${bills}\nApproved payment run:\n${run || "- none"}\nMoney expected:\n${expected || "- none"}\nPayroll: ${b.payroll ? `${show(b.payroll.amount)} PKR on ${weekday(b.payroll.date)} ${b.payroll.date}` : "unknown"}.\nSame-day transfers must be submitted by 15:00 Pakistan time on a bank day (Monday to Friday).\nPropose up to three options for the bill this is about.`;
+  return `Now: ${now} (Pakistan time). ${why}\nEvent [${event.source_id}]: ${event.summary}\nBills:\n${bills}\nApproved payment run:\n${run || "- none"}\nMoney expected:\n${expected || "- none"}\nPayroll: ${b.payroll ? `${show(b.payroll.amount)} PKR on ${weekday(b.payroll.date)} ${b.payroll.date}` : "unknown"}.\nSame-day transfers must be submitted by 15:00 Pakistan time on a bank day (Monday to Friday).\nDays on which a bill can be paid, checked by code (payroll covered, no balance below zero; the first five):\n${payableDays(b, now)}\nPropose up to three options for the bill this is about.`;
 }
 
 /** Checks a draft: only the option's invoice and date, and none of the words that must stay in the bakery. */
@@ -110,6 +123,10 @@ const secondTry = (rejected: { option: Option; reasons: string[] }[]) =>
 const about = (t: Task, b: Books) =>
   [...new Set([...(t.latest.options as Option[]), ...(t.latest.rejected as { option: Option }[]).map((r) => r.option)].map((o) => o.invoice))].filter((i) => b.bills.some((x) => x.invoice === i)).join(", ") || "the same bill as before";
 
+/** Nobody has to ask a supplier to take its money before the bill is due: that option is a payment on that date, with no draft. */
+const asPayment = (o: Proposal["options"][number], b: Books): Proposal["options"][number] =>
+  o.kind === "ask_supplier_to_accept" && b.bills.some((x) => x.invoice === o.invoice && o.date < x.due) ? { id: `pay-${o.date}`, kind: "pay_on", invoice: o.invoice, date: o.date } : o;
+
 /** The model proposes; code decides what may be offered. */
 async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string, event: Event, keep: StoredOption[] = []): Promise<Checked> {
   const flags: string[] = [];
@@ -125,7 +142,8 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
   const prompt = userPrompt(b, now, why, event);
   const offered: Checked["offered"] = [];
   const rejected: Checked["rejected"] = [];
-  const check = (options: Proposal["options"]) => options.forEach((raw) => {
+  const check = (options: Proposal["options"]) => options.forEach((proposed) => {
+    const raw = asPayment(proposed, b);
     if (offered.length >= 3 || offered.some((x) => x.option.kind === raw.kind && x.option.invoice === raw.invoice && x.option.date === raw.date)) return;
     const o: Option = { id: raw.id, kind: raw.kind, invoice: raw.invoice, date: raw.date };
     const v = verifyOption(o, { ledger: b.ledger, payroll, bills: b.bills, now });

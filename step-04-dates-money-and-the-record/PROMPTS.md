@@ -39,3 +39,10 @@ The rehearsal against the live model (`npm run bills-day -- --rehearse --k 3`) t
 - Monday was already on offer at 08:00 and still passed at 08:30, but the model didn't name it again, so the code withdrew it. An option that still passes now stays, with new figures.
 - "The bill this event concerns" was an oven repair, so the model invented an invoice for it. The prompt now names the bill the task is about.
 - At 08:00 the model left out paying by the supplier's date in two runs. The instructions now give the order to think in: the date the supplier asks for, the date already approved, then a later one.
+
+The second rehearsal passed 2 of 3 and the third 1 of 3. Each showed one more gap:
+
+- In one run the model asked the supplier to accept Thursday, before the bill is due on Friday. Nobody has to ask that, so code now makes it a payment on Thursday.
+- In two runs it asked for Tuesday, not Monday. It couldn't know which days code accepts, and was careful about money due on Monday. Dates and balances are code's work in this step, so the prompt now lists the days on which each bill can be paid, up to five, from the same check an option gets. The rule for choosing among them is general: ask for the earliest, so the supplier waits no longer than it must.
+
+This makes the model's part smaller: it reads the message, chooses between paying and asking, and writes the draft. The code no longer hopes that it works out a date.
