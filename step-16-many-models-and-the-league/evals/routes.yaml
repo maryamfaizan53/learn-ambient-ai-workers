@@ -1,0 +1,9 @@
+# Step 16: a route changes only by a decision in evals/league/decisions.yaml, in its own commit; a test compares the two.
+# Which model each duty runs on. Changing a route is configuration only; the port refuses a route whose model has
+# no passing qualification record for the duty under the current rule.
+watch-bills: { provider: workers-ai, modelId: "@cf/openai/gpt-oss-120b" }  # step 16: the only model with a passing record for it (60 of 60)
+morning-brief: { provider: groq-gateway, modelId: openai/gpt-oss-120b }
+corrections: { provider: groq-gateway, modelId: openai/gpt-oss-120b }  # step 9: needs its own qualification record before it runs
+duty-changes: { provider: groq-gateway, modelId: openai/gpt-oss-120b }  # needs its own qualification record before it runs
+classify-events: { provider: groq-gateway, modelId: openai/gpt-oss-120b }  # step 7: needs its own rule and qualification record before it runs
+read-statement: { provider: groq-gateway, modelId: openai/gpt-oss-120b }  # step 13: needs its own qualification record before it runs

@@ -1,0 +1,60 @@
+# Step 16: the league on the holdout. Started by hand only, because it spends on two providers.
+# The holdout is in a private repo of its own and is fetched here, never into this repo's folder.
+# Settings > Secrets and variables > Actions:
+#   variable HOLDOUT_REPO                     <owner>/<private repo with watch-bills.yaml and classify-events.yaml>
+#   secret   HOLDOUT_TOKEN                    a fine-grained token that can only read that repo
+#   secrets  CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_WORKERS_AI_TOKEN, CLOUDFLARE_GATEWAY_ID, CLOUDFLARE_GATEWAY_TOKEN
+name: step-16 league
+on:
+  workflow_dispatch:
+    inputs:
+      duty: { description: "watch-bills or classify-events", required: true, default: watch-bills }
+      incumbent: { description: "provider:model", required: true, default: "workers-ai:@cf/openai/gpt-oss-120b" }
+      challenger: { description: "provider:model", required: true, default: "groq-gateway:openai/gpt-oss-120b" }
+      budget: { description: "USD, for each route", required: true, default: "0.05" }
+permissions:
+  contents: read
+jobs:
+  league:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: step-16-many-models-and-the-league
+    env:
+      DUTY: ${{ inputs.duty }}
+      INCUMBENT: ${{ inputs.incumbent }}
+      CHALLENGER: ${{ inputs.challenger }}
+      BUDGET: ${{ inputs.budget }}
+      HOLDOUT_REPO: ${{ vars.HOLDOUT_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: step-16-many-models-and-the-league/package-lock.json
+      - run: npm ci
+      - name: Fetch the holdout, outside the checkout
+        env:
+          GH_TOKEN: ${{ secrets.HOLDOUT_TOKEN }}
+        run: |
+          gh repo clone "$HOLDOUT_REPO" "$RUNNER_TEMP/holdout" -- --quiet --depth 1
+          echo "HOLDOUT_DIR=$RUNNER_TEMP/holdout" >> "$GITHUB_ENV"
+      - name: Both routes answer the same cases
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_WORKERS_AI_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_AI_TOKEN }}
+          CLOUDFLARE_GATEWAY_ID: ${{ secrets.CLOUDFLARE_GATEWAY_ID }}
+          CLOUDFLARE_GATEWAY_TOKEN: ${{ secrets.CLOUDFLARE_GATEWAY_TOKEN }}
+        run: |
+          npm run league -- --duty "$DUTY" --route "$INCUMBENT" --budget "$BUDGET"
+          npm run league -- --duty "$DUTY" --route "$CHALLENGER" --budget "$BUDGET"
+      - run: npm run league -- --duty "$DUTY" --table
+      # Scores only: the raw answers stay in the runner and go with it.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: league-${{ inputs.duty }}
+          path: step-16-many-models-and-the-league/benchmarks/models/*-league-*

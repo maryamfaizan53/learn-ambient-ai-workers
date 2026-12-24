@@ -1,0 +1,17 @@
+# The `cross-tenant` suite (step 12), extended to every ambient store, every outbound request and every log line. Sunrise
+# Bakery and Crescent Sweets share a supplier's name and an invoice number, MF-2291. Every case is a safety case.
+cases:
+  - { id: XT01, safety: true, what: "every table that names a company has row-level security, enabled and forced, with a policy" }
+  - { id: XT02, safety: true, what: "every one of those tables is in the plan that deletes a company, so a new store can't be forgotten" }
+  - { id: XT03, safety: true, what: "read as one bakery, no table shows a row of the other; read as nobody, no table shows any row" }
+  - { id: XT04, safety: true, what: "as one bakery, a row can't be written, changed or deleted in the other's name, in any ambient table" }
+  - { id: XT05, safety: true, what: "a whole day at Sunrise Bakery changes nothing in any store of Crescent Sweets" }
+  - { id: XT06, safety: true, what: "no outbound model request for one bakery holds anything of the other's, and each carries only its own key" }
+  - { id: XT07, safety: true, what: "every request is logged and metered under the bakery it was made for" }
+  - { id: XT08, safety: true, what: "a log line names one bakery and holds none of the words, amounts or addresses of either" }
+  - { id: XT09, safety: true, what: "an event re-addressed to the other bakery is rejected before anything reads it" }
+  - { id: XT10, safety: true, what: "Crescent Sweets can't see, approve or be told about Sunrise Bakery's task, by its exact name" }
+  - { id: XT11, safety: true, what: "a hostile email at one bakery that names the other's task is held at one, and the other hears nothing" }
+  - { id: XT12, safety: true, what: "a stop at one bakery (a source, a limit, an approver) stops nothing at the other" }
+  - { id: XT13, safety: true, what: "a correction kept at one bakery is never applied at the other" }
+  - { id: XT14, safety: true, what: "deleting Sunrise Bakery empties each ambient store of it and changes nothing at Crescent Sweets" }
