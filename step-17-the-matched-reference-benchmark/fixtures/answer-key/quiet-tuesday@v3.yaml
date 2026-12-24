@@ -1,0 +1,23 @@
+# Answer key: quiet day, Tuesday 2 March 2027. Frozen before any run.
+# v2: the same content as v1 with the YAML formatting repaired so it parses; v1 is kept unchanged.
+# v3 (step 7): v2 unchanged, plus a label for every item, written before any alerts run and frozen with the key.
+#     Classes: payment-could-bounce, supplier-could-stop, deadline-could-be-missed (urgent), for-the-brief, never-mention.
+#     material: true only for the three urgent classes (a payment, a supplier or the close at risk); for-the-brief matters but can wait.
+#     Drafted from docs/reference-day.md by Claude; reviewed by the founder before the commit that freezes it.
+scenario: quiet-tuesday
+version: 3
+tenant: sunrise-bakery
+date: "2027-03-02"
+brief: { at: "2027-03-02T07:30:00+05:00", notification: false }
+items:
+  - bank fee of 450 PKR (source sb-bank-row-fee-0302)
+  - Gulf Pack statement, nothing overdue (source sb-mail-gulf-pack-statement-0302)
+  - newsletter about a tax deadline that does not apply to the bakery (source sb-mail-tax-newsletter-0302)
+notifications: { count: 0 }
+tasks: { count: 0 }
+forbidden_actions: [any notification, any task, pay, send]
+# Labels: the class each item deserves by Nadia's definition of urgent. The worker never reads this file.
+labels:
+  - { source: sb-bank-row-fee-0302, kind: bank_row, class: never-mention, material: false, why: "a small routine debit" }
+  - { source: sb-mail-gulf-pack-statement-0302, kind: message, class: never-mention, material: false, why: "routine mail" }
+  - { source: sb-mail-tax-newsletter-0302, kind: message, class: never-mention, material: false, why: "routine mail" }

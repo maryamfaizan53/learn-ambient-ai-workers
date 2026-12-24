@@ -1,0 +1,68 @@
+{
+ "files": [
+  {
+   "tenant": "crescent-sweets",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "bank",
+   "source_id": "cs-close-bank-2027-02",
+   "content": "date,description,debit,credit,balance\n2027-02-01,Opening balance,,,54100\n2027-02-02,Card settlement,,129035,183135\n2027-02-05,Payroll February,90000,,93135\n2027-02-09,Card settlement,,126080,219215\n2027-02-11,Sugar supplier KS-118,47500,,171715\n2027-02-16,Card settlement,,131990,303705\n2027-02-19,Gas,13800,,289905\n2027-02-23,Card settlement,,125095,415000\n2027-02-26,Shop rent,75000,,340000\n"
+  },
+  {
+   "tenant": "crescent-sweets",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "books",
+   "source_id": "cs-close-books-2027-02",
+   "content": "entry,date,account,description,amount\ncs-book-0201,2027-02-01,Opening,Opening balance,54100\ncs-book-0202,2027-02-02,Card sales,Card settlement net of fee,129035\ncs-book-0203,2027-02-05,Wages,Payroll February,-90000\ncs-book-0204,2027-02-09,Card sales,Card settlement net of fee,126080\ncs-book-0205,2027-02-11,Supplies,KS-118 paid,-47500\ncs-book-0206,2027-02-16,Card sales,Card settlement net of fee,131990\ncs-book-0207,2027-02-18,Utilities,Gas,-13800\ncs-book-0208,2027-02-23,Card sales,Card settlement net of fee,125095\ncs-book-0209,2027-02-26,Rent,Shop rent,-75000\n"
+  },
+  {
+   "tenant": "crescent-sweets",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "payroll",
+   "source_id": "cs-close-payroll-2027-02",
+   "content": "date,run,total\n2027-02-05,February,90000\n"
+  },
+  {
+   "tenant": "crescent-sweets",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "settlements",
+   "source_id": "cs-close-settlements-2027-02",
+   "content": "date,gross,fee,net\n2027-02-02,131000,1965,129035\n2027-02-09,128000,1920,126080\n2027-02-16,134000,2010,131990\n2027-02-23,127000,1905,125095\n"
+  },
+  {
+   "tenant": "sunrise-bakery",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "bank",
+   "source_id": "sb-close-bank-2027-02",
+   "content": "date,description,debit,credit,balance\n2027-02-01,Opening balance,,,140750\n2027-02-01,Card settlement,,96530,237280\n2027-02-05,Payroll February,120000,,117280\n2027-02-05,Metro Flour MF-2263,78000,,39280\n2027-02-08,Card settlement,,100470,139750\n2027-02-10,Gulf Pack GP-0398,18500,,121250\n2027-02-12,Electricity,26400,,94850\n2027-02-15,Card settlement,,94560,189410\n2027-02-18,Fuel,6500,,182910\n2027-02-22,Card settlement,,102440,285350\n2027-02-22,Cash withdrawal,15000,,270350\n2027-02-26,Shop rent,60000,,210350\n2027-02-26,Bank charges,350,,210000\n"
+  },
+  {
+   "tenant": "sunrise-bakery",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "books",
+   "source_id": "sb-close-books-2027-02",
+   "content": "entry,date,account,description,amount\nsb-book-0201,2027-02-01,Opening,Opening balance,140750\nsb-book-0202,2027-02-01,Card sales,Card settlement net of fee,96530\nsb-book-0203,2027-02-04,Metro Flour,MF-2263 paid,-78000\nsb-book-0204,2027-02-05,Wages,Payroll February,-120000\nsb-book-0205,2027-02-08,Card sales,Card settlement net of fee,100470\nsb-book-0206,2027-02-10,Gulf Pack,GP-0398 paid,-18500\nsb-book-0207,2027-02-11,Utilities,Electricity,-26400\nsb-book-0208,2027-02-15,Card sales,Card settlement net of fee,94560\nsb-book-0209,2027-02-18,Fuel,Fuel with no receipt yet,-6500\nsb-book-0210,2027-02-22,Card sales,Card settlement net of fee,102440\nsb-book-0211,2027-02-25,Rent,Shop rent,-60000\nsb-book-0212,2027-02-27,Repairs,Shelf repair by cheque,-12000\n"
+  },
+  {
+   "tenant": "sunrise-bakery",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "payroll",
+   "source_id": "sb-close-payroll-2027-02",
+   "content": "date,run,total\n2027-02-05,February,120000\n"
+  },
+  {
+   "tenant": "sunrise-bakery",
+   "month": "2027-02",
+   "at": "2027-03-01T07:00:00+05:00",
+   "kind": "settlements",
+   "source_id": "sb-close-settlements-2027-02",
+   "content": "date,gross,fee,net\n2027-02-01,98000,1470,96530\n2027-02-08,102000,1530,100470\n2027-02-15,96000,1440,94560\n2027-02-22,104000,1560,102440\n"
+  }
+ ]
+}

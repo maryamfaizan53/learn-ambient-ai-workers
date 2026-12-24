@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": [
+      "es2023",
+      "dom",
+      "dom.iterable"
+    ],
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src/screens/review/**/*.ts",
+    "src/screens/dashboard/**/*.ts",
+    "src/screens/inbox/**/*.ts",
+    "test/screens/**/*.ts",
+    "test/inbox/screen.test.ts"
+  ],
+  "exclude": []
+}

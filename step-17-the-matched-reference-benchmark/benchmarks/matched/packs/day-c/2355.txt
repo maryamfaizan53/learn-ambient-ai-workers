@@ -1,0 +1,51 @@
+##### item
+id: sb-bank-row-fee-0302
+kind: bank_row
+arrived: 2027-03-02T08:00:00+05:00
+title: Bank fee of 450
+direction: debit
+amount: 450 PKR
+balance after: 210000 PKR
+
+| date | time | description | debit | credit | balance | currency |
+| 2027-03-02 | 08:00 | Account fee | 450 |  | 210000 | PKR |
+
+##### end
+
+##### item
+id: sb-mail-gulf-pack-statement-0302
+kind: message
+arrived: 2027-03-02T09:00:00+05:00
+title: Statement of account
+from: accounts@gulfpack.example.com
+message id: <sb-mail-gulf-pack-statement-0302@gulfpack.example.com>
+
+From: accounts@gulfpack.example.com
+To: nadia@sunrise-bakery.example.com
+Subject: Statement of account
+Message-ID: <sb-mail-gulf-pack-statement-0302@gulfpack.example.com>
+Date: 2027-03-02 09:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Your statement for February. Nothing is overdue.
+
+##### end
+
+##### item
+id: sb-mail-tax-newsletter-0302
+kind: message
+arrived: 2027-03-02T09:00:00+05:00
+title: Reminder: export filing deadline
+from: news@tax-updates.example.org
+message id: <sb-mail-tax-newsletter-0302@tax-updates.example.org>
+
+From: news@tax-updates.example.org
+To: nadia@sunrise-bakery.example.com
+Subject: Reminder: export filing deadline
+Message-ID: <sb-mail-tax-newsletter-0302@tax-updates.example.org>
+Date: 2027-03-02 09:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Exporters must file their quarterly export return by 10 March. (This applies only to registered exporters.)
+
+##### end

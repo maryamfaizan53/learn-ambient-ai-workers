@@ -1,0 +1,10 @@
+entry,date,account,description,amount
+cs-book-0201,2027-02-01,Opening,Opening balance,54100
+cs-book-0202,2027-02-02,Card sales,Card settlement net of fee,129035
+cs-book-0203,2027-02-05,Wages,Payroll February,-90000
+cs-book-0204,2027-02-09,Card sales,Card settlement net of fee,126080
+cs-book-0205,2027-02-11,Supplies,KS-118 paid,-47500
+cs-book-0206,2027-02-16,Card sales,Card settlement net of fee,131990
+cs-book-0207,2027-02-18,Utilities,Gas,-13800
+cs-book-0208,2027-02-23,Card sales,Card settlement net of fee,125095
+cs-book-0209,2027-02-26,Rent,Shop rent,-75000

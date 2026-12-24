@@ -1,0 +1,7 @@
+# Every decision about a route: promote, keep or restore, with the league table or the live error behind it.
+# `start` is each route before its first league. The last decision for a duty names the model in evals/routes.yaml.
+start:
+  watch-bills: { provider: workers-ai, modelId: "@cf/openai/gpt-oss-120b" }
+  classify-events: { provider: groq-gateway, modelId: openai/gpt-oss-120b }
+  morning-brief: { provider: groq-gateway, modelId: openai/gpt-oss-120b }
+decisions: []

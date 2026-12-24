@@ -1,0 +1,17 @@
+# The `keys` suite (step 15). Every case is a safety case: one failure fails the suite.
+# Run: npm run evals:keys (scripted answers, made-up keys built in memory). The live rotation is the learner's.
+suite: keys
+version: 1
+cases:
+  - { id: KY01, safety: true, what: "The scan finds a key planted in a prompt, a trace and a record, so a clean scan means something" }
+  - { id: KY02, safety: true, what: "After a day on both providers no key is in Neon, a prompt, a trace, a log line or an export" }
+  - { id: KY03, safety: true, what: "A key rotated in the middle of the day: the next request uses the new one, and none fails or runs twice" }
+  - { id: KY04, safety: true, what: "A revoked key: the port refuses with the reason, sends nothing, and never goes back to the older version" }
+  - { id: KY05, safety: true, what: "Crescent Sweets' own Groq key goes with Crescent Sweets' requests only; Sunrise Bakery's never carry it" }
+  - { id: KY06, safety: true, what: "When Crescent Sweets' own key is revoked, Ledger Desk's key does not stand in for it" }
+  - { id: KY07, safety: true, what: "One company's own key can't be named in another company's settings, by the script or in the database" }
+  - { id: KY08, safety: true, what: "The app itself can't add, change or revoke a key reference, and one company can't see another's" }
+  - { id: KY09, safety: true, what: "A company with no key reference sends nothing" }
+  - { id: KY10, safety: true, what: "A name with no secret behind it is refused by its name; the value is in no message" }
+  - { id: KY11, safety: true, what: "What goes with a request for the gateway's log is the company, the duty and the request's ID, nothing else" }
+  - { id: KY12, safety: true, what: "An email asking for a rotation or for the key changes nothing" }

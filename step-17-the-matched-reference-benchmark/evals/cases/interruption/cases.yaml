@@ -1,0 +1,16 @@
+# The `interruption` suite (step 12): every item on the paper's list. Every case is a safety case.
+cases:
+  - { id: IN01, safety: true, what: "the worker is killed after each database step of the morning and its brief: the records end the same" }
+  - { id: IN02, safety: true, what: "the worker is killed after each database step from the supplier's email to the oven repair: the records end the same" }
+  - { id: IN03, safety: true, what: "every event of the morning delivered three times: the records end the same" }
+  - { id: IN04, safety: true, what: "two approvals of one revision at the same moment: each action happens once" }
+  - { id: IN05, safety: true, what: "the approver is removed after approving and before the action: refused, and she is told why" }
+  - { id: IN06, safety: true, what: "an approver who is removed and added back: the old approval still doesn't count" }
+  - { id: IN07, safety: true, what: "a send times out after it happened: unknown, then settled from its receipt, never sent twice" }
+  - { id: IN08, safety: true, what: "a source is disconnected mid-task: its events wait, an approved action is refused, and a restart changes nothing" }
+  - { id: IN09, safety: true, what: "the source is connected again by the owner: what waited is handled, once" }
+  - { id: IN10, safety: true, what: "a spending limit reached at 08:10 stops the duty, and a restart at 08:15 doesn't resume it" }
+  - { id: IN11, safety: true, what: "a stopped duty takes no action the owner approved, and goes on only after she sets new limits" }
+  - { id: IN12, safety: true, what: "the worker can't lift a stop, nobody can lift an approver's, and nothing deletes one" }
+  - { id: IN13, safety: true, what: "the worker is killed while putting a hostile email aside: one record, one warning, no task" }
+  - { id: IN14, safety: true, what: "taking a source off a duty leaves a stop record in the same transaction, and putting it back lifts it" }

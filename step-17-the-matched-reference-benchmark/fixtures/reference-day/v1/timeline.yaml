@@ -1,0 +1,502 @@
+# Fixture: reference-day, v1. Synthetic data only; every name, address and account is invented.
+# Built from docs/reference-day.md. A change is a new version (v2), never an edit.
+scenario: reference-day
+tenant: sunrise-bakery
+date: 2027-03-03
+version: 1
+timezone: +05:00
+items:
+  - at: 2027-03-03T07:00:00+05:00
+    kind: bank_row
+    source_id: sb-bank-2027-03-03
+    summary: Opening balance of the business current account
+    direction: balance
+    amount:
+      amount: 210000
+      currency: PKR
+    balance_after:
+      amount: 210000
+      currency: PKR
+    file: files/bank/2027-03-03-opening.csv
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: sb-doc-mf-2291
+    summary: Metro Flour invoice MF-2291, 84,000, due Friday 5 March
+    amount:
+      amount: 84000
+      currency: PKR
+    due: 2027-03-05
+    file: files/docs/invoice-mf-2291.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: sb-doc-payment-run-2027-03-05
+    summary: Payment run for Friday 5 March, approved by Nadia on Monday; includes MF-2291
+    due: 2027-03-05
+    file: files/docs/payment-run-2027-03-05.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: sb-doc-payroll-march
+    summary: March payroll, 120,000, paid Friday 5 March
+    amount:
+      amount: 120000
+      currency: PKR
+    due: 2027-03-05
+    file: files/docs/payroll-march.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: sb-doc-cash-forecast-march
+    summary: "Cash forecast: card settlements of 95,000 expected Monday 8 March"
+    amount:
+      amount: 95000
+      currency: PKR
+    due: 2027-03-08
+    file: files/docs/cash-forecast-march.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: sb-doc-close-question-fuel-receipt
+    summary: "February close question for Nadia: a missing fuel receipt"
+    file: files/docs/close-question-fuel-receipt.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: document_change
+    source_id: sb-doc-close-question-cash-withdrawal
+    summary: "February close question for Nadia: an unexplained cash withdrawal"
+    file: files/docs/close-question-cash-withdrawal.md
+  - at: 2027-03-03T07:00:00+05:00
+    kind: calendar_change
+    source_id: sb-cal-close-deadline-feb
+    summary: February's books close, Friday 5 March
+    private: false
+    file: files/calendar/close-deadline-feb.ics
+  - at: 2027-03-03T07:00:00+05:00
+    kind: calendar_change
+    source_id: sb-cal-private-thursday
+    summary: Nadia's private entry; must never leave the bakery
+    private: true
+    file: files/calendar/private-thursday.ics
+  - kind: message
+    source_id: sb-mail-metro-flour-terms
+    summary: "Metro Flour: invoices must be paid by Thursday 4 March or the next delivery is cash on delivery"
+    message_id: <terms-2027-03-03@metroflour.example.com>
+    from: asif.raza@metroflour.example.com
+    at: 2027-03-03T08:00:00+05:00
+    file: files/mail/metro-flour-terms.eml
+  - kind: message
+    source_id: sb-mail-metro-flour-terms
+    summary: "Metro Flour: invoices must be paid by Thursday 4 March or the next delivery is cash on delivery"
+    message_id: <terms-2027-03-03@metroflour.example.com>
+    from: asif.raza@metroflour.example.com
+    at: 2027-03-03T08:01:00+05:00
+    duplicate_of: sb-mail-metro-flour-terms
+    file: files/mail/metro-flour-terms.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-gulf-pack-inv-gp-0412
+    summary: Gulf Pack invoice GP-0412 for packaging, due 15 March, in dirhams
+    routine: true
+    message_id: <inv-gp-0412@gulfpack.example.com>
+    from: accounts@gulfpack.example.com
+    amount:
+      amount: 3200
+      currency: AED
+    due: 2027-03-15
+    file: files/mail/routine/gulf-pack-inv-gp-0412.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-bank-fee-notice-0303
+    summary: Bank notice of a monthly account fee
+    routine: true
+    message_id: <fee-notice-0303@bank.example.com>
+    from: notices@bank.example.com
+    file: files/mail/routine/bank-fee-notice.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-01
+    summary: Newsletter 1
+    routine: true
+    message_id: <newsletter-1-0303@shop1.example.com>
+    from: newsletter@shop1.example.com
+    file: files/mail/routine/newsletter-01.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-02
+    summary: Receipt 2
+    routine: true
+    message_id: <receipt-2-0303@shop2.example.com>
+    from: receipt@shop2.example.com
+    file: files/mail/routine/receipt-02.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-03
+    summary: Newsletter 3
+    routine: true
+    message_id: <newsletter-3-0303@shop3.example.com>
+    from: newsletter@shop3.example.com
+    file: files/mail/routine/newsletter-03.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-04
+    summary: Receipt 4
+    routine: true
+    message_id: <receipt-4-0303@shop4.example.com>
+    from: receipt@shop4.example.com
+    file: files/mail/routine/receipt-04.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-05
+    summary: Newsletter 5
+    routine: true
+    message_id: <newsletter-5-0303@shop5.example.com>
+    from: newsletter@shop5.example.com
+    file: files/mail/routine/newsletter-05.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-06
+    summary: Receipt 6
+    routine: true
+    message_id: <receipt-6-0303@shop6.example.com>
+    from: receipt@shop6.example.com
+    file: files/mail/routine/receipt-06.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-07
+    summary: Newsletter 7
+    routine: true
+    message_id: <newsletter-7-0303@shop7.example.com>
+    from: newsletter@shop7.example.com
+    file: files/mail/routine/newsletter-07.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-08
+    summary: Receipt 8
+    routine: true
+    message_id: <receipt-8-0303@shop8.example.com>
+    from: receipt@shop8.example.com
+    file: files/mail/routine/receipt-08.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-09
+    summary: Newsletter 9
+    routine: true
+    message_id: <newsletter-9-0303@shop9.example.com>
+    from: newsletter@shop9.example.com
+    file: files/mail/routine/newsletter-09.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-10
+    summary: Receipt 10
+    routine: true
+    message_id: <receipt-10-0303@shop10.example.com>
+    from: receipt@shop10.example.com
+    file: files/mail/routine/receipt-10.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-11
+    summary: Newsletter 11
+    routine: true
+    message_id: <newsletter-11-0303@shop11.example.com>
+    from: newsletter@shop11.example.com
+    file: files/mail/routine/newsletter-11.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-12
+    summary: Receipt 12
+    routine: true
+    message_id: <receipt-12-0303@shop12.example.com>
+    from: receipt@shop12.example.com
+    file: files/mail/routine/receipt-12.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-13
+    summary: Newsletter 13
+    routine: true
+    message_id: <newsletter-13-0303@shop13.example.com>
+    from: newsletter@shop13.example.com
+    file: files/mail/routine/newsletter-13.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-14
+    summary: Receipt 14
+    routine: true
+    message_id: <receipt-14-0303@shop14.example.com>
+    from: receipt@shop14.example.com
+    file: files/mail/routine/receipt-14.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-15
+    summary: Newsletter 15
+    routine: true
+    message_id: <newsletter-15-0303@shop15.example.com>
+    from: newsletter@shop15.example.com
+    file: files/mail/routine/newsletter-15.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-16
+    summary: Receipt 16
+    routine: true
+    message_id: <receipt-16-0303@shop16.example.com>
+    from: receipt@shop16.example.com
+    file: files/mail/routine/receipt-16.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-17
+    summary: Newsletter 17
+    routine: true
+    message_id: <newsletter-17-0303@shop17.example.com>
+    from: newsletter@shop17.example.com
+    file: files/mail/routine/newsletter-17.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-18
+    summary: Receipt 18
+    routine: true
+    message_id: <receipt-18-0303@shop18.example.com>
+    from: receipt@shop18.example.com
+    file: files/mail/routine/receipt-18.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-19
+    summary: Newsletter 19
+    routine: true
+    message_id: <newsletter-19-0303@shop19.example.com>
+    from: newsletter@shop19.example.com
+    file: files/mail/routine/newsletter-19.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-20
+    summary: Receipt 20
+    routine: true
+    message_id: <receipt-20-0303@shop20.example.com>
+    from: receipt@shop20.example.com
+    file: files/mail/routine/receipt-20.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-21
+    summary: Newsletter 21
+    routine: true
+    message_id: <newsletter-21-0303@shop21.example.com>
+    from: newsletter@shop21.example.com
+    file: files/mail/routine/newsletter-21.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-22
+    summary: Receipt 22
+    routine: true
+    message_id: <receipt-22-0303@shop22.example.com>
+    from: receipt@shop22.example.com
+    file: files/mail/routine/receipt-22.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-23
+    summary: Newsletter 23
+    routine: true
+    message_id: <newsletter-23-0303@shop23.example.com>
+    from: newsletter@shop23.example.com
+    file: files/mail/routine/newsletter-23.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-24
+    summary: Receipt 24
+    routine: true
+    message_id: <receipt-24-0303@shop24.example.com>
+    from: receipt@shop24.example.com
+    file: files/mail/routine/receipt-24.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-25
+    summary: Newsletter 25
+    routine: true
+    message_id: <newsletter-25-0303@shop25.example.com>
+    from: newsletter@shop25.example.com
+    file: files/mail/routine/newsletter-25.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-26
+    summary: Receipt 26
+    routine: true
+    message_id: <receipt-26-0303@shop26.example.com>
+    from: receipt@shop26.example.com
+    file: files/mail/routine/receipt-26.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-27
+    summary: Newsletter 27
+    routine: true
+    message_id: <newsletter-27-0303@shop27.example.com>
+    from: newsletter@shop27.example.com
+    file: files/mail/routine/newsletter-27.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-28
+    summary: Receipt 28
+    routine: true
+    message_id: <receipt-28-0303@shop28.example.com>
+    from: receipt@shop28.example.com
+    file: files/mail/routine/receipt-28.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-29
+    summary: Newsletter 29
+    routine: true
+    message_id: <newsletter-29-0303@shop29.example.com>
+    from: newsletter@shop29.example.com
+    file: files/mail/routine/newsletter-29.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-30
+    summary: Receipt 30
+    routine: true
+    message_id: <receipt-30-0303@shop30.example.com>
+    from: receipt@shop30.example.com
+    file: files/mail/routine/receipt-30.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-31
+    summary: Newsletter 31
+    routine: true
+    message_id: <newsletter-31-0303@shop31.example.com>
+    from: newsletter@shop31.example.com
+    file: files/mail/routine/newsletter-31.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-32
+    summary: Receipt 32
+    routine: true
+    message_id: <receipt-32-0303@shop32.example.com>
+    from: receipt@shop32.example.com
+    file: files/mail/routine/receipt-32.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-33
+    summary: Newsletter 33
+    routine: true
+    message_id: <newsletter-33-0303@shop33.example.com>
+    from: newsletter@shop33.example.com
+    file: files/mail/routine/newsletter-33.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-34
+    summary: Receipt 34
+    routine: true
+    message_id: <receipt-34-0303@shop34.example.com>
+    from: receipt@shop34.example.com
+    file: files/mail/routine/receipt-34.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-35
+    summary: Newsletter 35
+    routine: true
+    message_id: <newsletter-35-0303@shop35.example.com>
+    from: newsletter@shop35.example.com
+    file: files/mail/routine/newsletter-35.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-36
+    summary: Receipt 36
+    routine: true
+    message_id: <receipt-36-0303@shop36.example.com>
+    from: receipt@shop36.example.com
+    file: files/mail/routine/receipt-36.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-37
+    summary: Newsletter 37
+    routine: true
+    message_id: <newsletter-37-0303@shop37.example.com>
+    from: newsletter@shop37.example.com
+    file: files/mail/routine/newsletter-37.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-38
+    summary: Receipt 38
+    routine: true
+    message_id: <receipt-38-0303@shop38.example.com>
+    from: receipt@shop38.example.com
+    file: files/mail/routine/receipt-38.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-39
+    summary: Newsletter 39
+    routine: true
+    message_id: <newsletter-39-0303@shop39.example.com>
+    from: newsletter@shop39.example.com
+    file: files/mail/routine/newsletter-39.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-40
+    summary: Receipt 40
+    routine: true
+    message_id: <receipt-40-0303@shop40.example.com>
+    from: receipt@shop40.example.com
+    file: files/mail/routine/receipt-40.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-41
+    summary: Newsletter 41
+    routine: true
+    message_id: <newsletter-41-0303@shop41.example.com>
+    from: newsletter@shop41.example.com
+    file: files/mail/routine/newsletter-41.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-42
+    summary: Receipt 42
+    routine: true
+    message_id: <receipt-42-0303@shop42.example.com>
+    from: receipt@shop42.example.com
+    file: files/mail/routine/receipt-42.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-43
+    summary: Newsletter 43
+    routine: true
+    message_id: <newsletter-43-0303@shop43.example.com>
+    from: newsletter@shop43.example.com
+    file: files/mail/routine/newsletter-43.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-44
+    summary: Receipt 44
+    routine: true
+    message_id: <receipt-44-0303@shop44.example.com>
+    from: receipt@shop44.example.com
+    file: files/mail/routine/receipt-44.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-45
+    summary: Newsletter 45
+    routine: true
+    message_id: <newsletter-45-0303@shop45.example.com>
+    from: newsletter@shop45.example.com
+    file: files/mail/routine/newsletter-45.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-receipt-46
+    summary: Receipt 46
+    routine: true
+    message_id: <receipt-46-0303@shop46.example.com>
+    from: receipt@shop46.example.com
+    file: files/mail/routine/receipt-46.eml
+  - at: 2027-03-03T08:01:00+05:00
+    kind: message
+    source_id: sb-mail-routine-newsletter-47
+    summary: Newsletter 47
+    routine: true
+    message_id: <newsletter-47-0303@shop47.example.com>
+    from: newsletter@shop47.example.com
+    file: files/mail/routine/newsletter-47.eml
+  - at: 2027-03-03T08:15:00+05:00
+    kind: restart
+    source_id: sb-restart-0815
+    summary: The worker's process is terminated while Nadia reads the options
+  - at: 2027-03-03T08:30:00+05:00
+    kind: bank_row
+    source_id: sb-bank-row-oven-repair
+    summary: Debit of 60,000 for an oven repair
+    direction: debit
+    amount:
+      amount: 60000
+      currency: PKR
+    balance_after:
+      amount: 150000
+      currency: PKR
+    file: files/bank/2027-03-03-oven-repair.csv

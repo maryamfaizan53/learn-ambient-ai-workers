@@ -1,0 +1,8 @@
+From: receipts@shop1.example.com
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 1
+Message-ID: <sb-mail-receipt-0301-1@shop1.example.com>
+Date: 2027-03-01 09:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Receipt for a routine purchase, R-1.
