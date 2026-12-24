@@ -7,5 +7,11 @@ export const QUALIFIED: { provider: Provider; modelId: string; duty: string; dat
     "modelId": "@cf/openai/gpt-oss-120b",
     "duty": "watch-bills",
     "date": "2026-12-24"
+  },
+  {
+    "provider": "workers-ai",
+    "modelId": "@cf/openai/gpt-oss-20b",
+    "duty": "watch-bills",
+    "date": "2026-12-24"
   }
 ];

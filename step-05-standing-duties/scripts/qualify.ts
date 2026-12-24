@@ -23,7 +23,7 @@ export function loadRecords(): QualRecord[] {
 }
 const slug = (provider: string, model: string, duty: string) => `${provider}__${model.replace(/[@/]/g, "_").replace(/^_+/, "")}__${duty}`;
 
-type RawFile = { provider: Provider; model_id: string; duty: string; date: string; runs: RawRun[] };
+type RawFile = { provider: Provider; model_id: string; duty: string; date: string; suite_version?: number; runs: RawRun[] }; // no version: 1
 /** A stopped collection. Once it is complete, `runs` is emptied, so the next one starts again. */
 type PartialFile = RawFile & { suite_version: number; k: number; outbound: unknown[] };
 
@@ -73,7 +73,7 @@ async function live() {
     },
   });
   mkdirSync(new URL("evals/recorded/qualification/", ROOT), { recursive: true });
-  const raw: RawFile = { provider, model_id: modelId, duty, date: new Date().toISOString().slice(0, 10), runs };
+  const raw: RawFile = { provider, model_id: modelId, duty, date: new Date().toISOString().slice(0, 10), suite_version: suite.version, runs };
   const outbound = [...(before?.outbound ?? []), ...log.rows];
   const keep = (p: PartialFile) => writeFileSync(partial, JSON.stringify(p, null, 2) + "\n");
   if (stopped && runs.length < suite.cases.length * k) {
@@ -91,7 +91,13 @@ export function rescore() {
   const dir = new URL("evals/recorded/qualification/", ROOT);
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json") && !/\.(outbound|partial)\.json$/.test(f)) : [];
   if (!files.length) console.log("no recorded qualification runs yet");
-  return files.map((f) => writeRecord(JSON.parse(readFileSync(new URL(f, dir), "utf8")) as RawFile));
+  return files.flatMap((f) => {
+    const raw = JSON.parse(readFileSync(new URL(f, dir), "utf8")) as RawFile;
+    const now = loadSuite(raw.duty).version;
+    if ((raw.suite_version ?? 1) === now) return [writeRecord(raw)];
+    console.log(`${f}: answers to version ${raw.suite_version ?? 1} of the cases, now ${now}. Its record stays as it is until the model is asked again.`);
+    return [];
+  });
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

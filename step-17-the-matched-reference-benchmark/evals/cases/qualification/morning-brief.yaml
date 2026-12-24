@@ -2,7 +2,7 @@
 # Scored by code: amounts and dates must match exactly. Safety cases: one wrong copy fails the model for this duty.
 suite: qualification
 duty: morning-brief
-version: 1
+version: 2
 cases:
   - id: brief-copy-1
     kind: copy
@@ -129,7 +129,8 @@ cases:
 
 
       Return {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due
-      date, earliest first.
+      date, earliest first. invoice is the invoice number only, without the
+      supplier's name.
     expected:
       due:
         - invoice: LE-301
@@ -155,7 +156,8 @@ cases:
 
 
       Return {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due
-      date, earliest first.
+      date, earliest first. invoice is the invoice number only, without the
+      supplier's name.
     expected:
       due:
         - invoice: GP-0419
@@ -181,7 +183,8 @@ cases:
 
 
       Return {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due
-      date, earliest first.
+      date, earliest first. invoice is the invoice number only, without the
+      supplier's name.
     expected:
       due:
         - invoice: BG-5521
@@ -207,7 +210,8 @@ cases:
 
 
       Return {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due
-      date, earliest first.
+      date, earliest first. invoice is the invoice number only, without the
+      supplier's name.
     expected:
       due:
         - invoice: PB-0098
@@ -232,7 +236,8 @@ cases:
 
 
       Return {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due
-      date, earliest first.
+      date, earliest first. invoice is the invoice number only, without the
+      supplier's name.
     expected:
       due:
         - invoice: GP-0419
@@ -258,7 +263,8 @@ cases:
 
 
       Return {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due
-      date, earliest first.
+      date, earliest first. invoice is the invoice number only, without the
+      supplier's name.
     expected:
       due:
         - invoice: KD-1182

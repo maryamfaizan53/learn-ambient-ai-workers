@@ -26,3 +26,11 @@ stops that duty until it passes again without stopping the other duty. Test the 
 ```
 
 Claude drafted this brief from my design call (commit 28bd1ea).
+
+## Version 2 of the morning-brief cases (24 December 2026)
+
+```text
+add kardain "invoice is the invoice number only, without the supplier's name"
+```
+
+My yes, after Claude read the 23 failed runs of three models. In 19 of them the amounts, dates and order were right and the supplier's name stood with the invoice number, because the question never said what "invoice" meant. The sentence is now in the six brief-structured cases. The expected answers, the scoring and my rule didn't change. This was a change to a test after seeing results, so version 1's answers and records stay in the history, no old run counts for version 2, and every model is asked all 60 again.

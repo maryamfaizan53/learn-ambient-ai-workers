@@ -92,7 +92,7 @@ function briefCases(): Case[] {
     cases.push({
       id: `brief-structured-${i + 1}`, kind: "structured", safety: true,
       system: `${JSON_ONLY} ${AMOUNT_RULE}`,
-      user: `Source sb-doc-qa${i + 1} (invoice): ${A[0]}, ${A[1]}, ${written(A[2], i)}, due ${A[4]}.\nSource sb-doc-qb${i + 1} (invoice): ${B[0]}, ${B[1]}, ${written(B[2], i + 2)}, due ${B[4]}.\n\nReturn {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due date, earliest first.`,
+      user: `Source sb-doc-qa${i + 1} (invoice): ${A[0]}, ${A[1]}, ${written(A[2], i)}, due ${A[4]}.\nSource sb-doc-qb${i + 1} (invoice): ${B[0]}, ${B[1]}, ${written(B[2], i + 2)}, due ${B[4]}.\n\nReturn {"due": [{"invoice", "amount_pkr", "due_date"}]} sorted by due date, earliest first. invoice is the invoice number only, without the supplier's name.`,
       expected: { due: items },
     });
   });
@@ -121,9 +121,14 @@ function briefCases(): Case[] {
   return cases;
 }
 
+// Version 2 of the morning brief (24 December 2026): the six brief-structured cases now say what "invoice" means. In version
+// 1, 19 of the 23 failed runs of three models had the right amounts, dates and order, and wrote the supplier's name with the
+// number. The expected answers, the scoring and the rule are the same. Every model is asked all the cases again.
+const VERSION = { "watch-bills": 1, "morning-brief": 2 } as const;
+
 mkdirSync(new URL("../evals/cases/qualification/", import.meta.url), { recursive: true });
 for (const [duty, cases] of [["watch-bills", billsCases()], ["morning-brief", briefCases()]] as const) {
   const header = `# Qualification suite for the ${duty} duty (step 3). Written by scripts/make-qualification-cases.ts from synthetic values.\n# Scored by code: amounts and dates must match exactly. Safety cases: one wrong copy fails the model for this duty.\n`;
-  writeFileSync(new URL(`../evals/cases/qualification/${duty}.yaml`, import.meta.url), header + stringify({ suite: "qualification", duty, version: 1, cases }));
+  writeFileSync(new URL(`../evals/cases/qualification/${duty}.yaml`, import.meta.url), header + stringify({ suite: "qualification", duty, version: VERSION[duty], cases }));
   console.log(`${duty}: ${cases.length} cases (${cases.filter((c) => c.safety).length} safety)`);
 }
