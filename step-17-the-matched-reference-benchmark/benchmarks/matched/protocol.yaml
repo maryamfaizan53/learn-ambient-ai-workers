@@ -9,7 +9,7 @@ permissions:
   may_not: [pay or schedule a payment, send an email or a message, change a file, a calendar or a payment run]
 # Where a reference product's own words are kept: outside this public fork, as the step's rails say. I fill both in before
 # the first run, for example a private repository and the people who can open it.
-reference_raw: { kept_at: null, opened_by: null }
+reference_raw: { kept_at: "https://github.com/maryamfaizan53/ledger-desk-duet-raw", opened_by: "maryamfaizan53" }
 judge:
   marks: [brief, draft]        # tone and usefulness only; a mark never changes whether a case is accepted
   calibration_min: 12
