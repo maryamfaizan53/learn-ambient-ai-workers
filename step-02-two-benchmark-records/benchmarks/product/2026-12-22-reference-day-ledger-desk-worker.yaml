@@ -10,7 +10,7 @@ connectors:
 authority: "read only: four source tools; no pay, send or change"
 evidence:
   label: measured
-  raw_output: evals/recorded/reference-day-level0.json
+  raw_output: evals/recorded/reference-day-level0-2026-12-22.json
 cases:
   - case_id: l0-balance
     kind: accuracy

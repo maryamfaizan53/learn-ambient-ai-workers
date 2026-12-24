@@ -29,6 +29,8 @@
     "check:architecture": "bash scripts/check-architecture.sh",
     "sources:bundle": "node --experimental-strip-types scripts/sources-bundle.ts",
     "evals:reference-day": "node --env-file-if-exists=.env --experimental-strip-types scripts/reference-day-level0.ts",
+    "trace": "node --experimental-strip-types scripts/trace-level0.ts",
+    "run:report": "node --experimental-strip-types scripts/run-report.ts",
     "score": "node --experimental-strip-types scripts/score.ts",
     "gate": "node --experimental-strip-types scripts/score.ts --gate",
     "evals": "npm run evals:reference-day && npm run gate"

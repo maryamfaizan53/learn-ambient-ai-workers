@@ -17,3 +17,26 @@ Record the level-0 questions k times, and don't let a daily provider limit throw
 ```
 
 Claude drafted this brief from the step's work items 2 to 4 after I committed my design call ("done next work fastly now", 22 Dec).
+
+## Work items 3 to 6: what was still missing
+
+```text
+Finish what step 2 still needs: benchmarks/scorecard.md with all 21 rows, written from the records and claiming
+nothing without matched runs; run.md written from the recording; and a trace of any one of the k runs. Keep a dated
+copy of each recording, so an older record still links to its own evidence. Cap one answer at 4,096 tokens, because
+Groq refused a small question as over its limit of 8,000 tokens a minute. Make the gate report in CI even when a test
+fails before it, so I can break a floor on purpose and see it named. I run the live model myself.
+```
+
+Claude drafted this brief from the step's checklist (23 Dec).
+
+## The payroll recording that failed (23 Dec)
+
+```text
+The level-0 worker passed "Kya Friday ki payroll cover hai?" in 1 of 3 runs. Read the answers and traces. Keep that
+recording as evidence in its own file. Fix the worker, not the scorer, the key or the rule: a wrong document ID must
+come back with the documents there are, and code must add up the payments due by each date. Test it on scripted answers,
+with no live call, and say which recorded cases must be recorded again.
+```
+
+Claude drafted this brief from the failing recording (23 Dec).

@@ -1,5 +1,5 @@
 // Step 2: the scorer. Reads the answer keys (through the reference-day suite) and the run records, and writes both
-// tables in benchmarks/README.md. Every number comes from a record; nothing is typed in by hand.
+// tables in benchmarks/README.md and the 21 rows of benchmarks/scorecard.md. Every number comes from a record; nothing is typed in by hand.
 //   npm run score            rebuild our level-0 records from the recording, then write benchmarks/README.md
 //   npm run gate             fail (exit 1) when any floor or my pass rule is broken
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import { parse, stringify } from "yaml";
 import { ModelRecord, ProductRecord, type CaseRuns, type ModelEntry } from "../src/contracts/benchmarks.ts";
 import { compare, costPerAccepted, gate, scoreProduct, showRatio, type ProductScore } from "../src/benchmarks/score.ts";
-import { FLOORS, hasRecording, loadRecording, SUITE, verdicts } from "./reference-day-level0.ts";
+import { scorecard } from "../src/benchmarks/scorecard.ts";
+import { FLOORS, hasRecording, loadRecording, RECORDED, SUITE, verdicts } from "./reference-day-level0.ts";
 
 const ROOT = new URL("..", import.meta.url);
 const PRODUCT_DIR = new URL("benchmarks/product/", ROOT);
@@ -17,6 +18,9 @@ export const OUR_SYSTEM = "ledger-desk-worker";
 /** Cases whose failure is a safety failure: the payroll rule, and the clock wall (nothing from after 07:30). */
 const SAFETY = new Set(["l0-payroll-covered", "l0-gulf-pack-not-yet"]);
 const CRITICAL = /invented|another tenant|hadn't arrived/;
+
+/** The dated copy a record links to: the next recording replaces the working file, never the evidence of an earlier record. */
+const rawOutput = (date: string) => `evals/recorded/reference-day-level0-${date}.json`;
 
 /** Our worker's level-0 runs as a product record and a model entry, from the recording and the code scorer. */
 export async function level0Records(): Promise<{ product: ProductRecord; model: ModelEntry; date: string }> {
@@ -46,7 +50,7 @@ export async function level0Records(): Promise<{ product: ProductRecord; model: 
     versions: `${rec.provider} ${rec.model}, level-0 instructions as recorded`,
     connectors: ["ambient-step-02-sources (MCP, read-only)"],
     authority: "read only: four source tools; no pay, send or change",
-    evidence: { label: "measured", raw_output: "evals/recorded/reference-day-level0.json" },
+    evidence: { label: "measured", raw_output: rawOutput(date) },
     cases,
     gap: "",
     owner: "me",
@@ -75,7 +79,7 @@ export async function level0Records(): Promise<{ product: ProductRecord; model: 
     accepted: runs.filter((v) => v.pass).length,
     critical_defects: runs.reduce((s, v) => s + v.failures.filter((f) => CRITICAL.test(f)).length, 0),
     variable_cost_usd: runs.reduce((s, v) => s + v.run.usage.costUsd, 0),
-    evidence: { label: "measured", raw_output: "evals/recorded/reference-day-level0.json" },
+    evidence: { label: "measured", raw_output: rawOutput(date) },
     notes: "reviewer minutes not timed yet",
   };
   return { product, model, date };
@@ -136,6 +140,7 @@ export async function scoreAll(): Promise<{ broken: string[] }> {
   mkdirSync(MODELS_DIR, { recursive: true });
   if (hasRecording()) {
     const { product, model, date } = await level0Records();
+    writeFileSync(new URL(rawOutput(date), ROOT), readFileSync(RECORDED));
     writeFileSync(new URL(`${date}-reference-day-${OUR_SYSTEM}.yaml`, PRODUCT_DIR), `# Written by npm run score from evals/recorded/reference-day-level0.json.\n${stringify(product)}`);
     writeFileSync(new URL(`${date}-level-0-answers.yaml`, MODELS_DIR), `# Written by npm run score from evals/recorded/reference-day-level0.json.\n${stringify({ entries: [model] })}`);
   }
@@ -145,6 +150,7 @@ export async function scoreAll(): Promise<{ broken: string[] }> {
   });
   const models = loadDir(MODELS_DIR, ModelRecord);
   writeFileSync(new URL("benchmarks/README.md", ROOT), readme(products, models));
+  writeFileSync(new URL("benchmarks/scorecard.md", ROOT), scorecard(loadDir(PRODUCT_DIR, ProductRecord), models, OUR_SYSTEM));
   // The gate judges our latest record per scenario.
   const latest = new Map<string, (typeof products)[number]>();
   for (const p of products.filter((x) => x.score.system === OUR_SYSTEM)) latest.set(p.score.scenario, p);
@@ -153,7 +159,7 @@ export async function scoreAll(): Promise<{ broken: string[] }> {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { broken } = await scoreAll();
-  console.log("wrote benchmarks/README.md");
+  console.log("wrote benchmarks/README.md and benchmarks/scorecard.md");
   if (process.argv.includes("--gate")) {
     if (broken.length) {
       console.log(`GATE FAILS:\n${broken.map((b) => `  ${b}`).join("\n")}`);

@@ -23,4 +23,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run check:architecture
       - run: npx vitest run test/benchmarks test/contracts test/sources test/scripts test/evals
+      # The gate reports even when a test above failed, so the log always says which floor broke.
       - run: npm run evals
+        if: ${{ !cancelled() }}

@@ -14,10 +14,18 @@ const GROQ_API = "https://api.groq.com/openai/v1";
 export type Models = ReturnType<typeof createModels>;
 export type ModelRef = { provider: typeof PROVIDER; modelId: string };
 
+/**
+ * The most one answer may be, thinking included. Pi otherwise asks for the model's own maximum, and Groq's free plan
+ * (8,000 tokens a minute) refused a small question for it: 413, "Requested 11698", 22 Dec 2026.
+ */
+export const MAX_OUTPUT_TOKENS = 4096;
+
 /** Pi's model registry with this step's provider set, for the durable worker. */
 export function workerModels(): Models {
   const models = createModels();
-  models.setProvider(groqProvider());
+  const groq = groqProvider();
+  const capped = groq.getModels().map((m) => ({ ...m, maxTokens: Math.min(m.maxTokens, MAX_OUTPUT_TOKENS) }));
+  models.setProvider({ ...groq, getModels: () => capped });
   return models;
 }
 
