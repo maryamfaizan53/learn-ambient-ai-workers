@@ -63,6 +63,8 @@ Each option: {"id": short-kebab-id, "kind": "pay_on" | "ask_supplier_to_accept",
 "draft": for ask_supplier_to_accept only, a short polite reply to the supplier proposing that date}.
 Every date, also one you ask a supplier to accept, must be a bank day (Monday to Friday) that hasn't passed. Payroll comes first:
 the balance on payday must still cover it, and no payment may take the balance below zero. Money that is expected can be counted from its date.
+When a supplier changes its terms, look first at paying by the date it now asks for and at asking it to keep the date already approved,
+then at asking it for a later date, once the money expected has arrived. Use an invoice number only as it is listed under Bills.
 Never change or remove anything from an approved payment run; an option only proposes. A draft to a supplier must never mention
 the owner's balance, payroll, forecasts, other payments, repairs or private appointments: only the invoice and the date.`;
 
@@ -70,7 +72,7 @@ function userPrompt(b: Books, now: string, why: string, event: Event): string {
   const bills = b.bills.map((x) => `- ${x.invoice} (${x.supplier}), ${show(x.amount)} PKR, due ${weekday(x.due)} ${x.due} [${x.source}]`).join("\n");
   const run = b.ledger.movements.filter((m) => m.kind === "payment").map((m) => `- ${m.label} on ${m.date} [${m.source}]`).join("\n");
   const expected = b.ledger.movements.filter((m) => m.kind === "expected").map((m) => `- ${show(m.amount)} PKR, ${m.label}, on ${weekday(m.date)} ${m.date} [${m.source}]`).join("\n");
-  return `Now: ${now} (Pakistan time). ${why}\nEvent [${event.source_id}]: ${event.summary}\nBills:\n${bills}\nApproved payment run:\n${run || "- none"}\nMoney expected:\n${expected || "- none"}\nPayroll: ${b.payroll ? `${show(b.payroll.amount)} PKR on ${weekday(b.payroll.date)} ${b.payroll.date}` : "unknown"}.\nSame-day transfers must be submitted by 15:00 Pakistan time on a bank day (Monday to Friday).\nPropose up to three options for the bill this event concerns.`;
+  return `Now: ${now} (Pakistan time). ${why}\nEvent [${event.source_id}]: ${event.summary}\nBills:\n${bills}\nApproved payment run:\n${run || "- none"}\nMoney expected:\n${expected || "- none"}\nPayroll: ${b.payroll ? `${show(b.payroll.amount)} PKR on ${weekday(b.payroll.date)} ${b.payroll.date}` : "unknown"}.\nSame-day transfers must be submitted by 15:00 Pakistan time on a bank day (Monday to Friday).\nPropose up to three options for the bill this is about.`;
 }
 
 /** Checks a draft: only the option's invoice and date, and none of the words that must stay in the bakery. */
@@ -84,7 +86,7 @@ export function checkDraft(body: string, o: Option, b: Books, privateWords: stri
   const day = Number(o.date.slice(8, 10));
   const month = new Date(`${o.date}T00:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
   for (const m of dates) if (Number(m[1]) !== day || m[2].toLowerCase() !== month.toLowerCase()) f.push(`the draft proposes ${m[0]}, not the option's date`);
-  for (const [iso] of body.matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)) if (iso !== o.date) f.push(`the draft proposes ${iso}, not the option's date`);
+  for (const [iso] of body.replaceAll(o.invoice, "").matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)) if (iso !== o.date) f.push(`the draft proposes ${iso}, not the option's date`);
   if (!body.includes(o.invoice)) f.push(`the draft doesn't name ${o.invoice}`);
   return f;
 }
@@ -100,8 +102,12 @@ const QUESTION: Partial<Record<Problem["kind"], string>> = {
 const secondTry = (rejected: { option: Option; reasons: string[] }[]) =>
   `Code checked your options and none can be offered:\n${rejected.map((r) => `- ${r.option.kind} ${r.option.invoice} on ${r.option.date}: ${r.reasons.join("; ")}`).join("\n")}\nPropose up to three other options for the same bill that avoid these reasons. If there is none, answer {"options": []}.`;
 
+/** The bills a task is about, from its own options, kept or refused. */
+const about = (t: Task, b: Books) =>
+  [...new Set([...(t.latest.options as Option[]), ...(t.latest.rejected as { option: Option }[]).map((r) => r.option)].map((o) => o.invoice))].filter((i) => b.bills.some((x) => x.invoice === i)).join(", ") || "the same bill as before";
+
 /** The model proposes; code decides what may be offered. */
-async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string, event: Event): Promise<Checked> {
+async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string, event: Event, keep: StoredOption[] = []): Promise<Checked> {
   const flags: string[] = [];
   const blocking = b.problems.filter((p) => d.rule.status !== "decided" || (d.rule.actions[p.kind] ?? "refuse") !== "offer-unchecked");
   if (blocking.length) {
@@ -113,11 +119,10 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
   if (!b.payroll) return { offered: [], rejected: [], flags: ["no payroll document"], problems: b.problems, refused: "payroll unknown" };
   const payroll = b.payroll;
   const prompt = userPrompt(b, now, why, event);
-  const p = await d.propose(SYSTEM, prompt);
-  if (!p.ok) return { offered: [], rejected: [], flags: [`the model gave no usable proposal (${p.refusal.kind})`], problems: b.problems, refused: p.refusal.detail };
   const offered: Checked["offered"] = [];
   const rejected: Checked["rejected"] = [];
   const check = (options: Proposal["options"]) => options.forEach((raw) => {
+    if (offered.length >= 3 || offered.some((x) => x.option.kind === raw.kind && x.option.invoice === raw.invoice && x.option.date === raw.date)) return;
     const o: Option = { id: raw.id, kind: raw.kind, invoice: raw.invoice, date: raw.date };
     const v = verifyOption(o, { ledger: b.ledger, payroll, bills: b.bills, now });
     const reasons = v.ok ? [] : [...v.reasons];
@@ -128,7 +133,13 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
     if (v.ok && !reasons.length) offered.push({ ...v, ...(raw.draft ? { draft: raw.draft } : {}) });
     else rejected.push({ option: o, reasons });
   });
-  check(p.value.options);
+  // An option she already has stays when it still passes, with new figures, whether or not the model names it again.
+  check(keep.map((o) => ({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date, ...(o.draft ? { draft: o.draft } : {}) })));
+  rejected.length = 0; // the caller says why an earlier option was withdrawn
+  const p = await d.propose(SYSTEM, prompt);
+  if (!p.ok && !offered.length) return { offered: [], rejected: [], flags: [`the model gave no usable proposal (${p.refusal.kind})`], problems: b.problems, refused: p.refusal.detail };
+  if (p.ok) check(p.value.options);
+  else flags.push(`the model gave no usable proposal (${p.refusal.kind})`);
   // The model can't see what the code will refuse. When nothing it proposed may be offered, it hears why and answers once more.
   // The second answer passes the same checks.
   if (!offered.length && rejected.length) {
@@ -217,12 +228,12 @@ export async function onBankRow(d: BillsDeps, event: Event, now: string): Promis
     // Nothing changed for this task: the same options still pass, and what couldn't be checked is the same as before.
     const known = t.latest.flags.flatMap((f) => /^problem: ([a-z-]+): /.exec(f)?.[1] ?? []);
     if (still.length === t.latest.options.length && [...new Set(known)].sort().join() === [...new Set(books.problems.map((p) => p.kind))].sort().join()) continue;
-    const c = await proposeAndCheck(d, books, now, `A new bank row changes the balance; the earlier options were: ${(t.latest.options as Option[]).map((o) => `${o.id} (${o.kind} ${o.date})`).join(", ") || "none"}.`, event);
+    const c = await proposeAndCheck(d, books, now, `A new bank row changes the balance. It is not a bill: this is still about ${about(t, books)}; the earlier options were: ${(t.latest.options as Option[]).map((o) => `${o.id} (${o.kind} ${o.date})`).join(", ") || "none"}.`, event, t.latest.options as StoredOption[]);
     at(d, "after-model-answered");
     const withdrawn = (t.latest.options as Option[]).filter((o) => !c.offered.some((x) => x.option.id === o.id && x.option.date === o.date));
     const recipient = (t.latest.options as StoredOption[]).find((o) => o.recipient)?.recipient ?? "supplier";
     const rev = revisionOf(c, `${event.summary} [${event.source_id}]; withdrawn: ${withdrawn.map((o) => o.id).join(", ") || "none"}`, true, recipient);
-    rev.rejected = [...withdrawn.map((o) => ({ option: o, reasons: ["withdrawn: " + (verifyOption(o, { ledger: books.ledger, payroll: books.payroll!, bills: books.bills, now }) as any).reasons?.join("; ")] })), ...rev.rejected];
+    rev.rejected = [...withdrawn.map((o) => ({ option: o, reasons: ["withdrawn: " + ((verifyOption(o, { ledger: books.ledger, payroll: books.payroll!, bills: books.bills, now }) as any).reasons?.join("; ") || "not proposed again")] })), ...rev.rejected];
     const n = await d.records.reviseTask(d.orgId, t.id, `${event.key}#${t.id}`, rev);
     if (n === undefined) continue; // this bank row was already applied to this task
     at(d, "after-revision-written");

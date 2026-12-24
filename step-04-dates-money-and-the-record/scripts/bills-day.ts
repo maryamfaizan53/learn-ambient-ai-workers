@@ -160,7 +160,9 @@ async function rehearsal(routes: ReturnType<typeof loadRoutes>, isQualified: Ret
     if (ok) passed++;
     console.log(`Run ${n} of ${k}: ${ok ? "pass" : "FAIL"} (the model was asked ${asked} times)`);
     for (const [name, good, seen] of checks) console.log(`  ${good ? "pass" : "FAIL"}  ${name}: ${seen}`);
-    if (!ok) console.log(JSON.stringify(held.flatMap((h) => h.revisions.map((r) => ({ revision: r.revision, rejected: r.rejected, flags: r.flags }))), null, 1));
+    if (!ok) for (const r of held.flatMap((h) => h.revisions)) {
+      for (const x of r.rejected as { option: { kind: string; invoice: string; date: string }; reasons: string[] }[]) console.log(`  refused in revision ${r.revision}: ${x.option.kind} ${x.option.invoice} ${x.option.date}: ${x.reasons.join("; ")}`);
+    }
   }
   console.log(`${passed} of ${k} passed on ${route.ref.provider}:${route.ref.modelId}, ${log.rows.length} requests. Nothing was written.`);
   if (passed < k) process.exitCode = 1;

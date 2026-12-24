@@ -33,3 +33,9 @@ Claude wrote this brief from the review of my run.
 - Every test had a good answer written in, so none could see this. The live model's own three proposals are a test now.
 - A draft with a wrong date written as 2027-03-06 would have passed the draft check. It is refused now.
 - `run.md` checked the restart and not the options. It has four checks against the answer key now, and the first day fails two of them.
+
+The rehearsal against the live model (`npm run bills-day -- --rehearse --k 3`) then failed 0 of 3, and showed three more gaps in our code:
+
+- Monday was already on offer at 08:00 and still passed at 08:30, but the model didn't name it again, so the code withdrew it. An option that still passes now stays, with new figures.
+- "The bill this event concerns" was an oven repair, so the model invented an invoice for it. The prompt now names the bill the task is about.
+- At 08:00 the model left out paying by the supplier's date in two runs. The instructions now give the order to think in: the date the supplier asks for, the date already approved, then a later one.

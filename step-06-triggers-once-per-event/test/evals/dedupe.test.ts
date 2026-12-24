@@ -301,14 +301,19 @@ describe("dedupe suite: once per event, once per action", () => {
     expect(await w.records.commitOutputs(SB, out)).toEqual({ newEntry: false });
   });
 
-  kase("DD18 two deliveries of the same event at the same moment: one task, one model call", async () => {
+  kase("DD18 two deliveries of the same event at the same moment: one task, and no more model calls than one delivery", async () => {
     const w = await world();
     const env = await envelopeFor();
     const { handleBatch } = await import("../../src/triggers/intake.ts");
     const msg = (id: string) => ({ id, body: structuredClone(env), attempts: 1, ack() {}, retry() {} });
     w.clock.t = Date.parse("2027-03-03T09:00:00+05:00");
+    // One delivery on its own: at 09:00 the first answer can't be offered, so it asks the model a second time.
+    const alone = await world();
+    alone.clock.t = w.clock.t;
+    await handleBatch([msg("alone")], { ...alone.intake, now: () => new Date(alone.clock.t).toISOString(), log: () => {} });
+    expect(alone.models[SB].calls).toBe(2);
     await Promise.all([handleBatch([msg("a")], { ...w.intake, now: () => new Date(w.clock.t).toISOString(), log: () => {} }), handleBatch([msg("b")], { ...w.intake, now: () => new Date(w.clock.t).toISOString(), log: () => {} })]);
-    expect(w.models[SB].calls).toBe(1);
+    expect(w.models[SB].calls).toBe(alone.models[SB].calls);
     expect(await w.records.openTasks(SB)).toHaveLength(1);
   });
 

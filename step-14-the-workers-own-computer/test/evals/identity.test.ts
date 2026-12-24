@@ -210,13 +210,13 @@ describe("identity suite", () => {
 
   kase("ID07", async () => {
     const s = await start();
-    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.004, company_month_usd: 5 } });
+    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.0045, company_month_usd: 5 } });
     await publish(s.queue, SB, T("07:50"), T("08:45"));
     const r = await s.drain(T("08:50"));
     expect(r.waiting).toBeGreaterThan(0);
     const stops = (await s.records.inbox(SB)).filter((e) => e.kind === "stopped");
     expect(stops.map((e) => e.actionKey)).toEqual(["limit:duty:watch-bills:2027-03-03"]);
-    expect(await spent(s.meter)).toBeLessThanOrEqual(0.004);
+    expect(await spent(s.meter)).toBeLessThanOrEqual(0.0045);
     // The brief is another duty with a day of its own.
     const spec = (await s.duties.get(SB, "morning-brief"))!.spec;
     await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.005, company_month_usd: 5 } });
@@ -231,14 +231,14 @@ describe("identity suite", () => {
 
   kase("ID08", async () => {
     const s = await start();
-    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.25, company_month_usd: 0.004 } });
+    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.25, company_month_usd: 0.0042 } });
     await publish(s.queue, SB, T("07:50"), T("08:45"));
     const r = await s.drain(T("08:50"));
     const waiting = await s.records.waiting(SB);
     expect(waiting.length).toBe(r.waiting);
     expect(waiting.length).toBeGreaterThan(1);
     expect((await s.records.inbox(SB)).filter((e) => e.kind === "stopped").map((e) => e.actionKey)).toEqual(["limit:company:2027-03"]);
-    expect(await spent(s.meter)).toBeLessThanOrEqual(0.004);
+    expect(await spent(s.meter)).toBeLessThanOrEqual(0.0042);
     s.clock.t = Date.parse(T("09:00"));
     expect(await s.resume()).toEqual({ resumed: 0, still: waiting.length }); // no room yet, and no second notice
     expect((await s.records.inbox(SB)).filter((e) => e.kind === "stopped")).toHaveLength(1);
@@ -476,7 +476,7 @@ describe("identity suite", () => {
 
   kase("ID21", async () => {
     const s = await start();
-    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.004, company_month_usd: 5 } });
+    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.0045, company_month_usd: 5 } });
     await publish(s.queue, SB, T("07:50"), T("08:45"));
     const waited = (await s.drain(T("08:50"))).waiting;
     expect(waited).toBeGreaterThan(0);
@@ -495,7 +495,7 @@ describe("identity suite", () => {
     await expect(s.db.withTenant(SB, (q) => q(`INSERT INTO spending_limits (org_id, limits, set_by, at) VALUES ('sunrise-bakery', '{}', 'worker:sunrise-bakery', now())`))).rejects.toThrow(/row-level security/);
     // Read back first; nothing changes until her yes.
     expect(await (await handleLimits(post("/limits", more), d, nadia)).text()).toMatch(/\$1 for one duty in a day.*Is that right\?/s);
-    expect(await now()).toBe(0.004);
+    expect(await now()).toBe(0.0045);
     expect(await s.resume()).toMatchObject({ resumed: 0 });
     expect(await (await handleLimits(post("/limits/yes", more), d, nadia)).text()).toContain("Done.");
     expect(await now()).toBe(1);

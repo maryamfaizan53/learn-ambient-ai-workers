@@ -120,10 +120,29 @@ describe("08:30 when the model's first answer can't be offered", () => {
     expect(`${SYSTEM}${model.prompts[1]}`).not.toMatch(/ask.{0,60}(8 March|2027-03-08)/i);
   }, 30_000);
 
+  // The rehearsal of 24 December: Monday was already offered at 08:00, the model didn't name it again at 08:30, and it was lost.
+  const MONDAY = AT_0830.options[2];
+  const WITH_MONDAY = { options: [AT_0800.options[0], AT_0800.options[1], MONDAY] };
+  it("an option she already has stays when it still passes, named again or not", async () => {
+    for (const answer of [LIVE, { options: [] }, { options: [{ ...MONDAY, id: "the-same-ask" }] }, "refuse" as const]) {
+      const { model, latest } = await day([WITH_MONDAY, answer]);
+      expect(model.calls).toBe(2);
+      expect((latest.options as any[]).map((o) => o.id)).toEqual(["ask-pay-monday-8-march"]);
+      expect((latest.options as any[])[0].figures.balance_after_payment.value.minor / 100).toBe(41000);
+      expect(JSON.stringify(latest.rejected)).not.toContain("undefined");
+    }
+  }, 60_000);
+
+  it("the bank row isn't taken for a bill: the prompt names the one the task is about", async () => {
+    const { model } = await day([AT_0800, AT_0830]);
+    expect(model.prompts[1]).toContain("It is not a bill: this is still about MF-2291;");
+  }, 30_000);
+
   it("a draft with another date than its option's is refused, however the date is written", () => {
     const o = { id: "x", kind: "ask_supplier_to_accept" as const, invoice: "MF-2291", date: "2027-03-08" };
     const b = { ledger: { balance: { minor: 1, currency: "PKR" }, movements: [] } } as never;
     expect(checkDraft("MF-2291 on 2027-03-08?", o, b, [])).toEqual([]);
     expect(checkDraft("MF-2291 on 2027-03-09?", o, b, []).join()).toContain("not the option's date");
+    expect(checkDraft("INV-2027-03-01 on 8 March?", { ...o, invoice: "INV-2027-03-01" }, b, [])).toEqual([]);
   });
 });
