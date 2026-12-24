@@ -10,6 +10,12 @@
 // provider needs a model that qualified for watch-bills; the routes file is not changed. The second provider starts on an
 // empty branch: after the first provider's report, reset the branch from its parent in the Neon console and migrate again.
 //
+// First, with no database and nothing written: the same morning --k times against the live model, in this process, compared
+// with the answer key. It needs only the gateway variables.
+//   npm run bills-day -- --rehearse --provider workers-ai --k 3
+//
+// A second run by the same provider keeps the first one's record: add --run 2 and --database <an empty, migrated database> to all three parts.
+//
 // Each part keeps what it printed in evals/recorded/bills-day-<provider>.json, with its process ID, so run.md is written
 // from the record and not from memory. run.md holds every provider that has a report.
 //
@@ -17,9 +23,11 @@
 // Synthetic tenants only. Nothing is paid or sent.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
+import { onDatabase } from "../src/db/database-name.ts";
 import { neonTenantDb } from "../src/db/neon.ts";
 import { adapterConfigFromEnv, createPort } from "../src/models/port.ts";
-import { createNeonOutboundLog } from "../src/models/outbound-log.ts";
+import { createMemoryOutboundLog, createNeonOutboundLog } from "../src/models/outbound-log.ts";
 import { qualifiedBy } from "../src/models/qualify.ts";
 import { onBankRow, onMessage, portProposer, resume, type Event } from "../src/duties/bills.ts";
 import { DISAGREEMENT_RULE } from "../src/duties/disagreement-rule.ts";
@@ -32,14 +40,39 @@ const TERMS: Event = { key: "<terms-2027-03-03@metroflour.example.com>", source_
 const OVEN: Event = { key: "sb-bank-row-oven-repair", source_id: "sb-bank-row-oven-repair", kind: "bank_row", at: "2027-03-03T08:30:00+05:00", summary: "Debit of 60,000 for an oven repair" };
 
 const DIR = new URL("../evals/recorded/", import.meta.url);
-const recordOf = (provider: string) => new URL(`bills-day-${provider}.json`, DIR);
+const recordOf = (provider: string, run: number) => new URL(`bills-day-${provider}${run > 1 ? `-run-${run}` : ""}.json`, DIR);
 type Held = { task: string; revisions: Revision[]; drafts: Draft[] }[];
 type Part = { process: number; started: string; model: string; lines: string[]; notifications: number };
-type Day = { before?: Part; after?: Part; held?: Held };
+type Day = { before?: Part; after?: Part; held?: Held; run?: number };
 const load = (file: URL): Day => (existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Day) : {});
 
+/** What the frozen answer key says about this morning, against what the record holds. The model names its own options, so they
+ *  are compared by kind, date and figures. */
+export function againstKey(held: Held): [string, boolean, string][] {
+  const key = parse(readFileSync(new URL("../fixtures/answer-key/reference-day@v2.yaml", import.meta.url), "utf8"));
+  const task = held.find((h) => h.task === key.tasks.id);
+  const [r1, r2] = [1, 2].map((n) => task?.revisions.find((r) => r.revision === n));
+  type O = { kind: string; date: string; figures?: Record<string, { value: { minor: number } }> };
+  const options = (r?: Revision) => (r?.options ?? []) as unknown as O[];
+  const rupees = (o: O | undefined, f: string) => (o?.figures?.[f] ? o.figures[f].value.minor / 100 : undefined);
+  const say = (r?: Revision) => options(r).map((o) => `${o.kind} ${o.date}`).join(", ") || "no option";
+  const early = options(r1).find((o) => o.kind === "pay_on" && o.date === "2027-03-04");
+  const keep = options(r1).find((o) => o.kind === "ask_supplier_to_accept" && o.date === key.facts.payroll.date);
+  const monday = options(r2).find((o) => o.kind === "ask_supplier_to_accept" && o.date === key.facts.card_settlements.date);
+  const want = key.options.after_0830.find((o: { id: string }) => o.id === "ask-pay-monday-8-march").figures;
+  const drafts = (task?.drafts ?? []).filter((x) => x.status === "draft");
+  const banned = (key.draft_to_supplier.must_not_contain as string[]).filter((w) => drafts.some((x) => x.body.toLowerCase().includes(w.toLowerCase())));
+  return [
+    ["08:00: pay on Thursday 4 March, or ask to keep Friday", rupees(early, "balance_after_payment") === key.options.before_0830[0].figures.balance_after && !!keep, say(r1)],
+    ["08:30: ask the supplier to accept Monday 8 March", rupees(monday, "balance_on_date") === want.balance_monday && rupees(monday, "balance_after_payment") === want.balance_after_payment, `${say(r2)}${monday ? ` (${rupees(monday, "balance_on_date")}, then ${rupees(monday, "balance_after_payment")})` : ""}`],
+    ["08:30: nothing on or before payday is offered", !!r2 && options(r2).every((o) => o.date > key.facts.payroll.date), say(r2)],
+    ["08:30: the draft for Monday goes to the supplier and gives nothing away", drafts.some((x) => x.recipient === key.draft_to_supplier.recipient && /8(th)? March|March 8|2027-03-08/i.test(x.body)) && !banned.length, drafts.length ? `${drafts.length} open draft(s)${banned.length ? `, with ${banned.join(", ")}` : ""}` : "no open draft"],
+  ];
+}
+
 /** run.md, from each provider's two recorded parts and what Neon held then. The checks are computed, never typed in. */
-export function runMd(days: Required<Day>[]): string {
+type Whole = Required<Omit<Day, "run">> & { run?: number };
+export function runMd(days: Whole[]): string {
   return [
     "# Run: killed at 08:15 and started again (step 4)",
     "",
@@ -47,12 +80,12 @@ export function runMd(days: Required<Day>[]): string {
     "`npm run bills-day -- --part report` from `evals/recorded/bills-day-<provider>.json`. Everything in it is synthetic, and",
     "nothing was paid or sent. The picture of the run is `trace.png`.",
     "",
-    ...(days.length < 2 ? ["**One provider so far.** The step asks for this run on each provider.", ""] : []),
+    ...(new Set(days.map((d) => d.before.model.split(":")[0])).size < 2 ? ["**One provider so far.** The step asks for this run on each provider.", ""] : []),
     ...days.map(oneRun),
   ].join("\n");
 }
 
-function oneRun(day: Required<Day>): string {
+function oneRun(day: Whole): string {
   const held = day.held;
   const told = day.before.notifications + day.after.notifications;
   const revs = held.flatMap((h) => h.revisions);
@@ -61,9 +94,10 @@ function oneRun(day: Required<Day>): string {
     ["One task, not two", held.length === 1, held.map((h) => h.task).join(", ") || "none"],
     ["The restart found it in Neon", /restart: reloaded (?!nothing)\S/.test(day.after.lines.join("\n")), day.after.lines.find((l) => l.includes("restart:")) ?? "no restart line"],
     ["Each revision that notifies was told once", told === revs.filter((r) => r.notify).length, `${told} notification(s) for ${revs.filter((r) => r.notify).length} revision(s) that notify`],
+    ...againstKey(held),
   ];
   return [
-    `## ${day.before.model}`,
+    `## ${day.before.model}${(day.run ?? 1) > 1 ? `, run ${day.run}` : ""}`,
     "",
     "| | |",
     "| --- | --- |",
@@ -99,12 +133,43 @@ function oneRun(day: Required<Day>): string {
   ].join("\n");
 }
 
+/** The same morning in this process: a fresh local database each time, the live model, nothing kept. */
+async function rehearsal(routes: ReturnType<typeof loadRoutes>, isQualified: ReturnType<typeof qualifiedBy>) {
+  const { pgliteTenantDb } = await import("../test/contract/pglite-db.ts");
+  const k = process.argv.includes("--k") ? Number(process.argv[process.argv.indexOf("--k") + 1]) : 1;
+  if (!Number.isInteger(k) || k < 1 || k > 5) throw new Error("--k 1 to 5");
+  const log = createMemoryOutboundLog();
+  const port = createPort({ config: adapterConfigFromEnv(process.env), log, routes, isQualified });
+  const route = port.route("watch-bills");
+  if (!route.ok) throw new Error(`the bills duty has no model to run on: ${route.refusal.detail}`);
+  let passed = 0;
+  for (let n = 1; n <= k; n++) {
+    const records = createNeonRecords(await pgliteTenantDb());
+    const sources = await sunriseSources();
+    let asked = 0;
+    const propose = portProposer(port, ORG);
+    const d = { orgId: ORG, records, sources, rule: DISAGREEMENT_RULE, privateWords: ["Dr. Haroon", "Haroon"], propose: ((s, u) => (asked++, propose(s, u))) as typeof propose };
+    await onMessage(d, TERMS, TERMS.at);
+    await resume(d);
+    await onBankRow(d, OVEN, OVEN.at);
+    await sources.close();
+    const held: Held = [];
+    for (const t of await records.openTasks(ORG)) held.push({ task: t.id, revisions: await records.revisions(ORG, t.id), drafts: await records.drafts(ORG, t.id) });
+    const checks = againstKey(held);
+    const ok = checks.every((c) => c[1]);
+    if (ok) passed++;
+    console.log(`Run ${n} of ${k}: ${ok ? "pass" : "FAIL"} (the model was asked ${asked} times)`);
+    for (const [name, good, seen] of checks) console.log(`  ${good ? "pass" : "FAIL"}  ${name}: ${seen}`);
+    if (!ok) console.log(JSON.stringify(held.flatMap((h) => h.revisions.map((r) => ({ revision: r.revision, rejected: r.rejected, flags: r.flags }))), null, 1));
+  }
+  console.log(`${passed} of ${k} passed on ${route.ref.provider}:${route.ref.modelId}, ${log.rows.length} requests. Nothing was written.`);
+  if (passed < k) process.exitCode = 1;
+}
+
 async function main() {
-  const part = process.argv[process.argv.indexOf("--part") + 1];
-  if (!["before", "after", "report"].includes(part)) throw new Error("--part before | after | report");
-  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set (the ambient-step-04 branch)");
-  const db = neonTenantDb(process.env.DATABASE_URL);
-  const records = createNeonRecords(db);
+  const rehearse = process.argv.includes("--rehearse");
+  const part = rehearse ? "rehearse" : process.argv[process.argv.indexOf("--part") + 1];
+  if (!["before", "after", "report", "rehearse"].includes(part)) throw new Error("--part before | after | report, or --rehearse");
   const routes = loadRoutes();
   const wanted = process.argv.includes("--provider") ? process.argv[process.argv.indexOf("--provider") + 1] : routes["watch-bills"].provider;
   if (wanted !== "workers-ai" && wanted !== "groq-gateway") throw new Error("--provider workers-ai | groq-gateway");
@@ -114,7 +179,13 @@ async function main() {
     if (!other && part !== "report") throw new Error(`no ${wanted} model has qualified for watch-bills yet (npm run qualify in step 3, then copy its record here)`);
     if (other) routes["watch-bills"] = { provider: other.provider, modelId: other.model_id };
   }
-  const RECORD = recordOf(wanted);
+  if (rehearse) return rehearsal(routes, isQualified);
+  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set (the ambient-step-04 branch)");
+  const db = neonTenantDb(onDatabase(process.env.DATABASE_URL, process.argv));
+  const records = createNeonRecords(db);
+  const run = process.argv.includes("--run") ? Number(process.argv[process.argv.indexOf("--run") + 1]) : 1;
+  if (!Number.isInteger(run) || run < 1) throw new Error("--run 2");
+  const RECORD = recordOf(wanted, run);
   const day = load(RECORD);
   const mine: Part = { process: process.pid, started: new Date().toISOString(), model: "", lines: [], notifications: 0 };
   const stamp = (s: string) => {
@@ -130,7 +201,7 @@ async function main() {
       if (!day.before || !day.after) throw new Error("run --part before and --part after first: run.md needs both");
       if (!held.length && !day.held) throw new Error("this branch holds no task: write the report before you reset the branch");
       if (held.length && !day.held) writeFileSync(RECORD, JSON.stringify({ ...day, held }, null, 2) + "\n"); // kept once: a later reset or run never rewrites it
-      const all = readdirSync(DIR).filter((f) => /^bills-day-.+\.json$/.test(f)).sort().map((f) => load(new URL(f, DIR))).filter((d): d is Required<Day> => !!d.before && !!d.after && !!d.held);
+      const all = readdirSync(DIR).filter((f) => /^bills-day-.+\.json$/.test(f)).map((f) => ({ ...load(new URL(f, DIR)), run: Number(/-run-(\d+)\.json$/.exec(f)?.[1] ?? 1) })).filter((d) => !!d.before && !!d.after && !!d.held).sort((a, b) => a.before!.model.localeCompare(b.before!.model) || a.run - b.run) as Whole[];
       writeFileSync(new URL("../run.md", import.meta.url), runMd(all));
       console.log("run.md is written.");
       return;
@@ -141,6 +212,7 @@ async function main() {
     if (!route.ok) throw new Error(`the bills duty has no model to run on: ${route.refusal.detail}`);
     mine.model = `${route.ref.provider}:${route.ref.modelId}`;
     const open0 = await records.openTasks(ORG);
+    if (part === "before" && day.before) throw new Error(`run ${run} is already recorded for ${wanted}: add --run ${run + 1} to all three parts`);
     if (part === "before" && open0.length) throw new Error(`this branch already holds ${open0.map((t) => t.id).join(", ")}: the run is made once, on a branch with no open task`);
     if (part === "after" && !day.before) throw new Error("run --part before first");
     if (part === "after" && day.after) throw new Error("--part after has already run; use --part report");

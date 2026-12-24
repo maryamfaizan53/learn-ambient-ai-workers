@@ -17,3 +17,19 @@ does when sources disagree to my design call: until I decide, it refuses to offe
 ```
 
 Claude drafted this brief from the step's work items after I said "step 3 start kro ... step 19 tak jitna bhi kaam hai sub complete kro" (22 Dec).
+
+## After the first live day (24 December 2026)
+
+```text
+The live day offered nothing at 08:30, and the answer key expects "ask the supplier to accept Monday 8 March". Find the cause
+in our code, not in the key. Fix it without putting the answer in the prompt, keep the first recording, and let run.md compare
+the day with the answer key.
+```
+
+Claude wrote this brief from the review of my run.
+
+- The prompt never said when money is expected or that a date for the supplier must be a bank day too. Code knew both and only used them to refuse.
+- When nothing passed, the model was never told why. Now it hears the code's reasons and answers once more, and the same checks decide.
+- Every test had a good answer written in, so none could see this. The live model's own three proposals are a test now.
+- A draft with a wrong date written as 2027-03-06 would have passed the draft check. It is refused now.
+- `run.md` checked the restart and not the options. It has four checks against the answer key now, and the first day fails two of them.

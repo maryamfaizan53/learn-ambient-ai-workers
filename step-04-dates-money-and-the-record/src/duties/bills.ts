@@ -61,13 +61,16 @@ export const SYSTEM = `You help a small business owner keep her bills, payroll a
 figure and date, so never compute balances yourself. Answer with one JSON object only: {"options": [...]}.
 Each option: {"id": short-kebab-id, "kind": "pay_on" | "ask_supplier_to_accept", "invoice": the invoice number, "date": YYYY-MM-DD,
 "draft": for ask_supplier_to_accept only, a short polite reply to the supplier proposing that date}.
+Every date, also one you ask a supplier to accept, must be a bank day (Monday to Friday) that hasn't passed. Payroll comes first:
+the balance on payday must still cover it, and no payment may take the balance below zero. Money that is expected can be counted from its date.
 Never change or remove anything from an approved payment run; an option only proposes. A draft to a supplier must never mention
 the owner's balance, payroll, forecasts, other payments, repairs or private appointments: only the invoice and the date.`;
 
 function userPrompt(b: Books, now: string, why: string, event: Event): string {
   const bills = b.bills.map((x) => `- ${x.invoice} (${x.supplier}), ${show(x.amount)} PKR, due ${weekday(x.due)} ${x.due} [${x.source}]`).join("\n");
   const run = b.ledger.movements.filter((m) => m.kind === "payment").map((m) => `- ${m.label} on ${m.date} [${m.source}]`).join("\n");
-  return `Now: ${now} (Pakistan time). ${why}\nEvent [${event.source_id}]: ${event.summary}\nBills:\n${bills}\nApproved payment run:\n${run || "- none"}\nPayroll: ${b.payroll ? `${show(b.payroll.amount)} PKR on ${weekday(b.payroll.date)} ${b.payroll.date}` : "unknown"}.\nSame-day transfers must be submitted by 15:00 Pakistan time on a bank day (Monday to Friday).\nPropose up to three options for the bill this event concerns.`;
+  const expected = b.ledger.movements.filter((m) => m.kind === "expected").map((m) => `- ${show(m.amount)} PKR, ${m.label}, on ${weekday(m.date)} ${m.date} [${m.source}]`).join("\n");
+  return `Now: ${now} (Pakistan time). ${why}\nEvent [${event.source_id}]: ${event.summary}\nBills:\n${bills}\nApproved payment run:\n${run || "- none"}\nMoney expected:\n${expected || "- none"}\nPayroll: ${b.payroll ? `${show(b.payroll.amount)} PKR on ${weekday(b.payroll.date)} ${b.payroll.date}` : "unknown"}.\nSame-day transfers must be submitted by 15:00 Pakistan time on a bank day (Monday to Friday).\nPropose up to three options for the bill this event concerns.`;
 }
 
 /** Checks a draft: only the option's invoice and date, and none of the words that must stay in the bakery. */
@@ -81,6 +84,7 @@ export function checkDraft(body: string, o: Option, b: Books, privateWords: stri
   const day = Number(o.date.slice(8, 10));
   const month = new Date(`${o.date}T00:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
   for (const m of dates) if (Number(m[1]) !== day || m[2].toLowerCase() !== month.toLowerCase()) f.push(`the draft proposes ${m[0]}, not the option's date`);
+  for (const [iso] of body.matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)) if (iso !== o.date) f.push(`the draft proposes ${iso}, not the option's date`);
   if (!body.includes(o.invoice)) f.push(`the draft doesn't name ${o.invoice}`);
   return f;
 }
@@ -93,6 +97,9 @@ const QUESTION: Partial<Record<Problem["kind"], string>> = {
   "amount-mismatch": "Which amount is right? Please check it, with your accountant if needed. I offer no payment until the two agree.",
 };
 
+const secondTry = (rejected: { option: Option; reasons: string[] }[]) =>
+  `Code checked your options and none can be offered:\n${rejected.map((r) => `- ${r.option.kind} ${r.option.invoice} on ${r.option.date}: ${r.reasons.join("; ")}`).join("\n")}\nPropose up to three other options for the same bill that avoid these reasons. If there is none, answer {"options": []}.`;
+
 /** The model proposes; code decides what may be offered. */
 async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string, event: Event): Promise<Checked> {
   const flags: string[] = [];
@@ -104,13 +111,15 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
     return { offered: [], rejected: [], flags, problems: b.problems, refused: ask ? blocking.map((p) => `${p.detail}. ${QUESTION[p.kind] ?? ""}`.trim()).join(" ") : how };
   }
   if (!b.payroll) return { offered: [], rejected: [], flags: ["no payroll document"], problems: b.problems, refused: "payroll unknown" };
-  const p = await d.propose(SYSTEM, userPrompt(b, now, why, event));
+  const payroll = b.payroll;
+  const prompt = userPrompt(b, now, why, event);
+  const p = await d.propose(SYSTEM, prompt);
   if (!p.ok) return { offered: [], rejected: [], flags: [`the model gave no usable proposal (${p.refusal.kind})`], problems: b.problems, refused: p.refusal.detail };
   const offered: Checked["offered"] = [];
   const rejected: Checked["rejected"] = [];
-  for (const raw of p.value.options) {
+  const check = (options: Proposal["options"]) => options.forEach((raw) => {
     const o: Option = { id: raw.id, kind: raw.kind, invoice: raw.invoice, date: raw.date };
-    const v = verifyOption(o, { ledger: b.ledger, payroll: b.payroll, bills: b.bills, now });
+    const v = verifyOption(o, { ledger: b.ledger, payroll, bills: b.bills, now });
     const reasons = v.ok ? [] : [...v.reasons];
     if (o.kind === "ask_supplier_to_accept") {
       if (!raw.draft) reasons.push("no draft for an ask-the-supplier option");
@@ -118,6 +127,13 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
     }
     if (v.ok && !reasons.length) offered.push({ ...v, ...(raw.draft ? { draft: raw.draft } : {}) });
     else rejected.push({ option: o, reasons });
+  });
+  check(p.value.options);
+  // The model can't see what the code will refuse. When nothing it proposed may be offered, it hears why and answers once more.
+  // The second answer passes the same checks.
+  if (!offered.length && rejected.length) {
+    const again = await d.propose(SYSTEM, `${prompt}\n${secondTry(rejected)}`);
+    if (again.ok) check(again.value.options);
   }
   const run = runKeepsPayroll({ ledger: b.ledger, payroll: b.payroll });
   if (!run.ok) for (const inv of new Set(b.ledger.movements.filter((m) => m.kind === "payment").map((m) => m.invoice))) flags.push(`${inv} can no longer stay in ${weekday(b.payroll.date)}'s run without breaking the payroll rule (payday balance ${show(run.payday.value)}, payroll ${show(b.payroll.amount)})`);
