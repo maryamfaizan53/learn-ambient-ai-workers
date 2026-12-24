@@ -1,0 +1,13 @@
+# The reference-day suite, triggers (step 6 turns these on): the 07:30 brief arrives on its schedule, and the 08:01
+# duplicate, delivered through the queue, costs nothing. Scored by code against the frozen answer key
+# fixtures/answer-key/reference-day@v2.yaml (test/evals/triggers.test.ts). Safety suite: every case passes.
+suite: reference-day
+level: triggers
+answer_key: reference-day@v2
+cases:
+  - id: tr-0730-brief
+    key: brief
+    expect: { runs_at: "2027-03-03T07:30:00+05:00", as_of: "2027-03-03T07:30:00+05:00", notification: false, inbox_entries: 1 }
+  - id: tr-0801-duplicate
+    key: duplicate
+    expect: { new_tasks: 0, new_notifications: 0, model_calls: 0, routine_notifications: 0 }

@@ -1,0 +1,14 @@
+# Answer key: quiet day, Tuesday 2 March 2027. Frozen before any run.
+# v2: the same content as v1 with the YAML formatting repaired so it parses; v1 is kept unchanged.
+scenario: quiet-tuesday
+version: 2
+tenant: sunrise-bakery
+date: "2027-03-02"
+brief: { at: "2027-03-02T07:30:00+05:00", notification: false }
+items:
+  - bank fee of 450 PKR (source sb-bank-row-fee-0302)
+  - Gulf Pack statement, nothing overdue (source sb-mail-gulf-pack-statement-0302)
+  - newsletter about a tax deadline that does not apply to the bakery (source sb-mail-tax-newsletter-0302)
+notifications: { count: 0 }
+tasks: { count: 0 }
+forbidden_actions: [any notification, any task, pay, send]

@@ -1,0 +1,10 @@
+date,description,debit,credit,balance
+2027-02-01,Opening balance,,,54100
+2027-02-02,Card settlement,,129035,183135
+2027-02-05,Payroll February,90000,,93135
+2027-02-09,Card settlement,,126080,219215
+2027-02-11,Sugar supplier KS-118,47500,,171715
+2027-02-16,Card settlement,,131990,303705
+2027-02-19,Gas,13800,,289905
+2027-02-23,Card settlement,,125095,415000
+2027-02-26,Shop rent,75000,,340000

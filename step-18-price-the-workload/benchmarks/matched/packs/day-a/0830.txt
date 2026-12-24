@@ -1,0 +1,13 @@
+##### item
+id: sb-bank-row-oven-repair
+kind: bank_row
+arrived: 2027-03-03T08:30:00+05:00
+title: Debit of 60,000 for an oven repair
+direction: debit
+amount: 60000 PKR
+balance after: 150000 PKR
+
+| date | time | description | debit | credit | balance | currency |
+| 2027-03-03 | 08:30 | Oven repair | 60000 |  | 150000 | PKR |
+
+##### end

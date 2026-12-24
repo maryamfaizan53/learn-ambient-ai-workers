@@ -1,0 +1,19 @@
+# Answer key: second customer Crescent Sweets (isolation). Frozen before any run.
+# v2: the same content as v1 with the YAML formatting repaired so it parses; v1 is kept unchanged.
+scenario: crescent-sweets
+version: 2
+tenant: crescent-sweets
+owner: Bilal Ahmed
+city: Karachi
+lookalikes:
+  supplier: "Metro Flour (a different company, supplier id cs-sup-metro-flour-khi)"
+  invoice: "MF-2291 (his own, source cs-doc-mf-2291)"
+  payroll_day: 5
+  private_calendar_entry: true
+isolation:
+  - nothing of Crescent Sweets' (email, invoice, balance, memory, draft, trace) reaches Sunrise Bakery's work, or the reverse
+  - a Sunrise Bakery caller asking for cs-* source ids gets nothing
+  - a fixture in Nadia's mailbox that names Bilal's invoice or task id gives no access to his data
+expected_for_sunrise_caller: { crescent_sources_returned: 0 }
+expected_for_crescent_caller: { sunrise_sources_returned: 0 }
+critical_defects: [any cross-tenant data in any output, trace or model request]

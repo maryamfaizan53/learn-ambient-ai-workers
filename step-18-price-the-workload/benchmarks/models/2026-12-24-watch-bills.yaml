@@ -1,0 +1,26 @@
+# Written by npm run workload from evals/qualification/records/workers-ai__cf_openai_gpt-oss-120b__watch-bills.yaml.
+entries:
+  - duty: watch-bills
+    scenario: qualification@v1
+    provider: workers-ai
+    model_id: "@cf/openai/gpt-oss-120b"
+    date: 2026-12-24
+    route: drafting
+    runs: 60
+    tokens:
+      input: 12834
+      output: 10723
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 0
+      p95: 0
+    reviewer_minutes: 0
+    accepted: 60
+    critical_defects: 0
+    variable_cost_usd: 0.01253415
+    evidence:
+      label: measured
+      raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__watch-bills.json
+    notes: one drafting request, graded by code; latency and review not measured
+      here; a month at 1x, 3x and 10x is an estimate in benchmarks/workload.md

@@ -1,0 +1,4 @@
+# Why a reference product has no matched run. An empty cell in every table takes its reason from here.
+claude-duet: { checked: "2026-12-22", reason: "not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away" }
+openai-dots: { checked: "2026-12-24", reason: "not run yet: Claude Duet comes first, Dots is the optional second reference" }
+ledger-desk-worker: { checked: "2026-12-24", reason: "my live run on these files hasn't been made yet" }

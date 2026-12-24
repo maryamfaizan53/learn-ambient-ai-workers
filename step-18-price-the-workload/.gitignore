@@ -1,0 +1,23 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+
+# Step 33: CSV exports hold a customer's data; never commit them
+exports/
+
+# Tail logs from wrangler hold IP addresses and request details; never commit them
+mcp-log.txt
+*.log.txt
+evals/recorded/connector.partial.json
+evals/recorded/qualification/*.partial.json
+
+# A recording a daily limit stopped half way: the same command goes on from it; only a finished one is evidence
+*.partial.json
+
+# Step 17: what a reference product wrote stays outside this public fork; the records say where and who can open it
+benchmarks/raw/claude-duet/
+benchmarks/raw/openai-dots/
+benchmarks/matched/blind/items.md
+benchmarks/matched/blind/items.json
+benchmarks/matched/blind/sample.md

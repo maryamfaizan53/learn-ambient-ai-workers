@@ -1,0 +1,13 @@
+entry,date,account,description,amount
+sb-book-0201,2027-02-01,Opening,Opening balance,140750
+sb-book-0202,2027-02-01,Card sales,Card settlement net of fee,96530
+sb-book-0203,2027-02-04,Metro Flour,MF-2263 paid,-78000
+sb-book-0204,2027-02-05,Wages,Payroll February,-120000
+sb-book-0205,2027-02-08,Card sales,Card settlement net of fee,100470
+sb-book-0206,2027-02-10,Gulf Pack,GP-0398 paid,-18500
+sb-book-0207,2027-02-11,Utilities,Electricity,-26400
+sb-book-0208,2027-02-15,Card sales,Card settlement net of fee,94560
+sb-book-0209,2027-02-18,Fuel,Fuel with no receipt yet,-6500
+sb-book-0210,2027-02-22,Card sales,Card settlement net of fee,102440
+sb-book-0211,2027-02-25,Rent,Shop rent,-60000
+sb-book-0212,2027-02-27,Repairs,Shelf repair by cheque,-12000

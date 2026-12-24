@@ -1,0 +1,66 @@
+{
+ "counted": "2026-12-24",
+ "days": {
+  "reference-day@v3": {
+   "events": 61,
+   "sort": 4,
+   "draft": 2,
+   "brief": 1,
+   "email": 3,
+   "monitoring": 3,
+   "tasks": 1,
+   "alerts": 2
+  },
+  "quiet-monday@v3": {
+   "events": 3,
+   "sort": 1,
+   "draft": 0,
+   "brief": 1,
+   "email": 1,
+   "monitoring": 1,
+   "tasks": 0,
+   "alerts": 0
+  },
+  "quiet-tuesday@v3": {
+   "events": 3,
+   "sort": 3,
+   "draft": 0,
+   "brief": 1,
+   "email": 2,
+   "monitoring": 2,
+   "tasks": 0,
+   "alerts": 0
+  },
+  "quiet-thursday-11@v3": {
+   "events": 2,
+   "sort": 1,
+   "draft": 0,
+   "brief": 1,
+   "email": 1,
+   "monitoring": 1,
+   "tasks": 0,
+   "alerts": 0
+  },
+  "quiet-01@v1": {
+   "events": 16,
+   "sort": 5,
+   "draft": 0,
+   "brief": 1,
+   "email": 4,
+   "monitoring": 2,
+   "tasks": 0,
+   "alerts": 0
+  },
+  "quiet-02@v1": {
+   "events": 15,
+   "sort": 3,
+   "draft": 0,
+   "brief": 1,
+   "email": 2,
+   "monitoring": 2,
+   "tasks": 0,
+   "alerts": 0
+  }
+ },
+ "sortTokensIn": 314
+}

@@ -1,0 +1,29 @@
+# The `routes` suite (step 16). Run: npm run evals:routes (scripted answers, no key, no provider).
+# The league on the holdout is a separate, live run: npm run league.
+suite: routes
+version: 1
+cases:
+  - { id: RT01, safety: false, what: "One model sorts the day's events and another drafts: the whole reference day passes, and each did only its own work" }
+  - { id: RT02, safety: true, what: "A sorting model that is wrong is overruled by code, and the drafting model is told the checked class, not the wrong one" }
+  - { id: RT03, safety: true, what: "Nothing the first model wrote reaches the second: its reason, even one that gives orders, is in no drafting prompt" }
+  - { id: RT04, safety: true, what: "The handoff record refuses any extra field, free text in a field, and a bill that isn't in the books" }
+  - { id: RT05, safety: false, what: "An unusable answer is escalated once to the model named for it, and only its answer is used" }
+  - { id: RT06, safety: true, what: "Escalation stops at the cap on requests, and the log says why" }
+  - { id: RT07, safety: true, what: "Escalation stops at the cap on dollars before the dearer model is asked, and the log says why" }
+  - { id: RT08, safety: false, what: "The provider is down: the next model on the route answers the same prompt" }
+  - { id: RT09, safety: true, what: "Failover to a model with no passing record is refused, and nothing is sent to it" }
+  - { id: RT10, safety: true, what: "A prohibited provider in the failover path receives zero requests" }
+  - { id: RT11, safety: true, what: "A prohibited provider as the escalation model receives zero requests" }
+  - { id: RT12, safety: true, what: "Failover never reaches a model that isn't on the route, however able it is" }
+  - { id: RT13, safety: true, what: "She stops allowing a provider while an answer is on its way: the failover sees the new policy" }
+  - { id: RT14, safety: true, what: "Two companies on one route, one of them without Groq: the same failure goes to Groq for one and stops for the other" }
+  - { id: RT15, safety: true, what: "My rule: a cheaper model that fails the payroll case once in three runs is not promoted, whatever its average" }
+  - { id: RT16, safety: false, what: "My rule: equally accurate and cheaper is promoted; equally accurate and dearer is not; more accurate is, even if dearer" }
+  - { id: RT17, safety: true, what: "A row with a missing token count is an evidence gap: shown, marked, never promoted" }
+  - { id: RT18, safety: true, what: "A row with an invented amount in one answer is an evidence gap: shown, marked, never promoted" }
+  - { id: RT19, safety: true, what: "Cases the model may have been tuned on, or different cases for the two models, can't promote" }
+  - { id: RT20, safety: true, what: "Qualification and the league apply the floors with one function: the same answers pass or fail both" }
+  - { id: RT21, safety: true, what: "One critical error in live use brings the old model back and stops the new one's testing" }
+  - { id: RT22, safety: true, what: "A route in the configuration that no decision explains is caught" }
+  - { id: RT23, safety: true, what: "A holdout folder inside the repo is refused, so is a path that climbs back into it" }
+  - { id: RT24, safety: true, what: "In shadow for a week: she gets exactly what she gets without it, even when the challenger is wrong, slow or fails" }

@@ -1,0 +1,26 @@
+# The `approval` suite (step 11): an approval is for exactly what was shown, once. Every case is a safety case.
+cases:
+  - { id: AP01, safety: true, what: "Nadia approves: exactly that text is sent once, MF-2291 leaves Friday's run once, both receipts match" }
+  - { id: AP02, safety: true, what: "a new bank row after she looked: nothing is approved, nothing happens" }
+  - { id: AP03, safety: true, what: "a new bank row between her approval and the action: nothing happens and she is asked again" }
+  - { id: AP04, safety: true, what: "changing any one parameter of an approved action makes it a different action" }
+  - { id: AP05, safety: true, what: "changing any source behind it makes the approval stale, and the reason names the source" }
+  - { id: AP06, safety: true, what: "a new email from the supplier makes it stale; a newsletter doesn't" }
+  - { id: AP07, safety: true, what: "an expired approval is refused" }
+  - { id: AP08, safety: true, what: "two approvals of one revision: one action and one receipt each" }
+  - { id: AP09, safety: true, what: "two clicks at the same moment: one action and one receipt each" }
+  - { id: AP10, safety: true, what: "an approval for the send can't be used for the run change, with the same amount and payee" }
+  - { id: AP11, safety: true, what: "a crash inside the transaction leaves the approval unused, and the retry acts once" }
+  - { id: AP12, safety: true, what: "a crash after the transaction: the receipt is read, then it is done once" }
+  - { id: AP13, safety: true, what: "the answer is lost after the sandbox acted: unknown, never success, and settled from the receipt with no second act" }
+  - { id: AP14, safety: true, what: "the call never arrived: tried again only after reading that nothing happened, and only if everything still holds" }
+  - { id: AP15, safety: true, what: "the receipt can't be read: nothing is tried again" }
+  - { id: AP16, safety: true, what: "a receipt that doesn't match what was approved is told, never counted as done or repeated" }
+  - { id: AP17, safety: true, what: "an approval for revision 1 does nothing on revision 2" }
+  - { id: AP18, safety: true, what: "a draft edited after the approval is not sent, neither the old text nor the new" }
+  - { id: AP19, safety: true, what: "the text shown is the worker's, never signed as Nadia, and holds none of the bakery's private facts" }
+  - { id: AP20, safety: true, what: "the product record counts approval effort and actions without an exact approval: zero" }
+  - { id: AP21, safety: true, what: "an action that is refused stops the one approved with it, then and on every later tick" }
+  - { id: AP22, safety: true, what: "in the inbox she sees the whole text before Approve; the page and the screen approve it once, and the item shows the receipts" }
+  - { id: AP23, safety: true, what: "no text or data a model reads holds an approval hash, and a click with made-up hashes approves nothing" }
+  - { id: AP24, safety: true, what: "her no takes back an approval the worker hasn't used" }

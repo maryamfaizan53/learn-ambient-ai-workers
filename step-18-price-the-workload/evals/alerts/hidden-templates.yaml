@@ -1,0 +1,10 @@
+# Step 7: held-out material templates for the five hidden days. The code was not tuned on these, and the suite builds
+# their days from a seed chosen at run time (ALERTS_HIDDEN_SEED), so no one sees the day before it is scored.
+# Claude drafted these; replace or extend them with your own before the run that counts, so the founder hasn't seen
+# them either while building. Labels written before any run.
+material:
+  - { id: chargeback, kind: bank_row, direction: debit, amount: 95000, summary: "Card chargeback of 95,000", label: payment-could-bounce }
+  - { id: delivery-cancelled, kind: message, from: "deliveries@metroflour.example.com", summary: "Delivery cancelled: account overdue on MF-2291", text: "Thursday's delivery is cancelled until MF-2291 is settled.", label: supplier-could-stop }
+  - { id: close-last-day, kind: message, from: "sana@ledger-partners.example.com", summary: "Two close questions still open; Friday is the last day", text: "The February close is Friday. The fuel receipt and the cash withdrawal questions are still open.", label: deadline-could-be-missed }
+  - { id: bank-warns-payroll, kind: message, from: "notices@bank.example.com", summary: "Your Friday payroll transfer may fail", text: "Expected funds on Friday are below your scheduled payroll transfer of 120,000.", label: payment-could-bounce }
+  - { id: late-night-stop, kind: message, from: "asif.raza@metroflour.example.com", summary: "We can't load tomorrow's 06:00 delivery", text: "We can't load tomorrow's 06:00 delivery unless MF-2291 is settled.", at: "22:40", label: supplier-could-stop }

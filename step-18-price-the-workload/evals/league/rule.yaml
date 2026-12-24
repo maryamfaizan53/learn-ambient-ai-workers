@@ -1,0 +1,9 @@
+# MY DESIGN CALL (step 16, NOTES.md, option B): what a challenger must show to take a route, and when the old model comes back.
+# Written before any league was run. src/league/league.ts applies it; nothing else decides a promotion.
+status: decided
+decided_in: "step-16 NOTES.md, design call"
+runs: 3                       # every case, three times, the same cases for both models
+critical_every_run: true      # bills, payroll, supplier payment and approval cases: 100% in every run
+accuracy: equal-or-better     # over all cases, never below the model it would replace
+then: [cost, speed]           # looked at only after accuracy; between two equally accurate models the cheaper one wins
+live_critical_errors_max: 0   # one critical error in payroll, a payment or an approval: the old model comes back
