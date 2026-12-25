@@ -33,6 +33,7 @@
     "gate": "node --experimental-strip-types scripts/score.ts --gate",
     "evals": "npm run evals:reference-day && npm run gate",
     "qualify": "node --env-file-if-exists=.env --experimental-strip-types scripts/qualify.ts",
+    "check-gateway": "node --env-file-if-exists=.env --experimental-strip-types scripts/check-gateway.ts",
     "qualification:cases": "node --experimental-strip-types scripts/make-qualification-cases.ts"
   },
   "devDependencies": {

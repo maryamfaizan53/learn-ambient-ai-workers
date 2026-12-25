@@ -14,3 +14,7 @@ Hours: total 1.5
 ## Reflection
 
 Maine seekha ke bills mein ghalti ka risk zyada hai, is liye unke rules brief se strict rakhe. Model ka fail hona aur API limit aana alag maslay hain; ek accuracy ka aur doosra availability ka. Aage main dono ke liye alag testing karna seekhna chahti hoon.
+
+- Seekha: Pehle laga token ka masla hai, lekin asal mein gateway ID ghalat thi. Maine seekha ke error ko step by step check karna chahiye, andazay se changes nahi karne chahiye.
+- Mushkil: Naya token banane ke baad bhi error aa raha tha. Phir pata chala Account ID ki jagah gateway ka naam dena tha.
+- Aage: Mujhe gateway logs dekhna aur models ki speed aur cost compare karna interesting laga.
