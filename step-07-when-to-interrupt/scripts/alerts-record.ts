@@ -12,7 +12,7 @@ import { adapterConfigFromEnv, createPort } from "../src/models/port.ts";
 import { createMemoryOutboundLog } from "../src/models/outbound-log.ts";
 import { qualifiedBy } from "../src/models/qualify.ts";
 import { fixtureDays, hiddenDays, syntheticDays } from "../test/alerts/days.ts";
-import { patient, pauseFor, Stopped } from "./patient.ts";
+import { patient, pauseFor, restFor, Stopped } from "./patient.ts";
 import { loadRecords, loadRoutes, loadRule } from "./qualify.ts";
 
 async function main() {
@@ -38,7 +38,7 @@ async function main() {
   if (before && (before.seed !== seed || before.model !== routes["classify-events"].modelId)) throw new Error(`${fileURLToPath(partial)} is from another seed or model: use the same one, or move the file away to start again`);
   const answers: Record<string, unknown> = before?.answers ?? {};
   if (before) console.log(`going on from ${Object.keys(answers).length} answers already recorded`);
-  const ask = patient({ pauseMs: pauseFor(provider) });
+  const ask = patient({ pauseMs: pauseFor(provider), restMs: restFor(provider) });
   const refused: string[] = [];
   const days = [...fixtureDays(), ...syntheticDays(), ...hiddenDays(seed)];
   try {

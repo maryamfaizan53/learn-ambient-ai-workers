@@ -27,6 +27,21 @@ describe("reference-day suite", () => {
 });
 
 describe("the level-0 worker", () => {
+  it("reads null in an empty field as no input, and writes invoice numbers with a plain hyphen", async () => {
+    const sources = await sunriseSources();
+    const run = await askLevel0({
+      storage: new MemoryStorage(),
+      ...fake([
+        fauxAssistantMessage([fauxToolCall("documents_read", { source_id: null })], { stopReason: "toolUse" }),
+        fauxAssistantMessage([fauxText("MF\u20112291, 84,000 [sb-doc-mf-2291].")]),
+      ]),
+      sources, asOf: AS_OF, question: "?", requestId: "t-null",
+    });
+    await sources.close();
+    expect(run.calls[0].returned).toContain("sb-doc-mf-2291");
+    expect(run.answer).toContain("MF-2291");
+  });
+
   it("answers from the sources over MCP, with the clock set by the worker, and records the run", async () => {
     const sources = await sunriseSources();
     const run = await askLevel0({

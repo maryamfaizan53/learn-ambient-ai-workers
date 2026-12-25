@@ -129,6 +129,8 @@ if (P === "switch") {
   await once("the interruption test", "12", `npm run interruption -- --provider ${P} --k 3`, { must: true });
   await qualify("13", "read-statement", 0.15);
   await once("the browser visits", "13", `npm run browser -- --provider ${P} --k 3`);
+  await bring("14", { "morning-brief": "03" });
+  await once("the computer's tools", "14", `npm run computer -- --provider ${P} --k 3`);
   if (P === "workers-ai") {
     await bring("17", day);
     await once("my worker in the matched benchmark", "17", `npm run matched -- --worker --provider ${P} --budget 0.40`);
