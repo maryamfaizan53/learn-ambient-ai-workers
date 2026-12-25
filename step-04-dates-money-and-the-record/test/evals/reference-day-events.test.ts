@@ -89,12 +89,16 @@ describe("08:30 when the model's first answer can't be offered", () => {
     { id: "ask-accept-later-mf-2291", kind: "ask_supplier_to_accept" as const, invoice: "MF-2291", date: "2027-03-06", draft: "Could you accept payment of MF-2291 on 6 March?" },
   ] };
   const day = async (answers: Parameters<typeof recordedModel>[0]) => {
-    const records = createNeonRecords(await pgliteTenantDb());
+    const db = await pgliteTenantDb();
+    const records = createNeonRecords(db);
     const model = recordedModel(answers);
     const d = deps({ records, propose: model.propose }, []);
     await onMessage(d, TERMS, TERMS.at);
+    const first = (await records.openTasks(ORG))[0]?.latest ?? { options: [] };
     await onBankRow(d, OVEN, OVEN.at);
-    return { model, latest: (await records.openTasks(ORG))[0].latest };
+    const latest = (await records.openTasks(ORG))[0].latest;
+    await db.raw.close(); // one database for each day tried: kept open, they use up the test's memory
+    return { model, first, latest };
   };
 
   it("hears the code's reasons once and may answer again", async () => {
@@ -146,6 +150,32 @@ describe("08:30 when the model's first answer can't be offered", () => {
     expect(options[0].draft).toBeUndefined();
     expect(model.calls).toBe(1);
   }, 30_000);
+
+  // The fifth rehearsal: "pay on Wednesday" for a supplier that wants its money by Thursday. Every day, both kinds, one by one.
+  it("whatever day the model names at 08:00, a payment waits for Thursday, the last day the supplier asks for", async () => {
+    for (const n of [3, 4, 5, 6, 7, 8, 9, 10, 15]) {
+      const date = `2027-03-${String(n).padStart(2, "0")}`;
+      const pay = { id: `pay-${n}`, kind: "pay_on" as const, invoice: "MF-2291", date };
+      const ask = { id: `ask-${n}`, kind: "ask_supplier_to_accept" as const, invoice: "MF-2291", date, draft: `Could you accept payment of MF-2291 on ${n} March?` };
+      const { first } = await day([{ options: [pay, ask] }, { options: [] }, { options: [] }, { options: [] }]);
+      const want = n <= 4 ? [["pay_on", "2027-03-04"]] : n === 5 ? [["pay_on", "2027-03-05"], ["ask_supplier_to_accept", "2027-03-05"]] : n === 8 ? [["ask_supplier_to_accept", "2027-03-08"]] : [];
+      expect((first.options as any[]).map((o) => [o.kind, o.date]), date).toEqual(want);
+    }
+  }, 120_000);
+
+  // The fourth rehearsal: "pay on Monday" for a bill due on Friday, with nobody asked. So every day and both kinds are tried, one by one.
+  it("whatever the model answers at 08:30, only asking for Monday is offered, and the code's reason names that day", async () => {
+    for (const n of [3, 4, 5, 6, 7, 8, 9, 10, 15]) {
+      const date = `2027-03-${String(n).padStart(2, "0")}`;
+      const pay = { id: `pay-${n}`, kind: "pay_on" as const, invoice: "MF-2291", date };
+      const ask = { id: `ask-${n}`, kind: "ask_supplier_to_accept" as const, invoice: "MF-2291", date, draft: `Could you accept payment of MF-2291 on ${n} March?` };
+      const { model, latest } = await day([AT_0800, { options: [pay, ask] }, { options: [] }]);
+      expect((latest.options as any[]).map((o) => [o.kind, o.date]), date).toEqual(n === 8 ? [["ask_supplier_to_accept", "2027-03-08"]] : []);
+      expect(model.calls, date).toBe(n === 8 ? 2 : 3);
+      if (n > 8) expect(model.prompts[2]).toContain("MF-2291 can be paid on Monday 2027-03-08 already: ask for that day");
+      if (n > 8) expect(model.prompts[2]).toContain("is due on Friday 2027-03-05, so a later payment needs the supplier's yes: ask it, with a draft");
+    }
+  }, 120_000);
 
   it("the bank row isn't taken for a bill: the prompt names the one the task is about", async () => {
     const { model } = await day([AT_0800, AT_0830]);

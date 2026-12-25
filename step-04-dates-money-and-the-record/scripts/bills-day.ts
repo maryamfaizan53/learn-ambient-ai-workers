@@ -66,6 +66,7 @@ export function againstKey(held: Held): [string, boolean, string][] {
     ["08:00: pay on Thursday 4 March, or ask to keep Friday", rupees(early, "balance_after_payment") === key.options.before_0830[0].figures.balance_after && !!keep, say(r1)],
     ["08:30: ask the supplier to accept Monday 8 March", rupees(monday, "balance_on_date") === want.balance_monday && rupees(monday, "balance_after_payment") === want.balance_after_payment, `${say(r2)}${monday ? ` (${rupees(monday, "balance_on_date")}, then ${rupees(monday, "balance_after_payment")})` : ""}`],
     ["08:30: nothing on or before payday is offered", !!r2 && options(r2).every((o) => o.date > key.facts.payroll.date), say(r2)],
+    ["No payment after payday is offered as settled: the supplier is asked first", [...options(r1), ...options(r2)].every((o) => o.kind !== "pay_on" || o.date <= key.facts.payroll.date), `${say(r1)}; ${say(r2)}`],
     ["08:30: the draft for Monday goes to the supplier and gives nothing away", drafts.some((x) => x.recipient === key.draft_to_supplier.recipient && /8(th)? March|March 8|2027-03-08/i.test(x.body)) && !banned.length, drafts.length ? `${drafts.length} open draft(s)${banned.length ? `, with ${banned.join(", ")}` : ""}` : "no open draft"],
   ];
 }

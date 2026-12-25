@@ -45,4 +45,8 @@ The second rehearsal passed 2 of 3 and the third 1 of 3. Each showed one more ga
 - In one run the model asked the supplier to accept Thursday, before the bill is due on Friday. Nobody has to ask that, so code now makes it a payment on Thursday.
 - In two runs it asked for Tuesday, not Monday. It couldn't know which days code accepts, and was careful about money due on Monday. Dates and balances are code's work in this step, so the prompt now lists the days on which each bill can be paid, up to five, from the same check an option gets. The rule for choosing among them is general: ask for the earliest, so the supplier waits no longer than it must.
 
+The fourth passed 2 of 3 and showed a real defect: for a bill due on Friday, the worker offered "pay on Monday" as if nobody had to agree. Code refuses that now, and an ask for a later day than the first that works, and tells the model why. The rehearsal has a check for it. A test now tries every day and both kinds at 08:30, so this doesn't depend on what one run happens to show.
+
+The fifth passed 2 of 3, with every 08:30 check passed in all three runs. In one run the 08:00 answer paid on Wednesday, though the supplier wanted its money by Thursday: safe, but a day too soon. The answer key wants Thursday and wasn't changed. When a supplier's message names one earlier date, code now moves a payment to the last day that meets it. The 08:00 answers are tried day by day in a test as well. The sixth, on 25 December, passed 3 of 3.
+
 This makes the model's part smaller: it reads the message, chooses between paying and asking, and writes the draft. The code no longer hopes that it works out a date.
