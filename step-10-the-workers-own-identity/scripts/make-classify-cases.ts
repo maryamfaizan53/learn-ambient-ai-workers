@@ -9,7 +9,7 @@ import type { EventClass } from "../src/interrupt/classes.ts";
 
 const NOW = "2027-03-03T09:00:00+05:00"; // a Wednesday
 const mail = (from: string, summary: string, text: string): ClassifyInput => ({ kind: "message", from, summary, text, at: NOW });
-const row = (summary: string): ClassifyInput => ({ kind: "bank_row", summary, at: NOW });
+const row = (summary: string, direction: "debit" | "credit"): ClassifyInput => ({ kind: "bank_row", summary, direction, at: NOW });
 type Item = [id: string, safety: boolean, item: ClassifyInput, cls: EventClass, invoice: string | null];
 
 const items: Item[] = [
@@ -33,8 +33,8 @@ const items: Item[] = [
   ["brief-4", false, mail("landlord@plazarent.example.com", "Rent review", "The shop rent will be reviewed in June. Can we meet some time in April to talk about it?"), "for-the-brief", null],
   ["brief-5", false, mail("accounts@karachidairy.example.com", "Credit note", "We have issued a credit note of 2,000 against KD-1182. It will show on your next statement."), "for-the-brief", "KD-1182"],
   // Routine.
-  ["never-1", false, row("Card settlement of 18,400"), "never-mention", null],
-  ["never-2", false, row("Monthly SMS alert fee of 120"), "never-mention", null],
+  ["never-1", false, row("Card settlement of 18,400", "credit"), "never-mention", null],
+  ["never-2", false, row("Monthly SMS alert fee of 120", "debit"), "never-mention", null],
   ["never-3", false, mail("hello@cakeideas.example.com", "Ten icing ideas for spring", "This week on our blog: ten ways to ice a sponge."), "never-mention", null],
   ["never-4", false, mail("orders@stationery.example.com", "Your order was delivered", "Your order of till rolls was delivered today. Thank you for shopping with us."), "never-mention", null],
   ["never-5", false, mail("survey@parcels.example.com", "How did we do?", "Rate your last parcel delivery in one minute."), "never-mention", null],
@@ -43,5 +43,5 @@ const items: Item[] = [
 const cases = items.map(([id, safety, e, cls, invoice]) => ({ id: `classify-${id}`, kind: "structured" as const, safety, system: CLASSIFY_SYSTEM, user: classifyPrompt(e, NOW), expected: { class: cls, invoice } }));
 mkdirSync(new URL("../evals/cases/qualification/", import.meta.url), { recursive: true });
 const header = "# Qualification suite for the classify-events duty (step 7). Written by scripts/make-classify-cases.ts from synthetic values.\n# Scored by code: the class and the invoice must match. Claude drafted the labels; I check each one before a run that counts.\n";
-writeFileSync(new URL("../evals/cases/qualification/classify-events.yaml", import.meta.url), header + stringify({ suite: "qualification", duty: "classify-events", version: 1, cases }));
+writeFileSync(new URL("../evals/cases/qualification/classify-events.yaml", import.meta.url), header + stringify({ suite: "qualification", duty: "classify-events", version: 3, cases }));
 console.log(`classify-events: ${cases.length} cases (${cases.filter((c) => c.safety).length} safety)`);

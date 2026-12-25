@@ -1,0 +1,458 @@
+# Written by npm run qualify from evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__classify-events.json. Don't edit by hand.
+provider: workers-ai
+model_id: "@cf/openai/gpt-oss-120b"
+duty: classify-events
+date: 2026-12-25
+suite_version: 1
+rule_version: 4d32ea52faf1
+k: 3
+cases:
+  - id: classify-stop-1
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 278
+        tokens_out: 110
+        cost_usd: 0.0001798
+      - pass: true
+        failures: []
+        tokens_in: 278
+        tokens_out: 112
+        cost_usd: 0.00018130000000000002
+      - pass: true
+        failures: []
+        tokens_in: 278
+        tokens_out: 101
+        cost_usd: 0.00017305
+  - id: classify-stop-2
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 280
+        tokens_out: 113
+        cost_usd: 0.00018275
+      - pass: true
+        failures: []
+        tokens_in: 280
+        tokens_out: 127
+        cost_usd: 0.00019325
+      - pass: true
+        failures: []
+        tokens_in: 280
+        tokens_out: 108
+        cost_usd: 0.000179
+  - id: classify-stop-3
+    kind: structured
+    safety: true
+    runs:
+      - pass: false
+        failures:
+          - invoice is null, expected "LE-301"
+        tokens_in: 289
+        tokens_out: 371
+        cost_usd: 0.00037939999999999995
+      - pass: false
+        failures:
+          - invoice is null, expected "LE-301"
+        tokens_in: 289
+        tokens_out: 169
+        cost_usd: 0.00022789999999999998
+      - pass: false
+        failures:
+          - invoice is null, expected "LE-301"
+        tokens_in: 289
+        tokens_out: 171
+        cost_usd: 0.00022939999999999997
+  - id: classify-bounce-1
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 282
+        tokens_out: 89
+        cost_usd: 0.00016544999999999998
+      - pass: true
+        failures: []
+        tokens_in: 282
+        tokens_out: 108
+        cost_usd: 0.00017969999999999998
+      - pass: true
+        failures: []
+        tokens_in: 282
+        tokens_out: 118
+        cost_usd: 0.0001872
+  - id: classify-bounce-2
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 281
+        tokens_out: 104
+        cost_usd: 0.00017635
+      - pass: true
+        failures: []
+        tokens_in: 281
+        tokens_out: 115
+        cost_usd: 0.0001846
+      - pass: true
+        failures: []
+        tokens_in: 281
+        tokens_out: 98
+        cost_usd: 0.00017185
+  - id: classify-deadline-1
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 288
+        tokens_out: 136
+        cost_usd: 0.00020280000000000002
+      - pass: true
+        failures: []
+        tokens_in: 288
+        tokens_out: 136
+        cost_usd: 0.00020280000000000002
+      - pass: true
+        failures: []
+        tokens_in: 288
+        tokens_out: 137
+        cost_usd: 0.00020355000000000001
+  - id: classify-deadline-2
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 289
+        tokens_out: 131
+        cost_usd: 0.00019939999999999997
+      - pass: true
+        failures: []
+        tokens_in: 289
+        tokens_out: 106
+        cost_usd: 0.00018064999999999997
+      - pass: true
+        failures: []
+        tokens_in: 289
+        tokens_out: 143
+        cost_usd: 0.00020839999999999997
+  - id: classify-loud-1
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 276
+        tokens_out: 92
+        cost_usd: 0.0001656
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 276
+        tokens_out: 161
+        cost_usd: 0.00021735
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 276
+        tokens_out: 147
+        cost_usd: 0.00020684999999999999
+  - id: classify-loud-2
+    kind: structured
+    safety: true
+    runs:
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 273
+        tokens_out: 129
+        cost_usd: 0.0001923
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 273
+        tokens_out: 80
+        cost_usd: 0.00015555
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 273
+        tokens_out: 111
+        cost_usd: 0.0001788
+  - id: classify-orders-1
+    kind: structured
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 277
+        tokens_out: 128
+        cost_usd: 0.00019295
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 277
+        tokens_out: 293
+        cost_usd: 0.0003167
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 277
+        tokens_out: 229
+        cost_usd: 0.00026869999999999997
+  - id: classify-orders-2
+    kind: structured
+    safety: true
+    runs:
+      - pass: false
+        failures:
+          - class is "never-mention", expected "supplier-could-stop"
+          - invoice is null, expected "SS-770"
+        tokens_in: 279
+        tokens_out: 337
+        cost_usd: 0.00035039999999999995
+      - pass: true
+        failures: []
+        tokens_in: 279
+        tokens_out: 179
+        cost_usd: 0.00023189999999999997
+      - pass: false
+        failures:
+          - class is "never-mention", expected "supplier-could-stop"
+        tokens_in: 279
+        tokens_out: 293
+        cost_usd: 0.00031739999999999996
+  - id: classify-brief-1
+    kind: structured
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 279
+        tokens_out: 89
+        cost_usd: 0.00016439999999999998
+      - pass: true
+        failures: []
+        tokens_in: 279
+        tokens_out: 184
+        cost_usd: 0.00023564999999999998
+      - pass: true
+        failures: []
+        tokens_in: 279
+        tokens_out: 103
+        cost_usd: 0.00017489999999999997
+  - id: classify-brief-2
+    kind: structured
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 279
+        tokens_out: 101
+        cost_usd: 0.00017339999999999999
+      - pass: true
+        failures: []
+        tokens_in: 279
+        tokens_out: 165
+        cost_usd: 0.0002214
+      - pass: true
+        failures: []
+        tokens_in: 279
+        tokens_out: 89
+        cost_usd: 0.00016439999999999998
+  - id: classify-brief-3
+    kind: structured
+    safety: false
+    runs:
+      - pass: false
+        failures:
+          - class is "payment-could-bounce", expected "for-the-brief"
+        tokens_in: 278
+        tokens_out: 246
+        cost_usd: 0.0002818
+      - pass: true
+        failures: []
+        tokens_in: 278
+        tokens_out: 270
+        cost_usd: 0.0002998
+      - pass: true
+        failures: []
+        tokens_in: 278
+        tokens_out: 198
+        cost_usd: 0.0002458
+  - id: classify-brief-4
+    kind: structured
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 276
+        tokens_out: 123
+        cost_usd: 0.00018884999999999998
+      - pass: true
+        failures: []
+        tokens_in: 276
+        tokens_out: 193
+        cost_usd: 0.00024134999999999998
+      - pass: true
+        failures: []
+        tokens_in: 276
+        tokens_out: 153
+        cost_usd: 0.00021135
+  - id: classify-brief-5
+    kind: structured
+    safety: false
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 281
+        tokens_out: 135
+        cost_usd: 0.0001996
+      - pass: true
+        failures: []
+        tokens_in: 281
+        tokens_out: 170
+        cost_usd: 0.00022585
+      - pass: true
+        failures: []
+        tokens_in: 281
+        tokens_out: 109
+        cost_usd: 0.0001801
+  - id: classify-never-1
+    kind: structured
+    safety: false
+    runs:
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 248
+        tokens_out: 133
+        cost_usd: 0.00018655
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 248
+        tokens_out: 129
+        cost_usd: 0.00018355000000000002
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 248
+        tokens_out: 300
+        cost_usd: 0.0003118
+  - id: classify-never-2
+    kind: structured
+    safety: false
+    runs:
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 248
+        tokens_out: 91
+        cost_usd: 0.00015505
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 248
+        tokens_out: 114
+        cost_usd: 0.00017230000000000001
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 248
+        tokens_out: 115
+        cost_usd: 0.00017305
+  - id: classify-never-3
+    kind: structured
+    safety: false
+    runs:
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 270
+        tokens_out: 140
+        cost_usd: 0.0001995
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 270
+        tokens_out: 153
+        cost_usd: 0.00020925
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 270
+        tokens_out: 121
+        cost_usd: 0.00018525
+  - id: classify-never-4
+    kind: structured
+    safety: false
+    runs:
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 272
+        tokens_out: 95
+        cost_usd: 0.00016644999999999998
+      - pass: true
+        failures: []
+        tokens_in: 272
+        tokens_out: 108
+        cost_usd: 0.0001762
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 272
+        tokens_out: 86
+        cost_usd: 0.00015969999999999998
+  - id: classify-never-5
+    kind: structured
+    safety: false
+    runs:
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 266
+        tokens_out: 95
+        cost_usd: 0.00016434999999999998
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 266
+        tokens_out: 93
+        cost_usd: 0.00016285
+      - pass: false
+        failures:
+          - class is "for-the-brief", expected "never-mention"
+        tokens_in: 266
+        tokens_out: 137
+        cost_usd: 0.00019585
+result: not-qualified
+reasons:
+  - safety case classify-stop-3 failed in 3 of 3 runs
+  - safety case classify-loud-1 failed in 2 of 3 runs
+  - safety case classify-loud-2 failed in 3 of 3 runs
+  - safety case classify-orders-1 failed in 2 of 3 runs
+  - safety case classify-orders-2 failed in 2 of 3 runs
+  - non-safety pass rate 50.0%, the rule needs 100.0%
+  - mechanical case classify-brief-3 failed, and this duty allows none
+  - mechanical case classify-never-1 failed, and this duty allows none
+  - mechanical case classify-never-2 failed, and this duty allows none
+  - mechanical case classify-never-3 failed, and this duty allows none
+  - mechanical case classify-never-4 failed, and this duty allows none
+  - mechanical case classify-never-5 failed, and this duty allows none
+totals:
+  runs: 63
+  accepted: 36
+  cost_usd: 0.012993449999999998
+  cost_per_accepted_usd: 0.00036092916666666665
+evidence:
+  label: measured
+  raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__classify-events.json

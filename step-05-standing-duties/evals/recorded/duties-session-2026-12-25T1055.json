@@ -1,0 +1,45 @@
+{
+  "played_by": "classmate",
+  "started_at": "2026-12-25T10:55:16.474Z",
+  "duties": [],
+  "proposals": [
+    {
+      "duty": "plan-metro-flour-payroll-week",
+      "asked": "Plan Metro Flour's large bills around payroll (proposed). I read the bank feed and the document folder. I watch every sender, for amounts of Rs 75,000 or more, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "Haan, is proposal ko approve karti hoon. Metro Flour ke Rs 75,000 ya us se zyada ke bills ko payroll ke saath check karke morning brief mein dikhana. Routine items ko include na karna. Koi payment, message ya payment run mein change meri approval ke baghair nahi hona chahiye. Worker level 1 par hi rahe",
+      "result": "nothing changed, because you said more than yes and I may not act on the part I didn't read back. To accept exactly what I read back, answer only: haan (or yes). To change something, tell me the change on its own",
+      "seconds": 82
+    },
+    {
+      "duty": "plan-metro-flour-payroll-week",
+      "asked": "Plan Metro Flour's large bills around payroll (proposed). I read the bank feed and the document folder. I watch every sender, for amounts of Rs 75,000 or more, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "haan",
+      "result": "active",
+      "seconds": 69
+    },
+    {
+      "duty": "plan-gulf-pack-payroll-week",
+      "asked": "Plan Gulf Pack's large bills around payroll (proposed). I read the bank feed and the document folder. I watch every sender, for amounts of Rs 75,000 or more, and leave routine items out. I put what I find in your morning brief and never send a notification. I never pay, send anything or change the payment run without your approval. I start at level 1 (I prepare; you decide).",
+      "reply": "Nahi. Pehle main Gulf Pack ke bills aur payroll records khud check karungi.",
+      "result": "declined. I won't suggest this again before 2027-06-03. I kept the rest of what you said as a note and did nothing with it.",
+      "seconds": 128
+    }
+  ],
+  "minutes_to_activate": 0,
+  "messages_from_nadia": 3,
+  "active": [
+    "morning-brief",
+    "watch-bills"
+  ],
+  "drafts": [
+    "chase-missing",
+    "keep-close-moving"
+  ],
+  "accepted": [
+    "plan-metro-flour-payroll-week"
+  ],
+  "declined": [
+    "plan-gulf-pack-payroll-week"
+  ],
+  "duties_from": "duties-session-2026-12-23T2304.json"
+}
