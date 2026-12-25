@@ -17,7 +17,7 @@ import { SB, world } from "../triggers/world.ts";
 
 const RULE = INTERRUPT_RULES.duties["watch-bills"];
 const SEED = process.env.ALERTS_HIDDEN_SEED ?? `run-${new Date().toISOString().slice(0, 10)}`;
-const PROVIDERS = (process.env.ALERTS_PROVIDERS ?? "groq,workers-ai").split(",").filter(Boolean);
+const PROVIDERS = (process.env.ALERTS_PROVIDERS ?? "groq-gateway,workers-ai").split(",").filter(Boolean);
 const K = INTERRUPT_RULES.pass.k ?? 1;
 
 const report: { id: string; pass: boolean }[] = [];

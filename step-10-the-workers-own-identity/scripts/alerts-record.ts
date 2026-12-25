@@ -18,7 +18,7 @@ import { loadRecords, loadRoutes, loadRule } from "./qualify.ts";
 async function main() {
   const arg = (f: string) => (process.argv.includes(f) ? process.argv[process.argv.indexOf(f) + 1] : undefined);
   const provider = arg("--provider");
-  if (!provider) throw new Error("--provider <name>, as in evals/routes.yaml (for example groq or workers-ai)");
+  if (!provider) throw new Error("--provider <name>, as in evals/routes.yaml (groq-gateway or workers-ai)");
   const seed = process.env.ALERTS_HIDDEN_SEED;
   if (!seed) throw new Error("set ALERTS_HIDDEN_SEED, and use the same seed when you run the suite");
   // The route comes from evals/routes.yaml; for the other provider, its model that qualified for this duty is used.
