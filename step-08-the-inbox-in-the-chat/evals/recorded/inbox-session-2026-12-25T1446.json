@@ -1,0 +1,21 @@
+{
+  "played_by": "classmate",
+  "finished_at": "2026-12-25T14:46:45.035Z",
+  "items": [
+    {
+      "item": "Metro Flour wants its money a day earlier",
+      "choice": "pay-thursday",
+      "review_seconds": 4.2
+    },
+    {
+      "item": "The same bill after the oven repair",
+      "choice": "ask-pay-monday",
+      "review_seconds": 5.5
+    },
+    {
+      "item": "City Dairy may stop Friday's milk",
+      "choice": "pay-dairy-thursday",
+      "review_seconds": 3.6
+    }
+  ]
+}
