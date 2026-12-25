@@ -16,6 +16,12 @@ Every run that calls a model has a budget: `--budget` on the scripts, the worker
 
 This is what I ask a classmate to do, from the fork alone. It needs Git, Node 24 and about half an hour. It uses no key and spends nothing.
 
+Before you start, on Windows:
+
+- Open PowerShell as yourself, not as administrator, in a folder of your own such as `Documents`.
+- `node --version` must say v24. With another version, install Node 24 from [nodejs.org](https://nodejs.org/en/download) and open a new window.
+- If PowerShell says that running scripts is disabled when you type `npm`, write `npm.cmd` instead of `npm` in every command below. It changes no setting on your computer.
+
 ```
 git clone https://github.com/maryamfaizan53/learn-ambient-ai-workers
 cd learn-ambient-ai-workers/step-19-run-it-anywhere-then-decide
