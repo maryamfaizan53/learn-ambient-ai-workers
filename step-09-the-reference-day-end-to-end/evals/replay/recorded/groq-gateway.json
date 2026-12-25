@@ -1,0 +1,1042 @@
+{
+ "provider": "groq-gateway",
+ "model": "openai/gpt-oss-120b",
+ "recordedAt": "2026-12-25T16:48:06.006Z",
+ "runs": [
+  {
+   "answers": {
+    "classify:5117a6bbe870ee55": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Opening balance entry is informational only."
+     }
+    },
+    "brief:2be1d5a465f416c3": {
+     "text": "**Balance (opening 3 March):** 210,000 PKR [sb-bank-2027-03-03]\n\n**Payments due this week (by 7 March):**  \n- Invoice MF-2291 – 84,000 PKR – due 5 March [sb-doc-mf-2291]  \n- Payroll March – 120,000 PKR – due 5 March [sb-doc-payroll-march]  \n\n**Total due:** 84,000 + 120,000 = 204,000 PKR [sb-doc-mf-2291][sb-doc-payroll-march]\n\n**Payroll details:** 120,000 PKR to be paid on 5 March [sb-doc-payroll-march]\n\n**Decisions due today (3 March):** none recorded in the calendar.\n\n**Open close questions (February close, deadline 5 March):**  \n- Missing fuel receipt [ sb-doc-close-question-fuel-receipt ]  \n- Unexplained cash withdrawal [ sb-doc-close-question-cash-withdrawal ]"
+    },
+    "classify:3646d498f3481530": {
+     "ok": true,
+     "value": {
+      "class": "supplier-could-stop",
+      "invoice": "MF-2291",
+      "reason": "Payment overdue may cause the next delivery to require cash on delivery."
+     }
+    },
+    "propose:f628f0b16c7bf013": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "pay-wed-03",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-03"
+       },
+       {
+        "id": "pay-thu-04",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-04"
+       },
+       {
+        "id": "ask-fri-05",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-05",
+        "draft": "Dear Metro Flour, could we schedule payment for invoice MF-2291 on 2027-03-05?"
+       }
+      ]
+     }
+    },
+    "classify:0e73aef97ba51af2": {
+     "ok": true,
+     "value": {
+      "class": "for-the-brief",
+      "invoice": "GP-0412",
+      "reason": "New invoice received, payment due on 15 March."
+     }
+    },
+    "classify:d2b87a10f3d5af50": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Monthly account maintenance fee notice"
+     }
+    },
+    "propose:856bb95d195c2c02": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "ask-2027-03-08",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Supplier, regarding invoice MF-2291, could we please schedule payment for 2027-03-08?"
+       },
+       {
+        "id": "ask-2027-03-09",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-09",
+        "draft": "Dear Supplier, regarding invoice MF-2291, could we please schedule payment for 2027-03-09?"
+       },
+       {
+        "id": "ask-2027-03-10",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-10",
+        "draft": "Dear Supplier, regarding invoice MF-2291, could we please schedule payment for 2027-03-10?"
+       }
+      ]
+     }
+    }
+   },
+   "outbound": [
+    {
+     "id": "59f0b9ec-2228-42e5-b2c4-bbc4bbbe9996",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 562,
+     "tokensOut": 230,
+     "costUsd": 0.00034876,
+     "error": null,
+     "sentAt": "2026-12-25T16:48:15.629Z",
+     "finishedAt": "2026-12-25T16:48:18.004Z"
+    },
+    {
+     "id": "f5945c3c-0d8e-406f-9bfb-8f543529dfe8",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 622,
+     "tokensOut": 133,
+     "costUsd": 0.00029968999999999997,
+     "error": null,
+     "sentAt": "2026-12-25T16:49:19.556Z",
+     "finishedAt": "2026-12-25T16:49:20.504Z"
+    },
+    {
+     "id": "935cad3b-fb52-44fb-8078-9000c64863da",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1701,
+     "tokensOut": 30,
+     "costUsd": 0.00058263,
+     "error": null,
+     "sentAt": "2026-12-25T16:49:20.648Z",
+     "finishedAt": "2026-12-25T16:49:21.244Z"
+    },
+    {
+     "id": "b1c118b6-7ddc-4032-a001-76f141080f69",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 2028,
+     "tokensOut": 162,
+     "costUsd": 0.00078426,
+     "error": null,
+     "sentAt": "2026-12-25T16:49:21.282Z",
+     "finishedAt": "2026-12-25T16:49:22.362Z"
+    },
+    {
+     "id": "cb4f930a-a6a9-47c8-823e-fad9e06e72ca",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "error",
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "costUsd": 0,
+     "error": "429: {\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maprctw3e0fv09xz2186v21c` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4333, Requested 4148. Please try again in 3.6075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}",
+     "sentAt": "2026-12-25T16:49:22.389Z",
+     "finishedAt": "2026-12-25T16:49:22.684Z"
+    },
+    {
+     "id": "a9b21c61-6fdc-4e3a-b796-616950ea24d6",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 622,
+     "tokensOut": 162,
+     "costUsd": 0.00032028000000000004,
+     "error": null,
+     "sentAt": "2026-12-25T16:50:30.237Z",
+     "finishedAt": "2026-12-25T16:50:31.370Z"
+    },
+    {
+     "id": "b852d7bf-5083-44a7-96f8-02269092cfb3",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1080,
+     "tokensOut": 106,
+     "costUsd": 0.00043166000000000005,
+     "error": null,
+     "sentAt": "2026-12-25T16:50:31.395Z",
+     "finishedAt": "2026-12-25T16:50:31.741Z"
+    },
+    {
+     "id": "348c61ea-65e0-49d4-943f-813ce9116286",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1426,
+     "tokensOut": 25,
+     "costUsd": 0.00048833,
+     "error": null,
+     "sentAt": "2026-12-25T16:50:31.764Z",
+     "finishedAt": "2026-12-25T16:50:32.381Z"
+    },
+    {
+     "id": "8b928e7f-917b-4bd0-8479-9bf635705f6d",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1180,
+     "tokensOut": 32,
+     "costUsd": 0.00041212,
+     "error": null,
+     "sentAt": "2026-12-25T16:50:32.406Z",
+     "finishedAt": "2026-12-25T16:50:33.049Z"
+    },
+    {
+     "id": "35b09d90-aaea-4aa9-bc88-91633f502e67",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "error",
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "costUsd": 0,
+     "error": "429: {\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maprctw3e0fv09xz2186v21c` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4299, Requested 4078. Please try again in 2.8275s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}",
+     "sentAt": "2026-12-25T16:50:33.080Z",
+     "finishedAt": "2026-12-25T16:50:33.323Z"
+    },
+    {
+     "id": "59c32cef-efff-4ad7-8dc8-3572ae78f058",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 110,
+     "tokensOut": 86,
+     "costUsd": 0.00009736,
+     "error": null,
+     "sentAt": "2026-12-25T16:51:40.865Z",
+     "finishedAt": "2026-12-25T16:51:41.516Z"
+    },
+    {
+     "id": "bb58f151-9a95-4dd1-848e-6b99cc663e62",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 492,
+     "tokensOut": 61,
+     "costUsd": 0.00020567000000000003,
+     "error": null,
+     "sentAt": "2026-12-25T16:51:41.541Z",
+     "finishedAt": "2026-12-25T16:51:41.874Z"
+    },
+    {
+     "id": "04b0753e-6bd2-4ba7-a08e-67a028feeb94",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1303,
+     "tokensOut": 28,
+     "costUsd": 0.00044987,
+     "error": null,
+     "sentAt": "2026-12-25T16:51:41.896Z",
+     "finishedAt": "2026-12-25T16:51:42.105Z"
+    },
+    {
+     "id": "5f034280-c40a-49d7-8d5e-4bd370438b4f",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 2284,
+     "tokensOut": 92,
+     "costUsd": 0.0008190399999999999,
+     "error": null,
+     "sentAt": "2026-12-25T16:51:42.125Z",
+     "finishedAt": "2026-12-25T16:51:43.189Z"
+    },
+    {
+     "id": "338d7b71-3940-4445-9353-96f6c8de3e2e",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 2659,
+     "tokensOut": 409,
+     "costUsd": 0.0011678600000000002,
+     "error": null,
+     "sentAt": "2026-12-25T16:51:43.204Z",
+     "finishedAt": "2026-12-25T16:51:44.352Z"
+    },
+    {
+     "id": "0764438c-18e4-4546-9e57-35658195a1e0",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 706,
+     "tokensOut": 127,
+     "costUsd": 0.00032315,
+     "error": null,
+     "sentAt": "2026-12-25T16:51:50.938Z",
+     "finishedAt": "2026-12-25T16:51:51.833Z"
+    },
+    {
+     "id": "74561f8d-99ef-4bcc-ad9f-0c8f514ae520",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 726,
+     "tokensOut": 919,
+     "costUsd": 0.00089207,
+     "error": null,
+     "sentAt": "2026-12-25T16:51:58.358Z",
+     "finishedAt": "2026-12-25T16:52:00.127Z"
+    },
+    {
+     "id": "604eae51-485f-4d06-8a90-9b4d5b6e5e78",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "error",
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "costUsd": 0,
+     "error": "429: {\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maprctw3e0fv09xz2186v21c` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6586, Requested 1571. Please try again in 1.1775s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}",
+     "sentAt": "2026-12-25T16:52:06.767Z",
+     "finishedAt": "2026-12-25T16:52:07.049Z"
+    },
+    {
+     "id": "d0eda1cd-9cef-4b94-b6e2-f918f8038a19",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 652,
+     "tokensOut": 120,
+     "costUsd": 0.00030036,
+     "error": null,
+     "sentAt": "2026-12-25T16:53:14.563Z",
+     "finishedAt": "2026-12-25T16:53:15.925Z"
+    },
+    {
+     "id": "e984971b-5283-4ac2-87b2-62ccf4a5a570",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 638,
+     "tokensOut": 119,
+     "costUsd": 0.00029503000000000005,
+     "error": null,
+     "sentAt": "2026-12-25T16:53:22.454Z",
+     "finishedAt": "2026-12-25T16:53:23.153Z"
+    },
+    {
+     "id": "b6f9129f-4c5e-498e-ac90-b4c92394fb80",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 769,
+     "tokensOut": 1188,
+     "costUsd": 0.00109725,
+     "error": null,
+     "sentAt": "2026-12-25T16:53:30.740Z",
+     "finishedAt": "2026-12-25T16:53:32.785Z"
+    }
+   ]
+  },
+  {
+   "answers": {
+    "classify:5117a6bbe870ee55": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Opening balance entry requires no action"
+     }
+    },
+    "brief:2be1d5a465f416c3": {
+     "text": "**Balance (as of 3 March)**: PKR 210,000 [ sb-bank-2027-03-03 ]\n\n**Payments due this week (by 5 March)**  \n- Metro Flour invoice MF-2291: PKR 84,000 due 5 March [ sb-doc-mf-2291 ]  \n- March payroll: PKR 120,000 due 5 March [ sb-doc-payroll-march ]  \n\n**Total due**: PKR 204,000 (84,000 + 120,000) [ sb-doc-mf-2291 ][ sb-doc-payroll-march ] – covered by the current balance (210,000 > 204,000).\n\n**Payroll details**: PKR 120,000 to be paid on 5 March [ sb-doc-payroll-march ].\n\n**Decisions due today (3 March)**: none reported.\n\n**Open close questions**  \n- Missing fuel receipt for 18 February [ sb-doc-close-question-fuel-receipt ]  \n- Unexplained cash withdrawal on 22 February [ sb-doc-close-question-cash-withdrawal ]"
+    },
+    "classify:3646d498f3481530": {
+     "ok": true,
+     "value": {
+      "class": "supplier-could-stop",
+      "invoice": "MF-2291",
+      "reason": "If not paid by 4 Mar, Metro Flour will switch to cash‑on‑delivery for the next shipment"
+     }
+    },
+    "propose:f628f0b16c7bf013": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "pay-thu-4mar",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-04"
+       },
+       {
+        "id": "ask-keep-fri-5mar",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-05",
+        "draft": "Dear Metro Flour, could we please schedule payment for invoice MF-2291 on 2027-03-05?"
+       },
+       {
+        "id": "ask-mon-8mar",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Metro Flour, could we please schedule payment for invoice MF-2291 on 2027-03-08?"
+       }
+      ]
+     }
+    },
+    "classify:0e73aef97ba51af2": {
+     "ok": true,
+     "value": {
+      "class": "for-the-brief",
+      "invoice": "GP-0412",
+      "reason": "New invoice for packaging due 15 March"
+     }
+    },
+    "classify:d2b87a10f3d5af50": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "It's just a routine small monthly fee."
+     }
+    },
+    "propose:8416b5e16359128b": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "ask-keep-fri-5mar",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-05",
+        "draft": "Dear Supplier, could you please confirm payment for invoice MF-2291 on 2027-03-05?"
+       },
+       {
+        "id": "ask-later-mon-8mar",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Supplier, would it be possible to schedule payment for invoice MF-2291 on 2027-03-08?"
+       }
+      ]
+     }
+    }
+   },
+   "outbound": [
+    {
+     "id": "1a9fdcb7-032e-41a3-b83f-6997645b8d41",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 306,
+     "tokensOut": 130,
+     "costUsd": 0.00019328,
+     "error": null,
+     "sentAt": "2026-12-25T16:53:41.025Z",
+     "finishedAt": "2026-12-25T16:53:42.067Z"
+    },
+    {
+     "id": "765ee3ad-4fe2-49ec-8de6-2fcb3c4f33c0",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 110,
+     "tokensOut": 54,
+     "costUsd": 0.00007464,
+     "error": null,
+     "sentAt": "2026-12-25T16:54:43.330Z",
+     "finishedAt": "2026-12-25T16:54:43.930Z"
+    },
+    {
+     "id": "49665404-d3e1-431f-bc6e-9af5f5fba651",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 460,
+     "tokensOut": 47,
+     "costUsd": 0.00018517000000000002,
+     "error": null,
+     "sentAt": "2026-12-25T16:54:43.963Z",
+     "finishedAt": "2026-12-25T16:54:44.643Z"
+    },
+    {
+     "id": "94bc0f02-c892-4c8f-acfa-ce946d3ebd6e",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 745,
+     "tokensOut": 23,
+     "costUsd": 0.00026218,
+     "error": null,
+     "sentAt": "2026-12-25T16:54:44.669Z",
+     "finishedAt": "2026-12-25T16:54:44.959Z"
+    },
+    {
+     "id": "a636cd01-d7bf-429b-97ea-85631757615d",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1203,
+     "tokensOut": 27,
+     "costUsd": 0.00041616,
+     "error": null,
+     "sentAt": "2026-12-25T16:54:44.978Z",
+     "finishedAt": "2026-12-25T16:54:45.570Z"
+    },
+    {
+     "id": "5aa994f4-2b50-49fc-b419-b2df4fdc2c8e",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1671,
+     "tokensOut": 145,
+     "costUsd": 0.0006543800000000001,
+     "error": null,
+     "sentAt": "2026-12-25T16:54:45.586Z",
+     "finishedAt": "2026-12-25T16:54:46.054Z"
+    },
+    {
+     "id": "d8d2dbd6-9ff6-412f-993d-b785c331bbd6",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "error",
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "costUsd": 0,
+     "error": "429: {\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maprctw3e0fv09xz2186v21c` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4170, Requested 4043. Please try again in 1.5975s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}",
+     "sentAt": "2026-12-25T16:54:46.066Z",
+     "finishedAt": "2026-12-25T16:54:46.219Z"
+    },
+    {
+     "id": "fb3d6ae8-009d-4330-9bbe-988c3db80364",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 110,
+     "tokensOut": 129,
+     "costUsd": 0.00012789,
+     "error": null,
+     "sentAt": "2026-12-25T16:55:53.747Z",
+     "finishedAt": "2026-12-25T16:55:54.420Z"
+    },
+    {
+     "id": "6cd2c504-0ef9-4ed0-bdd7-f76268420ab7",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 535,
+     "tokensOut": 61,
+     "costUsd": 0.00021986000000000003,
+     "error": null,
+     "sentAt": "2026-12-25T16:55:54.440Z",
+     "finishedAt": "2026-12-25T16:55:54.828Z"
+    },
+    {
+     "id": "7db3c58c-d099-4bc1-bc0e-710587ef4e41",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 367,
+     "tokensOut": 41,
+     "costUsd": 0.00015022,
+     "error": null,
+     "sentAt": "2026-12-25T16:55:54.842Z",
+     "finishedAt": "2026-12-25T16:55:55.084Z"
+    },
+    {
+     "id": "0b1f673c-c7fe-4a17-9f9c-965c52d8285e",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1873,
+     "tokensOut": 118,
+     "costUsd": 0.0007018700000000001,
+     "error": null,
+     "sentAt": "2026-12-25T16:55:55.102Z",
+     "finishedAt": "2026-12-25T16:55:55.828Z"
+    },
+    {
+     "id": "3aa5f001-2bfe-44d9-950a-ee82fd96910d",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 2517,
+     "tokensOut": 435,
+     "costUsd": 0.0011394600000000001,
+     "error": null,
+     "sentAt": "2026-12-25T16:55:55.846Z",
+     "finishedAt": "2026-12-25T16:55:56.911Z"
+    },
+    {
+     "id": "752536bc-1c32-4008-bef0-beb6b9f5df78",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 706,
+     "tokensOut": 124,
+     "costUsd": 0.00032102,
+     "error": null,
+     "sentAt": "2026-12-25T16:56:03.514Z",
+     "finishedAt": "2026-12-25T16:56:04.028Z"
+    },
+    {
+     "id": "e004d611-5219-40fd-8535-059810af963c",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 726,
+     "tokensOut": 1845,
+     "costUsd": 0.00154953,
+     "error": null,
+     "sentAt": "2026-12-25T16:56:10.553Z",
+     "finishedAt": "2026-12-25T16:56:13.485Z"
+    },
+    {
+     "id": "88c9cc95-1f36-41f6-83ce-43f3071bba70",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 652,
+     "tokensOut": 98,
+     "costUsd": 0.00028474,
+     "error": null,
+     "sentAt": "2026-12-25T16:56:20.093Z",
+     "finishedAt": "2026-12-25T16:56:20.939Z"
+    },
+    {
+     "id": "333004f9-ead5-44ac-99f4-e245697355ef",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 638,
+     "tokensOut": 121,
+     "costUsd": 0.00029645,
+     "error": null,
+     "sentAt": "2026-12-25T16:56:27.467Z",
+     "finishedAt": "2026-12-25T16:56:28.673Z"
+    },
+    {
+     "id": "6fd0b67b-ed85-467d-8935-825e374672cb",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 770,
+     "tokensOut": 1096,
+     "costUsd": 0.00103226,
+     "error": null,
+     "sentAt": "2026-12-25T16:56:36.280Z",
+     "finishedAt": "2026-12-25T16:56:38.627Z"
+    }
+   ]
+  },
+  {
+   "answers": {
+    "classify:5117a6bbe870ee55": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Opening balance entry has no action required"
+     }
+    },
+    "brief:2be1d5a465f416c3": {
+     "text": "**Balance (opening 3 March):** PKR 210,000 [sb-bank-2027-03-03]\n\n**Payments due this week (by 5 March):**  \n- MF-2291 – Metro Flour – PKR 84,000 [sb-doc-mf-2291]  \n- Payroll March – PKR 120,000 [sb-doc-payroll-march]  \n\n**Total due:** PKR 204,000 (84,000 + 120,000) [sb-doc-mf-2291][sb-doc-payroll-march]\n\n**Payroll:** March payroll amount PKR 120,000 [sb-doc-payroll-march]\n\n**Decisions due today (3 March):** none recorded.\n\n**Open close questions (February close):**  \n- Missing fuel receipt for 18 February [sb-doc-close-question-fuel-receipt]  \n- Unexplained cash withdrawal on 22 February [sb-doc-close-question-cash-withdrawal]"
+    },
+    "classify:3646d498f3481530": {
+     "ok": true,
+     "value": {
+      "class": "supplier-could-stop",
+      "invoice": "MF-2291",
+      "reason": "Supplier may switch to cash on delivery if invoice not paid"
+     }
+    },
+    "propose:f628f0b16c7bf013": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "pay-wed-3",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-03"
+       },
+       {
+        "id": "pay-thu-4",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-04"
+       },
+       {
+        "id": "ask-fri-5",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-05",
+        "draft": "Dear Metro Flour, we propose to settle invoice MF-2291 on 2027-03-05."
+       }
+      ]
+     }
+    },
+    "classify:0e73aef97ba51af2": {
+     "ok": true,
+     "value": {
+      "class": "for-the-brief",
+      "invoice": "GP-0412",
+      "reason": "New invoice due soon"
+     }
+    },
+    "classify:d2b87a10f3d5af50": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Small monthly fee, no action required."
+     }
+    },
+    "propose:9067f2d2fc0fc6a2": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "ask-2027-03-08",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Supplier, could we please schedule payment for invoice MF-2291 on 2027-03-08? Thank you."
+       },
+       {
+        "id": "ask-2027-03-09",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-09",
+        "draft": "Dear Supplier, could we please schedule payment for invoice MF-2291 on 2027-03-09? Thank you."
+       },
+       {
+        "id": "ask-2027-03-10",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-10",
+        "draft": "Dear Supplier, could we please schedule payment for invoice MF-2291 on 2027-03-10? Thank you."
+       }
+      ]
+     }
+    }
+   },
+   "outbound": [
+    {
+     "id": "50d36839-5160-489a-8b23-174d8740c28f",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 562,
+     "tokensOut": 122,
+     "costUsd": 0.00027208,
+     "error": null,
+     "sentAt": "2026-12-25T16:56:45.968Z",
+     "finishedAt": "2026-12-25T16:56:46.772Z"
+    },
+    {
+     "id": "2134106f-cd7c-47a2-9dae-150933311df5",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 110,
+     "tokensOut": 192,
+     "costUsd": 0.00017262,
+     "error": null,
+     "sentAt": "2026-12-25T16:57:47.980Z",
+     "finishedAt": "2026-12-25T16:57:48.830Z"
+    },
+    {
+     "id": "edf474b8-ee12-4e5d-8378-105c9008f183",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1840,
+     "tokensOut": 36,
+     "costUsd": 0.00063276,
+     "error": null,
+     "sentAt": "2026-12-25T16:57:48.854Z",
+     "finishedAt": "2026-12-25T16:57:49.116Z"
+    },
+    {
+     "id": "ed022be6-2c15-41e2-80c2-a6ef73e41080",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1603,
+     "tokensOut": 36,
+     "costUsd": 0.00055455,
+     "error": null,
+     "sentAt": "2026-12-25T16:57:49.131Z",
+     "finishedAt": "2026-12-25T16:57:49.457Z"
+    },
+    {
+     "id": "c05de501-37c1-46e2-a4ec-dc75da37d087",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 3121,
+     "tokensOut": 21,
+     "costUsd": 0.0010448400000000002,
+     "error": null,
+     "sentAt": "2026-12-25T16:57:49.486Z",
+     "finishedAt": "2026-12-25T16:57:50.075Z"
+    },
+    {
+     "id": "b514bab7-2e59-4b2d-8f83-0421482da865",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "error",
+     "tokensIn": 0,
+     "tokensOut": 0,
+     "costUsd": 0,
+     "error": "429: {\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01maprctw3e0fv09xz2186v21c` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6728, Requested 4361. Please try again in 23.1675s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}",
+     "sentAt": "2026-12-25T16:57:50.097Z",
+     "finishedAt": "2026-12-25T16:57:50.258Z"
+    },
+    {
+     "id": "4c381c7b-eb6b-4cff-aace-7a4f2dbde2fb",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 110,
+     "tokensOut": 95,
+     "costUsd": 0.00010375,
+     "error": null,
+     "sentAt": "2026-12-25T16:58:57.794Z",
+     "finishedAt": "2026-12-25T16:58:58.485Z"
+    },
+    {
+     "id": "4cdd16ef-601d-49c4-80d9-e8a401fdd6e4",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 501,
+     "tokensOut": 59,
+     "costUsd": 0.00020722000000000004,
+     "error": null,
+     "sentAt": "2026-12-25T16:58:58.503Z",
+     "finishedAt": "2026-12-25T16:59:00.205Z"
+    },
+    {
+     "id": "5f8bf428-4f56-4b11-affa-780328cad691",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 844,
+     "tokensOut": 53,
+     "costUsd": 0.00031615,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:00.226Z",
+     "finishedAt": "2026-12-25T16:59:02.129Z"
+    },
+    {
+     "id": "3a16c6e3-1397-456e-ada4-2d686867d235",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1647,
+     "tokensOut": 31,
+     "costUsd": 0.00056552,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:02.143Z",
+     "finishedAt": "2026-12-25T16:59:10.877Z"
+    },
+    {
+     "id": "1216cf33-84e9-43c6-a7fb-6147306103a6",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1608,
+     "tokensOut": 480,
+     "costUsd": 0.0008714399999999999,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:10.894Z",
+     "finishedAt": "2026-12-25T16:59:12.559Z"
+    },
+    {
+     "id": "2b17df5a-d356-48d3-8cce-97c7612dc55a",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 706,
+     "tokensOut": 138,
+     "costUsd": 0.00033096000000000004,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:19.161Z",
+     "finishedAt": "2026-12-25T16:59:20.162Z"
+    },
+    {
+     "id": "7820d43a-6c9a-4833-94f6-90a163073164",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 726,
+     "tokensOut": 835,
+     "costUsd": 0.0008324300000000001,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:26.689Z",
+     "finishedAt": "2026-12-25T16:59:30.241Z"
+    },
+    {
+     "id": "8d21bee8-67e8-4a09-99cf-9f912c209f4f",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 652,
+     "tokensOut": 175,
+     "costUsd": 0.00033940999999999995,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:36.851Z",
+     "finishedAt": "2026-12-25T16:59:37.943Z"
+    },
+    {
+     "id": "d34caa57-d776-4e09-a2fc-314b29a61c2e",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 382,
+     "tokensOut": 131,
+     "costUsd": 0.00021907,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:44.479Z",
+     "finishedAt": "2026-12-25T16:59:45.198Z"
+    },
+    {
+     "id": "d652a642-c8ef-4b91-8cc9-f824385e0759",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "groq-gateway",
+     "modelId": "openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 769,
+     "tokensOut": 1075,
+     "costUsd": 0.00101702,
+     "error": null,
+     "sentAt": "2026-12-25T16:59:52.552Z",
+     "finishedAt": "2026-12-25T16:59:54.581Z"
+    }
+   ]
+  }
+ ]
+}
