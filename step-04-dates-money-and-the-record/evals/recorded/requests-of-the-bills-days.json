@@ -1,0 +1,71 @@
+{
+  "note": "Rows of outbound_requests on the Neon branch ambient-step-04, read on 2026-12-25, one list per recorded bills day. Times are the database's clock.",
+  "requests": {
+    "bills-day-workers-ai.json": [
+      {
+        "id": "e8d7a7da-18ea-4b3c-9614-fd42b313c9c6",
+        "sent_at": "2026-12-24T11:48:02.555Z",
+        "finished_at": "2026-12-24T11:48:11.487Z",
+        "ms": 8932,
+        "tokens_in": 410,
+        "tokens_out": 617,
+        "cost_usd": 0.000606,
+        "status": "ok"
+      },
+      {
+        "id": "6b72bc56-dab1-4e6a-94e8-743036dfccd0",
+        "sent_at": "2026-12-24T11:50:27.954Z",
+        "finished_at": "2026-12-24T11:50:37.126Z",
+        "ms": 9172,
+        "tokens_in": 445,
+        "tokens_out": 732,
+        "cost_usd": 0.000705,
+        "status": "ok"
+      }
+    ],
+    "bills-day-workers-ai-run-2.json": [
+      {
+        "id": "15cd25a1-79d9-45ac-a39f-01afcc0208d5",
+        "sent_at": "2026-12-25T00:37:15.111Z",
+        "finished_at": "2026-12-25T00:37:30.333Z",
+        "ms": 15222,
+        "tokens_in": 720,
+        "tokens_out": 816,
+        "cost_usd": 0.000864,
+        "status": "ok"
+      },
+      {
+        "id": "5341ce51-7d3a-478b-8d3e-ff75d34d1b23",
+        "sent_at": "2026-12-25T00:38:16.910Z",
+        "finished_at": "2026-12-25T00:38:33.456Z",
+        "ms": 16546,
+        "tokens_in": 760,
+        "tokens_out": 1157,
+        "cost_usd": 0.001134,
+        "status": "ok"
+      }
+    ],
+    "bills-day-groq-gateway.json": [
+      {
+        "id": "3b1cbfb9-a604-4b38-ad63-682c74be1c1c",
+        "sent_at": "2026-12-25T01:52:44.196Z",
+        "finished_at": "2026-12-25T01:52:48.467Z",
+        "ms": 4271,
+        "tokens_in": 727,
+        "tokens_out": 1693,
+        "cost_usd": 0.001442,
+        "status": "ok"
+      },
+      {
+        "id": "f653f69e-84a5-441c-bb92-1954bd6a5b6f",
+        "sent_at": "2026-12-25T01:54:18.083Z",
+        "finished_at": "2026-12-25T01:54:21.545Z",
+        "ms": 3462,
+        "tokens_in": 801,
+        "tokens_out": 1318,
+        "cost_usd": 0.0012,
+        "status": "ok"
+      }
+    ]
+  }
+}

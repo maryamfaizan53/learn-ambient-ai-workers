@@ -44,7 +44,7 @@ export async function level0Records(): Promise<{ product: ProductRecord; model: 
     plan: "sandbox (step 2)",
     region: "local replay of the sources Worker",
     versions: `${rec.provider} ${rec.model}, level-0 instructions as recorded`,
-    connectors: ["ambient-step-04-sources (MCP, read-only)"],
+    connectors: ["ambient-step-02-sources (MCP, read-only)"],
     authority: "read only: four source tools; no pay, send or change",
     evidence: { label: "measured", raw_output: "evals/recorded/reference-day-level0.json" },
     cases,

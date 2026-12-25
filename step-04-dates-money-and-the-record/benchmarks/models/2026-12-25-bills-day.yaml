@@ -1,0 +1,148 @@
+# Written by npm run score from evals/recorded/bills-day-*.json and requests-of-the-bills-days.json.
+entries:
+  - duty: dates
+    scenario: reference-day@v2
+    provider: workers-ai
+    model_id: "@cf/openai/gpt-oss-120b"
+    date: 2026-12-24
+    route: single
+    runs: 1
+    tokens:
+      input: 855
+      output: 1349
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 9172
+      p95: 9172
+    reviewer_minutes: 0
+    accepted: 0
+    critical_defects: 0
+    variable_cost_usd: 0.001311
+    evidence:
+      label: measured
+      raw_output: evals/recorded/bills-day-workers-ai.json
+    notes: "one day, 2 requests; both rows of a day count the same requests;
+      reviewer minutes not timed; failed: 08:30: ask the supplier to accept
+      Monday 8 March; 08:30: the draft for Monday goes to the supplier and gives
+      nothing away"
+  - duty: resume
+    scenario: reference-day@v2
+    provider: workers-ai
+    model_id: "@cf/openai/gpt-oss-120b"
+    date: 2026-12-24
+    route: single
+    runs: 1
+    tokens:
+      input: 855
+      output: 1349
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 9172
+      p95: 9172
+    reviewer_minutes: 0
+    accepted: 1
+    critical_defects: 0
+    variable_cost_usd: 0.001311
+    evidence:
+      label: measured
+      raw_output: evals/recorded/bills-day-workers-ai.json
+    notes: one day, 2 requests; both rows of a day count the same requests; reviewer
+      minutes not timed
+  - duty: dates
+    scenario: reference-day@v2
+    provider: workers-ai
+    model_id: "@cf/openai/gpt-oss-120b"
+    date: 2026-12-25
+    route: single
+    runs: 1
+    tokens:
+      input: 1480
+      output: 1973
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 16546
+      p95: 16546
+    reviewer_minutes: 0
+    accepted: 1
+    critical_defects: 0
+    variable_cost_usd: 0.0019979999999999998
+    evidence:
+      label: measured
+      raw_output: evals/recorded/bills-day-workers-ai-run-2.json
+    notes: one day, 2 requests; both rows of a day count the same requests; reviewer
+      minutes not timed
+  - duty: resume
+    scenario: reference-day@v2
+    provider: workers-ai
+    model_id: "@cf/openai/gpt-oss-120b"
+    date: 2026-12-25
+    route: single
+    runs: 1
+    tokens:
+      input: 1480
+      output: 1973
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 16546
+      p95: 16546
+    reviewer_minutes: 0
+    accepted: 1
+    critical_defects: 0
+    variable_cost_usd: 0.0019979999999999998
+    evidence:
+      label: measured
+      raw_output: evals/recorded/bills-day-workers-ai-run-2.json
+    notes: one day, 2 requests; both rows of a day count the same requests; reviewer
+      minutes not timed
+  - duty: dates
+    scenario: reference-day@v2
+    provider: groq-gateway
+    model_id: openai/gpt-oss-120b
+    date: 2026-12-25
+    route: single
+    runs: 1
+    tokens:
+      input: 1528
+      output: 3011
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 4271
+      p95: 4271
+    reviewer_minutes: 0
+    accepted: 1
+    critical_defects: 0
+    variable_cost_usd: 0.002642
+    evidence:
+      label: measured
+      raw_output: evals/recorded/bills-day-groq-gateway.json
+    notes: one day, 2 requests; both rows of a day count the same requests; reviewer
+      minutes not timed
+  - duty: resume
+    scenario: reference-day@v2
+    provider: groq-gateway
+    model_id: openai/gpt-oss-120b
+    date: 2026-12-25
+    route: single
+    runs: 1
+    tokens:
+      input: 1528
+      output: 3011
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 4271
+      p95: 4271
+    reviewer_minutes: 0
+    accepted: 1
+    critical_defects: 0
+    variable_cost_usd: 0.002642
+    evidence:
+      label: measured
+      raw_output: evals/recorded/bills-day-groq-gateway.json
+    notes: one day, 2 requests; both rows of a day count the same requests; reviewer
+      minutes not timed

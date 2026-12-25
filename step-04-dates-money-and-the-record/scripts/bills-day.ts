@@ -73,7 +73,7 @@ export function againstKey(held: Held): [string, boolean, string][] {
 }
 
 /** run.md, from each provider's two recorded parts and what Neon held then. The checks are computed, never typed in. */
-type Whole = Required<Omit<Day, "run">> & { run?: number };
+export type Whole = Required<Omit<Day, "run">> & { run?: number };
 export function runMd(days: Whole[]): string {
   return [
     "# Run: killed at 08:15 and started again (step 4)",
@@ -88,17 +88,24 @@ export function runMd(days: Whole[]): string {
   ].join("\n");
 }
 
-function oneRun(day: Whole): string {
+/** Every check of one recorded day: first the four on the kill and the restart, then the five on the options. */
+export function checksOf(day: Whole): { resume: [string, boolean, string][]; dates: [string, boolean, string][] } {
   const held = day.held;
   const told = day.before.notifications + day.after.notifications;
   const revs = held.flatMap((h) => h.revisions);
-  const checks: [string, boolean, string][] = [
+  const resume: [string, boolean, string][] = [
     ["The two parts ran in different processes", day.before.process !== day.after.process, `${day.before.process} and ${day.after.process}`],
     ["One task, not two", held.length === 1, held.map((h) => h.task).join(", ") || "none"],
     ["The restart found it in Neon", /restart: reloaded (?!nothing)\S/.test(day.after.lines.join("\n")), day.after.lines.find((l) => l.includes("restart:")) ?? "no restart line"],
     ["Each revision that notifies was told once", told === revs.filter((r) => r.notify).length, `${told} notification(s) for ${revs.filter((r) => r.notify).length} revision(s) that notify`],
-    ...againstKey(held),
   ];
+  return { resume, dates: againstKey(held) };
+}
+
+function oneRun(day: Whole): string {
+  const held = day.held;
+  const { resume, dates } = checksOf(day);
+  const checks = [...resume, ...dates];
   return [
     `## ${day.before.model}${(day.run ?? 1) > 1 ? `, run ${day.run}` : ""}`,
     "",
