@@ -1,7 +1,7 @@
 # Step 10 notes: The Worker's Own Identity
 
 Route: On my own
-Hours: total ___
+Hours: total 2
 
 ## Decisions
 
