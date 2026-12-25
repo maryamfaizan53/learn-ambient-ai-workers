@@ -20,7 +20,7 @@ Ledger Desk's worker, copied from the Academy, with the parts this step adds. On
 | Scripts | `scripts/` | Founder-run tools (evals, golden cases, live checks). They reach models only through the port. |
 | Tests | `test/` | Vitest, from recorded answers and Pi's faux provider. No key in any test. |
 
-Still to come in this step: `sources/` (the sandbox sources Worker, work item 6) and `evals/cases/reference-day/` (work item 7).
+Also made in step 1: `sources/` (the sandbox sources Worker) and `evals/cases/reference-day/`.
 
 ## The model line
 
