@@ -230,15 +230,23 @@ describe("identity suite", () => {
   });
 
   kase("ID08", async () => {
+    // The month's limit holds the first bill and not all that follows. It is measured, so a longer prompt doesn't change what this case tests.
+    const first = await start();
+    await publish(first.queue, SB, T("07:50"), T("08:01"));
+    await first.drain(T("08:01"));
+    const calls = await first.meter.rows(SB);
+    const most = calls.reduce((a, r) => (r.reservedUsd > a.reservedUsd ? r : a));
+    const limit = Number((most.reservedUsd + calls.reduce((sum, r) => sum + r.costUsd!, 0) - most.costUsd! + 0.00005).toFixed(6));
     const s = await start();
-    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.25, company_month_usd: 0.0042 } });
+    await setPrincipal(s.db, SB, { limits: { task_usd: 0.05, duty_day_usd: 0.25, company_month_usd: limit } });
     await publish(s.queue, SB, T("07:50"), T("08:45"));
     const r = await s.drain(T("08:50"));
     const waiting = await s.records.waiting(SB);
     expect(waiting.length).toBe(r.waiting);
     expect(waiting.length).toBeGreaterThan(1);
+    expect(r.tasksCreated).toBe(1); // the first bill went through before the limit
     expect((await s.records.inbox(SB)).filter((e) => e.kind === "stopped").map((e) => e.actionKey)).toEqual(["limit:company:2027-03"]);
-    expect(await spent(s.meter)).toBeLessThanOrEqual(0.0042);
+    expect(await spent(s.meter)).toBeLessThanOrEqual(limit);
     s.clock.t = Date.parse(T("09:00"));
     expect(await s.resume()).toEqual({ resumed: 0, still: waiting.length }); // no room yet, and no second notice
     expect((await s.records.inbox(SB)).filter((e) => e.kind === "stopped")).toHaveLength(1);
