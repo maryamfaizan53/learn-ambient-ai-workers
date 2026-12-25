@@ -2,6 +2,7 @@
 
 Route: On my own
 Hours: total 4
+Defence video: https://youtu.be/u5vXp_O-GK0
 
 ## Decisions
 

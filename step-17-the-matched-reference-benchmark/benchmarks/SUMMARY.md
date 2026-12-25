@@ -1,7 +1,11 @@
 # The matched benchmark in plain words
 
-State on 24 December 2026: the protocol, the files and the scorer are ready. **No matched run has been made yet on either
-side**, so nothing here says that my worker meets or beats Claude Duet or OpenAI Dots.
+State on 25 December 2026: the protocol, the files and the scorer are ready. **No matched run counts yet on either side**, so
+nothing here says that my worker meets or beats Claude Duet or OpenAI Dots.
+
+Claude Duet is unavailable to me for a fair run: it uses the memory of the Claude account it runs in, mine holds this project,
+and my clean test account has no Pro plan. My December attempts were set aside, not scored: one had seen the answer key, the
+others weren't run in Duet itself.
 
 ## What my worker does as well or better
 
@@ -22,7 +26,7 @@ Voice is open: I have no vendor page that says it yet.
 
 ## Coverage gaps
 
-None recorded yet. A gap appears here only after a real run, in the protocol's words, and apart from errors.
+None recorded: a product that wasn't run is unavailable, which isn't a gap and isn't a win for my worker. A gap appears here only after a real run, in the protocol's words, and apart from errors.
 
 ## What would change this page
 

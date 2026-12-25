@@ -1,7 +1,13 @@
 # Duet ko chalane ke chote qadam
 
+> **Abhi istemal nahi ho raha (25 Dec 2026).** Duet ka khana "unavailable" hai; wajah `availability.yaml` mein hai. Yeh qadam tab ke liye hain
+> jab Pro plan wala saaf test account ho. Tab har run se pehle memory bhi pause ho aur naya channel ho.
+
 Har qadam chota hai. Ek din ka ek run taqreeban 10 minute ka hai. Dots ke liye bhi yehi qadam hain, sirf naam
 `claude-duet` ki jagah `openai-dots`.
+
+**Duet sirf https://claude.ai/duet par hai.** Code tab, Cowork, kisi project ya VS Code wale Claude mein kabhi na chalayein: wahan woh repo aur
+answer key dekh sakta hai, aur woh run nahi gina jata. Pehli `day-b` koshish isi wajah se radd hui.
 
 **Duet ko sirf `packs/day-x/` ki `.txt` files deni hain.** Repo, answer key, `protocol.yaml` ya koi aur file kabhi nahi.
 

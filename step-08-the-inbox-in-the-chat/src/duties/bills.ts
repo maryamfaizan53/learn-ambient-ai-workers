@@ -443,8 +443,11 @@ export async function onBankRow(d: BillsDeps, event: Event, now: string): Promis
   }
   const open = await resume(d);
   const { books, rows } = await readBooks(d, now);
-  const revised: string[] = [];
+  // A worker that stopped after it changed a task and before this event was done is back here. What it changed stands, and
+  // the same bank row opens nothing new (found by killing step 12's worker at every step, 25 Dec 2026).
+  const revised: string[] = claim.attempt > 1 ? await d.records.events.changed(d.orgId, event.key) : [];
   for (const t of open) {
+    if (revised.includes(t.id)) continue;
     const still = (t.latest.options as (Option & { id: string })[]).filter((o) => books.payroll && verifyOption({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date }, { ledger: books.ledger, payroll: books.payroll, bills: books.bills, now }).ok);
     // Nothing changed for this task: the same options still pass, and what couldn't be checked is the same as before.
     const known = t.latest.flags.flatMap((f) => /^problem: ([a-z-]+): /.exec(f)?.[1] ?? []);

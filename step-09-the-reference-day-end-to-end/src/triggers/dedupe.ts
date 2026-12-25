@@ -18,6 +18,8 @@ export interface EventKeys {
   /** Marks an event done with no task (routine, out of scope, a paused duty). */
   done(orgId: string, key: string, taskId?: string | null): Promise<void>;
   state(orgId: string, key: string): Promise<KeyState | undefined>;
+  /** The tasks this event already changed: a worker that stopped before the event was done finds here what stands. */
+  changed(orgId: string, key: string): Promise<string[]>;
   /** Step 9: records the decision while the event is being processed; a retry after a crash writes it again. */
   decide(orgId: string, key: string, decision: EventDecision): Promise<void>;
   /** Step 9: every event with its decision and how many later copies were dropped. */
@@ -49,6 +51,9 @@ export function createMemoryEventKeys(table: MemoryEventTable = new Map()): Even
     },
     async done(o, key, taskId = null) {
       markDoneMemory(table, o, key, taskId);
+    },
+    async changed(o, key) {
+      return [...org(o)].flatMap(([k, v]) => (k.startsWith(`${key}#`) && v.status === "done" && v.taskId ? [v.taskId] : [])).sort();
     },
     async state(o, key) {
       const k = org(o).get(key);
@@ -92,6 +97,7 @@ export function createNeonEventKeys(db: TenantDb): EventKeys {
         return { kind: "duplicate" as const, status: k.status, taskId: k.task_id };
       }),
     done: (o, key, taskId = null) => db.withTenant(o, (q) => markDoneTx(q, key, taskId).then(() => undefined)),
+    changed: (o, key) => db.withTenant(o, async (q) => (await q(`SELECT task_id FROM event_keys WHERE starts_with(key, $1) AND status = 'done' AND task_id IS NOT NULL ORDER BY task_id`, [`${key}#`])).rows.map((k) => k.task_id)),
     state: (o, key) =>
       db.withTenant(o, async (q) => {
         const k = (await q(`SELECT status, lease_until, attempts, task_id FROM event_keys WHERE key = $1`, [key])).rows[0];

@@ -1,7 +1,7 @@
 // My live runs, one after another, with my own keys. I start this myself; Claude doesn't.
 //   node --env-file=step-03-two-providers/.env live-runs.mjs workers-ai
 //   node --env-file=step-03-two-providers/.env live-runs.mjs groq-gateway
-//   node --env-file=step-03-two-providers/.env live-runs.mjs switch         after both of those: the provider switch (step 15)
+//   node --env-file=step-03-two-providers/.env live-runs.mjs switch         the provider switch (step 15), once both providers have qualified for all three duties
 //   add --dry to see the list without calling a model
 // It stops at a daily limit or a failed check. The same command goes on from there and never repeats a finished run.
 // The notes on what is finished, the log and the alerts seed are in the folder ledger-live in my home folder, not in the repo.
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = process.env.LIVE_ROOT ?? dirname(fileURLToPath(import.meta.url));
 const HOME = process.env.LIVE_HOME ?? join(homedir(), "ledger-live");
 const P = process.argv[2], DRY = process.argv.includes("--dry");
-const MODEL = { "workers-ai": "@cf/openai/gpt-oss-120b", "groq-gateway": "openai/gpt-oss-120b" }[P];
+const MODELS = { "workers-ai": "@cf/openai/gpt-oss-120b", "groq-gateway": "openai/gpt-oss-120b" }, MODEL = MODELS[P];
 if (!MODEL && P !== "switch") { console.error("say which: workers-ai, groq-gateway or switch"); process.exit(1); }
 const need = ["CLOUDFLARE_ACCOUNT_ID", ...(P !== "groq-gateway" ? ["CLOUDFLARE_WORKERS_AI_TOKEN"] : []), ...(P !== "workers-ai" ? ["CLOUDFLARE_GATEWAY_ID", "CLOUDFLARE_GATEWAY_TOKEN"] : [])];
 const missing = need.filter((n) => !process.env[n]?.trim());
@@ -44,9 +44,9 @@ const refused = (t) => /account, token or model ID is not accepted/.test(t);
 const end = (why) => { console.log(`\nSTOPPED HERE: ${why}\nSend me everything from the last === line on. Log: ${LOG}`); process.exit(1); };
 const later = () => { console.log("\nA LIMIT WAS REACHED. Nothing is lost: run the same command again later today, or tomorrow if it says daily."); process.exit(0); };
 
-const slug = (duty) => `${P}__${MODEL.replace(/[@/]/g, "_").replace(/^_+/, "")}__${duty}`;
-const files = (duty) => [`evals/qualification/records/${slug(duty)}.yaml`, `evals/recorded/qualification/${slug(duty)}.json`, `evals/recorded/qualification/${slug(duty)}.outbound.json`];
-const passed = (step, duty) => { const f = join(folder(step), files(duty)[0]); return existsSync(f) && /^result: qualified\s*$/m.test(readFileSync(f, "utf8")); };
+const slug = (duty, p = P) => `${p}__${MODELS[p].replace(/[@/]/g, "_").replace(/^_+/, "")}__${duty}`;
+const files = (duty, p = P) => [`evals/qualification/records/${slug(duty, p)}.yaml`, `evals/recorded/qualification/${slug(duty, p)}.json`, `evals/recorded/qualification/${slug(duty, p)}.outbound.json`];
+const passed = (step, duty, p = P) => { const f = join(folder(step), files(duty, p)[0]); return existsSync(f) && /^result: qualified\s*$/m.test(readFileSync(f, "utf8")); };
 
 async function qualify(step, duty, budget) {
   if (passed(step, duty)) return console.log(`already qualified: ${duty}`);
@@ -81,9 +81,9 @@ async function qualify(step, duty, budget) {
   if (r.code !== 0 || !passed(step, duty)) end(`the model did not qualify for ${duty}`);
 }
 /** Puts the records a step needs beside its own rule, and scores them under that rule. */
-async function bring(step, from) {
+async function bring(step, from, p = P) {
   let copied = false;
-  for (const [duty, home] of Object.entries(from)) for (const f of files(duty)) {
+  for (const [duty, home] of Object.entries(from)) for (const f of files(duty, p)) {
     const to = join(folder(step), f), source = join(folder(home), f);
     if (home === step || existsSync(to)) continue;
     if (DRY) { console.log(`copy ${f} from step ${home} to ${step}`); continue; }
@@ -93,7 +93,7 @@ async function bring(step, from) {
   if (copied) {
     const r = await run(step, "npm run qualify -- --rescore");
     if (Number(step) >= 15) await run(step, "npm run build:qualified");
-    const bad = Object.keys(from).filter((d) => !passed(step, d));
+    const bad = Object.keys(from).filter((d) => !passed(step, d, p));
     if (r.code !== 0 || bad.length) end(`step ${step} doesn't accept the record for ${bad.join(", ") || "a duty"}`);
   }
 }
@@ -114,6 +114,11 @@ async function once(id, step, command, { must = false, env = {} } = {}) {
 
 const day = { "watch-bills": "03", "morning-brief": "03", "classify-events": "07" };
 if (P === "switch") {
+  for (const p of Object.keys(MODELS)) {
+    const not = Object.entries(day).filter(([duty, home]) => !passed(home, duty, p)).map(([duty]) => duty);
+    if (not.length) end(`${p} has not qualified for ${not.join(", ")} yet: run the list for ${p} first`);
+    await bring("15", day, p);
+  }
   await once("from workers-ai to groq", "15", "npm run switch:live -- --from workers-ai --to groq-gateway --budget 0.05");
   await once("from groq to workers-ai", "15", "npm run switch:live -- --from groq-gateway --to workers-ai --budget 0.05");
   await once("groq not allowed", "15", "npm run switch:live -- --prohibit groq-gateway --budget 0.05");

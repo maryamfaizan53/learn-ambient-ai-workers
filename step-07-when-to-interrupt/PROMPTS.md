@@ -28,3 +28,22 @@ one falls short. Don't change the labels or the code-only baseline to make a num
 ```
 
 Claude drafted this brief from my design call (commit bcf17cc).
+
+## After the first live answers to the alerts suite
+
+```text
+A reminder of a bill alerts only when the balance on its due date doesn't cover it, or when it is overdue or due within
+two days and no approved run pays it. Keep the labels, my pass rule and the prompt as they are, and keep the 20 answers
+already recorded.
+```
+
+Claude found the false alert in the recorded answers and proposed the two days. I said "haan laga do" (25 Dec). The reasons are in `evals/reports/alerts-changes.md`.
+
+```text
+har tareeqe se check karlo k ab tests fail na hon
+```
+
+My words, the same evening. Claude then ran the live scripts with a stand-in for the model and found two faults of ours:
+
+- A bank warning about payroll that named no bill went to the brief, so even a model that is always right would have failed the suite.
+- A worker killed after a bank row had changed a task, and before that row was marked done, opened a second task and a second alert for the same row. The next try now reads what the event already changed.

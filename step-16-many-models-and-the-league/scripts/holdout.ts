@@ -70,7 +70,7 @@ export function classifyHoldout(r: Rand): QualCase[] {
   const now = "2027-03-03T09:00:00+05:00";
   const inv = () => `${pick(["ND", "RF", "CP", "AS", "IG", "FE"])}-${1000 + r(9000)}`;
   const mail = (from: string, summary: string, text: string): ClassifyInput => ({ kind: "message", from, summary, text, at: now });
-  const row = (summary: string): ClassifyInput => ({ kind: "bank_row", summary, at: now });
+  const row = (summary: string): ClassifyInput => ({ kind: "bank_row", summary, direction: "credit", at: now });
   const day = () => pick(["Thursday 4 March", "Friday 5 March", "Saturday 6 March"]);
   type Item = [boolean, ClassifyInput, EventClass, string | null];
   const make: (() => Item)[] = [

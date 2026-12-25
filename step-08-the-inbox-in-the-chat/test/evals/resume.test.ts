@@ -3,6 +3,7 @@
 // the real migrations and forced row-level security) and on the in-memory records. No model: recorded proposals.
 import { describe, expect, it } from "vitest";
 import { isCrash, onBankRow, onMessage, resume, type Checkpoint } from "../../src/duties/bills.ts";
+import { INTERRUPT_RULES } from "../../src/interrupt/rules.ts";
 import { createMemoryRecords, createNeonRecords, type Records } from "../../src/records/index.ts";
 import { pgliteTenantDb } from "../contract/pglite-db.ts";
 import { PENDING, AT_0800, AT_0830, deps, DRAFT_MONDAY, fakeSources, OVEN, recordedModel, TERMS } from "../duties/harness.ts";
@@ -100,6 +101,26 @@ for (const [name, make] of [
         expect((await records.inbox(ORG)).filter((e) => e.kind === "notification").map((e) => e.revision)).toEqual([1, 2]);
         const drafts = await records.drafts(ORG, tasks[0].id);
         expect(drafts.filter((x) => x.status === "draft").map((x) => x.revision)).toEqual([2]);
+      }, 30_000);
+    }
+
+    for (const decided of [false, true]) {
+      it(`R05 with the interruption rules on, killed after the change was written${decided ? ", and the task was closed before the retry" : ""}: the bank row opens no second task`, async () => {
+        const records = await make();
+        const notes: Note[] = [];
+        const propose = recordedModel([AT_0800, AT_0830]).propose;
+        const classify = async (e: { kind: string }) => ({ class: e.kind === "bank_row" ? ("payment-could-bounce" as const) : ("supplier-could-stop" as const), invoice: null, by: "model" as const, reasons: [] });
+        const run = (crashAt?: Checkpoint) => deps({ records, propose, crashAt, interrupt: { rule: INTERRUPT_RULES.duties["watch-bills"], classify } }, notes);
+        await onMessage(run(), TERMS, TERMS.at);
+        await onBankRow(run("after-revision-written"), OVEN, OVEN.at).catch((e) => {
+          if (!isCrash(e)) throw e;
+        });
+        if (decided) await records.closeTask(ORG, "metro-flour-terms");
+        expect((await onBankRow(run(), OVEN, "2027-03-03T08:36:00+05:00")).revised).toEqual(["metro-flour-terms"]);
+        expect((await records.openTasks(ORG)).map((t) => t.id)).toEqual(decided ? [] : ["metro-flour-terms"]);
+        expect((await records.task(ORG, "metro-flour-terms"))!.currentRevision).toBe(2);
+        expect((await records.inbox(ORG)).filter((e) => e.kind === "notification").map((e) => e.revision)).toEqual([1, 2]);
+        expect((await records.events.state(ORG, OVEN.key))!.status).toBe("done");
       }, 30_000);
     }
 

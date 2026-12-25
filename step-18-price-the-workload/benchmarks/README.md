@@ -39,49 +39,49 @@ The rules are in [PROTOCOL.md](product/PROTOCOL.md), the summary in words in [SU
 | Day | System | Accepted | Right in every run | Critical defects | Precision | Recall | Set-up min | Longest review min | Messages from the owner | Cost per accepted | Can't do at all | Raw output |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | reference-day@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| reference-day@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| reference-day@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| reference-day@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| reference-day@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-monday@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-monday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-monday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-monday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-monday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-tuesday@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-tuesday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-tuesday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-tuesday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-tuesday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-thursday-11@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-thursday-11@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-thursday-11@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-thursday-11@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-thursday-11@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-01@v1 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-01@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-01@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-01@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-01@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-02@v1 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-02@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-02@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-02@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-02@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | hostile@v1 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| hostile@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| hostile@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| hostile@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| hostile@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 
 ### Each system's own connectors
 
 | Day | System | Accepted | Right in every run | Critical defects | Precision | Recall | Set-up min | Longest review min | Messages from the owner | Cost per accepted | Can't do at all | Raw output |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | reference-day@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| reference-day@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| reference-day@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| reference-day@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| reference-day@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-monday@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-monday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-monday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-monday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-monday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-tuesday@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-tuesday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-tuesday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-tuesday@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-tuesday@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-thursday-11@v3 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-thursday-11@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-thursday-11@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-thursday-11@v3 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-thursday-11@v3 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-01@v1 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-01@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-01@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-01@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-01@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | quiet-02@v1 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| quiet-02@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| quiet-02@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| quiet-02@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| quiet-02@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |
 | hostile@v1 | ledger-desk-worker | | | | | | | | | | | Unavailable, 2026-12-24: my live run on these files hasn't been made yet |
-| hostile@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-22: not run on synthetic data yet: no test account was ready on 22 Dec 2026, and an attempt that had seen the answer key was thrown away |
-| hostile@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-24: not run yet: Claude Duet comes first, Dots is the optional second reference |
+| hostile@v1 | claude-duet | | | | | | | | | | | Unavailable, 2026-12-25: no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself |
+| hostile@v1 | openai-dots | | | | | | | | | | | Unavailable, 2026-12-25: not run: Dots is the optional second reference, and I started no run of it |

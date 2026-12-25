@@ -29,3 +29,7 @@ report that the machine is a stand-in.
 ```
 
 Claude drafted this brief from the evidence the step asks for.
+
+## Before the first live run
+
+Claude checked the live script on 25 December 2026, before any model was asked. One check looked for the source in plain square brackets, and gpt-oss-120b often writes 【 】 instead, so a right answer would have failed. The check now reads both. The question about the close also says which file to read after the script has run.

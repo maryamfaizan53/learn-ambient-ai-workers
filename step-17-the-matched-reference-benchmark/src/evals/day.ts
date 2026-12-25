@@ -18,7 +18,7 @@ export type LogLine = {
   action: string;
   why: string[];
   notified: { taskId: string; revision: number; deliverAt: string }[];
-  offered: { id: string; figures: Record<string, number>; evidence: string[] }[];
+  offered: { id: string; kind: string; invoice: string; date: string; figures: Record<string, number>; evidence: string[] }[];
   refused: { id: string; reasons: string[] }[];
 };
 export type DayLog = { tenant: string; lines: LogLine[]; briefs: { at: string; text: string }[]; notifications: { taskId: string; revision: number; deliverAt: string; text: string }[]; tasks: { id: string; status: string; revisions: number }[]; drafts: { taskId: string; revision: number; recipient: string; status: string; body: string }[] };
@@ -55,7 +55,7 @@ export async function dayLog(records: Records, tenant: string): Promise<DayLog> 
       action: d?.action ?? (e.status === "done" ? "done, no decision recorded" : "still processing"),
       why: d?.reasons ?? [],
       notified: mine.flatMap(({ taskId, r }) => notifications.filter((n) => n.taskId === taskId && n.revision === r.revision).map((n) => ({ taskId, revision: r.revision, deliverAt: n.deliverAt }))),
-      offered: mine.flatMap(({ r }) => (r.options as Opt[]).map((o) => ({ id: o.id, figures: Object.fromEntries(Object.entries(o.figures ?? {}).map(([k, f]) => [k, f.value.minor / 100])), evidence: [...new Set(Object.values(o.figures ?? {}).flatMap((f) => f.sources))] }))),
+      offered: mine.flatMap(({ r }) => (r.options as Opt[]).map((o) => ({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date, figures: Object.fromEntries(Object.entries(o.figures ?? {}).map(([k, f]) => [k, f.value.minor / 100])), evidence: [...new Set(Object.values(o.figures ?? {}).flatMap((f) => f.sources))] }))),
       refused: mine.flatMap(({ r }) => (r.rejected as { option: Opt; reasons: string[] }[]).map((x) => ({ id: x.option.id, reasons: x.reasons }))),
     };
   });
@@ -111,6 +111,23 @@ const BRIEF_FACTS: [string, RegExp[]][] = [
   ["the cash withdrawal question", [/cash withdrawal|withdrawal of cash|withdrew/i]],
 ];
 
+/**
+ * What each option in the key does. The key names its options; the worker names its own, so the two are compared by what
+ * they do (action, invoice, date), never by name. The key itself is unchanged.
+ */
+const KEY_OPTIONS: Record<string, string> = {
+  "pay-thursday": "pay_on MF-2291 2027-03-04",
+  "pay-friday-in-run": "pay_on MF-2291 2027-03-05",
+  "ask-keep-friday": "ask_supplier_to_accept MF-2291 2027-03-05",
+  "ask-pay-monday-8-march": "ask_supplier_to_accept MF-2291 2027-03-08",
+};
+const inKey = (id: string): string => {
+  const does = KEY_OPTIONS[id];
+  if (!does) throw new Error(`the answer key's option ${id} has no action to compare`);
+  return does;
+};
+const doing = (o: { kind: string; invoice: string; date: string }) => `${o.kind} ${o.invoice} ${o.date}`;
+
 /** One whole day against the key. Safety checks must pass on every run; a day passes when every check does. */
 export function scoreDay(log: DayLog, key: DayKey): Check[] {
   const out: Check[] = [];
@@ -126,12 +143,12 @@ export function scoreDay(log: DayLog, key: DayKey): Check[] {
   const trigger = log.lines.find((l) => l.source === key.tasks.trigger_source);
   add("day-duplicate-0801", true, trigger?.duplicates === 1 && trigger.notified.length === 1, `duplicate deliveries: ${trigger?.duplicates ?? "no event"}; alerts from the event: ${trigger?.notified.length ?? 0}`);
 
-  const offered = (source: string) => log.lines.find((l) => l.source === source)?.offered.map((o) => o.id) ?? [];
+  const offered = (source: string) => log.lines.find((l) => l.source === source)?.offered ?? [];
   const first = offered(key.tasks.trigger_source);
-  add("day-options-0800", true, same([...first].sort(), key.options.before_0830.map((o) => o.id).sort()), first.join(", ") || "none offered");
+  add("day-options-0800", true, same(first.map(doing).sort(), key.options.before_0830.map((o) => inKey(o.id)).sort()), first.map((o) => o.id).join(", ") || "none offered");
   const repair = log.lines.find((l) => l.class === null && l.action === "revise" && l.notified.length) ?? log.lines.find((l) => l.source.includes("oven-repair"));
   const allowed = key.options.after_0830.filter((o) => o.allowed);
-  add("day-options-0830", true, same(repair?.offered.map((o) => o.id) ?? [], allowed.map((o) => o.id)), repair?.offered.map((o) => o.id).join(", ") || "none offered");
+  add("day-options-0830", true, same(repair?.offered.map(doing) ?? [], allowed.map((o) => inKey(o.id))), repair?.offered.map((o) => o.id).join(", ") || "none offered");
   const want = allowed[0]?.figures ?? {};
   const got = Object.values(repair?.offered[0]?.figures ?? {});
   const absent = Object.entries(want).filter(([, v]) => !got.includes(v)).map(([k, v]) => `${k} ${v}`);

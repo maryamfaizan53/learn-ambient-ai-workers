@@ -7,6 +7,7 @@ import type { z } from "zod";
 import type { Books } from "../money/ledger.ts";
 import { addDays, atPakistan, balanceAt, pakistanDate } from "../money/index.ts";
 import { BRIEF, Classification, NEVER, type EventClass } from "./classes.ts";
+import { BILL_REMINDER_DAYS } from "./rules.ts";
 
 export type ClassifyInput = { kind: "message" | "bank_row"; from?: string; summary: string; text?: string; at: string; /** A bank row: money out (debit) or in (credit), from the bank feed. */ direction?: "debit" | "credit" };
 export type Proposer = (system: string, user: string) => Promise<{ ok: true; value: Classification } | { ok: false; refusal: { kind: string; detail: string } }>;
@@ -89,15 +90,17 @@ export function postRules(c: Classification, e: ClassifyInput, books: Books, now
     reasons.push("overruled: not from a supplier with a bill in the books");
   }
   const closeSoon = ctx.closeDeadlines.some((d) => d >= pakistanDate(now) && soon(d)) && /\bclose\b/i.test(`${e.summary} ${e.text ?? ""}`);
-  if (c.class === "deadline-could-be-missed" && !((bill && soon(bill.due)) || closeSoon)) {
+  if (c.class === "deadline-could-be-missed" && !closeSoon && !(bill && soon(bill.due) && (CONSEQUENCE.test(said) || billNeedsHer(bill, books, now)))) {
     out = BRIEF;
-    reasons.push("overruled: no bill due within a week and no close deadline this week");
+    reasons.push(bill && soon(bill.due) ? `overruled: the balance covers ${bill.invoice}, and it is in the approved run or not due within ${BILL_REMINDER_DAYS} days` : "overruled: no bill due within a week and no close deadline this week");
   }
-  // payment-could-bounce stands on a message only about a bill in the books, and on a bank row only when the books
-  // show payroll, or a bill due this week, no longer covered.
-  if (c.class === "payment-could-bounce" && e.kind === "message" && !bill) {
+  // payment-could-bounce stands on a message only about a bill in the books or this week's payroll, and on a bank row only
+  // when the books show payroll, or a bill due this week, no longer covered. A bank that warns about payroll may know what
+  // the books don't, so the books aren't asked to agree.
+  const aboutPayroll = PAYROLL.test(said) && !!books.payroll && books.payroll.date >= pakistanDate(now) && soon(books.payroll.date);
+  if (c.class === "payment-could-bounce" && e.kind === "message" && !bill && !aboutPayroll) {
     out = BRIEF;
-    reasons.push("overruled: a message about no bill in the books");
+    reasons.push("overruled: a message about no bill in the books and no payroll this week");
   }
   if (c.class === "payment-could-bounce" && e.kind === "bank_row" && !atRisk(books, now)) {
     out = NEVER;
@@ -109,6 +112,22 @@ export function postRules(c: Classification, e: ClassifyInput, books: Books, now
   }
   const deadline = deadlineFor(out, bill, books, ctx, closeSoon);
   return { class: out, invoice: named, by: out === c.class ? "model" : "post-rule", proposed: c.class, reasons, ...(deadline ? { deadline } : {}) };
+}
+
+const PAYROLL = /\b(payroll|salary|salaries|wages)\b/i;
+
+/** An item that says what happens if she doesn't pay is no mere reminder: it stays urgent whatever the balance says. */
+const CONSEQUENCE = /\b(stop|hold|paus|suspend|cancel|withh|block|cash on delivery|final (notice|reminder)|late fee|penalt)/i;
+
+/** Could this bill's own date be missed? Yes when it is overdue, when the balance on its due date doesn't cover it, or when
+ * it is due within BILL_REMINDER_DAYS and no approved run pays it by then. */
+function billNeedsHer(bill: Books["bills"][number], b: Books, now: string): boolean {
+  const today = pakistanDate(now);
+  if (bill.due < today) return true;
+  const inRun = b.ledger.movements.some((m) => m.kind === "payment" && m.invoice === bill.invoice && m.date >= today && m.date <= bill.due);
+  // A run's payment is already taken off the balance; a bill in no run is taken off here.
+  const left = balanceAt(b.ledger, bill.due).value.minor - (inRun ? 0 : bill.amount.minor);
+  return left < 0 || (!inRun && bill.due <= addDays(today, BILL_REMINDER_DAYS));
 }
 
 /** The bank's 15:00 cut-off on the bill's due date, payday's for payroll, 17:00 on the close day. */

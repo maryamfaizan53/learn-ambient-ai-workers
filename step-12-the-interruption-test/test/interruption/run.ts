@@ -28,13 +28,17 @@ export async function stretch(db: Raw, model: DayModel, o: { from: string; to: s
   const at = (hm: string) => Date.parse(`${DAY.date}T${hm}:00+05:00`);
   const clock = { t: at(o.from) };
   let count = 0, dead = false, kills = 0;
+  /** The steps that wrote a task, a revision, a draft or an inbox entry: right after one, the work is half done. */
+  const writes: number[] = [];
   /** One process's connection. It dies with its process. */
   const connection = (): TenantDb => {
     let gone = false;
     return {
       async withTenant(c, work) {
         if (gone) throw new Killed();
-        const r = await db.withTenant(c, work);
+        let wrote = false;
+        const r = await db.withTenant(c, (q) => work((text, params) => ((wrote ||= /\b(INSERT INTO|UPDATE) (tasks|task_revisions|drafts|inbox_entries)\b/.test(text)), q(text, params))));
+        if (wrote) writes.push(count + 1);
         if (++count === o.killAt) {
           gone = dead = true;
           kills++;
@@ -69,7 +73,7 @@ export async function stretch(db: Raw, model: DayModel, o: { from: string; to: s
     }
   }
   if (q.dlq.length || q.pending.length) throw new Error("an event was lost");
-  return { transactions: count, kills, clock, worker: () => alive() };
+  return { transactions: count, writes, kills, clock, worker: () => alive() };
 }
 
 /** The records as a person would check them, with nothing in it that a second try may change (times and money spent). */

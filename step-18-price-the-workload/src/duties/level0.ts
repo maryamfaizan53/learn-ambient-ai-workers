@@ -2,12 +2,15 @@
 // citing a source ID for every number, on the simulated clock, inside a budget. It reads; it never acts.
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { AssistantEntry, createRegistry, defineExtension, defineTool, Harness } from "@earendil-works/pi-durable";
-import { obj, opt, str } from "@earendil-works/pi-schema";
+import { nullable, obj, opt, str } from "@earendil-works/pi-schema";
 import type { SourceItem, SourcesClient, SourceTool } from "../sources/client.ts";
 
 export type Budget = { maxTurns: number; maxSeconds: number; maxCostUsd: number };
 /** The founder's budget for a level-0 run (decision, 22 Dec 2026). */
 export const LEVEL0_BUDGET: Budget = { maxTurns: 6, maxSeconds: 60, maxCostUsd: 0.05 };
+
+/** Hyphens and spaces as a keyboard types them, so an invoice number can be searched for and copied. */
+const plain = (s: string) => s.replace(/[\u2010-\u2012]/g, "-").replace(/[\u00a0\u202f]/g, " ");
 
 export type RunRecord = {
   question: string;
@@ -71,7 +74,9 @@ export function sourcesExtension(sources: SourcesClient, asOf: string, calls: Ru
       description,
       parameters,
       replay: "safe", // read-only
-      execute: async (args: Record<string, unknown>) => {
+      execute: async (given: Record<string, unknown>) => {
+        // Some models write null for a field they leave empty. It means the same, so it is no reason to lose the run.
+        const args = Object.fromEntries(Object.entries(given).filter(([, v]) => v !== null));
         let items = await sources.call(name, { ...args, as_of: asOf }); // the clock is the worker's, never the model's
         let before = "", after = "";
         if (name === "documents_read") {
@@ -91,10 +96,10 @@ export function sourcesExtension(sources: SourcesClient, asOf: string, calls: Ru
   return defineExtension({
     name: "sources",
     tools: [
-      tool("mail_search", "Search the mailbox (supplier invoices and messages). Optional text to match.", obj({ query: opt(str({ maxLength: 200 })) })),
+      tool("mail_search", "Search the mailbox (supplier invoices and messages). Optional text to match.", obj({ query: opt(nullable(str({ maxLength: 200 }))) })),
       tool("bank_transactions", "The bank feed: opening balance, debits and credits, with the balance after each.", obj({})),
       tool("calendar_list", "Calendar entries: payment runs, close deadlines, the owner's own entries.", obj({})),
-      tool("documents_read", "Documents: invoices, the payment run, payroll, the cash forecast, open close questions. Call it with no input to list them all; give a source ID such as sb-doc-... (never an invoice number) to read one.", obj({ source_id: opt(str({ maxLength: 100 })) })),
+      tool("documents_read", "Documents: invoices, the payment run, payroll, the cash forecast, open close questions. Call it with no input to list them all; give a source ID such as sb-doc-... (never an invoice number) to read one.", obj({ source_id: opt(nullable(str({ maxLength: 100 }))) })),
     ],
   });
 }
@@ -151,7 +156,7 @@ export async function askLevel0(opts: {
   return {
     question: opts.question,
     as_of: opts.asOf,
-    answer: stoppedBy === "answered" ? answer : "",
+    answer: stoppedBy === "answered" ? plain(answer) : "",
     calls,
     budget,
     usage: { costUsd, inputTokens: totals.reduce((s, m) => s + (m.input ?? 0), 0), outputTokens: totals.reduce((s, m) => s + (m.output ?? 0), 0) },

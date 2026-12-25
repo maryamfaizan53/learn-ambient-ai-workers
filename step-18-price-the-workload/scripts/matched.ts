@@ -25,9 +25,9 @@ import { createNeonRecords } from "../src/records/index.ts";
 import { pgliteTenantDb } from "../test/contract/pglite-db.ts";
 import { fakeSources } from "../test/duties/harness.ts";
 import { batches, NOT_CARRIED } from "../test/matched-days.ts";
-import { DAY, runDay, type DayModel } from "../test/replay/run.ts";
+import { DAY, runDay, stopOnce, type DayModel } from "../test/replay/run.ts";
 import { standIn } from "../test/replay/stand-in.ts";
-import { patient, pauseFor } from "./patient.ts";
+import { patient, pauseFor, restFor } from "./patient.ts";
 import { liveModel, MODEL } from "./replay.ts";
 
 const ROOT = new URL("..", import.meta.url);
@@ -159,7 +159,9 @@ async function main() {
       if (existsSync(file)) { console.log(`${s.folder} run ${run}: already there`); continue; }
       if (total >= budget) throw new Error(`stopped at the budget of $${budget}: the same command goes on from here`);
       const log = createMemoryOutboundLog();
-      const t = await workerRun(s, await liveModel(provider, log, async () => fromPack(itemsFromPack(s))()), run, { versions: `${provider} ${MODEL[provider]}`, date: today(), cost: null });
+      const stop: { why?: string } = {}; // the worker catches a limit and carries on, but such a day says nothing about the model
+      const t = await workerRun(s, stopOnce(await liveModel(provider, log, async () => fromPack(itemsFromPack(s))()), stop), run, { versions: `${provider} ${MODEL[provider]}`, date: today(), cost: null }).catch((e) => { if (stop.why) return undefined; throw e; });
+      if (stop.why || !t) throw new Error(`stopped in ${s.folder} run ${run}: ${stop.why}. This run is not kept; the same command goes on from it`);
       t.cost_usd = log.rows.reduce((n, r) => n + r.costUsd, 0);
       total += t.cost_usd;
       mkdirSync(new URL(".", file), { recursive: true });
@@ -206,7 +208,7 @@ async function main() {
     if (cal.items.some((i) => !i.label)) throw new Error("label every item in evals/matched/calibration.yaml yourself first");
     const provider = Provider.parse(arg("--provider")), budget = Number(arg("--budget") ?? 0);
     if (!(budget > 0)) throw new Error("give a spending limit for this run: --budget <USD>");
-    const log = createMemoryOutboundLog(), wait = patient({ pauseMs: pauseFor(provider) });
+    const log = createMemoryOutboundLog(), wait = patient({ pauseMs: pauseFor(provider), restMs: restFor(provider) });
     const port = createPort({ config: adapterConfigFromEnv(process.env), policy: ANY_PROVIDER, log, routes: { judge: { provider, modelId: MODEL[provider] } }, isQualified: () => true });
     const label = async (text: string) => {
       if (log.rows.reduce((n, r) => n + r.costUsd, 0) >= budget) throw new Error(`the budget of $${budget} is spent`);

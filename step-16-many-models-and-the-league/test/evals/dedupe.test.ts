@@ -9,7 +9,7 @@ import { booksFrom } from "../../src/money/ledger.ts";
 import { eventKey, sourceEventId, EVENT_IDENTITY } from "../../src/triggers/event-identity.ts";
 import { KEY } from "../triggers/queue-harness.ts";
 import { CS, DAY_END, DAY_START, SB, world } from "../triggers/world.ts";
-import { AT_0800 } from "../duties/harness.ts";
+import { AT_0800, AT_0830 } from "../duties/harness.ts";
 
 const report: { id: string; pass: boolean }[] = [];
 function kase(id: string, f: () => Promise<void>) {
@@ -274,7 +274,7 @@ describe("dedupe suite: once per event, once per action", () => {
 
   kase("DD16 a crash between writing the draft and the inbox entry leaves neither; the retry writes both, once", async () => {
     let crash = true;
-    const w = await world({ hooks: { betweenDraftsAndEntry: () => { if (crash) { crash = false; throw new Error("killed between the draft and the entry"); } } } });
+    const w = await world({ answers: { [SB]: [AT_0800, AT_0800, AT_0830] }, hooks: { betweenDraftsAndEntry: () => { if (crash) { crash = false; throw new Error("killed between the draft and the entry"); } } } });
     await w.publish(SB, DAY_START, "2027-03-03T08:01:00+05:00");
     await w.drain("2027-03-03T08:00:00+05:00");
     // Step 7: the task, its revision, its draft and its entry are one transaction, so none of them was written.

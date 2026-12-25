@@ -15,7 +15,7 @@ import { createMemoryOutboundLog } from "../src/models/outbound-log.ts";
 import { adapterConfigFromEnv, ANY_PROVIDER, createPort, type ModelRef } from "../src/models/port.ts";
 import { fixtureDays, syntheticDays, type Day } from "../test/alerts/days.ts";
 import { codeBaseline, runDay, score, type Score, type System } from "../test/alerts/run.ts";
-import { patient, pauseFor } from "./patient.ts";
+import { patient, pauseFor, restFor } from "./patient.ts";
 
 /** One week: the reference day, the three quiet fixture days, then a material and two quiet synthetic days. */
 export function week(): Day[] {
@@ -91,7 +91,7 @@ async function main() {
       const ref: ModelRef = { provider: Provider.parse(said.slice(0, said.indexOf(":"))), modelId: said.slice(said.indexOf(":") + 1) };
       const port = createPort({ config: adapterConfigFromEnv(process.env), policy: ANY_PROVIDER, log, routes: { "classify-events": ref }, isQualified: () => true });
       const ask = portClassifier(port, "sunrise-bakery");
-      const wait = patient({ pauseMs: pauseFor(ref.provider) });
+      const wait = patient({ pauseMs: pauseFor(ref.provider), restMs: restFor(ref.provider) });
       return async (s, u, a) => {
         const spent = log.rows.reduce((n, r) => n + r.costUsd, 0);
         if (spent >= budget) stopped ??= `$${spent.toFixed(4)} of the budget of $${budget} is spent`;

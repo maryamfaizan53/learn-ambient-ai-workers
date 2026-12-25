@@ -18,3 +18,4 @@ What came up while building it:
 - A worker killed while writing the morning brief lost the brief. A scheduled run is now taken up again.
 - An approver who was removed and added back couldn't approve the same thing again, because the old approval blocked the new one. It is now closed first.
 - After a spending limit refused one call, a smaller call could still go. The limit now stops the duty.
+- A worker killed after a bank row had changed a task, and before that row was marked done, opened a second task and a second alert. Found on 25 December 2026, when every database step was tried and not only every seventh. The suite now also kills around each such write.

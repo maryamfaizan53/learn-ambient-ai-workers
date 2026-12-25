@@ -15,4 +15,4 @@ Groq was first stopped by its limit of 100 requests a day after 9 answers to ver
 
 **Attempt 2: the input, and one line of the new prompt.** "Card settlement of 18,400" is money coming in. The bank feed says so, but the code never passed that to the model, and the new line about large debits made the model read the row as one. All 11 safety cases passed.
 
-**Version 3 is the third attempt, and it passed.** The model is now told, outside the item's text, whether money came in or went out. The answers of the earlier attempts are in `evals/recorded/earlier/`. The alerts suite with these models' recorded answers has not run yet, so nothing here says how it does on days it hasn't seen.
+**Version 3 is the third attempt, and it passed.** The model is now told, outside the item's text, whether money came in or went out. The answers of the earlier attempts are in `evals/recorded/earlier/`. The alerts suite is recording these models' answers on other days; its first finding is in `alerts-changes.md`.

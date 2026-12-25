@@ -201,6 +201,60 @@ describe("step 7: when to interrupt", () => {
     expect(refused.class).toBe("for-the-brief");
   });
 
+  kase("AL13 a friendly reminder of a bill waits for the brief, unless the balance doesn't cover it, or it is due within two days and in no approved run", async () => {
+    // Groq's own answer of 25 Dec 2026 to Crescent Sweets' reminder: urgent, for a bill due in a week that the balance covers.
+    const groq = { class: "deadline-could-be-missed" as const, invoice: "MF-2291", reason: "Invoice MF-2291 is due on 10 March." };
+    const says: System = { name: "groq-2026-12-25", evidence: "scripted", propose: () => async () => ({ ok: true, value: groq }) };
+    const crescent = fixtureDays().find((d) => d.id === "crescent-sweets")!;
+    const r = await runDay({ ...crescent, events: crescent.events.filter((e) => e.source_id === "cs-mail-metro-flour-khi-reminder") }, says, RULE);
+    expect([r.sent, r.kept]).toEqual([[], ["cs-mail-metro-flour-khi-reminder"]]);
+
+    const now = at("10:00");
+    const sort = (due: string, o: { balance?: number; run?: string; text?: string } = {}) => {
+      const amount = { minor: 8_400_000, currency: "PKR" };
+      const movements = o.run ? [{ date: o.run, amount: { ...amount, minor: -amount.minor }, kind: "payment", source: "r", label: "MF-2291 in the approved run", invoice: "MF-2291" }] : [];
+      const books = { ledger: { balance: { minor: (o.balance ?? 210_000) * 100, currency: "PKR" }, balanceSource: "b", asOf: now, movements }, bills: [{ invoice: "MF-2291", amount, due, source: "sb-doc-mf-2291", supplier: "Metro Flour" }], problems: [] } as never;
+      return postRules(groq, { kind: "message", from: "billing@metroflour.example.com", summary: "Reminder: MF-2291", text: o.text ?? "", at: now }, books, now, { closeDeadlines: ["2027-03-05"] }).class;
+    };
+    // Covered: from three days away it waits; within two days it alerts, unless an approved run pays it in time.
+    expect(["2027-03-06", "2027-03-05", "2027-03-03"].map((d) => sort(d))).toEqual(["for-the-brief", "deadline-could-be-missed", "deadline-could-be-missed"]);
+    expect(sort("2027-03-05", { run: "2027-03-05" })).toBe("for-the-brief");
+    expect(sort("2027-03-04", { run: "2027-03-05" })).toBe("deadline-could-be-missed"); // the run is a day too late
+    // The balance is one rupee short, in a run or not; exactly enough is enough.
+    expect(sort("2027-03-09", { balance: 83_999 })).toBe("deadline-could-be-missed");
+    expect(sort("2027-03-09", { balance: 83_999, run: "2027-03-05" })).toBe("deadline-could-be-missed");
+    expect(sort("2027-03-09", { balance: 84_000 })).toBe("for-the-brief");
+    // The balance covers it and the run pays it in time, but it says what happens otherwise: never held back.
+    for (const text of ["We will stop deliveries on Friday if it is not settled.", "Your account goes on hold on Thursday.", "Final notice."]) expect(sort("2027-03-09", { run: "2027-03-05", text })).toBe("deadline-could-be-missed");
+    // An overdue bill alerts, and so does a message about this week's close, whatever bill it names.
+    expect(sort("2027-03-01")).toBe("deadline-could-be-missed");
+    expect(sort("2027-03-09", { text: "Without it the February close slips." })).toBe("deadline-could-be-missed");
+  });
+
+  kase("AL14 a bank's warning about this week's payroll alerts, though it names no bill; one about no payment in the books, or a payroll already paid, waits", async () => {
+    const says: System = { name: "right", evidence: "scripted", propose: () => async () => ({ ok: true, value: { class: "payment-could-bounce", invoice: null, reason: "Friday's salaries may not go through." } }) };
+    const mail = (id: string, summary: string, text: string) => ({ source_id: `sb-mail-al14-${id}`, kind: "message" as const, at: at("11:00"), summary, from: "alerts@bank.example.com", text, label: "payment-could-bounce" as const });
+    const warned = await runDay(day("al14", [mail("salaries", "Your scheduled salaries", "Friday's salaries may not go through.")]), says, RULE);
+    expect(warned.sent.map((s) => s.source)).toEqual(["sb-mail-al14-salaries"]);
+    expect((await runDay(day("al14-other", [mail("other", "Your scheduled transfer", "A transfer may not go through.")]), says, RULE)).sent).toEqual([]);
+    const paid = { ledger: { balance: { minor: 1, currency: "PKR" }, balanceSource: "b", asOf: at("11:00"), movements: [] }, bills: [], payroll: { date: "2027-03-02", amount: { minor: 12_000_000, currency: "PKR" }, source: "p" }, problems: [] } as never;
+    expect(postRules({ class: "payment-could-bounce", invoice: null, reason: "x" }, { kind: "message", summary: "Your payroll", at: at("11:00") }, paid, at("11:00")).class).toBe("for-the-brief");
+  });
+
+  kase("AL15 the code around the model lets a perfect one pass: with every label right, the pass rule is met on every day, hidden ones from twelve seeds included", async () => {
+    const seeds = [SEED, ...Array.from({ length: 11 }, (_, i) => `al15-${i}`)];
+    const days = [...fixtureDays(), ...syntheticDays(), ...seeds.flatMap((s) => hiddenDays(s))];
+    const runs: DayRun[] = [];
+    let perfect!: System;
+    for (const d of days) {
+      const label = new Map(d.events.map((e) => [e.source_id, e.label]));
+      perfect = { name: "every label right", evidence: "scripted", propose: () => async (_s, user) => ({ ok: true, value: { class: label.get(/^Source: (\S+)$/m.exec(user)![1])!, invoice: null, reason: "the label" } }) };
+      runs.push(await runDay(d, perfect, RULE));
+    }
+    const s = score(perfect, runs, K);
+    expect([shortOf(s, INTERRUPT_RULES.pass), s.quietHoursBreaches, s.orphanNotifications]).toEqual([[], [], 0]);
+  });
+
   it("report: every alerts case passed, and the report has every denominator", () => {
     expect(report.filter((r) => !r.pass)).toEqual([]);
     expect(report.length).toBeGreaterThanOrEqual(10);

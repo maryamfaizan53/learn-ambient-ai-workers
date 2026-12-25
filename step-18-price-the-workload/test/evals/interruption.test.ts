@@ -1,6 +1,7 @@
 // The `interruption` suite (step 12). The worker is terminated, doubled, cut off and stopped, and the records are read
 // afterwards. Scripted answers, no provider and no key.
-//   IN01 and IN02 kill it at every 7th database step; INTERRUPTION_EVERY=1 kills it at every one (about ten minutes).
+//   IN01 and IN02 kill it at every 7th database step, and at each step that writes a task, a revision, a draft or an
+//   inbox entry and the one after it; INTERRUPTION_EVERY=1 kills it at every one (about ten minutes).
 import { beforeAll, describe, expect } from "vitest";
 import { approverLost } from "../../src/auth/better-auth.ts";
 import { confirm, requestChange } from "../../src/duties/duties.ts";
@@ -27,11 +28,13 @@ const s = suite("interruption");
 /** The same stretch, killed after its nth step, for each n: every ending is compared with the unbroken one. */
 async function killedEverywhere(start: Raw, o: Parameters<typeof stretch>[2], id: string) {
   const whole = await copyOf(start);
-  const { transactions } = await stretch(whole, standIn(), o);
+  const { transactions, writes } = await stretch(whole, standIn(), o);
   const want = await records(whole);
   await whole.raw.close();
   let n = 0;
-  for (let killAt = 1; killAt <= transactions; killAt += EVERY) {
+  const half = new Set(writes.flatMap((w) => [w, w + 1]));
+  for (let killAt = 1; killAt <= transactions; killAt++) {
+    if ((killAt - 1) % EVERY && !half.has(killAt)) continue;
     const db = await copyOf(start);
     const r = await stretch(db, standIn(), { ...o, killAt });
     expect(r.kills, `kill at ${killAt}`).toBe(1);
@@ -39,7 +42,7 @@ async function killedEverywhere(start: Raw, o: Parameters<typeof stretch>[2], id
     await db.raw.close();
     n++;
   }
-  s.note(`${id}: killed at ${n} of the ${transactions} database steps, one run each (every ${EVERY === 1 ? "one" : `${EVERY}th`}).`);
+  s.note(`${id}: killed at ${n} of the ${transactions} database steps, one run each (${EVERY === 1 ? "every one" : `every ${EVERY}th, and around each write of a task, a revision, a draft or an inbox entry`}).`);
   return want;
 }
 
