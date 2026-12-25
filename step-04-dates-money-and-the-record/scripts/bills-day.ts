@@ -8,11 +8,12 @@
 //
 // The step asks for the run on each provider: add `--provider workers-ai` or `--provider groq-gateway` to every part. The
 // provider needs a model that qualified for watch-bills; the routes file is not changed. The second provider starts on an
-// empty branch: after the first provider's report, reset the branch from its parent in the Neon console and migrate again.
+// empty database too: create one on the same branch, migrate it, and add --database <name> to all three parts.
 //
 // First, with no database and nothing written: the same morning --k times against the live model, in this process, compared
 // with the answer key. It needs only the gateway variables.
 //   npm run bills-day -- --rehearse --provider workers-ai --k 3
+// On Groq's free plan leave a minute between --part before and --part after too; a rehearsal waits by itself.
 //
 // A second run by the same provider keeps the first one's record: add --run 2 and --database <an empty, migrated database> to all three parts.
 //
@@ -135,6 +136,9 @@ function oneRun(day: Whole): string {
   ].join("\n");
 }
 
+/** One bills request states up to about 5,000 tokens (its prompt and MAX_OUTPUT_TOKENS), so two in a minute don't fit. */
+const GROQ_PAUSE_MS = 65_000;
+
 /** The same morning in this process: a fresh local database each time, the live model, nothing kept. */
 async function rehearsal(routes: ReturnType<typeof loadRoutes>, isQualified: ReturnType<typeof qualifiedBy>) {
   const { pgliteTenantDb } = await import("../test/contract/pglite-db.ts");
@@ -150,7 +154,14 @@ async function rehearsal(routes: ReturnType<typeof loadRoutes>, isQualified: Ret
     const sources = await sunriseSources();
     let asked = 0;
     const propose = portProposer(port, ORG);
-    const d = { orgId: ORG, records, sources, rule: DISAGREEMENT_RULE, privateWords: ["Dr. Haroon", "Haroon"], propose: ((s, u) => (asked++, propose(s, u))) as typeof propose };
+    const d = { orgId: ORG, records, sources, rule: DISAGREEMENT_RULE, privateWords: ["Dr. Haroon", "Haroon"], propose: (async (s, u) => {
+      if (route.ref.provider === "groq-gateway" && log.rows.length) {
+        console.log("  waiting 65 seconds: Groq's free plan takes 8,000 tokens a minute");
+        await new Promise((done) => setTimeout(done, GROQ_PAUSE_MS));
+      }
+      asked++;
+      return propose(s, u);
+    }) as typeof propose };
     await onMessage(d, TERMS, TERMS.at);
     await resume(d);
     await onBankRow(d, OVEN, OVEN.at);

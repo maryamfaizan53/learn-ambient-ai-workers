@@ -15,3 +15,7 @@ Hours: total 2
 ## Reflection
 
 Raqam ka farq sab se mushkil laga, kyun ke invoice aur payment run mein Rs 84,000 aur Rs 48,000 ka difference tha. Maine faisla kiya ke worker khud amount select nahi karega, Nadia se confirmation lega. Aage conflicting data ko safely handle karna seekhna chahti hoon.
+
+- Seekha: Payment ki tareekh code se check honi chahiye, model par nahi chhorni chahiye.
+- Mushkil: Model ne supplier ki Thursday deadline ke bajaye Wednesday choose kar li. Code mein rule lagaya to dobara rehearsal 3/3 pass hui.
+- Aage: Main samajhna chahti hoon ke financial kaam mein fixed rules model ki ghaltiyon se kaise bachate hain.
