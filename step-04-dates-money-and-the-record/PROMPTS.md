@@ -49,4 +49,6 @@ The fourth passed 2 of 3 and showed a real defect: for a bill due on Friday, the
 
 The fifth passed 2 of 3, with every 08:30 check passed in all three runs. In one run the 08:00 answer paid on Wednesday, though the supplier wanted its money by Thursday: safe, but a day too soon. The answer key wants Thursday and wasn't changed. When a supplier's message names one earlier date, code now moves a payment to the last day that meets it. The 08:00 answers are tried day by day in a test as well. The sixth, on 25 December, passed 3 of 3.
 
+Then came the recorded run 2, on its own empty database (`ledger_desk_run_2`). The first try at preparing that database lost its connection before any migration had run; the same command was run again. Run 2 was made once and passed every check in `run.md`. Run 1, with its two failed checks, stays there above it.
+
 This makes the model's part smaller: it reads the message, chooses between paying and asking, and writes the draft. The code no longer hopes that it works out a date.

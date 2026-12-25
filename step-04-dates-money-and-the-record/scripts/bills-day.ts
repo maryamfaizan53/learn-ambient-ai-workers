@@ -82,6 +82,7 @@ export function runMd(days: Whole[]): string {
     "nothing was paid or sent. The picture of the run is `trace.png`.",
     "",
     ...(new Set(days.map((d) => d.before.model.split(":")[0])).size < 2 ? ["**One provider so far.** The step asks for this run on each provider.", ""] : []),
+    ...(days.some((d) => (d.run ?? 1) > 1) ? ["**Every recorded run is kept, a failed one too.** What was repaired between two runs, and every rehearsal, is in `PROMPTS.md`.", ""] : []),
     ...days.map(oneRun),
   ].join("\n");
 }
