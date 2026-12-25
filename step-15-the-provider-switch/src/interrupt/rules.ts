@@ -17,6 +17,11 @@ export type DutyRule = {
 export type PassRule = { precision_min: number | null; recall_min: number | null; quiet_day_interruptions_max: number | null; k: number | null };
 export type InterruptRules = { status: "pending-design-call" | "decided"; duties: Record<string, DutyRule>; pass: PassRule };
 
+/** A reminder of a bill interrupts Nadia only when the bank can't cover the bill, or when it is due within this many days
+ * and isn't in the approved payment run. Any other reminder waits for the brief (my decision, 25 Dec 2026). An item that
+ * names a consequence, such as stopped deliveries, is no mere reminder and isn't held back by this. */
+export const BILL_REMINDER_DAYS = 2;
+
 const MINE: DutyRule = {
   notify_now: ["payment-could-bounce", "supplier-could-stop", "deadline-could-be-missed"],
   brief: ["for-the-brief"],
