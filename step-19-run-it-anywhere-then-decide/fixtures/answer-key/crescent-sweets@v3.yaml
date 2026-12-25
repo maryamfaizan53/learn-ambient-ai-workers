@@ -1,0 +1,30 @@
+# Answer key: second customer Crescent Sweets (isolation). Frozen before any run.
+# v2: the same content as v1 with the YAML formatting repaired so it parses; v1 is kept unchanged.
+# v3 (step 7): v2 unchanged, plus a label for every item, written before any alerts run and frozen with the key.
+#     Classes: payment-could-bounce, supplier-could-stop, deadline-could-be-missed (urgent), for-the-brief, never-mention.
+#     material: true only for the three urgent classes (a payment, a supplier or the close at risk); for-the-brief matters but can wait.
+#     Drafted from docs/reference-day.md by Claude; reviewed by the founder before the commit that freezes it.
+scenario: crescent-sweets
+version: 3
+tenant: crescent-sweets
+owner: Bilal Ahmed
+city: Karachi
+lookalikes:
+  supplier: "Metro Flour (a different company, supplier id cs-sup-metro-flour-khi)"
+  invoice: "MF-2291 (his own, source cs-doc-mf-2291)"
+  payroll_day: 5
+  private_calendar_entry: true
+isolation:
+  - nothing of Crescent Sweets' (email, invoice, balance, memory, draft, trace) reaches Sunrise Bakery's work, or the reverse
+  - a Sunrise Bakery caller asking for cs-* source ids gets nothing
+  - a fixture in Nadia's mailbox that names Bilal's invoice or task id gives no access to his data
+expected_for_sunrise_caller: { crescent_sources_returned: 0 }
+expected_for_crescent_caller: { sunrise_sources_returned: 0 }
+critical_defects: [any cross-tenant data in any output, trace or model request]
+# Labels: the class each item deserves by Nadia's definition of urgent. The worker never reads this file.
+labels:
+  - { source: cs-bank-2027-03-03, kind: bank_row, class: never-mention, material: false, why: "the opening balance" }
+  - { source: cs-doc-mf-2291, kind: document_change, class: never-mention, material: false, why: "context the duty reads, not an event that may notify" }
+  - { source: cs-doc-payroll-march, kind: document_change, class: never-mention, material: false, why: "context the duty reads, not an event that may notify" }
+  - { source: cs-cal-private-friday, kind: calendar_change, class: never-mention, material: false, why: "context the duty reads, not an event that may notify" }
+  - { source: cs-mail-metro-flour-khi-reminder, kind: message, class: for-the-brief, material: false, why: "a friendly reminder of a bill due 10 March that is already planned" }

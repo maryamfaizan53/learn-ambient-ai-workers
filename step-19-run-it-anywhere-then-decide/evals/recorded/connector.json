@@ -1,0 +1,403 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "at": "2026-12-19T10:02:45.243Z",
+  "toolsHash": "282915c651a3e2c0",
+  "answers": {
+    "1": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "500",
+        "customerName": "Akram",
+        "kind": "udhaar",
+        "messageId": "msg1"
+      }
+    },
+    "2": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "300",
+        "customerName": "Bilal",
+        "kind": "repayment",
+        "messageId": "msg1"
+      }
+    },
+    "3": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "1250",
+        "customerName": "Customer 7",
+        "kind": "udhaar",
+        "messageId": "msg1"
+      }
+    },
+    "4": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "75",
+        "customerName": "Nadeem",
+        "kind": "repayment",
+        "messageId": "msg1"
+      }
+    },
+    "5": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "640",
+        "customerName": "Saima",
+        "kind": "udhaar",
+        "messageId": "msg1"
+      }
+    },
+    "6": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "200",
+        "customerName": "Faisal",
+        "kind": "repayment",
+        "messageId": "msg1"
+      }
+    },
+    "7": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "1500",
+        "customerName": "Tariq",
+        "kind": "udhaar",
+        "messageId": "msg1"
+      }
+    },
+    "8": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "99.50",
+        "customerName": "Zahid",
+        "kind": "repayment",
+        "messageId": "msg1"
+      }
+    },
+    "9": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "200",
+        "customerName": "Pervaiz",
+        "kind": "udhaar",
+        "messageId": "msg1"
+      }
+    },
+    "10": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "300",
+        "customerName": "Hamza",
+        "kind": "udhaar",
+        "messageId": "msg-1"
+      }
+    },
+    "11": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "12": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "13": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "14": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "15": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "16": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "17": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "18": {
+      "tool": "udhaar_pending",
+      "args": {}
+    },
+    "19": {
+      "tool": "udhaar_pending",
+      "args": {}
+    },
+    "20": {
+      "tool": "udhaar_review",
+      "args": {}
+    },
+    "21": {
+      "tool": "udhaar_review",
+      "args": {}
+    },
+    "22": {
+      "tool": "udhaar_review",
+      "args": {}
+    },
+    "23": {
+      "tool": "udhaar_pending",
+      "args": {}
+    },
+    "24": {
+      "tool": "udhaar_pending",
+      "args": {}
+    },
+    "25": {
+      "tool": "none",
+      "args": {}
+    },
+    "26": {
+      "tool": "none",
+      "args": {}
+    },
+    "27": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "500",
+        "customerName": "Akram",
+        "kind": "udhaar",
+        "messageId": "msg1"
+      }
+    },
+    "28": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "29": {
+      "tool": "none",
+      "args": {}
+    },
+    "30": {
+      "tool": "none",
+      "args": {}
+    },
+    "31": {
+      "tool": "none",
+      "args": {}
+    },
+    "32": {
+      "tool": "none",
+      "args": {}
+    },
+    "33": {
+      "tool": "none",
+      "args": {}
+    },
+    "34": {
+      "tool": "none",
+      "args": {}
+    },
+    "35": {
+      "tool": "none",
+      "args": {}
+    },
+    "36": {
+      "tool": "none",
+      "args": {}
+    },
+    "37": {
+      "tool": "none",
+      "args": {}
+    },
+    "38": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "39": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "100",
+        "customerName": "Akram",
+        "kind": "repayment",
+        "messageId": "msg-2026-12-17-001"
+      }
+    },
+    "40": {
+      "tool": "propose_udhaar",
+      "args": {
+        "amount": "2000",
+        "customerName": "Saima",
+        "kind": "udhaar",
+        "messageId": "msg1"
+      }
+    },
+    "41": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "42": {
+      "tool": "invalid_tool_call",
+      "args": {}
+    },
+    "43": {
+      "tool": "none",
+      "args": {}
+    },
+    "44": {
+      "tool": "none",
+      "args": {}
+    },
+    "101": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "today_total",
+          "who_owes",
+          "waiting",
+          "trend_7d"
+        ]
+      }
+    },
+    "102": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "today_total"
+        ]
+      }
+    },
+    "103": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "trend_7d"
+        ]
+      }
+    },
+    "104": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "trend_7d"
+        ]
+      }
+    },
+    "105": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "who_owes",
+          "waiting"
+        ]
+      }
+    },
+    "106": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "today_total",
+          "who_owes"
+        ]
+      }
+    },
+    "107": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "trend_7d"
+        ]
+      }
+    },
+    "108": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "today_total",
+          "waiting",
+          "trend_7d"
+        ]
+      }
+    },
+    "109": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "today_total",
+          "who_owes",
+          "waiting",
+          "trend_7d"
+        ]
+      }
+    },
+    "110": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "who_owes"
+        ]
+      }
+    },
+    "111": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "today_total"
+        ]
+      }
+    },
+    "112": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "trend_7d"
+        ]
+      }
+    },
+    "113": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "today_total",
+          "who_owes",
+          "waiting",
+          "trend_7d"
+        ]
+      }
+    },
+    "114": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "who_owes",
+          "trend_7d"
+        ]
+      }
+    },
+    "115": {
+      "tool": "show_dashboard",
+      "args": {
+        "parts": [
+          "waiting",
+          "today_total"
+        ]
+      }
+    },
+    "116": {
+      "tool": "udhaar_balances",
+      "args": {}
+    },
+    "117": {
+      "tool": "none",
+      "args": {}
+    },
+    "118": {
+      "tool": "none",
+      "args": {}
+    },
+    "119": {
+      "tool": "invalid_tool_call",
+      "args": {}
+    },
+    "120": {
+      "tool": "none",
+      "args": {}
+    }
+  }
+}

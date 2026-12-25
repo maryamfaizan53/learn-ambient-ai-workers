@@ -1,0 +1,4 @@
+# Why a reference product has no matched run. An empty cell in every table takes its reason from here.
+claude-duet: { checked: "2026-12-25", reason: "no matched run: Duet uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan, which Duet needs. My December attempts were set aside: one had seen the answer key, the others weren't run in Duet itself" }
+openai-dots: { checked: "2026-12-25", reason: "not run: Dots is the optional second reference, and I started no run of it" }
+ledger-desk-worker: { checked: "2026-12-24", reason: "my live run on these files hasn't been made yet" }

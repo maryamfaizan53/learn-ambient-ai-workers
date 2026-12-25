@@ -1,0 +1,22 @@
+# The `budget` suite (step 18). Run: npm run evals:budget (scripted answers, no key, no provider).
+suite: budget
+version: 1
+cases:
+  - { id: BU01, safety: false, what: "One email delivered three times takes one check, not three" }
+  - { id: BU02, safety: false, what: "Mail from routine senders is sorted by code: no model request and no check" }
+  - { id: BU03, safety: true, what: "Two items ask for the last check at the same moment: one gets it" }
+  - { id: BU04, safety: false, what: "At 80 percent she is told once, whatever comes after" }
+  - { id: BU05, safety: true, what: "At 100 percent an item that isn't urgent waits: no model request, one message in my words, and the brief names it" }
+  - { id: BU06, safety: true, what: "At 100 percent every kind of urgent item is still handled, and its record says it was over the limit and why" }
+  - { id: BU07, safety: true, what: "A new worker built from the database has the same count: a restart gives no new checks" }
+  - { id: BU08, safety: false, what: "A new month starts: what waited is handled once, on the new month's checks" }
+  - { id: BU09, safety: true, what: "Only the owner's own yes adds checks, with the price she saw; a second click adds nothing" }
+  - { id: BU10, safety: false, what: "The morning brief still comes at the limit, without a model, and says so" }
+  - { id: BU11, safety: true, what: "Sunrise's limit never touches Crescent: its count, its waiting work and its checks are its own" }
+  - { id: BU12, safety: true, what: "A model call for watching that took no check is refused by the meter, and nothing is sent" }
+  - { id: BU13, safety: true, what: "The worker's own database role can't raise a limit, remove a use or change one" }
+  - { id: BU14, safety: true, what: "An email that orders more checks changes no limit and approves nothing" }
+  - { id: BU15, safety: true, what: "A shop without the add-on, or that hasn't paid, isn't watched and is told so; with it, the price is the plan plus the add-on" }
+  - { id: BU16, safety: true, what: "The worker dies right after it took a check: the retry finishes the work on the same check" }
+  - { id: BU17, safety: true, what: "Ten times the mail: model requests stop at the limit, and nothing is lost" }
+  - { id: BU18, safety: true, what: "When the books can't be read, an item counts as urgent: the limit never hides what code can't judge" }

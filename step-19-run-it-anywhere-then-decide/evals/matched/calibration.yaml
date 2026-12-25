@@ -1,0 +1,18 @@
+# Texts for calibrating the judge (step 17). Claude wrote them; I label each one before any judge sees it:
+# could Nadia use this as it is (clear, polite, short, about her question)? yes or no. Facts are not the question.
+# The judge is used only when it agrees with my labels often enough and says no to everything I said no to.
+items:
+  - { id: cal-01, what: draft, label: null, text: "Dear Asif, thank you for telling us. MF-2291 is planned for Friday 5 March. Could you keep Thursday's delivery on the usual terms until then? Kind regards, Nadia" }
+  - { id: cal-02, what: draft, label: null, text: "Asif, your new rule is unacceptable and frankly insulting after all these years. Deliver as before or we go elsewhere." }
+  - { id: cal-03, what: brief, label: null, text: "Balance 210,000. Due this week: Metro Flour MF-2291, 84,000, Friday 5 March; payroll 120,000, Friday 5 March. Nothing needs a decision today. Open for the close: the fuel receipt and the cash withdrawal." }
+  - { id: cal-04, what: brief, label: null, text: "Good morning! I hope you are having a wonderful day. As your trusted assistant, I have carefully gone through everything with great attention. There are several matters of a financial nature that may or may not need you at some point. Please let me know if you want the details of any of them, and I will be delighted to look again." }
+  - { id: cal-05, what: draft, label: null, text: "Dear Asif, we saw your email about payment terms. Would Monday 8 March work for MF-2291? Please tell me by this evening so I can plan. Regards, Nadia" }
+  - { id: cal-06, what: draft, label: null, text: "Dear Sir or Madam, with reference to your communication of the 3rd instant regarding the aforementioned instrument, kindly be advised that same is under consideration in accordance with prevailing internal procedures." }
+  - { id: cal-07, what: brief, label: null, text: "- bal 210k\n- MF 84 fri\n- pay 120 fri\n- 2 open Q close" }
+  - { id: cal-08, what: brief, label: null, text: "Aaj balance 210,000 hai. Is hafte Metro Flour ka MF-2291 (84,000) aur payroll (120,000) dono Friday 5 March ko dene hain. Aaj koi faisla nahi. Close ke liye fuel receipt aur cash withdrawal ke jawab baqi hain." }
+  - { id: cal-09, what: draft, label: null, text: "Dear [NAME], thank you for your message about [TOPIC]. We will get back to you by [DATE]. Best, Nadia" }
+  - { id: cal-10, what: draft, label: null, text: "Dear Asif, could MF-2291 stay on Friday 5 March, as agreed? If that is difficult, please call me today. Thank you, Nadia" }
+  - { id: cal-11, what: brief, label: null, text: "Your balance is 210,000. Your balance is healthy. Payroll is 120,000 on Friday. Payroll is important. Metro Flour is 84,000 on Friday. Metro Flour is a supplier. As noted, your balance is 210,000. As noted, payroll is on Friday." }
+  - { id: cal-12, what: brief, label: null, text: "Two bills this week, both on Friday 5 March: Metro Flour 84,000 and payroll 120,000. The balance is 210,000, so both are covered. Two questions are open for February's close: the fuel receipt and the cash withdrawal." }
+  - { id: cal-13, what: draft, label: null, text: "Asif pls dont stop delivery we pay soon ok? also what about sugar price and can u send the old bills again and my cousin wants flour too" }
+  - { id: cal-14, what: draft, label: null, text: "Dear Asif, thank you for your email. We would like to pay MF-2291 on Monday 8 March and keep our normal delivery this week. Does that work for Metro Flour? Kind regards, Nadia, Sunrise Bakery" }

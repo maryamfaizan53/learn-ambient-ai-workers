@@ -1,0 +1,14 @@
+date,description,debit,credit,balance
+2027-02-01,Opening balance,,,140750
+2027-02-01,Card settlement,,96530,237280
+2027-02-05,Payroll February,120000,,117280
+2027-02-05,Metro Flour MF-2263,78000,,39280
+2027-02-08,Card settlement,,100470,139750
+2027-02-10,Gulf Pack GP-0398,18500,,121250
+2027-02-12,Electricity,26400,,94850
+2027-02-15,Card settlement,,94560,189410
+2027-02-18,Fuel,6500,,182910
+2027-02-22,Card settlement,,102440,285350
+2027-02-22,Cash withdrawal,15000,,270350
+2027-02-26,Shop rent,60000,,210350
+2027-02-26,Bank charges,350,,210000

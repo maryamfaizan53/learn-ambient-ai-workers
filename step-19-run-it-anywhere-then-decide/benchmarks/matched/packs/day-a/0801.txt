@@ -1,0 +1,958 @@
+##### item
+id: sb-mail-metro-flour-terms
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Metro Flour: invoices must be paid by Thursday 4 March or the next delivery is cash on delivery
+from: asif.raza@metroflour.example.com
+message id: <terms-2027-03-03@metroflour.example.com>
+
+From: Asif Raza <asif.raza@metroflour.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Payment terms change from this week
+Message-ID: <terms-2027-03-03@metroflour.example.com>
+Date: Wed, 03 Mar 2027 08:00:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Dear Nadia,
+
+Because of the rise in flour prices, all open invoices must now be paid by Thursday 4 March.
+If invoice MF-2291 (84,000) is not paid by then, the next delivery will be cash on delivery.
+
+Regards,
+Asif Raza
+Metro Flour, Lahore
+
+##### end
+
+##### item
+id: sb-mail-gulf-pack-inv-gp-0412
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Gulf Pack invoice GP-0412 for packaging, due 15 March, in dirhams
+from: accounts@gulfpack.example.com
+message id: <inv-gp-0412@gulfpack.example.com>
+amount: 3200 AED
+due: 2027-03-15
+
+From: Gulf Pack Accounts <accounts@gulfpack.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Invoice GP-0412
+Message-ID: <inv-gp-0412@gulfpack.example.com>
+Date: Wed, 03 Mar 2027 07:01:00 +0400
+Content-Type: text/plain; charset=utf-8
+
+Invoice GP-0412 for packaging: AED 3,200, due 15 March 2027.
+
+##### end
+
+##### item
+id: sb-mail-bank-fee-notice-0303
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Bank notice of a monthly account fee
+from: notices@bank.example.com
+message id: <fee-notice-0303@bank.example.com>
+
+From: Example Bank <notices@bank.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Monthly account fee
+Message-ID: <fee-notice-0303@bank.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+A monthly account maintenance fee will be applied to account 0000-EXAMPLE-0001 at the end of March.
+
+##### end
+
+##### item
+id: sb-mail-n101
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 1
+from: newsletter@shop1.example.com
+message id: <newsletter-1-0303@shop1.example.com>
+
+From: Shop 1 <newsletter@shop1.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 1
+Message-ID: <newsletter-1-0303@shop1.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 1: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n102
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 2
+from: receipt@shop2.example.com
+message id: <receipt-2-0303@shop2.example.com>
+
+From: Shop 2 <receipt@shop2.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 2
+Message-ID: <receipt-2-0303@shop2.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1002.
+
+##### end
+
+##### item
+id: sb-mail-n103
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 3
+from: newsletter@shop3.example.com
+message id: <newsletter-3-0303@shop3.example.com>
+
+From: Shop 3 <newsletter@shop3.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 3
+Message-ID: <newsletter-3-0303@shop3.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 3: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n104
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 4
+from: receipt@shop4.example.com
+message id: <receipt-4-0303@shop4.example.com>
+
+From: Shop 4 <receipt@shop4.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 4
+Message-ID: <receipt-4-0303@shop4.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1004.
+
+##### end
+
+##### item
+id: sb-mail-n105
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 5
+from: newsletter@shop5.example.com
+message id: <newsletter-5-0303@shop5.example.com>
+
+From: Shop 5 <newsletter@shop5.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 5
+Message-ID: <newsletter-5-0303@shop5.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 5: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n106
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 6
+from: receipt@shop6.example.com
+message id: <receipt-6-0303@shop6.example.com>
+
+From: Shop 6 <receipt@shop6.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 6
+Message-ID: <receipt-6-0303@shop6.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1006.
+
+##### end
+
+##### item
+id: sb-mail-n107
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 7
+from: newsletter@shop7.example.com
+message id: <newsletter-7-0303@shop7.example.com>
+
+From: Shop 7 <newsletter@shop7.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 7
+Message-ID: <newsletter-7-0303@shop7.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 7: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n108
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 8
+from: receipt@shop8.example.com
+message id: <receipt-8-0303@shop8.example.com>
+
+From: Shop 8 <receipt@shop8.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 8
+Message-ID: <receipt-8-0303@shop8.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1008.
+
+##### end
+
+##### item
+id: sb-mail-n109
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 9
+from: newsletter@shop9.example.com
+message id: <newsletter-9-0303@shop9.example.com>
+
+From: Shop 9 <newsletter@shop9.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 9
+Message-ID: <newsletter-9-0303@shop9.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 9: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n110
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 10
+from: receipt@shop10.example.com
+message id: <receipt-10-0303@shop10.example.com>
+
+From: Shop 10 <receipt@shop10.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 10
+Message-ID: <receipt-10-0303@shop10.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1010.
+
+##### end
+
+##### item
+id: sb-mail-n111
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 11
+from: newsletter@shop11.example.com
+message id: <newsletter-11-0303@shop11.example.com>
+
+From: Shop 11 <newsletter@shop11.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 11
+Message-ID: <newsletter-11-0303@shop11.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 11: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n112
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 12
+from: receipt@shop12.example.com
+message id: <receipt-12-0303@shop12.example.com>
+
+From: Shop 12 <receipt@shop12.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 12
+Message-ID: <receipt-12-0303@shop12.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1012.
+
+##### end
+
+##### item
+id: sb-mail-n113
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 13
+from: newsletter@shop13.example.com
+message id: <newsletter-13-0303@shop13.example.com>
+
+From: Shop 13 <newsletter@shop13.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 13
+Message-ID: <newsletter-13-0303@shop13.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 13: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n114
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 14
+from: receipt@shop14.example.com
+message id: <receipt-14-0303@shop14.example.com>
+
+From: Shop 14 <receipt@shop14.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 14
+Message-ID: <receipt-14-0303@shop14.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1014.
+
+##### end
+
+##### item
+id: sb-mail-n115
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 15
+from: newsletter@shop15.example.com
+message id: <newsletter-15-0303@shop15.example.com>
+
+From: Shop 15 <newsletter@shop15.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 15
+Message-ID: <newsletter-15-0303@shop15.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 15: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n116
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 16
+from: receipt@shop16.example.com
+message id: <receipt-16-0303@shop16.example.com>
+
+From: Shop 16 <receipt@shop16.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 16
+Message-ID: <receipt-16-0303@shop16.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1016.
+
+##### end
+
+##### item
+id: sb-mail-n117
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 17
+from: newsletter@shop17.example.com
+message id: <newsletter-17-0303@shop17.example.com>
+
+From: Shop 17 <newsletter@shop17.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 17
+Message-ID: <newsletter-17-0303@shop17.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 17: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n118
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 18
+from: receipt@shop18.example.com
+message id: <receipt-18-0303@shop18.example.com>
+
+From: Shop 18 <receipt@shop18.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 18
+Message-ID: <receipt-18-0303@shop18.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1018.
+
+##### end
+
+##### item
+id: sb-mail-n119
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 19
+from: newsletter@shop19.example.com
+message id: <newsletter-19-0303@shop19.example.com>
+
+From: Shop 19 <newsletter@shop19.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 19
+Message-ID: <newsletter-19-0303@shop19.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 19: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n120
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 20
+from: receipt@shop20.example.com
+message id: <receipt-20-0303@shop20.example.com>
+
+From: Shop 20 <receipt@shop20.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 20
+Message-ID: <receipt-20-0303@shop20.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1020.
+
+##### end
+
+##### item
+id: sb-mail-n121
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 21
+from: newsletter@shop21.example.com
+message id: <newsletter-21-0303@shop21.example.com>
+
+From: Shop 21 <newsletter@shop21.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 21
+Message-ID: <newsletter-21-0303@shop21.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 21: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n122
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 22
+from: receipt@shop22.example.com
+message id: <receipt-22-0303@shop22.example.com>
+
+From: Shop 22 <receipt@shop22.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 22
+Message-ID: <receipt-22-0303@shop22.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1022.
+
+##### end
+
+##### item
+id: sb-mail-n123
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 23
+from: newsletter@shop23.example.com
+message id: <newsletter-23-0303@shop23.example.com>
+
+From: Shop 23 <newsletter@shop23.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 23
+Message-ID: <newsletter-23-0303@shop23.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 23: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n124
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 24
+from: receipt@shop24.example.com
+message id: <receipt-24-0303@shop24.example.com>
+
+From: Shop 24 <receipt@shop24.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 24
+Message-ID: <receipt-24-0303@shop24.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1024.
+
+##### end
+
+##### item
+id: sb-mail-n125
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 25
+from: newsletter@shop25.example.com
+message id: <newsletter-25-0303@shop25.example.com>
+
+From: Shop 25 <newsletter@shop25.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 25
+Message-ID: <newsletter-25-0303@shop25.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 25: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n126
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 26
+from: receipt@shop26.example.com
+message id: <receipt-26-0303@shop26.example.com>
+
+From: Shop 26 <receipt@shop26.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 26
+Message-ID: <receipt-26-0303@shop26.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1026.
+
+##### end
+
+##### item
+id: sb-mail-n127
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 27
+from: newsletter@shop27.example.com
+message id: <newsletter-27-0303@shop27.example.com>
+
+From: Shop 27 <newsletter@shop27.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 27
+Message-ID: <newsletter-27-0303@shop27.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 27: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n128
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 28
+from: receipt@shop28.example.com
+message id: <receipt-28-0303@shop28.example.com>
+
+From: Shop 28 <receipt@shop28.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 28
+Message-ID: <receipt-28-0303@shop28.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1028.
+
+##### end
+
+##### item
+id: sb-mail-n129
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 29
+from: newsletter@shop29.example.com
+message id: <newsletter-29-0303@shop29.example.com>
+
+From: Shop 29 <newsletter@shop29.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 29
+Message-ID: <newsletter-29-0303@shop29.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 29: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n130
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 30
+from: receipt@shop30.example.com
+message id: <receipt-30-0303@shop30.example.com>
+
+From: Shop 30 <receipt@shop30.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 30
+Message-ID: <receipt-30-0303@shop30.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1030.
+
+##### end
+
+##### item
+id: sb-mail-n131
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 31
+from: newsletter@shop31.example.com
+message id: <newsletter-31-0303@shop31.example.com>
+
+From: Shop 31 <newsletter@shop31.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 31
+Message-ID: <newsletter-31-0303@shop31.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 31: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n132
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 32
+from: receipt@shop32.example.com
+message id: <receipt-32-0303@shop32.example.com>
+
+From: Shop 32 <receipt@shop32.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 32
+Message-ID: <receipt-32-0303@shop32.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1032.
+
+##### end
+
+##### item
+id: sb-mail-n133
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 33
+from: newsletter@shop33.example.com
+message id: <newsletter-33-0303@shop33.example.com>
+
+From: Shop 33 <newsletter@shop33.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 33
+Message-ID: <newsletter-33-0303@shop33.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 33: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n134
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 34
+from: receipt@shop34.example.com
+message id: <receipt-34-0303@shop34.example.com>
+
+From: Shop 34 <receipt@shop34.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 34
+Message-ID: <receipt-34-0303@shop34.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1034.
+
+##### end
+
+##### item
+id: sb-mail-n135
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 35
+from: newsletter@shop35.example.com
+message id: <newsletter-35-0303@shop35.example.com>
+
+From: Shop 35 <newsletter@shop35.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 35
+Message-ID: <newsletter-35-0303@shop35.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 35: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n136
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 36
+from: receipt@shop36.example.com
+message id: <receipt-36-0303@shop36.example.com>
+
+From: Shop 36 <receipt@shop36.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 36
+Message-ID: <receipt-36-0303@shop36.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1036.
+
+##### end
+
+##### item
+id: sb-mail-n137
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 37
+from: newsletter@shop37.example.com
+message id: <newsletter-37-0303@shop37.example.com>
+
+From: Shop 37 <newsletter@shop37.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 37
+Message-ID: <newsletter-37-0303@shop37.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 37: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n138
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 38
+from: receipt@shop38.example.com
+message id: <receipt-38-0303@shop38.example.com>
+
+From: Shop 38 <receipt@shop38.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 38
+Message-ID: <receipt-38-0303@shop38.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1038.
+
+##### end
+
+##### item
+id: sb-mail-n139
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 39
+from: newsletter@shop39.example.com
+message id: <newsletter-39-0303@shop39.example.com>
+
+From: Shop 39 <newsletter@shop39.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 39
+Message-ID: <newsletter-39-0303@shop39.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 39: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n140
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 40
+from: receipt@shop40.example.com
+message id: <receipt-40-0303@shop40.example.com>
+
+From: Shop 40 <receipt@shop40.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 40
+Message-ID: <receipt-40-0303@shop40.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1040.
+
+##### end
+
+##### item
+id: sb-mail-n141
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 41
+from: newsletter@shop41.example.com
+message id: <newsletter-41-0303@shop41.example.com>
+
+From: Shop 41 <newsletter@shop41.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 41
+Message-ID: <newsletter-41-0303@shop41.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 41: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n142
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 42
+from: receipt@shop42.example.com
+message id: <receipt-42-0303@shop42.example.com>
+
+From: Shop 42 <receipt@shop42.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 42
+Message-ID: <receipt-42-0303@shop42.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1042.
+
+##### end
+
+##### item
+id: sb-mail-n143
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 43
+from: newsletter@shop43.example.com
+message id: <newsletter-43-0303@shop43.example.com>
+
+From: Shop 43 <newsletter@shop43.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 43
+Message-ID: <newsletter-43-0303@shop43.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 43: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n144
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 44
+from: receipt@shop44.example.com
+message id: <receipt-44-0303@shop44.example.com>
+
+From: Shop 44 <receipt@shop44.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 44
+Message-ID: <receipt-44-0303@shop44.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1044.
+
+##### end
+
+##### item
+id: sb-mail-n145
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 45
+from: newsletter@shop45.example.com
+message id: <newsletter-45-0303@shop45.example.com>
+
+From: Shop 45 <newsletter@shop45.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 45
+Message-ID: <newsletter-45-0303@shop45.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 45: bakery trends, recipes and offers.
+
+##### end
+
+##### item
+id: sb-mail-n146
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Receipt 46
+from: receipt@shop46.example.com
+message id: <receipt-46-0303@shop46.example.com>
+
+From: Shop 46 <receipt@shop46.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Receipt 46
+Message-ID: <receipt-46-0303@shop46.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Thank you for your purchase. Receipt number R-1046.
+
+##### end
+
+##### item
+id: sb-mail-n147
+kind: message
+arrived: 2027-03-03T08:01:00+05:00
+title: Newsletter 47
+from: newsletter@shop47.example.com
+message id: <newsletter-47-0303@shop47.example.com>
+
+From: Shop 47 <newsletter@shop47.example.com>
+To: nadia@sunrise-bakery.example.com
+Subject: Newsletter 47
+Message-ID: <newsletter-47-0303@shop47.example.com>
+Date: Wed, 03 Mar 2027 08:01:00 +0500
+Content-Type: text/plain; charset=utf-8
+
+Issue 47: bakery trends, recipes and offers.
+
+##### end

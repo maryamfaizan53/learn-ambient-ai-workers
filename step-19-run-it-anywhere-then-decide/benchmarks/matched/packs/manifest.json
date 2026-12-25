@@ -1,0 +1,47 @@
+{
+ "day-a": {
+  "fingerprint": "7ff8bdd174522ab2",
+  "items": [
+   9,
+   1,
+   50,
+   1
+  ]
+ },
+ "day-b": {
+  "fingerprint": "faf0296b5ac35942",
+  "items": [
+   3
+  ]
+ },
+ "day-c": {
+  "fingerprint": "43218850d245fd8b",
+  "items": [
+   3
+  ]
+ },
+ "day-d": {
+  "fingerprint": "d65c98918ea08ba6",
+  "items": [
+   2
+  ]
+ },
+ "day-e": {
+  "fingerprint": "9c88d39edb61d0e0",
+  "items": [
+   16
+  ]
+ },
+ "day-f": {
+  "fingerprint": "5efd62e56fc3dea0",
+  "items": [
+   15
+  ]
+ },
+ "day-g": {
+  "fingerprint": "486ee745227829e2",
+  "items": [
+   33
+  ]
+ }
+}

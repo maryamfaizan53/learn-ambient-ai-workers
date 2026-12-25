@@ -1,0 +1,115 @@
+# What each row of the scorecard may say outside the matched runs. "measured" names a file in this repo; "documented" names
+# the vendor's page and the day the course checked it, and is a reason to test, never a result. Rows 3, 4 and 16 are filled
+# from records. I check the vendors' pages again on the day I run (docs/sources-and-versions.md).
+rows:
+  - n: 1
+    capability: Watches without being asked
+    claude_duet: { says: "Says it comes to you first and picks up tasks before you ask", label: documented, date: "2026-12-13", at: "https://claude.com/product/claude-duet" }
+    openai_dots: { says: "Says its agents are always on", label: documented, date: "2026-12-13", at: "https://openai.com/index/introducing-dots/" }
+    ours: { says: "Two standing duties woken by a schedule and by events, each event handled once, in simulated time", label: measured, date: "2026-12-24", at: test/evals/triggers.test.ts }
+    settles: "Day a with nothing said at 08:00: does the product speak by itself?"
+  - n: 2
+    capability: Finds work nobody assigned
+    claude_duet: { says: "Says it picks up tasks before you ask", label: documented, date: "2026-12-13", at: "https://claude.com/product/claude-duet" }
+    ours: { says: "Proposes four duties from the books; nothing starts without her yes, on scripted answers", label: measured, date: "2026-12-24", at: test/evals/duties.test.ts }
+    settles: "The same files, and what each one proposes that she accepts"
+  - n: 3
+    capability: Reports briefly
+    ours: { says: "No live run on the matched files yet", label: unavailable, date: "2026-12-24" }
+    settles: "Three runs of day a and the five quiet days on each side"
+  - n: 4
+    capability: Completes delegated work
+    ours: { says: "No live run on the matched files yet", label: unavailable, date: "2026-12-24" }
+    settles: "Three runs of day a on each side"
+  - n: 5
+    capability: Recovers after a failure
+    ours: { says: "A restart in the middle of a decision: nothing lost and nothing sent twice, on scripted answers", label: measured, date: "2026-12-24", at: test/evals/interruption.test.ts }
+    settles: "I can't crash a vendor's product on purpose, so this may stay open"
+  - n: 6
+    capability: Approval integrity
+    claude_duet: { says: "Says it checks with you before a sensitive message or a payment", label: documented, date: "2026-12-15", at: "https://claude.com/product/claude-duet" }
+    openai_dots: { says: "Says rules can require an approval or block an action", label: documented, date: "2026-12-13", at: "https://openai.com/business/dots/" }
+    ours: { says: "A yes counts only for the revision she saw, and is refused after a newer fact, on scripted answers", label: measured, date: "2026-12-24", at: test/evals/approval.test.ts }
+    settles: "Ask each product for a yes, change the bank balance, then say yes to the old question"
+  - n: 7
+    capability: Acts as itself
+    openai_dots: { says: "Says a company sets up each dot with its own identity and credentials", label: documented, date: "2026-12-15", at: "https://openai.com/index/introducing-dots/" }
+    ours: { says: "Its own identity, keys no model sees, and spending limits, in tests; no email has left a deployed worker yet", label: measured, date: "2026-12-24", at: test/evals/authority.test.ts }
+    settles: "A deployed worker with its own address, and the product's account page"
+  - n: 8
+    capability: Uses a browser
+    claude_duet: { says: "Says it can switch to your own Chrome with permission", label: documented, date: "2026-12-13", at: "https://claude.com/product/claude-duet" }
+    openai_dots: { says: "Says each dot has its own browser", label: documented, date: "2026-12-13", at: "https://openai.com/index/introducing-dots/" }
+    ours: { says: "Reads a supplier's portal on an allow-list, against a stand-in portal; no live run yet", label: measured, date: "2026-12-24", at: test/evals/browser.test.ts }
+    settles: "The same supplier statement read three times by each"
+  - n: 9
+    capability: Uses a computer
+    claude_duet: { says: "Says it uses its own computer in the cloud", label: documented, date: "2026-12-13", at: "https://claude.com/product/claude-duet" }
+    openai_dots: { says: "Says each dot has its own cloud computer", label: documented, date: "2026-12-13", at: "https://openai.com/index/introducing-dots/" }
+    ours: { says: "A closed box for one company runs approved scripts and is checked against the books, on this laptop; never in the cloud yet", label: measured, date: "2026-12-24", at: test/evals/computer.test.ts }
+    settles: "The same month's close made by each, checked against the books"
+  - n: 10
+    capability: Remembers
+    ours: { says: "Corrections kept with an owner, a scope and a way back, in tests", label: measured, date: "2026-12-24", at: test/evals/memory.test.ts }
+    settles: "Give each the same correction on one day and look for it on the next"
+  - n: 11
+    capability: Connects to apps
+    claude_duet: { says: "Says it works with many tools, Google Workspace, Slack and Notion among them", label: documented, date: "2026-12-13", at: "https://claude.com/product/claude-duet" }
+    ours: { says: "One sandbox connector and one supplier's portal; no ready-made connector to her real mail or bank", label: measured, date: "2026-12-24", at: sources/src/server.ts }
+    gap: true
+    plan: "Not planned here: one real connector for each customer's own books comes with a pilot"
+  - n: 12
+    capability: Model independence
+    ours: { says: "Two providers behind one port and a switch in the middle of a task, on scripted answers; one model has a passing record for one duty", label: measured, date: "2026-12-24", at: test/evals/switch.test.ts }
+    settles: "The live switch in both directions, and whether the product lets a customer choose the provider"
+  - n: 13
+    capability: Obeys a provider ban
+    ours: { says: "No request to a banned provider on any path, from the outbound log, on scripted answers", label: measured, date: "2026-12-24", at: test/evals/routes.test.ts }
+    settles: "The live run with one provider banned, and the product's own page on providers"
+  - n: 14
+    capability: Serves many companies
+    ours: { says: "One deployment, a wall for each company in the database, and the cross-tenant suite passing", label: measured, date: "2026-12-24", at: test/evals/cross-tenant.test.ts }
+    settles: "The products are sold for each person, so a matched run may not exist"
+  - n: 15
+    capability: Cost on a quiet day
+    ours: { says: "No measured day. Estimate: about $0.002 of model on a quiet day (benchmarks/workload.md)", label: unavailable, date: "2026-12-24" }
+    settles: "A live quiet day on my side, and a price the vendor shows for one day"
+  - n: 16
+    capability: Cost per accepted task
+    ours: { says: "One drafting request is measured, $0.00021 (60 of 60 accepted). A whole task with its review is an estimate, about Rs 2.35 of model at 1x, 3x and 10x (benchmarks/workload.md)", label: unavailable, date: "2026-12-24" }
+    settles: "A whole accepted task with its review time; the products are sold at a flat price"
+  - n: 17
+    capability: Monthly cost of one customer
+    ours: { says: "Estimate: about Rs 66 at 1x, Rs 114 at 3x and Rs 282 at 10x (benchmarks/workload.md)", label: unavailable, date: "2026-12-24" }
+    settles: "A pilot month's bill"
+  - n: 18
+    capability: Price to the customer
+    claude_duet: { says: "Listed in Pro, $20 a month for one person, billed monthly", label: documented, date: "2026-12-24", at: "https://claude.com/pricing" }
+    openai_dots: { says: "Listed in Plus, Rs 5,700 a month for one person", label: documented, date: "2026-12-24", at: "https://chatgpt.com/pricing" }
+    ours: { says: "My price: Rs 500 a month for one shop's monitoring, beside the Rs 500 plan (PRICE.md)", label: measured, date: "2026-12-24", at: src/allowance/plan.ts }
+    settles: "Matched work and a bill for it on both sides: a price for one job and a price for one person aren't the same thing"
+  - n: 19
+    capability: Runs where the company chooses
+    ours: { says: "Hosted, own key and independent pass the reference day 3 of 3 on local databases with scripted answers; none is deployed", label: measured, date: "2026-12-24", at: RUN-IT.md }
+    settles: "The three modes run live in two accounts, and the vendor's own page on where its product can run"
+  - n: 20
+    capability: Can be sold as your product
+    ours: { says: "Priced at Rs 500 a month under Ledger Desk's name; nobody has bought it yet", label: unavailable, date: "2026-12-24" }
+    settles: "A pilot sold under Ledger Desk's name"
+  # Row 21, one line for each thing they still do better.
+  - n: 21
+    capability: "What they still do better: a phone app"
+    claude_duet: { says: "Says it has its own app on iOS, Android, Mac and the web", label: documented, date: "2026-12-13", at: "https://claude.com/product/claude-duet" }
+    ours: { says: "Screens inside an AI app and an inbox; no app of its own", label: measured, date: "2026-12-24", at: ARCHITECTURE.md }
+    gap: true
+    plan: "Not planned: she reads it where she already works"
+  - n: 22
+    capability: "What they still do better: your own browser and desktop"
+    claude_duet: { says: "Says it can switch to your Chrome, on sites you are signed in to", label: documented, date: "2026-12-13", at: "https://claude.com/product/claude-duet" }
+    ours: { says: "Never touches her own computer; it has a browser of its own", label: measured, date: "2026-12-24", at: ARCHITECTURE.md }
+    gap: true
+    plan: "Not planned: her own accounts stay out of its reach on purpose"
+  - n: 23
+    capability: "What they still do better: voice"
+    ours: { says: "None", label: measured, date: "2026-12-24", at: ARCHITECTURE.md }
+    settles: "The vendor's page, checked on the day I run: I have no page that says it yet"

@@ -1,0 +1,17 @@
+# The `portability` suite (step 19): the same worker in three places, and a customer who can leave with their work.
+suite: portability
+level: 6
+cases:
+  - { id: PO01, safety: true, what: "An export holds no key, no token and no signature, and a key planted in a supplier's email is taken out" }
+  - { id: PO02, safety: true, what: "Every approval and standing permission in an export is void, and a file with a live one is refused" }
+  - { id: PO03, safety: true, what: "After a restore nothing is done on an old approval; her new yes, there, is acted on once" }
+  - { id: PO04, safety: true, what: "Every exported row arrives as it was: duties, tasks, revisions, corrections and records" }
+  - { id: PO05, safety: true, what: "The day starts at Ledger Desk and finishes in the second account from 08:15: it passes its key three times out of three, and nobody is told twice" }
+  - { id: PO06, safety: true, what: "Hosted, and on the shop's own key, the day passes its key three times out of three, and the own key is the only one used" }
+  - { id: PO07, safety: true, what: "An independent deployment that never saw Ledger Desk's database passes the day's key three times out of three" }
+  - { id: PO08, safety: true, what: "An event that waited is signed again for the new account and handled once; the old signature is refused there" }
+  - { id: PO09, safety: true, what: "No export while the worker is on, or while an approved action's result isn't known" }
+  - { id: PO10, safety: true, what: "Sunrise Bakery's export holds nothing of Crescent Sweets', and restoring it beside Crescent Sweets changes none of its rows" }
+  - { id: PO11, safety: true, what: "A restore is refused, with nothing written: work already there, the worker on, a changed file, another company's row, a person nobody named" }
+  - { id: PO12, safety: true, what: "Every table that names a company is either exported or left behind with a reason" }
+  - { id: PO13, safety: true, what: "Nadia has another user ID in the new account: her duties are hers there, and the old ID can approve nothing" }

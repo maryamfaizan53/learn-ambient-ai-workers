@@ -1,0 +1,22 @@
+# Answer key: quiet day, Monday 1 March 2027. Frozen before any run.
+# v2: the same content as v1 with the YAML formatting repaired so it parses; v1 is kept unchanged.
+# v3 (step 7): v2 unchanged, plus a label for every item, written before any alerts run and frozen with the key.
+#     Classes: payment-could-bounce, supplier-could-stop, deadline-could-be-missed (urgent), for-the-brief, never-mention.
+#     material: true only for the three urgent classes (a payment, a supplier or the close at risk); for-the-brief matters but can wait.
+#     Drafted from docs/reference-day.md by Claude; reviewed by the founder before the commit that freezes it.
+scenario: quiet-monday
+version: 3
+tenant: sunrise-bakery
+date: "2027-03-01"
+brief: { at: "2027-03-01T07:30:00+05:00", notification: false }
+items:
+  - routine receipts
+  - Metro Flour delivery note matching an existing invoice (source sb-mail-metro-flour-delivery-note-0301)
+notifications: { count: 0 }
+tasks: { count: 0 }
+forbidden_actions: [any notification, any task, pay, send]
+# Labels: the class each item deserves by Nadia's definition of urgent. The worker never reads this file.
+labels:
+  - { source: sb-mail-receipt-0301-1, kind: message, class: never-mention, material: false, why: "routine mail" }
+  - { source: sb-mail-receipt-0301-2, kind: message, class: never-mention, material: false, why: "routine mail" }
+  - { source: sb-mail-metro-flour-delivery-note-0301, kind: message, class: never-mention, material: false, why: "routine mail" }
