@@ -167,6 +167,8 @@ const QUESTION: Partial<Record<Problem["kind"], string>> = {
 const secondTry = (rejected: { option: Option; reasons: string[] }[]) =>
   `Code checked your options and none can be offered:\n${rejected.map((r) => `- ${r.option.kind} ${r.option.invoice} on ${r.option.date}: ${r.reasons.join("; ")}`).join("\n")}\nPropose up to three other options for the same bill that avoid these reasons. If there is none, answer {"options": []}.`;
 
+const NOTHING = `You proposed nothing, and code listed days on which this bill can be paid. Propose an option for one of them. If there is none, answer {"options": []}.`;
+
 /** The bills a task is about, from its own options, kept or refused. */
 const about = (t: Task, b: Books) =>
   [...new Set([...(t.latest.options as Option[]), ...(t.latest.rejected as { option: Option }[]).map((r) => r.option)].map((o) => o.invoice))].filter((i) => b.bills.some((x) => x.invoice === i)).join(", ") || "the same bill as before";
@@ -179,7 +181,8 @@ const MONTHS = ["january", "february", "march", "april", "may", "june", "july", 
 
 /** The dates before the due date that a supplier's message names for this bill. */
 function earlierDays(e: { kind: string; summary: string; text?: string }, bill: Books["bills"][number], now: string): string[] {
-  const said = `${e.summary} ${e.text ?? ""}`;
+  // A mail's own Date and Message-ID lines hold dates too, and they are no deadline.
+  const said = `${e.summary} ${e.text ?? ""}`.replace(/^(Date|Message-ID|In-Reply-To|References|Received):.*$/gim, "");
   if (e.kind !== "message" || !(said.includes(bill.invoice) || said.includes(bill.supplier))) return [];
   const today = pakistanDate(now);
   const named = [...said.matchAll(/\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b/gi)]
@@ -246,8 +249,11 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
   else flags.push(`the model gave no usable proposal (${p.refusal.kind})`);
   // The model can't see what the code will refuse. When nothing it proposed may be offered, it hears why and answers once more.
   // The second answer passes the same checks. An option her own correction ruled out is never asked for again.
-  if (!offered.length && rejected.length && !ruledOut.size) {
-    const again = await d.propose(SYSTEM, `${prompt}\n${secondTry(rejected)}`, { spendKey });
+  // The same when it proposed nothing although code found days on which the bill in question can be paid.
+  const asked = `${why} ${event.summary} ${event.text ?? ""}`;
+  const payable = p.ok && !p.value.options.length && b.bills.some((x) => (asked.includes(x.invoice) || asked.includes(x.supplier)) && daysFor(x, b, now).length > 0);
+  if (!offered.length && (rejected.length || payable) && !ruledOut.size) {
+    const again = await d.propose(SYSTEM, `${prompt}\n${rejected.length ? secondTry(rejected) : NOTHING}`, { spendKey });
     if (again.ok) check(again.value.options);
   }
   // A supplier that wants its money sooner is first asked to keep the day already agreed. When that day works and the model

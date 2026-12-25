@@ -19,7 +19,7 @@ import type { BrowserStep } from "../src/browser/store.ts";
 import { carryOn } from "../src/policy/carry-on.ts";
 import { browserWorld, DUTY, SB } from "../test/browser/world.ts";
 import { NADIA } from "../test/policy/world.ts";
-import { patient, pauseFor } from "./patient.ts";
+import { patient, pauseFor, restFor } from "./patient.ts";
 import { loadRecords, loadRule } from "./qualify.ts";
 import { MODEL } from "./replay.ts";
 
@@ -157,7 +157,7 @@ async function main(): Promise<number> {
   const port = createPort({ config: adapterConfigFromEnv(process.env), log, routes: { "read-statement": ref }, isQualified: qualifiedBy(loadRecords(), loadRule()) });
   const route = port.route("read-statement");
   if (!route.ok) throw new Error(`no live run, nothing was spent: ${route.refusal.detail}`);
-  const wait = patient({ pauseMs: pauseFor(provider) });
+  const wait = patient({ pauseMs: pauseFor(provider), restMs: restFor(provider) });
   let stopped: string | undefined;
   const live: typeof port = Object.create(port, { structured: { value: async (...a: Parameters<typeof port.structured>) => {
     if (stopped) throw new Error(stopped);

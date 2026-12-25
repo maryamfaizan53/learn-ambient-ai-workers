@@ -23,6 +23,15 @@ describe("patient: a live recording under a free plan's limits", () => {
     await expect(run([refused("401 unauthorized")]).go()).rejects.toThrow(/token/);
     await expect(run(Array.from({ length: 6 }, () => refused("429 rate limit reached"))).go()).rejects.toThrow(/still rate limited/);
   });
+  it("starts a call of several requests on an empty minute, and waits a whole minute after a limit", async () => {
+    const slept: number[] = [];
+    const wait = patient({ pauseMs: 10, restMs: 61_000, sleep: async (ms) => void slept.push(ms) });
+    const answers = [{ ok: true, value: 1 }, refused("429 rate limit reached, requests per minute. Please try again in 7s"), { ok: true, value: 2 }, { ok: true, value: 3 }] as R[];
+    await wait(async () => answers.shift()!, of);
+    expect(await wait(async () => answers.shift()!, of, true)).toEqual({ ok: true, value: 2 });
+    await wait(async () => answers.shift()!, of);
+    expect(slept).toEqual([61_000, 61_000, 10, 10]);
+  });
   it("gives back any other refusal: that one is the model's", async () => {
     const r: R = { ok: false, refusal: { kind: "schema", detail: "not JSON" } };
     expect(await run([r]).go()).toBe(r);

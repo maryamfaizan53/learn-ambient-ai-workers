@@ -45,6 +45,21 @@ describe("the day's options, in the model's own names", () => {
   });
 });
 
+// The live run on Groq, 25 Dec 2026: the model also offered to pay on Wednesday, and once it gave nothing at 08:30.
+describe("the day with Groq's own answers", () => {
+  it("pays on Thursday, the supplier's last day, not on Wednesday; and asks again when the model gives nothing", async () => {
+    const asked: string[] = [];
+    const propose = (async (_s: string, u: string) => {
+      asked.push(u);
+      const options = u.includes("You proposed nothing") ? [monday] : u.includes("sb-mail-metro-flour-terms") ? [pay("pay-wed-3", "2027-03-03"), pay("pay-thu-4", "2027-03-04"), friday] : [];
+      return { ok: true, value: { options } };
+    }) as unknown as BillsDeps["propose"];
+    const day = await runDay(await pgliteTenantDb(), standIn({ propose }));
+    expect(failed(day)).toEqual([]);
+    expect(asked.length).toBe(3);
+  }, MIN);
+});
+
 describe("the comparison can still fail", () => {
   it("fails a day where the model never gives the Friday option, whatever it is called", async () => {
     const day = await runDay(await pgliteTenantDb(), standIn({ propose: model([thursday, { ...monday, id: "ask-keep-friday" }], []).propose }));

@@ -21,7 +21,7 @@ import { policyOf, setPolicy } from "../src/switch/policy.ts";
 import { routesOf, setRoute } from "../src/switch/routes.ts";
 import { pgliteTenantDb } from "../test/contract/pglite-db.ts";
 import { DAY, runDay, stopOnce, type DayModel } from "../test/replay/run.ts";
-import { patient, pauseFor, type Refusal } from "./patient.ts";
+import { patient, pauseFor, restFor, type Refusal } from "./patient.ts";
 import { loadRecords, loadRule } from "./qualify.ts";
 import { sunriseSources } from "./reference-day-level0.ts";
 import { BRIEF_QUESTION, loadKey, MODEL } from "./replay.ts";
@@ -59,7 +59,7 @@ async function main() {
     const spent = (await log.list(DAY.tenant)).reduce((s, r) => s + r.costUsd, 0);
     if (spent >= budget) throw new Error(`stopped: $${spent.toFixed(4)} spent of the budget of $${budget}`);
   };
-  const waits = Object.fromEntries(Provider.options.map((p) => [p, patient({ pauseMs: pauseFor(p) })]));
+  const waits = Object.fromEntries(Provider.options.map((p) => [p, patient({ pauseMs: pauseFor(p), restMs: restFor(p) })]));
   const current = async (duty: string) => { const r = await port.route(duty, DAY.tenant); if (!r.ok) throw new Error(r.refusal.detail); return r.ref; };
   const refusal = (r: { ok: true } | { ok: false; refusal: Refusal }) => (r.ok ? undefined : r.refusal);
   const classify = portClassifier(port, DAY.tenant);
@@ -73,7 +73,7 @@ async function main() {
       await checkpoint(cp, { companyId: DAY.tenant, duty: "morning-brief" }, m);
       const sources = await sunriseSources();
       try {
-        const r = await waits[m.provider](() => askLevel0({ storage: new MemoryStorage(), models: port.modelsFor({ companyId: DAY.tenant, duty: "morning-brief" }), model: m, sources, asOf, question: BRIEF_QUESTION, requestId: `brief-${crypto.randomUUID()}`, budget: { ...LEVEL0_BUDGET, maxTurns: b.model_requests_per_run } }), (x) => (x.stoppedBy === "error" ? { kind: "provider-error", detail: x.error ?? "" } : undefined));
+        const r = await waits[m.provider](() => askLevel0({ storage: new MemoryStorage(), models: port.modelsFor({ companyId: DAY.tenant, duty: "morning-brief" }), model: m, sources, asOf, question: BRIEF_QUESTION, requestId: `brief-${crypto.randomUUID()}`, budget: { ...LEVEL0_BUDGET, maxTurns: b.model_requests_per_run } }), (x) => (x.stoppedBy === "error" ? { kind: "provider-error", detail: x.error ?? "" } : undefined), true);
         return { text: r.answer || `The brief could not be written (${r.stoppedBy}).` };
       } finally {
         await sources.close();
