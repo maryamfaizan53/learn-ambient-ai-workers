@@ -4,7 +4,7 @@
 // duty owner's verified identity. Pause and cancel make the duty do less, so the owner's own request applies at once.
 // The accountant may propose, never apply. A message's text is never an identity and never an approval.
 import { ACCOUNTANT_TOPICS, FIELD_RULES, type FieldRules } from "./field-rules.ts";
-import { DEFAULTS, DutySpec, readBack, type DutyChange, type DutyField, type Identity } from "./schema.ts";
+import { BRIEF_BUDGET, DEFAULTS, DutySpec, readBack, type DutyChange, type DutyField, type Identity } from "./schema.ts";
 import type { DutyStore } from "./store.ts";
 
 export type Outcome =
@@ -50,7 +50,7 @@ export async function requestChange(store: DutyStore, who: Identity, change: Dut
     if (who.role !== "owner" && who.role !== "accountant") return { ok: false, reason: "only the owner or the accountant may propose a duty" };
     const kind = change.fields.kind ?? "custom";
     const id = change.duty_id ?? kind;
-    const parsed = DutySpec.safeParse({ ...DEFAULTS, title: change.fields.title ?? kind, instruction: change.fields.instruction ?? words, kind, ...change.fields, id, owner: who.role === "owner" ? who.userId : (await ownerOf(store, who.orgId)) ?? "" });
+    const parsed = DutySpec.safeParse({ ...DEFAULTS, ...(kind === "morning-brief" ? { budget: BRIEF_BUDGET } : {}), title: change.fields.title ?? kind, instruction: change.fields.instruction ?? words, kind, ...change.fields, id, owner: who.role === "owner" ? who.userId : (await ownerOf(store, who.orgId)) ?? "" });
     if (!parsed.success) return { ok: false, reason: `that duty doesn't check: ${parsed.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}` };
     if (!parsed.data.owner) return { ok: false, reason: "this company has no owner on record to confirm the duty" };
     const rb = readBack(parsed.data);

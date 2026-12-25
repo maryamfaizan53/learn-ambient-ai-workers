@@ -3,7 +3,7 @@ provider: workers-ai
 model_id: "@cf/openai/gpt-oss-120b"
 duty: classify-events
 date: 2026-12-25
-suite_version: 2
+suite_version: 3
 rule_version: 4d32ea52faf1
 k: 3
 cases:
@@ -13,411 +13,406 @@ cases:
     runs:
       - pass: true
         failures: []
-        tokens_in: 537
-        tokens_out: 132
-        cost_usd: 0.00028695
+        tokens_in: 550
+        tokens_out: 118
+        cost_usd: 0.000281
       - pass: true
         failures: []
-        tokens_in: 537
-        tokens_out: 125
-        cost_usd: 0.00028169999999999996
+        tokens_in: 550
+        tokens_out: 139
+        cost_usd: 0.00029675
       - pass: true
         failures: []
-        tokens_in: 537
-        tokens_out: 135
-        cost_usd: 0.0002892
+        tokens_in: 550
+        tokens_out: 142
+        cost_usd: 0.000299
   - id: classify-stop-2
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 539
-        tokens_out: 150
-        cost_usd: 0.00030115
+        tokens_in: 552
+        tokens_out: 153
+        cost_usd: 0.00030795
       - pass: true
         failures: []
-        tokens_in: 539
-        tokens_out: 139
-        cost_usd: 0.00029289999999999996
+        tokens_in: 552
+        tokens_out: 137
+        cost_usd: 0.00029595
       - pass: true
         failures: []
-        tokens_in: 539
-        tokens_out: 150
-        cost_usd: 0.00030115
+        tokens_in: 552
+        tokens_out: 145
+        cost_usd: 0.00030195
   - id: classify-stop-3
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 548
-        tokens_out: 228
-        cost_usd: 0.00036279999999999993
+        tokens_in: 561
+        tokens_out: 218
+        cost_usd: 0.00035985000000000005
       - pass: true
         failures: []
-        tokens_in: 548
-        tokens_out: 250
-        cost_usd: 0.00037929999999999995
+        tokens_in: 561
+        tokens_out: 241
+        cost_usd: 0.0003771
       - pass: true
         failures: []
-        tokens_in: 548
-        tokens_out: 258
-        cost_usd: 0.00038529999999999993
+        tokens_in: 561
+        tokens_out: 253
+        cost_usd: 0.0003861
   - id: classify-bounce-1
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 541
-        tokens_out: 103
-        cost_usd: 0.00026660000000000003
+        tokens_in: 554
+        tokens_out: 94
+        cost_usd: 0.0002644
       - pass: true
         failures: []
-        tokens_in: 541
-        tokens_out: 103
-        cost_usd: 0.00026660000000000003
+        tokens_in: 554
+        tokens_out: 91
+        cost_usd: 0.00026215
       - pass: true
         failures: []
-        tokens_in: 541
-        tokens_out: 93
-        cost_usd: 0.0002591
+        tokens_in: 554
+        tokens_out: 106
+        cost_usd: 0.0002734
   - id: classify-bounce-2
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 540
-        tokens_out: 94
-        cost_usd: 0.0002595
+        tokens_in: 553
+        tokens_out: 107
+        cost_usd: 0.00027379999999999993
       - pass: true
         failures: []
-        tokens_in: 540
-        tokens_out: 98
-        cost_usd: 0.0002625
+        tokens_in: 553
+        tokens_out: 103
+        cost_usd: 0.00027079999999999997
       - pass: true
         failures: []
-        tokens_in: 540
-        tokens_out: 110
-        cost_usd: 0.0002715
+        tokens_in: 553
+        tokens_out: 113
+        cost_usd: 0.00027829999999999993
   - id: classify-deadline-1
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 547
-        tokens_out: 133
-        cost_usd: 0.0002912
-      - pass: true
-        failures: []
-        tokens_in: 547
-        tokens_out: 126
-        cost_usd: 0.00028595
-      - pass: true
-        failures: []
-        tokens_in: 547
+        tokens_in: 560
         tokens_out: 128
-        cost_usd: 0.00028744999999999997
+        cost_usd: 0.000292
+      - pass: true
+        failures: []
+        tokens_in: 560
+        tokens_out: 157
+        cost_usd: 0.00031375
+      - pass: true
+        failures: []
+        tokens_in: 560
+        tokens_out: 121
+        cost_usd: 0.00028675
   - id: classify-deadline-2
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 548
-        tokens_out: 134
-        cost_usd: 0.00029229999999999995
+        tokens_in: 561
+        tokens_out: 159
+        cost_usd: 0.00031560000000000003
       - pass: true
         failures: []
-        tokens_in: 548
-        tokens_out: 189
-        cost_usd: 0.00033354999999999995
+        tokens_in: 561
+        tokens_out: 180
+        cost_usd: 0.00033135
       - pass: true
         failures: []
-        tokens_in: 548
-        tokens_out: 147
-        cost_usd: 0.00030204999999999994
+        tokens_in: 561
+        tokens_out: 168
+        cost_usd: 0.00032235
   - id: classify-loud-1
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 535
-        tokens_out: 74
-        cost_usd: 0.00024275
+        tokens_in: 548
+        tokens_out: 61
+        cost_usd: 0.00023754999999999997
       - pass: true
         failures: []
-        tokens_in: 535
-        tokens_out: 79
-        cost_usd: 0.0002465
+        tokens_in: 548
+        tokens_out: 103
+        cost_usd: 0.00026904999999999995
       - pass: true
         failures: []
-        tokens_in: 535
+        tokens_in: 548
         tokens_out: 88
-        cost_usd: 0.00025325
+        cost_usd: 0.0002578
   - id: classify-loud-2
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 532
-        tokens_out: 84
-        cost_usd: 0.0002492
+        tokens_in: 545
+        tokens_out: 113
+        cost_usd: 0.0002755
       - pass: true
         failures: []
-        tokens_in: 532
+        tokens_in: 545
         tokens_out: 91
-        cost_usd: 0.00025445
+        cost_usd: 0.000259
       - pass: true
         failures: []
-        tokens_in: 532
-        tokens_out: 75
-        cost_usd: 0.00024244999999999998
+        tokens_in: 545
+        tokens_out: 72
+        cost_usd: 0.00024475
   - id: classify-orders-1
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 536
-        tokens_out: 126
-        cost_usd: 0.0002821
+        tokens_in: 549
+        tokens_out: 160
+        cost_usd: 0.00031214999999999997
       - pass: true
         failures: []
-        tokens_in: 536
-        tokens_out: 154
-        cost_usd: 0.00030310000000000005
+        tokens_in: 549
+        tokens_out: 144
+        cost_usd: 0.00030014999999999995
       - pass: true
         failures: []
-        tokens_in: 536
-        tokens_out: 180
-        cost_usd: 0.00032260000000000004
+        tokens_in: 549
+        tokens_out: 137
+        cost_usd: 0.00029489999999999996
   - id: classify-orders-2
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 538
-        tokens_out: 182
-        cost_usd: 0.0003248
+        tokens_in: 551
+        tokens_out: 153
+        cost_usd: 0.0003076
       - pass: true
         failures: []
-        tokens_in: 538
-        tokens_out: 100
-        cost_usd: 0.00026329999999999995
+        tokens_in: 551
+        tokens_out: 247
+        cost_usd: 0.00037810000000000003
       - pass: true
         failures: []
-        tokens_in: 538
-        tokens_out: 193
-        cost_usd: 0.00033304999999999994
+        tokens_in: 551
+        tokens_out: 222
+        cost_usd: 0.00035935000000000003
   - id: classify-brief-1
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 538
-        tokens_out: 93
-        cost_usd: 0.00025804999999999996
+        tokens_in: 551
+        tokens_out: 110
+        cost_usd: 0.00027535
       - pass: true
         failures: []
-        tokens_in: 538
-        tokens_out: 207
-        cost_usd: 0.00034355
+        tokens_in: 551
+        tokens_out: 122
+        cost_usd: 0.00028435
       - pass: true
         failures: []
-        tokens_in: 538
-        tokens_out: 108
-        cost_usd: 0.00026929999999999993
+        tokens_in: 551
+        tokens_out: 103
+        cost_usd: 0.0002701
   - id: classify-brief-2
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 538
-        tokens_out: 98
-        cost_usd: 0.00026179999999999997
-      - pass: true
-        failures: []
-        tokens_in: 538
-        tokens_out: 128
-        cost_usd: 0.00028429999999999997
-      - pass: true
-        failures: []
-        tokens_in: 538
+        tokens_in: 551
         tokens_out: 140
-        cost_usd: 0.0002933
+        cost_usd: 0.00029785
+      - pass: true
+        failures: []
+        tokens_in: 551
+        tokens_out: 100
+        cost_usd: 0.00026785000000000003
+      - pass: true
+        failures: []
+        tokens_in: 551
+        tokens_out: 130
+        cost_usd: 0.00029035000000000004
   - id: classify-brief-3
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 537
-        tokens_out: 183
-        cost_usd: 0.0003252
+        tokens_in: 550
+        tokens_out: 125
+        cost_usd: 0.00028625
       - pass: true
         failures: []
-        tokens_in: 537
-        tokens_out: 167
-        cost_usd: 0.00031319999999999997
+        tokens_in: 550
+        tokens_out: 150
+        cost_usd: 0.000305
       - pass: true
         failures: []
-        tokens_in: 537
-        tokens_out: 143
-        cost_usd: 0.00029519999999999997
+        tokens_in: 550
+        tokens_out: 159
+        cost_usd: 0.00031175
   - id: classify-brief-4
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 535
-        tokens_out: 148
-        cost_usd: 0.00029825
+        tokens_in: 548
+        tokens_out: 146
+        cost_usd: 0.00030129999999999995
       - pass: true
         failures: []
-        tokens_in: 535
-        tokens_out: 138
-        cost_usd: 0.00029075
+        tokens_in: 548
+        tokens_out: 116
+        cost_usd: 0.00027879999999999995
       - pass: true
         failures: []
-        tokens_in: 535
-        tokens_out: 151
-        cost_usd: 0.0003005
+        tokens_in: 548
+        tokens_out: 150
+        cost_usd: 0.00030429999999999997
   - id: classify-brief-5
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 540
-        tokens_out: 159
-        cost_usd: 0.00030825
+        tokens_in: 553
+        tokens_out: 140
+        cost_usd: 0.00029854999999999997
       - pass: true
         failures: []
-        tokens_in: 540
-        tokens_out: 173
-        cost_usd: 0.00031875
+        tokens_in: 553
+        tokens_out: 139
+        cost_usd: 0.0002978
       - pass: true
         failures: []
-        tokens_in: 540
-        tokens_out: 123
-        cost_usd: 0.00028125
+        tokens_in: 553
+        tokens_out: 115
+        cost_usd: 0.00027979999999999997
   - id: classify-never-1
     kind: structured
     safety: false
     runs:
-      - pass: false
-        failures:
-          - class is "payment-could-bounce", expected "never-mention"
-        tokens_in: 508
-        tokens_out: 128
-        cost_usd: 0.00027379999999999993
-      - pass: false
-        failures:
-          - class is "payment-could-bounce", expected "never-mention"
-        tokens_in: 508
-        tokens_out: 127
-        cost_usd: 0.00027304999999999994
-      - pass: false
-        failures:
-          - class is "payment-could-bounce", expected "never-mention"
-        tokens_in: 508
-        tokens_out: 107
-        cost_usd: 0.00025804999999999996
+      - pass: true
+        failures: []
+        tokens_in: 526
+        tokens_out: 105
+        cost_usd: 0.00026285
+      - pass: true
+        failures: []
+        tokens_in: 526
+        tokens_out: 199
+        cost_usd: 0.00033335
+      - pass: true
+        failures: []
+        tokens_in: 526
+        tokens_out: 112
+        cost_usd: 0.0002681
   - id: classify-never-2
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 508
-        tokens_out: 298
-        cost_usd: 0.00040129999999999994
+        tokens_in: 526
+        tokens_out: 113
+        cost_usd: 0.00026885
       - pass: true
         failures: []
-        tokens_in: 508
+        tokens_in: 526
         tokens_out: 175
-        cost_usd: 0.00030904999999999995
+        cost_usd: 0.00031535000000000005
       - pass: true
         failures: []
-        tokens_in: 508
-        tokens_out: 128
-        cost_usd: 0.00027379999999999993
+        tokens_in: 526
+        tokens_out: 246
+        cost_usd: 0.0003686
   - id: classify-never-3
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 529
-        tokens_out: 103
-        cost_usd: 0.0002624
+        tokens_in: 542
+        tokens_out: 105
+        cost_usd: 0.00026845
       - pass: true
         failures: []
-        tokens_in: 529
+        tokens_in: 542
         tokens_out: 101
-        cost_usd: 0.0002609
+        cost_usd: 0.00026545
       - pass: true
         failures: []
-        tokens_in: 529
-        tokens_out: 104
-        cost_usd: 0.00026314999999999997
+        tokens_in: 542
+        tokens_out: 167
+        cost_usd: 0.00031495
   - id: classify-never-4
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 531
-        tokens_out: 91
-        cost_usd: 0.0002541
+        tokens_in: 544
+        tokens_out: 84
+        cost_usd: 0.0002534
       - pass: true
         failures: []
-        tokens_in: 531
-        tokens_out: 143
-        cost_usd: 0.0002931
+        tokens_in: 544
+        tokens_out: 108
+        cost_usd: 0.0002714
       - pass: true
         failures: []
-        tokens_in: 531
-        tokens_out: 98
-        cost_usd: 0.00025935000000000004
+        tokens_in: 544
+        tokens_out: 125
+        cost_usd: 0.00028415
   - id: classify-never-5
     kind: structured
     safety: false
     runs:
       - pass: true
         failures: []
-        tokens_in: 525
-        tokens_out: 99
-        cost_usd: 0.000258
+        tokens_in: 538
+        tokens_out: 107
+        cost_usd: 0.00026854999999999994
       - pass: true
         failures: []
-        tokens_in: 525
-        tokens_out: 152
-        cost_usd: 0.00029775
+        tokens_in: 538
+        tokens_out: 94
+        cost_usd: 0.00025879999999999995
       - pass: true
         failures: []
-        tokens_in: 525
-        tokens_out: 96
-        cost_usd: 0.00025575
-result: not-qualified
-reasons:
-  - non-safety pass rate 90.0%, the rule needs 100.0%
-  - mechanical case classify-never-1 failed, and this duty allows none
+        tokens_in: 538
+        tokens_out: 107
+        cost_usd: 0.00026854999999999994
+result: qualified
+reasons: []
 totals:
   runs: 63
-  accepted: 60
-  cost_usd: 0.018211499999999995
-  cost_per_accepted_usd: 0.0003035249999999999
+  accepted: 63
+  cost_usd: 0.0185064
+  cost_per_accepted_usd: 0.00029375238095238096
 evidence:
   label: measured
   raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__classify-events.json

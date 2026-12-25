@@ -184,15 +184,20 @@ const asPayment = (o: Proposal["options"][number], b: Books): Proposal["options"
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
-/** The one earlier date a supplier's message names for this bill, or none. It only ever chooses among days code has checked. */
-function askedBy(e: { kind: string; summary: string; text?: string }, bill: Books["bills"][number], now: string): string | undefined {
+/** The dates before the due date that a supplier's message names for this bill. */
+function earlierDays(e: { kind: string; summary: string; text?: string }, bill: Books["bills"][number], now: string): string[] {
   const said = `${e.summary} ${e.text ?? ""}`;
-  if (e.kind !== "message" || !(said.includes(bill.invoice) || said.includes(bill.supplier))) return undefined;
+  if (e.kind !== "message" || !(said.includes(bill.invoice) || said.includes(bill.supplier))) return [];
   const today = pakistanDate(now);
   const named = [...said.matchAll(/\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b/gi)]
     .map((m) => `${today.slice(0, 4)}-${String(MONTHS.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`)
     .concat([...said.matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)].map((m) => m[0]));
-  const early = [...new Set(named)].filter((d) => d >= today && d < bill.due);
+  return [...new Set(named)].filter((d) => d >= today && d < bill.due);
+}
+
+/** The one earlier date it names, or none. It only ever chooses among days code has checked. */
+function askedBy(e: { kind: string; summary: string; text?: string }, bill: Books["bills"][number], now: string): string | undefined {
+  const early = earlierDays(e, bill, now);
   return early.length === 1 ? early[0] : undefined;
 }
 
@@ -251,6 +256,21 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
   if (!offered.length && rejected.length && !ruledOut.size) {
     const again = await d.propose(SYSTEM, `${prompt}\n${secondTry(rejected)}`, { spendKey });
     if (again.ok) check(again.value.options);
+  }
+  // A supplier that wants its money sooner is first asked to keep the day already agreed. When that day works and the model
+  // left it out, the model is asked for it once. Its answer passes the same checks.
+  const sooner = b.bills.find((x) => earlierDays(event, x, now).length);
+  const agreed = (o: { kind: string; invoice: string; date: string }) => o.kind === "ask_supplier_to_accept" && o.invoice === sooner?.invoice && o.date === sooner.due;
+  if (sooner && offered.length && !ruledOut.size && daysFor(sooner, b, now).includes(sooner.due) && !offered.some((x) => agreed(x.option)) && !rejected.some((x) => agreed(x.option))) {
+    const more = await d.propose(SYSTEM, `${prompt}\nYou left out one option: asking the supplier to keep ${sooner.invoice} on ${weekday(sooner.due)} ${sooner.due}, the day already agreed. Propose only that option, with its draft.`, { spendKey });
+    if (more.ok) check(more.value.options.filter(agreed));
+  }
+  // Nobody asks a supplier to wait longer while the bill can still be paid by its due date.
+  for (const late of offered.filter((x) => x.option.kind === "ask_supplier_to_accept" && !keep.some((k) => k.kind === x.option.kind && k.invoice === x.option.invoice && k.date === x.option.date))) {
+    const bill = b.bills.find((x) => x.invoice === late.option.invoice);
+    if (!bill || late.option.date <= bill.due || !offered.some((x) => x.option.invoice === bill.invoice && x.option.date <= bill.due)) continue;
+    offered.splice(offered.indexOf(late), 1);
+    rejected.push({ option: late.option, reasons: [`${bill.invoice} can still be paid by ${weekday(bill.due)} ${bill.due}, so there is no need to ask for a later day`] });
   }
   const run = runKeepsPayroll({ ledger: b.ledger, payroll: b.payroll });
   if (!run.ok) for (const inv of new Set(b.ledger.movements.filter((m) => m.kind === "payment").map((m) => m.invoice))) flags.push(`${inv} can no longer stay in ${weekday(b.payroll.date)}'s run without breaking the payroll rule (payday balance ${show(run.payday.value)}, payroll ${show(b.payroll.amount)})`);

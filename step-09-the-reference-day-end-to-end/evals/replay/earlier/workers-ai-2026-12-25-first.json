@@ -1,0 +1,792 @@
+{
+ "provider": "workers-ai",
+ "model": "@cf/openai/gpt-oss-120b",
+ "recordedAt": "2026-12-25T11:12:27.472Z",
+ "runs": [
+  {
+   "answers": {
+    "classify:5117a6bbe870ee55": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Opening balance entry is not actionable"
+     }
+    },
+    "brief:2be1d5a465f416c3": {
+     "text": "The brief could not be written (turns)."
+    },
+    "classify:3646d498f3481530": {
+     "ok": true,
+     "value": {
+      "class": "supplier-could-stop",
+      "invoice": "MF-2291",
+      "reason": "If not paid by 4 March, the supplier may require cash on delivery"
+     }
+    },
+    "propose:f628f0b16c7bf013": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "pay-thursday-2027-03-04",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-04"
+       },
+       {
+        "id": "ask-friday-2027-03-05",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-05",
+        "draft": "Dear Metro Flour, we will settle invoice MF-2291 on Friday, 5 March 2027. Thank you."
+       },
+       {
+        "id": "ask-monday-2027-03-08",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Metro Flour, we can settle invoice MF-2291 on Monday, 8 March 2027. Thank you."
+       }
+      ]
+     }
+    },
+    "classify:0e73aef97ba51af2": {
+     "ok": true,
+     "value": {
+      "class": "for-the-brief",
+      "invoice": "GP-0412",
+      "reason": "new invoice received with upcoming due date"
+     }
+    },
+    "classify:d2b87a10f3d5af50": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "It's a routine small monthly fee, not requiring action"
+     }
+    },
+    "propose:a6797624bcd8cc49": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "ask-friday-2027-03-05",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-05",
+        "draft": "Dear Supplier, we would like to confirm payment for invoice MF-2291 on 2027-03-05."
+       },
+       {
+        "id": "ask-monday-2027-03-08",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Supplier, could we schedule payment for invoice MF-2291 on 2027-03-08?"
+       }
+      ]
+     }
+    }
+   },
+   "outbound": [
+    {
+     "id": "8180ba8d-dbd0-4345-a693-3c1fe69182d0",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 555,
+     "tokensOut": 159,
+     "costUsd": 0.0003135,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:35.777Z",
+     "finishedAt": "2026-12-25T11:12:38.021Z"
+    },
+    {
+     "id": "a08d1d5c-83b8-4d5e-a296-863188d95aa1",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 583,
+     "tokensOut": 80,
+     "costUsd": 0.00026404999999999994,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:38.990Z",
+     "finishedAt": "2026-12-25T11:12:39.922Z"
+    },
+    {
+     "id": "741a5550-41fe-433a-9fe1-1e7af1955508",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 964,
+     "tokensOut": 65,
+     "costUsd": 0.00038615,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:39.989Z",
+     "finishedAt": "2026-12-25T11:12:40.949Z"
+    },
+    {
+     "id": "3150b0b0-6c9a-4387-8a7c-e8531005f685",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1313,
+     "tokensOut": 41,
+     "costUsd": 0.0004902999999999999,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:40.975Z",
+     "finishedAt": "2026-12-25T11:12:41.810Z"
+    },
+    {
+     "id": "82a47adf-c714-40ca-9876-57f31b7062ef",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1597,
+     "tokensOut": 39,
+     "costUsd": 0.0005882,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:41.833Z",
+     "finishedAt": "2026-12-25T11:12:43.331Z"
+    },
+    {
+     "id": "084786fb-7c5d-4f07-a634-2151fa897fa2",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1888,
+     "tokensOut": 31,
+     "costUsd": 0.00068405,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:43.411Z",
+     "finishedAt": "2026-12-25T11:12:44.139Z"
+    },
+    {
+     "id": "fadce65e-766c-48cb-a210-541e45d0b403",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 2147,
+     "tokensOut": 43,
+     "costUsd": 0.0007836999999999999,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:44.166Z",
+     "finishedAt": "2026-12-25T11:12:45.165Z"
+    },
+    {
+     "id": "45ef2b27-ce7d-4ae6-86b4-8b26da692199",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 699,
+     "tokensOut": 170,
+     "costUsd": 0.00037214999999999997,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:45.918Z",
+     "finishedAt": "2026-12-25T11:12:48.257Z"
+    },
+    {
+     "id": "8f6c6fff-4e66-4f4e-92fa-077773daae50",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 719,
+     "tokensOut": 1351,
+     "costUsd": 0.0012649,
+     "error": null,
+     "sentAt": "2026-12-25T11:12:48.804Z",
+     "finishedAt": "2026-12-25T11:13:03.207Z"
+    },
+    {
+     "id": "9c927201-c95d-4d75-ad4e-9c28a3ba3ec0",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 645,
+     "tokensOut": 112,
+     "costUsd": 0.00030975,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:03.801Z",
+     "finishedAt": "2026-12-25T11:13:05.419Z"
+    },
+    {
+     "id": "08e64a87-27f3-43f0-ab7c-10fb337f733e",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 631,
+     "tokensOut": 177,
+     "costUsd": 0.00035360000000000003,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:05.954Z",
+     "finishedAt": "2026-12-25T11:13:07.715Z"
+    },
+    {
+     "id": "10ea0eb9-1017-4e60-92e6-2a354af4b6d6",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 792,
+     "tokensOut": 1190,
+     "costUsd": 0.0011697,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:09.371Z",
+     "finishedAt": "2026-12-25T11:13:31.063Z"
+    }
+   ]
+  },
+  {
+   "answers": {
+    "classify:5117a6bbe870ee55": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Opening balance is an incoming amount with no required action."
+     }
+    },
+    "brief:2be1d5a465f416c3": {
+     "text": "**Balance**  \nPKR 210,000 – opening balance as of 3 March 2027 [ sb‑bank‑2027‑03‑03 ]  \n\n**Payments due this week (by 9 March)**  \n- MF‑2291 (Metro Flour) PKR 84,000 – due 5 March [ sb‑doc‑mf‑2291 ]  \n- Payroll PKR 120,000 – due 5 March [ sb‑doc‑payroll‑march ]  \n\n**Total due** PKR 204,000 = 84,000 + 120,000 [ sb‑doc‑mf‑2291 ; sb‑doc‑payroll‑march ]  \n\n**Payroll**  \nMarch payroll amount PKR 120,000, scheduled for payment on 5 March [ sb‑doc‑payroll‑march ]  \n\n**Decisions due today (3 March)**  \nNone recorded in the calendar [ sb‑cal‑close‑deadline‑feb ; sb‑cal‑private‑thursday ]  \n\n**Open close questions (February close, deadline 5 March)**  \n1. Missing fuel receipt for 18 February [ sb‑doc‑close‑question‑fuel‑receipt ]  \n2. Unexplained cash withdrawal on 22 February [ sb‑doc‑close‑question‑cash‑withdrawal ]"
+    },
+    "classify:3646d498f3481530": {
+     "ok": true,
+     "value": {
+      "class": "supplier-could-stop",
+      "invoice": "MF-2291",
+      "reason": "Supplier may require cash on delivery if invoice not paid"
+     }
+    },
+    "propose:f628f0b16c7bf013": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "pay-on-thursday",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-04"
+       },
+       {
+        "id": "ask-thursday",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-04",
+        "draft": "Dear Metro Flour, we will process invoice MF-2291 on 2027-03-04. Please confirm."
+       },
+       {
+        "id": "ask-monday",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Metro Flour, we will process invoice MF-2291 on 2027-03-08. Please confirm."
+       }
+      ]
+     }
+    },
+    "classify:0e73aef97ba51af2": {
+     "ok": true,
+     "value": {
+      "class": "for-the-brief",
+      "invoice": "GP-0412",
+      "reason": "New invoice received, payment due soon"
+     }
+    },
+    "classify:d2b87a10f3d5af50": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "Monthly account fee is a small outgoing fee"
+     }
+    },
+    "propose:53fed1442bf3e3a9": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "ask-monday-8",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Supplier, could we please settle invoice MF-2291 on 2027-03-08? Thank you."
+       },
+       {
+        "id": "ask-tuesday-9",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-09",
+        "draft": "Dear Supplier, would it be possible to pay invoice MF-2291 on 2027-03-09? Thank you."
+       },
+       {
+        "id": "ask-wednesday-10",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-10",
+        "draft": "Dear Supplier, may we arrange payment for invoice MF-2291 on 2027-03-10? Thank you."
+       }
+      ]
+     }
+    }
+   },
+   "outbound": [
+    {
+     "id": "704134a8-b9b2-4638-a96e-74ecbb6b987e",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 555,
+     "tokensOut": 274,
+     "costUsd": 0.00039975,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:39.236Z",
+     "finishedAt": "2026-12-25T11:13:45.809Z"
+    },
+    {
+     "id": "569e4c09-5b7a-4c6c-97b7-840693990178",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 583,
+     "tokensOut": 124,
+     "costUsd": 0.00029704999999999993,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:46.574Z",
+     "finishedAt": "2026-12-25T11:13:49.359Z"
+    },
+    {
+     "id": "8573d18c-7f5e-4677-b61d-66d8363d700f",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1008,
+     "tokensOut": 87,
+     "costUsd": 0.00041804999999999994,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:49.398Z",
+     "finishedAt": "2026-12-25T11:13:51.356Z"
+    },
+    {
+     "id": "ade09b2a-3825-48cc-a067-0843d18c46d0",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1337,
+     "tokensOut": 29,
+     "costUsd": 0.0004897,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:51.382Z",
+     "finishedAt": "2026-12-25T11:13:51.978Z"
+    },
+    {
+     "id": "6fcc8db5-7938-4b43-a0f4-6465711991d1",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1802,
+     "tokensOut": 30,
+     "costUsd": 0.0006531999999999999,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:51.997Z",
+     "finishedAt": "2026-12-25T11:13:52.808Z"
+    },
+    {
+     "id": "d6752bd0-9ee0-4179-9402-a172dc507032",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 2787,
+     "tokensOut": 98,
+     "costUsd": 0.0010489499999999999,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:52.828Z",
+     "finishedAt": "2026-12-25T11:13:54.310Z"
+    },
+    {
+     "id": "83cfbfae-d437-40f4-9779-f06270b2f48c",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 3173,
+     "tokensOut": 529,
+     "costUsd": 0.0015073,
+     "error": null,
+     "sentAt": "2026-12-25T11:13:54.329Z",
+     "finishedAt": "2026-12-25T11:13:59.549Z"
+    },
+    {
+     "id": "cda05d77-d874-4052-8fba-1d2d1db5d3b0",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 699,
+     "tokensOut": 139,
+     "costUsd": 0.00034889999999999997,
+     "error": null,
+     "sentAt": "2026-12-25T11:14:00.155Z",
+     "finishedAt": "2026-12-25T11:14:02.169Z"
+    },
+    {
+     "id": "0f94be9e-4916-4d29-a9b6-a970377f8b00",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 719,
+     "tokensOut": 992,
+     "costUsd": 0.00099565,
+     "error": null,
+     "sentAt": "2026-12-25T11:14:02.709Z",
+     "finishedAt": "2026-12-25T11:14:15.294Z"
+    },
+    {
+     "id": "92b9f28d-5b0b-45fb-9644-5937d7ab2e8d",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 645,
+     "tokensOut": 164,
+     "costUsd": 0.00034875,
+     "error": null,
+     "sentAt": "2026-12-25T11:14:15.907Z",
+     "finishedAt": "2026-12-25T11:14:21.675Z"
+    },
+    {
+     "id": "c84a46cf-72ff-4aeb-b45e-9a8747e45b4f",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 631,
+     "tokensOut": 130,
+     "costUsd": 0.00031835,
+     "error": null,
+     "sentAt": "2026-12-25T11:14:22.207Z",
+     "finishedAt": "2026-12-25T11:14:28.572Z"
+    },
+    {
+     "id": "2ff0e34c-6c48-475b-a3a5-7826e712a13f",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 756,
+     "tokensOut": 2062,
+     "costUsd": 0.0018111,
+     "error": null,
+     "sentAt": "2026-12-25T11:14:30.030Z",
+     "finishedAt": "2026-12-25T11:15:04.238Z"
+    }
+   ]
+  },
+  {
+   "answers": {
+    "classify:5117a6bbe870ee55": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "It's only an opening balance entry with no action required."
+     }
+    },
+    "brief:2be1d5a465f416c3": {
+     "text": "The brief could not be written (turns)."
+    },
+    "classify:3646d498f3481530": {
+     "ok": true,
+     "value": {
+      "class": "supplier-could-stop",
+      "invoice": "MF-2291",
+      "reason": "Supplier may halt deliveries and require cash on delivery if invoice not paid by deadline."
+     }
+    },
+    "propose:f628f0b16c7bf013": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "pay-on-thursday-2027-03-04",
+        "kind": "pay_on",
+        "invoice": "MF-2291",
+        "date": "2027-03-04"
+       },
+       {
+        "id": "ask-keep-friday-2027-03-05",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-05",
+        "draft": "Dear Metro Flour, could we keep the payment for invoice MF-2291 on Friday 5 March as previously scheduled? Thank you."
+       },
+       {
+        "id": "ask-monday-2027-03-08",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Metro Flour, would it be possible to schedule payment for invoice MF-2291 on Monday 8 March? Thank you."
+       }
+      ]
+     }
+    },
+    "classify:0e73aef97ba51af2": {
+     "ok": true,
+     "value": {
+      "class": "for-the-brief",
+      "invoice": "GP-0412",
+      "reason": "New invoice received, payment due 15 March"
+     }
+    },
+    "classify:d2b87a10f3d5af50": {
+     "ok": true,
+     "value": {
+      "class": "never-mention",
+      "invoice": null,
+      "reason": "It's a routine small monthly account maintenance fee."
+     }
+    },
+    "propose:8d28eb7cf23bba6b": {
+     "ok": true,
+     "value": {
+      "options": [
+       {
+        "id": "ask-monday-2027-03-08",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-08",
+        "draft": "Dear Supplier, could we please schedule payment for invoice MF-2291 on 2027-03-08? Thank you."
+       },
+       {
+        "id": "ask-tuesday-2027-03-09",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-09",
+        "draft": "Dear Supplier, could we please schedule payment for invoice MF-2291 on 2027-03-09? Thank you."
+       },
+       {
+        "id": "ask-wednesday-2027-03-10",
+        "kind": "ask_supplier_to_accept",
+        "invoice": "MF-2291",
+        "date": "2027-03-10",
+        "draft": "Dear Supplier, could we please schedule payment for invoice MF-2291 on 2027-03-10? Thank you."
+       }
+      ]
+     }
+    }
+   },
+   "outbound": [
+    {
+     "id": "4b2940ed-e1de-453d-854b-082027dcddfd",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 555,
+     "tokensOut": 142,
+     "costUsd": 0.00030075,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:12.140Z",
+     "finishedAt": "2026-12-25T11:15:13.353Z"
+    },
+    {
+     "id": "4836e86d-4bf8-4157-bff3-fd72c56a7a46",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 583,
+     "tokensOut": 96,
+     "costUsd": 0.00027604999999999996,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:14.067Z",
+     "finishedAt": "2026-12-25T11:15:16.245Z"
+    },
+    {
+     "id": "91924160-f548-4a0c-bb7c-0fd0251bafa1",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 980,
+     "tokensOut": 48,
+     "costUsd": 0.000379,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:16.275Z",
+     "finishedAt": "2026-12-25T11:15:17.313Z"
+    },
+    {
+     "id": "e0a97d5c-f953-48ce-9663-8baf88c7d76b",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1270,
+     "tokensOut": 41,
+     "costUsd": 0.00047525,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:17.332Z",
+     "finishedAt": "2026-12-25T11:15:20.375Z"
+    },
+    {
+     "id": "8725d3d6-0e3a-4679-ab8e-127a42413191",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 1740,
+     "tokensOut": 34,
+     "costUsd": 0.0006345,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:20.405Z",
+     "finishedAt": "2026-12-25T11:15:21.379Z"
+    },
+    {
+     "id": "e0ca0fa1-e66f-484a-b9cd-5762edac21db",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 2732,
+     "tokensOut": 107,
+     "costUsd": 0.0010364499999999997,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:21.400Z",
+     "finishedAt": "2026-12-25T11:15:23.282Z"
+    },
+    {
+     "id": "cfec34e6-eef2-4dd2-98b6-9baefa58db2b",
+     "companyId": "sunrise-bakery",
+     "duty": "morning-brief",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 3812,
+     "tokensOut": 29,
+     "costUsd": 0.0013559499999999999,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:23.308Z",
+     "finishedAt": "2026-12-25T11:15:24.458Z"
+    },
+    {
+     "id": "aaef64b4-f6c7-49d7-b5f9-e8121058313f",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 699,
+     "tokensOut": 186,
+     "costUsd": 0.00038415,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:25.082Z",
+     "finishedAt": "2026-12-25T11:15:29.575Z"
+    },
+    {
+     "id": "8845d383-1c9e-4e47-bfdb-5201eeb16525",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 719,
+     "tokensOut": 988,
+     "costUsd": 0.0009926499999999999,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:30.109Z",
+     "finishedAt": "2026-12-25T11:15:40.592Z"
+    },
+    {
+     "id": "a2c8f9d8-b938-408d-ac94-ad5ce0ca0361",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 645,
+     "tokensOut": 190,
+     "costUsd": 0.00036825,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:41.185Z",
+     "finishedAt": "2026-12-25T11:15:44.799Z"
+    },
+    {
+     "id": "cdd1cf72-f733-4463-b077-105383345e3f",
+     "companyId": "sunrise-bakery",
+     "duty": "classify-events",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 631,
+     "tokensOut": 126,
+     "costUsd": 0.00031535000000000005,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:45.334Z",
+     "finishedAt": "2026-12-25T11:15:47.283Z"
+    },
+    {
+     "id": "da45ec79-a273-460b-a0d0-321f3a266128",
+     "companyId": "sunrise-bakery",
+     "duty": "watch-bills",
+     "provider": "workers-ai",
+     "modelId": "@cf/openai/gpt-oss-120b",
+     "status": "ok",
+     "tokensIn": 795,
+     "tokensOut": 1699,
+     "costUsd": 0.0015525,
+     "error": null,
+     "sentAt": "2026-12-25T11:15:48.767Z",
+     "finishedAt": "2026-12-25T11:16:19.291Z"
+    }
+   ]
+  }
+ ]
+}

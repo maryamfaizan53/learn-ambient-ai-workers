@@ -65,6 +65,8 @@ export const DEFAULTS: Omit<DutySpec, "id" | "kind" | "title" | "owner" | "instr
   notify: "alert-when-urgent",
   budget: { model_requests_per_run: 6, usd_per_day: 0.25 },
 };
+/** The brief opens every source before it writes, one a request, so it gets two requests more (my decision, 25 Dec 2026). */
+export const BRIEF_BUDGET: DutySpec["budget"] = { ...DEFAULTS.budget, model_requests_per_run: 8 };
 
 const SOURCE_WORDS: Record<(typeof SOURCES)[number], string> = { mail: "your mailbox", bank: "the bank feed", calendar: "your calendar", documents: "the document folder" };
 const list = (xs: string[], and = "and") => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${and} ${xs.at(-1)}`);

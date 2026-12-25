@@ -9,6 +9,9 @@ export type Budget = { maxTurns: number; maxSeconds: number; maxCostUsd: number 
 /** The founder's budget for a level-0 run (decision, 22 Dec 2026). */
 export const LEVEL0_BUDGET: Budget = { maxTurns: 6, maxSeconds: 60, maxCostUsd: 0.05 };
 
+/** Hyphens and spaces as a keyboard types them, so an invoice number can be searched for and copied. */
+const plain = (s: string) => s.replace(/[\u2010-\u2012]/g, "-").replace(/[\u00a0\u202f]/g, " ");
+
 export type RunRecord = {
   question: string;
   as_of: string;
@@ -148,7 +151,7 @@ export async function askLevel0(opts: {
   return {
     question: opts.question,
     as_of: opts.asOf,
-    answer: stoppedBy === "answered" ? answer : "",
+    answer: stoppedBy === "answered" ? plain(answer) : "",
     calls,
     budget,
     usage: { costUsd, inputTokens: totals.reduce((s, m) => s + (m.input ?? 0), 0), outputTokens: totals.reduce((s, m) => s + (m.output ?? 0), 0) },

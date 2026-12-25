@@ -121,7 +121,8 @@ if (P === "switch") {
   await qualify("03", "morning-brief", 0.2);
   await qualify("07", "classify-events", 0.15);
   await bring("09", day);
-  await once("the reference day", "09", `npm run replay -- --provider ${P} --k 3`, { must: true });
+  // The first run (25 Dec 2026, Workers AI) failed and is kept in step 09, evals/replay/earlier. This is the run after the changes.
+  await once("the reference day, after the changes", "09", `npm run replay -- --provider ${P} --k 3`, { must: true });
   await once("the alerts answers", "07", `npm run alerts:record -- --provider ${P}`, { must: true, env: { ALERTS_HIDDEN_SEED: seed } });
   await once("the alerts suite", "07", "npm run evals:alerts", { env: { ALERTS_HIDDEN_SEED: seed, ALERTS_WRITE_REPORT: "1" } });
   await bring("12", day);

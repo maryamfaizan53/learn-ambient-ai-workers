@@ -28,3 +28,14 @@ remembered, and no correction changes the payroll rule. Say plainly which part o
 ```
 
 Claude drafted this brief from my design call (commit f28e837).
+
+## After the first live reference day failed
+
+```text
+Give the morning brief 8 requests instead of 6. Compare the day's options with the answer key by action, invoice and
+date, not by the names the model chose, and leave the key as it is. In the worker: don't ask a supplier for a later day
+while the bill can still be paid by its due date, and when the model leaves out the day already agreed, ask it for that
+option once. Keep the failed run and its report.
+```
+
+Claude found the causes in the recorded answers and proposed these changes. I said "haan teeno badal dain" (25 Dec). Three older tests expected Monday to be offered at 08:00, so they changed with the rule. The reasons are in `evals/reports/reference-day-changes.md`.

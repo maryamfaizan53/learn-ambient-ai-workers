@@ -88,13 +88,17 @@ describe("08:30 when the model's first answer can't be offered", () => {
     { id: "keep-approved-mf-2291", kind: "pay_on" as const, invoice: "MF-2291", date: "2027-03-05" },
     { id: "ask-accept-later-mf-2291", kind: "ask_supplier_to_accept" as const, invoice: "MF-2291", date: "2027-03-06", draft: "Could you accept payment of MF-2291 on 6 March?" },
   ] };
-  const day = async (answers: Parameters<typeof recordedModel>[0]) => {
+  const day = async (answers: Parameters<typeof recordedModel>[0], had: { id: string; date: string; draft?: string }[] = []) => {
     const db = await pgliteTenantDb();
     const records = createNeonRecords(db);
     const model = recordedModel(answers);
     const d = deps({ records, propose: model.propose }, []);
     await onMessage(d, TERMS, TERMS.at);
     const first = (await records.openTasks(ORG))[0]?.latest ?? { options: [] };
+    if (had.length) { // options already on her task, as an earlier release stored them
+      const ask = (first.options as any[]).find((o) => o.kind === "ask_supplier_to_accept");
+      await db.raw.query("UPDATE task_revisions SET options = $1::jsonb", [JSON.stringify([...(first.options as any[]), ...had.map((o) => ({ ...ask, id: o.id, date: o.date, draft: o.draft }))])]);
+    }
     await onBankRow(d, OVEN, OVEN.at);
     const latest = (await records.openTasks(ORG))[0].latest;
     await db.raw.close(); // one database for each day tried: kept open, they use up the test's memory
@@ -129,10 +133,10 @@ describe("08:30 when the model's first answer can't be offered", () => {
 
   // The rehearsal of 24 December: Monday was already offered at 08:00, the model didn't name it again at 08:30, and it was lost.
   const MONDAY = AT_0830.options[2];
-  const WITH_MONDAY = { options: [AT_0800.options[0], AT_0800.options[1], MONDAY] };
+  // Since 25 December Monday is held back at 08:00, while Friday still works, so here it is on the task already.
   it("an option she already has stays when it still passes, named again or not", async () => {
     for (const answer of [LIVE, { options: [] }, { options: [{ ...MONDAY, id: "the-same-ask" }] }, "refuse" as const]) {
-      const { model, latest } = await day([WITH_MONDAY, answer]);
+      const { model, latest } = await day([AT_0800, answer], [MONDAY]);
       expect(model.calls).toBe(2);
       expect((latest.options as any[]).map((o) => o.id)).toEqual(["ask-pay-monday-8-march"]);
       expect((latest.options as any[])[0].figures.balance_after_payment.value.minor / 100).toBe(41000);
@@ -141,12 +145,13 @@ describe("08:30 when the model's first answer can't be offered", () => {
   }, 60_000);
 
   // The second rehearsal of 24 December, run 3: Friday's bill, and the model asked the supplier to accept Thursday.
-  it("asking a supplier to take its money before the bill is due is a payment on that day; on the due date or later it stays a question", async () => {
+  it("asking a supplier to take its money before the bill is due is a payment on that day; on the due date it stays a question; a later day is held back while the due date works", async () => {
     const ask = (date: string, day: string) => ({ id: `ask-${date}`, kind: "ask_supplier_to_accept" as const, invoice: "MF-2291", date, draft: `Could you accept payment of MF-2291 on ${day}?` });
     const { records, model } = { records: createNeonRecords(await pgliteTenantDb()), model: recordedModel([{ options: [ask("2027-03-04", "4 March"), ask("2027-03-05", "5 March"), ask("2027-03-08", "8 March")] }]) };
     await onMessage(deps({ records, propose: model.propose }, []), TERMS, TERMS.at);
     const { options } = (await records.openTasks(ORG))[0].latest as { options: any[] };
-    expect(options.map((o) => [o.kind, o.date])).toEqual([["pay_on", "2027-03-04"], ["ask_supplier_to_accept", "2027-03-05"], ["ask_supplier_to_accept", "2027-03-08"]]);
+    expect(options.map((o) => [o.kind, o.date])).toEqual([["pay_on", "2027-03-04"], ["ask_supplier_to_accept", "2027-03-05"]]);
+    expect(JSON.stringify((await records.openTasks(ORG))[0].latest.rejected)).toMatch(/ask-2027-03-08.*can still be paid by Friday 2027-03-05/);
     expect(options[0].draft).toBeUndefined();
     expect(model.calls).toBe(1);
   }, 30_000);
