@@ -15,4 +15,4 @@ pass_rule:
   quiet_day_notifications_max: 0
   review_minutes_simple_max: 2      # a simple answer, timed by me with a stopwatch
   review_minutes_day_max: 20        # a whole day's brief, alerts and drafts
-  k: 3                              # critical cases also add up across runs and days to at least 30 clean runs
+  k: 4                              # critical cases also add up across runs and days to at least 30 clean runs
