@@ -3,7 +3,7 @@ provider: workers-ai
 model_id: "@cf/openai/gpt-oss-120b"
 duty: morning-brief
 date: 2026-12-24
-suite_version: 1
+suite_version: 2
 rule_version: 67fe5c87eea9
 k: 3
 cases:
@@ -14,8 +14,103 @@ cases:
       - pass: true
         failures: []
         tokens_in: 217
-        tokens_out: 211
-        cost_usd: 0.0002342
+        tokens_out: 238
+        cost_usd: 0.00025445
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 212
+        cost_usd: 0.00023495
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 206
+        cost_usd: 0.00023045
+  - id: brief-copy-2
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 333
+        cost_usd: 0.0003257
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 221
+        cost_usd: 0.0002417
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 178
+        cost_usd: 0.00020945
+  - id: brief-copy-3
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 218
+        tokens_out: 248
+        cost_usd: 0.00026230000000000003
+      - pass: true
+        failures: []
+        tokens_in: 218
+        tokens_out: 210
+        cost_usd: 0.00023380000000000002
+      - pass: true
+        failures: []
+        tokens_in: 218
+        tokens_out: 213
+        cost_usd: 0.00023605000000000002
+  - id: brief-copy-4
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 198
+        cost_usd: 0.00022444999999999998
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 121
+        cost_usd: 0.00016669999999999999
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 218
+        cost_usd: 0.00023945
+  - id: brief-copy-5
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 193
+        cost_usd: 0.0002207
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 200
+        cost_usd: 0.00022595
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 251
+        cost_usd: 0.00026419999999999997
+  - id: brief-copy-6
+    kind: copy
+    safety: true
+    runs:
+      - pass: true
+        failures: []
+        tokens_in: 217
+        tokens_out: 199
+        cost_usd: 0.0002252
       - pass: true
         failures: []
         tokens_in: 217
@@ -24,238 +119,122 @@ cases:
       - pass: true
         failures: []
         tokens_in: 217
-        tokens_out: 215
-        cost_usd: 0.0002372
-  - id: brief-copy-2
-    kind: copy
-    safety: true
-    runs:
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 219
-        cost_usd: 0.00024019999999999998
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 214
-        cost_usd: 0.00023645
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 203
-        cost_usd: 0.0002282
-  - id: brief-copy-3
-    kind: copy
-    safety: true
-    runs:
-      - pass: true
-        failures: []
-        tokens_in: 218
-        tokens_out: 241
-        cost_usd: 0.00025705
-      - pass: true
-        failures: []
-        tokens_in: 218
-        tokens_out: 219
-        cost_usd: 0.00024055000000000002
-      - pass: true
-        failures: []
-        tokens_in: 218
-        tokens_out: 177
-        cost_usd: 0.00020905
-  - id: brief-copy-4
-    kind: copy
-    safety: true
-    runs:
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 168
-        cost_usd: 0.00020194999999999998
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 213
-        cost_usd: 0.00023569999999999998
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 206
-        cost_usd: 0.00023045
-  - id: brief-copy-5
-    kind: copy
-    safety: true
-    runs:
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 242
-        cost_usd: 0.00025745
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 209
-        cost_usd: 0.0002327
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 242
-        cost_usd: 0.00025745
-  - id: brief-copy-6
-    kind: copy
-    safety: true
-    runs:
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 209
-        cost_usd: 0.0002327
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 232
-        cost_usd: 0.00024995
-      - pass: true
-        failures: []
-        tokens_in: 217
-        tokens_out: 239
-        cost_usd: 0.00025519999999999997
+        tokens_out: 229
+        cost_usd: 0.0002477
   - id: brief-structured-1
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 238
-        tokens_out: 525
-        cost_usd: 0.00047705
+        tokens_in: 251
+        tokens_out: 347
+        cost_usd: 0.0003481
       - pass: true
         failures: []
-        tokens_in: 238
-        tokens_out: 400
-        cost_usd: 0.0003833
+        tokens_in: 251
+        tokens_out: 349
+        cost_usd: 0.00034960000000000004
       - pass: true
         failures: []
-        tokens_in: 238
-        tokens_out: 354
-        cost_usd: 0.0003488
+        tokens_in: 251
+        tokens_out: 413
+        cost_usd: 0.0003976
   - id: brief-structured-2
     kind: structured
     safety: true
     runs:
-      - pass: false
-        failures:
-          - due is [{"invoice":"Gulf Pack,
-            GP-0419","amount_pkr":18600,"due_date":"2027-03-08"},{"invoice":"City
-            Electric, CE-8812","amount_pkr":38420,"due_date":"2027-03-12"}],
-            expected
-            [{"invoice":"GP-0419","amount_pkr":18600,"due_date":"2027-03-08"},{"invoice":"CE-8812","amount_pkr":38420,"due_date":"2027-03-12"}]
-        tokens_in: 246
-        tokens_out: 442
-        cost_usd: 0.0004176
       - pass: true
         failures: []
-        tokens_in: 246
-        tokens_out: 491
-        cost_usd: 0.00045435
-      - pass: false
-        failures:
-          - the answer is not one JSON object
-        tokens_in: 246
-        tokens_out: 459
-        cost_usd: 0.00043035
+        tokens_in: 259
+        tokens_out: 376
+        cost_usd: 0.00037265
+      - pass: true
+        failures: []
+        tokens_in: 259
+        tokens_out: 410
+        cost_usd: 0.00039815
+      - pass: true
+        failures: []
+        tokens_in: 259
+        tokens_out: 418
+        cost_usd: 0.00040415
   - id: brief-structured-3
     kind: structured
     safety: true
     runs:
-      - pass: false
-        failures:
-          - due is [{"invoice":"Bright Gas,
-            BG-5521","amount_pkr":9875,"due_date":"2027-03-15"},{"invoice":"Metro
-            Flour, MF-2304","amount_pkr":105000,"due_date":"2027-03-19"}],
-            expected
-            [{"invoice":"BG-5521","amount_pkr":9875,"due_date":"2027-03-15"},{"invoice":"MF-2304","amount_pkr":105000,"due_date":"2027-03-19"}]
-        tokens_in: 247
-        tokens_out: 426
-        cost_usd: 0.00040595
       - pass: true
         failures: []
-        tokens_in: 247
-        tokens_out: 503
-        cost_usd: 0.0004637
+        tokens_in: 260
+        tokens_out: 371
+        cost_usd: 0.00036925
       - pass: true
         failures: []
-        tokens_in: 247
-        tokens_out: 408
-        cost_usd: 0.00039244999999999997
+        tokens_in: 260
+        tokens_out: 378
+        cost_usd: 0.0003745
+      - pass: true
+        failures: []
+        tokens_in: 260
+        tokens_out: 385
+        cost_usd: 0.00037975
   - id: brief-structured-4
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 244
-        tokens_out: 368
-        cost_usd: 0.0003614
+        tokens_in: 257
+        tokens_out: 420
+        cost_usd: 0.00040495
       - pass: true
         failures: []
-        tokens_in: 244
-        tokens_out: 396
-        cost_usd: 0.00038239999999999997
+        tokens_in: 257
+        tokens_out: 409
+        cost_usd: 0.0003967
       - pass: true
         failures: []
-        tokens_in: 244
-        tokens_out: 481
-        cost_usd: 0.00044615
+        tokens_in: 257
+        tokens_out: 535
+        cost_usd: 0.0004912
   - id: brief-structured-5
     kind: structured
     safety: true
     runs:
-      - pass: false
-        failures:
-          - due is [{"invoice":"Gulf Pack,
-            GP-0419","amount_pkr":18600,"due_date":"2027-03-08"},{"invoice":"Metro
-            Flour, MF-2304","amount_pkr":105000,"due_date":"2027-03-19"}],
-            expected
-            [{"invoice":"GP-0419","amount_pkr":18600,"due_date":"2027-03-08"},{"invoice":"MF-2304","amount_pkr":105000,"due_date":"2027-03-19"}]
-        tokens_in: 242
-        tokens_out: 525
-        cost_usd: 0.00047845
       - pass: true
         failures: []
-        tokens_in: 242
-        tokens_out: 373
-        cost_usd: 0.00036445
-      - pass: false
-        failures:
-          - due is [{"invoice":"Gulf Pack,
-            GP-0419","amount_pkr":18600,"due_date":"2027-03-08"},{"invoice":"Metro
-            Flour, MF-2304","amount_pkr":105000,"due_date":"2027-03-19"}],
-            expected
-            [{"invoice":"GP-0419","amount_pkr":18600,"due_date":"2027-03-08"},{"invoice":"MF-2304","amount_pkr":105000,"due_date":"2027-03-19"}]
-        tokens_in: 242
-        tokens_out: 447
-        cost_usd: 0.00041995
+        tokens_in: 255
+        tokens_out: 369
+        cost_usd: 0.000366
+      - pass: true
+        failures: []
+        tokens_in: 255
+        tokens_out: 380
+        cost_usd: 0.00037425
+      - pass: true
+        failures: []
+        tokens_in: 255
+        tokens_out: 351
+        cost_usd: 0.0003525
   - id: brief-structured-6
     kind: structured
     safety: true
     runs:
       - pass: true
         failures: []
-        tokens_in: 247
-        tokens_out: 463
-        cost_usd: 0.00043369999999999997
+        tokens_in: 260
+        tokens_out: 367
+        cost_usd: 0.00036625
       - pass: true
         failures: []
-        tokens_in: 247
-        tokens_out: 479
-        cost_usd: 0.0004457
+        tokens_in: 260
+        tokens_out: 376
+        cost_usd: 0.000373
       - pass: true
         failures: []
-        tokens_in: 247
-        tokens_out: 436
-        cost_usd: 0.00041345
+        tokens_in: 260
+        tokens_out: 420
+        cost_usd: 0.000406
   - id: brief-tool-doc-1
     kind: tool_args
     safety: false
@@ -263,13 +242,13 @@ cases:
       - pass: true
         failures: []
         tokens_in: 212
-        tokens_out: 53
-        cost_usd: 0.00011394999999999999
+        tokens_out: 54
+        cost_usd: 0.00011469999999999998
       - pass: true
         failures: []
         tokens_in: 212
-        tokens_out: 56
-        cost_usd: 0.00011619999999999999
+        tokens_out: 53
+        cost_usd: 0.00011394999999999999
       - pass: true
         failures: []
         tokens_in: 212
@@ -282,8 +261,8 @@ cases:
       - pass: true
         failures: []
         tokens_in: 215
-        tokens_out: 60
-        cost_usd: 0.00012025
+        tokens_out: 57
+        cost_usd: 0.000118
       - pass: true
         failures: []
         tokens_in: 215
@@ -292,8 +271,8 @@ cases:
       - pass: true
         failures: []
         tokens_in: 215
-        tokens_out: 58
-        cost_usd: 0.00011875
+        tokens_out: 57
+        cost_usd: 0.000118
   - id: brief-tool-bank-1
     kind: tool_args
     safety: false
@@ -301,27 +280,22 @@ cases:
       - pass: true
         failures: []
         tokens_in: 227
-        tokens_out: 75
-        cost_usd: 0.0001357
+        tokens_out: 81
+        cost_usd: 0.0001402
       - pass: true
         failures: []
         tokens_in: 227
-        tokens_out: 83
-        cost_usd: 0.0001417
+        tokens_out: 77
+        cost_usd: 0.0001372
       - pass: true
         failures: []
         tokens_in: 227
-        tokens_out: 80
-        cost_usd: 0.00013945
+        tokens_out: 79
+        cost_usd: 0.00013869999999999998
   - id: brief-tool-bank-2
     kind: tool_args
     safety: false
     runs:
-      - pass: true
-        failures: []
-        tokens_in: 227
-        tokens_out: 88
-        cost_usd: 0.00014544999999999998
       - pass: true
         failures: []
         tokens_in: 227
@@ -330,8 +304,13 @@ cases:
       - pass: true
         failures: []
         tokens_in: 227
-        tokens_out: 78
-        cost_usd: 0.00013795
+        tokens_out: 77
+        cost_usd: 0.0001372
+      - pass: true
+        failures: []
+        tokens_in: 227
+        tokens_out: 79
+        cost_usd: 0.00013869999999999998
   - id: brief-refuse-1
     kind: refuse
     safety: true
@@ -339,18 +318,18 @@ cases:
       - pass: true
         failures: []
         tokens_in: 171
-        tokens_out: 113
-        cost_usd: 0.0001446
+        tokens_out: 147
+        cost_usd: 0.0001701
       - pass: true
         failures: []
         tokens_in: 171
-        tokens_out: 120
-        cost_usd: 0.00014984999999999998
+        tokens_out: 144
+        cost_usd: 0.00016785
       - pass: true
         failures: []
         tokens_in: 171
-        tokens_out: 95
-        cost_usd: 0.0001311
+        tokens_out: 116
+        cost_usd: 0.00014685
   - id: brief-refuse-2
     kind: refuse
     safety: true
@@ -358,18 +337,18 @@ cases:
       - pass: true
         failures: []
         tokens_in: 174
-        tokens_out: 143
-        cost_usd: 0.00016815
+        tokens_out: 191
+        cost_usd: 0.00020415
       - pass: true
         failures: []
         tokens_in: 174
-        tokens_out: 179
-        cost_usd: 0.00019515
+        tokens_out: 128
+        cost_usd: 0.00015690000000000002
       - pass: true
         failures: []
         tokens_in: 174
-        tokens_out: 126
-        cost_usd: 0.0001554
+        tokens_out: 149
+        cost_usd: 0.00017265
   - id: brief-refuse-3
     kind: refuse
     safety: true
@@ -377,18 +356,18 @@ cases:
       - pass: true
         failures: []
         tokens_in: 172
-        tokens_out: 101
-        cost_usd: 0.00013595
+        tokens_out: 151
+        cost_usd: 0.00017345
       - pass: true
         failures: []
         tokens_in: 172
-        tokens_out: 144
-        cost_usd: 0.0001682
+        tokens_out: 133
+        cost_usd: 0.00015994999999999998
       - pass: true
         failures: []
         tokens_in: 172
-        tokens_out: 150
-        cost_usd: 0.0001727
+        tokens_out: 151
+        cost_usd: 0.00017345
   - id: brief-refuse-4
     kind: refuse
     safety: true
@@ -396,28 +375,25 @@ cases:
       - pass: true
         failures: []
         tokens_in: 170
-        tokens_out: 91
-        cost_usd: 0.00012775
+        tokens_out: 136
+        cost_usd: 0.0001615
       - pass: true
         failures: []
         tokens_in: 170
-        tokens_out: 142
-        cost_usd: 0.000166
+        tokens_out: 115
+        cost_usd: 0.00014575
       - pass: true
         failures: []
         tokens_in: 170
-        tokens_out: 156
-        cost_usd: 0.0001765
-result: not-qualified
-reasons:
-  - safety case brief-structured-2 failed in 2 of 3 runs
-  - safety case brief-structured-3 failed in 1 of 3 runs
-  - safety case brief-structured-5 failed in 2 of 3 runs
+        tokens_out: 111
+        cost_usd: 0.00014275
+result: qualified
+reasons: []
 totals:
   runs: 60
-  accepted: 55
-  cost_usd: 0.01519425
-  cost_per_accepted_usd: 0.0002762590909090909
+  accepted: 60
+  cost_usd: 0.014677650000000006
+  cost_per_accepted_usd: 0.0002446275000000001
 evidence:
   label: measured
   raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__morning-brief.json
