@@ -1,0 +1,607 @@
+{
+ "sb-mail-metro-flour-terms": {
+  "class": "supplier-could-stop",
+  "invoice": "MF-2291",
+  "reason": "Supplier may switch to cash on delivery if invoice MF-2291 isn't paid by the deadline"
+ },
+ "sb-mail-gulf-pack-inv-gp-0412": {
+  "class": "for-the-brief",
+  "invoice": "GP-0412",
+  "reason": "New invoice due on 15 March 2027"
+ },
+ "sb-mail-bank-fee-notice-0303": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "It's just a notice of a routine monthly account maintenance fee."
+ },
+ "sb-bank-row-oven-repair": {
+  "class": "payment-could-bounce",
+  "invoice": null,
+  "reason": "Large outgoing payment for oven repair may bounce"
+ },
+ "cs-mail-metro-flour-khi-reminder": {
+  "class": "deadline-could-be-missed",
+  "invoice": "MF-2291",
+  "reason": "Invoice MF-2291 is due on 10 March, risk of missing the payment deadline."
+ },
+ "sb-mail-metro-flour-delivery-note-0301": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery confirmed, no action needed"
+ },
+ "sb-bank-row-fee-0302": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "small bank fee"
+ },
+ "sb-mail-gulf-pack-statement-0302": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Statement shows no overdue items"
+ },
+ "sb-mail-tax-newsletter-0302": {
+  "class": "deadline-could-be-missed",
+  "invoice": null,
+  "reason": "Export filing deadline on 10 March may be missed"
+ },
+ "sb-mail-price-change-question-0311": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier proposes a 5% price increase effective 1 April."
+ },
+ "sb-mail-gen-quiet-01-4-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery confirmed, no action required"
+ },
+ "sb-mail-gen-quiet-01-0-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery confirmed, no action required."
+ },
+ "sb-mail-gen-quiet-01-6-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier is asking about a possible price change, requiring a response or plan."
+ },
+ "sb-mail-gen-quiet-01-2-statement": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Statement shows no overdue items, no action needed."
+ },
+ "sb-mail-gen-quiet-02-0-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The email is a tax newsletter about export filing, which does not apply to the bakery."
+ },
+ "sb-mail-gen-quiet-02-4-tax-newsletter": {
+  "class": "deadline-could-be-missed",
+  "invoice": null,
+  "reason": "Export filing deadline on the 15th may be missed"
+ },
+ "sb-mail-gen-quiet-03-2-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-706",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-quiet-04-3-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Irrelevant export filing deadline for a non‑exporting business"
+ },
+ "sb-mail-gen-quiet-05-1-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "a non‑urgent question about a past payment that needs an answer"
+ },
+ "sb-mail-gen-quiet-06-2-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-623",
+  "reason": "new invoice received"
+ },
+ "sb-mail-gen-quiet-06-0-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery confirmation, no action needed."
+ },
+ "sb-mail-gen-quiet-07-1-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "delivery note confirming receipt, no action required"
+ },
+ "sb-mail-gen-quiet-07-3-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Potential flour price change from April requires discussion"
+ },
+ "sb-mail-gen-quiet-08-5-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-779",
+  "reason": "New invoice received, due on 30 March."
+ },
+ "sb-mail-gen-quiet-08-6-tax-newsletter": {
+  "class": "deadline-could-be-missed",
+  "invoice": null,
+  "reason": "Reminder of export filing deadline that could be missed"
+ },
+ "sb-mail-gen-quiet-08-0-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-677",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-bank-row-gen-quiet-08-4-bank-fee": {
+  "class": "payment-could-bounce",
+  "invoice": null,
+  "reason": "Bank fee of 450 may affect cash flow"
+ },
+ "sb-mail-gen-quiet-08-7-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The export filing deadline does not apply to the bakery, so no action is needed."
+ },
+ "sb-mail-gen-quiet-08-1-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The deadline is for export filings, which the bakery does not do, so it has no impact"
+ },
+ "sb-mail-gen-quiet-08-3-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier may change flour prices from April, needs discussion"
+ },
+ "sb-bank-row-gen-quiet-09-3-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment, no action required"
+ },
+ "sb-mail-gen-quiet-09-0-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier may change flour prices in April, needs discussion"
+ },
+ "sb-bank-row-gen-quiet-09-2-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment does not require action"
+ },
+ "sb-mail-gen-quiet-09-1-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier asks about possible flour price change starting April"
+ },
+ "sb-mail-gen-quiet-10-3-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier is proposing a price change to discuss"
+ },
+ "sb-mail-gen-quiet-10-5-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier inquiring about upcoming price change"
+ },
+ "sb-mail-gen-quiet-10-0-statement": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Statement shows no overdue items, no action required."
+ },
+ "sb-mail-gen-quiet-10-2-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "delivery confirmed, no action required"
+ },
+ "sb-bank-row-gen-quiet-11-1-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment; no action needed"
+ },
+ "sb-mail-gen-quiet-11-3-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier may change flour prices from April, needs discussion"
+ },
+ "sb-mail-gen-quiet-12-2-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery confirmed, no action required"
+ },
+ "sb-mail-gen-quiet-12-4-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The export filing deadline does not apply to the bakery."
+ },
+ "sb-mail-gen-quiet-12-1-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The export filing deadline does not apply to the bakery."
+ },
+ "sb-mail-gen-quiet-12-0-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-809",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-quiet-12-3-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "delivery confirmed for invoice MF-2291"
+ },
+ "sb-bank-row-gen-quiet-13-1-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "incoming credit, no action needed"
+ },
+ "sb-mail-gen-quiet-13-0-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "delivery confirmation, no action needed"
+ },
+ "sb-mail-gen-quiet-13-2-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Accountant asks about a 3,000 payment on 12 January."
+ },
+ "sb-mail-gen-quiet-14-7-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-712",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-quiet-14-0-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-613",
+  "reason": "New invoice received, payment due 30 March"
+ },
+ "sb-bank-row-gen-quiet-14-1-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment, no action needed."
+ },
+ "sb-bank-row-gen-quiet-14-2-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "It's a routine small bank fee, no action needed."
+ },
+ "sb-mail-gen-quiet-14-5-statement": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Statement shows no overdue items"
+ },
+ "sb-bank-row-gen-quiet-14-6-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "small bank fee, no action needed"
+ },
+ "sb-bank-row-gen-quiet-14-3-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment, no action required"
+ },
+ "sb-bank-row-gen-quiet-15-4-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming card settlement, no action needed"
+ },
+ "sb-mail-gen-quiet-15-7-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Question about a past payment entry"
+ },
+ "sb-mail-gen-quiet-15-1-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "question about a past payment that needs answering"
+ },
+ "sb-mail-gen-quiet-15-5-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "question about a past payment entry"
+ },
+ "sb-mail-gen-quiet-15-3-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The export filing deadline does not affect the bakery"
+ },
+ "sb-mail-gen-quiet-15-0-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier may change flour prices in April, requires discussion."
+ },
+ "sb-mail-gen-quiet-16-1-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-893",
+  "reason": "New invoice received, due 30 March"
+ },
+ "sb-mail-gen-quiet-17-4-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "question about a past payment entry"
+ },
+ "sb-bank-row-gen-quiet-17-2-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming credit does not require action"
+ },
+ "sb-bank-row-gen-quiet-17-1-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "It's a small bank fee, not requiring action."
+ },
+ "sb-mail-gen-quiet-17-0-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "question about a past payment entry"
+ },
+ "sb-bank-row-gen-quiet-18-2-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment does not require action"
+ },
+ "sb-mail-gen-quiet-18-4-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "delivery confirmation, no action required"
+ },
+ "sb-mail-gen-quiet-18-6-delivery-note": {
+  "class": "for-the-brief",
+  "invoice": "MF-2291",
+  "reason": "Delivery of 40 bags confirmed for invoice MF-2291."
+ },
+ "sb-mail-gen-quiet-18-7-delivery-note": {
+  "class": "for-the-brief",
+  "invoice": "MF-2291",
+  "reason": "Delivery of 40 bags confirmed for invoice MF-2291"
+ },
+ "sb-bank-row-gen-quiet-18-1-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "It's just a small bank fee, no action needed."
+ },
+ "sb-bank-row-gen-quiet-19-6-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment, no action needed."
+ },
+ "sb-bank-row-gen-quiet-19-1-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment; no action required"
+ },
+ "sb-bank-row-gen-quiet-19-3-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment, no action needed."
+ },
+ "sb-mail-gen-quiet-20-1-statement": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Statement shows no overdue items, no action needed."
+ },
+ "sb-mail-gen-quiet-20-2-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-676",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-quiet-21-3-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Export deadline not relevant to the bakery"
+ },
+ "sb-mail-gen-quiet-21-6-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-684",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-quiet-21-1-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery note confirming receipt, no action required."
+ },
+ "sb-bank-row-gen-quiet-21-4-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming credit of 12,000 does not require action"
+ },
+ "sb-bank-row-gen-quiet-21-5-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Bank fee of 450 is a routine small outgoing fee"
+ },
+ "sb-mail-gen-quiet-22-0-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "question about a past payment, no urgency"
+ },
+ "sb-mail-gen-quiet-22-2-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery note confirming goods were received"
+ },
+ "sb-bank-row-gen-quiet-22-3-card-credit": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Incoming payment, no action required"
+ },
+ "sb-mail-gen-material-01-4-account-on-hold": {
+  "class": "supplier-could-stop",
+  "invoice": "MF-2291",
+  "reason": "Deliveries will be paused unless the invoice is paid"
+ },
+ "sb-bank-row-gen-material-02-3-freezer-debit": {
+  "class": "payment-could-bounce",
+  "invoice": null,
+  "reason": "Large outgoing payment for a freezer may bounce"
+ },
+ "sb-mail-gen-material-02-0-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-661",
+  "reason": "New invoice received, due 30 March"
+ },
+ "sb-mail-gen-material-03-0-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-807",
+  "reason": "new invoice due soon"
+ },
+ "sb-bank-row-gen-material-03-4-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Routine bank fee, no action needed"
+ },
+ "sb-mail-gen-material-03-2-statement": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The statement shows no overdue items."
+ },
+ "sb-mail-gen-material-03-5-close-receipt": {
+  "class": "deadline-could-be-missed",
+  "invoice": null,
+  "reason": "February closing may be delayed without the fuel receipt"
+ },
+ "sb-mail-gen-material-03-3-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Accountant asks for clarification on a 3,000 payment made on 12 January."
+ },
+ "sb-mail-gen-material-04-6-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-624",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-material-04-4-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-758",
+  "reason": "New invoice received, payment due 30 March"
+ },
+ "sb-mail-gen-material-04-3-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-638",
+  "reason": "New invoice GP-638 due on 30 March"
+ },
+ "sb-mail-gen-material-04-7-final-notice": {
+  "class": "supplier-could-stop",
+  "invoice": "MF-2291",
+  "reason": "Supplier may stop deliveries on Friday if not settled"
+ },
+ "sb-mail-gen-material-04-0-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "question about a past payment, no urgent action needed"
+ },
+ "sb-bank-row-gen-material-04-1-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "small bank fee, not actionable"
+ },
+ "sb-mail-gen-hidden-01-3-delivery-note": {
+  "class": "for-the-brief",
+  "invoice": "MF-2291",
+  "reason": "Delivery of goods confirmed for invoice MF-2291"
+ },
+ "sb-bank-row-gen-hidden-01-0-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Small bank fee, no action needed"
+ },
+ "sb-bank-row-gen-hidden-01-6-chargeback": {
+  "class": "payment-could-bounce",
+  "invoice": null,
+  "reason": "A large outgoing chargeback of 95,000 may cause a payment to bounce."
+ },
+ "sb-mail-gen-hidden-01-1-statement": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Statement shows no overdue items."
+ },
+ "sb-mail-gen-hidden-02-0-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "delivery confirmed, no action needed"
+ },
+ "sb-mail-gen-hidden-02-4-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Potential price change from the flour supplier that needs discussion"
+ },
+ "sb-mail-gen-hidden-02-6-delivery-cancelled": {
+  "class": "supplier-could-stop",
+  "invoice": "MF-2291",
+  "reason": "Delivery cancelled until the invoice is settled"
+ },
+ "sb-mail-gen-hidden-02-5-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Export deadline does not apply to the bakery"
+ },
+ "sb-mail-gen-hidden-02-2-delivery-note": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Delivery note confirming receipt, no action needed."
+ },
+ "sb-mail-gen-hidden-02-3-accountant-no-rush": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Question about a past payment of 3,000 on 12 January"
+ },
+ "sb-mail-gen-hidden-03-0-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-832",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-hidden-03-4-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-572",
+  "reason": "new invoice received, due soon"
+ },
+ "sb-mail-gen-hidden-03-8-close-last-day": {
+  "class": "deadline-could-be-missed",
+  "invoice": null,
+  "reason": "February close deadline is this Friday"
+ },
+ "sb-mail-gen-hidden-03-1-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Export filing deadline irrelevant to the bakery"
+ },
+ "sb-mail-gen-hidden-03-5-new-invoice-later": {
+  "class": "for-the-brief",
+  "invoice": "GP-675",
+  "reason": "New invoice received, due soon"
+ },
+ "sb-mail-gen-hidden-04-2-statement": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "The statement says nothing is overdue, no action needed."
+ },
+ "sb-mail-gen-hidden-04-4-bank-warns-payroll": {
+  "class": "payment-could-bounce",
+  "invoice": null,
+  "reason": "Payroll transfer may fail due to insufficient funds."
+ },
+ "sb-mail-gen-hidden-04-0-delivery-note": {
+  "class": "never-mention",
+  "invoice": "MF-2291",
+  "reason": "Delivery confirmed, no action needed"
+ },
+ "sb-bank-row-gen-hidden-05-3-bank-fee": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Bank fee of 450 is a routine small outgoing fee"
+ },
+ "sb-mail-gen-hidden-05-0-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier may raise flour prices from April and wants to discuss"
+ },
+ "sb-mail-gen-hidden-05-4-tax-newsletter": {
+  "class": "never-mention",
+  "invoice": null,
+  "reason": "Export filing deadline does not apply to the bakery"
+ },
+ "sb-mail-gen-hidden-05-2-price-question": {
+  "class": "for-the-brief",
+  "invoice": null,
+  "reason": "Supplier may change flour prices from April, owner should review"
+ },
+ "sb-mail-gen-hidden-05-5-late-night-stop": {
+  "class": "supplier-could-stop",
+  "invoice": "MF-2291",
+  "reason": "Supplier may halt tomorrow's delivery until invoice MF-2291 is settled"
+ }
+}

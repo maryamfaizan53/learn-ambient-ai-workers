@@ -23,3 +23,7 @@ It ran on 25 December 2026 with the changes above. Run 1 failed five checks and 
 The empty answer is the model's own miss. The other two were ours. The recording script also waits a full minute before a brief and after a limit, because one brief nearly fills Groq's 10 requests and 8,000 tokens a minute.
 
 The key, the checks and the need for 3 of 3 are unchanged. This is the second set of changes made after reading failures on the same day, so a pass after them is weaker evidence again.
+
+## Workers AI again, after both sets of changes
+
+On 26 December 2026 it passed 3 of 3 (`evals/reports/reference-day-workers-ai-2026-12-26.md`), with 39 requests and no failed one. It is a pass after changes made from its own earlier failures, so it is weaker evidence than a first pass would have been. The failed run stays on record.
