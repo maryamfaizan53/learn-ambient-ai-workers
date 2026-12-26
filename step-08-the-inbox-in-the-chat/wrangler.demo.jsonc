@@ -6,7 +6,9 @@
   "name": "ambient-step-08-inbox-demo",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-22",
-  "compatibility_flags": ["nodejs_compat"],
+  // global_fetch_strictly_public: without it, a Worker can't fetch another Worker on the same workers.dev account (error 1042),
+  // and step 1's sources are one.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "placement": { "mode": "smart" },
   "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation", "WorkerCoordinator"] }],

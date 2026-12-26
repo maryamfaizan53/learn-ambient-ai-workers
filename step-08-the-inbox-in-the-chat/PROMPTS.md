@@ -14,3 +14,13 @@ sees to my design call: until I decide, use a safe default. Nothing is paid, sen
 ```
 
 Claude drafted this brief from the step's work items after I said "step 3 start kro ... step 19 tak jitna bhi kaam hai sub complete kro" (22 Dec).
+
+## The two screenshots (26 December 2026)
+
+```text
+Show the inbox inside Claude and ChatGPT at one made-up moment, 08:35 on 3 March 2027: a separate Worker and a separate,
+empty database, the bakery's own data only, no model, no schedule and no way to pay or send. The setup refuses any other
+Worker or database and never prints a secret. I run every command myself.
+```
+
+Claude drafted this brief from the step's submission checklist. I said "haan krdo" to building it and "han" to the empty Neon database `inbox_demo` and the deploy commands (26 December). The steps are in `docs/inbox-demo.md`.

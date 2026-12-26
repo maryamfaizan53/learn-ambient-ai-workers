@@ -6,6 +6,7 @@ import { expect, it } from "vitest";
 import { createAuth } from "../../src/auth/better-auth.ts";
 import { itemView, workList } from "../../src/inbox/inbox.ts";
 import { inboxClock, inboxRoleOf } from "../../src/inbox/wire.ts";
+import { handleInbox } from "../../src/inbox/web.ts";
 import { createNeonDutyStore } from "../../src/duties/store.ts";
 import { createNeonRecords } from "../../src/records/index.ts";
 import { arrived } from "../../sources/src/catalog.ts";
@@ -36,6 +37,12 @@ it("the seeded account signs in, and sees the bill with its figures at the demo'
   const v = (await itemView(deps, me, "metro-flour-terms"))!;
   expect(v.figures!.bills[0]).toMatchObject({ invoice: "MF-2291", amount: "PKR 84,000" });
   expect(v.sources!.length).toBeGreaterThan(0);
+  // What `npm run demo:check` looks for on the deployed Worker's two pages.
+  const page = async (path: string) => (await handleInbox(new Request(`https://demo.example.test${path}`), deps, async () => me)).text();
+  expect(await page("/inbox")).toContain("Metro Flour");
+  const item = await page("/inbox/metro-flour-terms");
+  expect(item).toContain("MF-2291");
+  expect(item).toContain("84,000");
 
   await expect(seedInboxDemo(db, pool, who)).rejects.toThrow("already has a company or a person");
 }, 60_000);
