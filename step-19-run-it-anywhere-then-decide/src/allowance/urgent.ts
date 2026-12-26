@@ -2,7 +2,7 @@
 // reads the item and the books. When the books can't answer, the item is urgent. A false yes costs one check; a false no
 // could cost a delivery or payday.
 import { billNamedIn, saysDeliveriesStop, type Event } from "../duties/bills.ts";
-import { atRisk, closeDeadlines } from "../interrupt/classify.ts";
+import { atRisk, calendarUnread, closeDeadlines } from "../interrupt/classify.ts";
 import { addDays, pakistanDate } from "../money/index.ts";
 import type { Books, SourceRow } from "../money/ledger.ts";
 import { asksForNewAccount } from "../quarantine/signs.ts";
@@ -27,6 +27,7 @@ export function urgentByCode(e: Event, w: { books: Books; rows: SourceRow[]; ope
   if (FAILED.test(words)) return "it says a payment failed or is overdue";
   const bill = billNamedIn(e, w.books);
   if (bill && bill.due <= week) return `it is about ${bill.invoice}, due ${bill.due}`;
+  if (/\bclose\b/i.test(words) && calendarUnread(w.rows)) return "it is about the close, and the calendar can't be read";
   if (/\bclose\b/i.test(words) && closeDeadlines(w.rows as never).some((d) => d >= today && d <= week)) return "it is about the close, due this week";
   return risk && MONEY.test(words) ? atStake : undefined;
 }

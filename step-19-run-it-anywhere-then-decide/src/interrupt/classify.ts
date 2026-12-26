@@ -57,7 +57,11 @@ export function classifyPrompt(e: ClassifyInput, now: string): string {
 }
 
 /** What code knows beyond the books: the close deadlines on the calendar (dates, Pakistan). */
-export type Context = { closeDeadlines: string[] };
+export type Context = { closeDeadlines: string[]; /** Step 19: the calendar can't be read, so code can't say that no close is due. */ calendarUnread?: boolean };
+
+/** The row that stands for a calendar that couldn't be read. */
+export const CALENDAR_UNREAD = "calendar-not-read";
+export const calendarUnread = (rows: { source_id?: string }[]) => rows.some((r) => r.source_id === CALENDAR_UNREAD);
 
 /** Close deadlines from calendar rows: an all-day event whose summary or text names the close. */
 export function closeDeadlines(rows: { kind?: string; summary: string; content?: string }[]): string[] {
@@ -92,7 +96,7 @@ export function postRules(c: Classification, e: ClassifyInput, books: Books, now
     out = BRIEF;
     reasons.push("overruled: not from a supplier with a bill in the books");
   }
-  const closeSoon = ctx.closeDeadlines.some((d) => d >= pakistanDate(now) && soon(d)) && /\bclose\b/i.test(`${e.summary} ${e.text ?? ""}`);
+  const closeSoon = (ctx.calendarUnread || ctx.closeDeadlines.some((d) => d >= pakistanDate(now) && soon(d))) && /\bclose\b/i.test(`${e.summary} ${e.text ?? ""}`);
   if (c.class === "deadline-could-be-missed" && !closeSoon && !(bill && soon(bill.due) && (CONSEQUENCE.test(said) || billNeedsHer(bill, books, now)))) {
     out = BRIEF;
     reasons.push(bill && soon(bill.due) ? `overruled: the balance covers ${bill.invoice}, and it is in the approved run or not due within ${BILL_REMINDER_DAYS} days` : "overruled: no bill due within a week and no close deadline this week");
@@ -179,5 +183,5 @@ function withDirection<E extends ClassifyInput & { source_id?: string }>(e: E, r
 /** The duty's classifier dep: the model through `propose`, code's checks after, with the calendar's close deadlines. */
 export function interruptClassifier(propose: Proposer) {
   return (e: { key?: string; source_id?: string; kind: "message" | "bank_row"; from?: string; summary: string; text?: string; at: string }, books: Books, now: string, rows: { kind?: string; summary: string; content?: string; source_id?: string; direction?: unknown }[]) =>
-    classify(withDirection(e, rows), books, now, propose, { closeDeadlines: closeDeadlines(rows) }, e.source_id ? { spendKey: spendKeyOf(e.source_id), ...(e.key ? { check: e.key } : {}) } : undefined);
+    classify(withDirection(e, rows), books, now, propose, { closeDeadlines: closeDeadlines(rows), calendarUnread: calendarUnread(rows) }, e.source_id ? { spendKey: spendKeyOf(e.source_id), ...(e.key ? { check: e.key } : {}) } : undefined);
 }

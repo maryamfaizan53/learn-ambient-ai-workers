@@ -1,6 +1,6 @@
 # Drill 2: a Pi upgrade on a copy
 
-Drafted by Claude on 24 December 2026. **The rehearsal with the new release hasn't been run yet.** What is below the line "checked" ran with the installed Pi 1.8.0.
+Drafted by Claude on 24 December 2026. **Claude ran the rehearsal with Pi 1.11.0 on 26 December 2026**, on a copy outside the repo; the results are in the table below. What is under "Checked" ran with the installed Pi 1.8.0. Nothing was upgraded in this folder.
 
 **The danger.** Pi keeps a conversation in its own format. A newer Pi changes the format when it opens the file, and there is no way back. A worker that is waiting for Nadia's yes would be in that file.
 
@@ -16,22 +16,22 @@ The third one was made by raising the version number in the file by hand. It sho
 
 ## The rehearsal with a new release
 
-npm listed 1.11.0 as the newest version on 24 December 2026. `agents` must be a version that supports it, so read its release notes first.
+`agents` must be a version that supports the new Pi. On 26 December 2026 npm lists Pi 1.12.0, but the newest `agents` (0.38.1) asks for Pi `~1.11.0`. So the pair to rehearse is **Pi 1.11.0 with `agents` 0.38.1**, not the newest Pi.
 
 1. In this folder: `npm run drill:pi -- --write ../../pi-drill/waiting.sqlite` (make the folder `pi-drill` first).
-2. Copy the whole step folder to a place **outside the repo**, without `node_modules`. Change only `@earendil-works/pi-durable`, `@earendil-works/pi-ai` and `agents` there, then `npm install`.
+2. Copy the whole step folder to a place **outside the repo**, without `node_modules`. Change only `@earendil-works/pi-durable`, `@earendil-works/pi-ai`, `@earendil-works/pi-schema` and `agents` there, then `npm install`.
 3. In the copy: `npm run typecheck`, `npm test`, `npm run test:restart`.
 4. In the copy: `npm run drill:pi -- --read <the file from step 1>`. It opens a copy of the file and gives the answer. Good: `answer: 'approve'`. Write down `before` and `after`.
-5. Back in this folder: `npm run drill:pi -- --read <the copy that step 4 made>`. This is what a rollback would meet.
+5. The rollback. In the copy: `npm run drill:pi -- --write ../new-waiting.sqlite`. Back in this folder: `npm run drill:pi -- --read <that file>`. This is the old Pi with a conversation the new Pi left waiting. (Don't use the file from step 4: its answer is already given, so it only says `the answer was closed`.)
 
 | | Result |
 | --- | --- |
-| Versions | |
-| Typecheck and tests in the copy | |
-| Format before and after | |
-| Her yes after the upgrade | |
-| The old Pi on the upgraded file | |
-| Date | |
+| Versions | Pi 1.8.0 to 1.11.0, `agents` 0.35 to 0.38.1 |
+| Typecheck and tests in the copy | Typecheck clean. Restart test 1 of 1. The whole suite: 1,281 passed, 24 skipped, 4 failed. None of the four is about Pi: three are the known `test/plugin` failures (no `plugin` folder beside the step), and one checks that the step folder sits in a `step-NN` repo path, which the copy does not |
+| Format before and after | 3 and 3: this release doesn't change it |
+| Her yes after the upgrade | Taken: `answer: 'approve'` |
+| The old Pi on the upgraded file | Opens it, and takes the yes. So a rollback from 1.11.0 to 1.8.0 worked for a waiting approval. Only this case was tried |
+| Date | 26 December 2026, run by Claude |
 
 ## If the upgrade goes wrong in use: fix forward
 

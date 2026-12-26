@@ -5,7 +5,7 @@ import type { Meter } from "../identity/spending.ts";
 import { spendKeyOf } from "../identity/spending.ts";
 import { DUTY as BILLS } from "../duties/bills.ts";
 import type { Records } from "../records/index.ts";
-import { ALL_SOURCES, BROKEN } from "../sources/broken.ts";
+import { NEEDED_SOURCES, BROKEN } from "../sources/broken.ts";
 import type { Kind } from "../allowance/plan.ts";
 import { open } from "./envelope.ts";
 import { local } from "./schedule.ts";
@@ -22,9 +22,9 @@ export async function resumeWaiting(tenant: string, d: IntakeDeps & { records: R
   const waiting = await d.records.waiting(tenant);
   // Step 15: while no model may do the work, nothing is taken up: a first call that works would be paid for every wake.
   if (waiting.length && d.modelReady && !(await d.modelReady(tenant))) return { resumed: 0, still: waiting.length };
-  // Step 19: what waits for a broken source is tried again only when every source reads, so no model is paid on every wake.
+  // Step 19: what waits for a broken source is tried again only when every source a bill needs reads, so no model is paid on every wake.
   let reads: boolean | undefined;
-  const sourcesRead = async () => (reads ??= await (async () => { const s = (await d.billsFor(tenant)).sources, at = d.now(); return Promise.all(ALL_SOURCES.map((t) => s.call(t, { as_of: at }))).then(() => true, () => false); })());
+  const sourcesRead = async () => (reads ??= await (async () => { const s = (await d.billsFor(tenant)).sources, at = d.now(); return Promise.all(NEEDED_SOURCES.map((t) => s.call(t, { as_of: at }))).then(() => true, () => false); })());
   for (const w of waiting) {
     if (w.why.startsWith(BROKEN) && !(await sourcesRead())) {
       out.still++;

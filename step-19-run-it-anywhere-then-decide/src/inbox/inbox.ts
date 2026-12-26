@@ -4,7 +4,8 @@
 import type { Records, Task } from "../records/index.ts";
 import type { DutyStore } from "../duties/store.ts";
 import { booksFrom, type SourceRow } from "../money/ledger.ts";
-import type { SourceItem, SourcesClient, SourceTool } from "../sources/client.ts";
+import { CALENDAR_UNREAD } from "../interrupt/classify.ts";
+import { SourceBroken, type SourceItem, type SourcesClient, type SourceTool } from "../sources/client.ts";
 import { show } from "../policy/approve.ts";
 import type { ActionRow, PolicyDeps } from "../policy/authorize.ts";
 import { actionsOf, approvalsOf } from "../policy/carry-on.ts";
@@ -190,7 +191,12 @@ export const doneLines = (v: Pick<ItemView, "done">): string[] =>
 /** Everything the company's sources hold now, read once for the figures and the sources. */
 async function sourceRows(d: InboxDeps): Promise<SourceItem[]> {
   const tools: SourceTool[] = ["mail_search", "bank_transactions", "documents_read", "calendar_list"];
-  return (await Promise.all(tools.map((x) => d.sources.call(x, { as_of: d.now() })))).flat();
+  // Step 19: no figure comes from the calendar, so without it the item still opens, and says that it wasn't read.
+  const read = (x: SourceTool) => d.sources.call(x, { as_of: d.now() }).catch((e): SourceItem[] => {
+    if (x !== "calendar_list" || !(e instanceof SourceBroken) || e.tool !== x) throw e;
+    return [{ source_id: CALENDAR_UNREAD, at: d.now(), summary: "Your calendar can't be read right now, so its entries are missing here." }];
+  });
+  return (await Promise.all(tools.map(read))).flat();
 }
 
 /** The sources the revision names, plus the calendar in the decision's window (private entries by the role's rule). */
@@ -201,7 +207,7 @@ function sourcesOf(rows: SourceItem[], t: Task, privateCal: "shown" | "busy-only
   for (const r of rows) {
     const isPrivate = r.private === true;
     const named = ids.has(r.source_id);
-    const calendar = /-cal-/.test(r.source_id);
+    const calendar = /-cal-/.test(r.source_id) || r.source_id === CALENDAR_UNREAD;
     if (!named && !calendar) continue;
     if (isPrivate && privateCal === "hidden") continue;
     if (isPrivate && privateCal === "busy-only") {

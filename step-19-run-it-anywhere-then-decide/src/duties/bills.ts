@@ -6,13 +6,14 @@ import { z } from "zod";
 import { booksFrom, type Books, type Problem, type SourceRow } from "../money/ledger.ts";
 import { atPakistan, pakistanDate, runKeepsPayroll, show, verifyOption, weekday, type Figure, type Option, type Verdict, type Bill } from "../money/index.ts";
 import type { Records, Task } from "../records/index.ts";
-import type { SourcesClient, SourceTool } from "../sources/client.ts";
+import { calendarEntry } from "../sources/broken.ts";
+import { SourceBroken, type SourcesClient, type SourceTool } from "../sources/client.ts";
 import { covers } from "./duties.ts";
 import { LEASE_MS, type EventDecision } from "../triggers/dedupe.ts";
 import { deliverAfterQuietHours } from "../triggers/quiet-hours.ts";
 import { alertTime } from "./alert-time.ts";
 import type { DutyStore } from "./store.ts";
-import type { Classified } from "../interrupt/classify.ts";
+import { CALENDAR_UNREAD, type Classified } from "../interrupt/classify.ts";
 import { handoffLine, handoffOf } from "./handoff.ts";
 import { BRIEF, type EventClass } from "../interrupt/classes.ts";
 import { actionFor, mayBreakQuietHours, type DutyRule } from "../interrupt/rules.ts";
@@ -95,7 +96,17 @@ export const isCrash = (e: unknown) => e instanceof Crash;
 
 const TOOLS: SourceTool[] = ["mail_search", "bank_transactions", "calendar_list", "documents_read"];
 async function readBooks(d: BillsDeps, now: string): Promise<{ books: Books; rows: SourceRow[] }> {
-  const rows = (await Promise.all(TOOLS.map((t) => d.sources.call(t, { as_of: now })))).flat() as SourceRow[];
+  let noCalendar = false;
+  // Step 19, my decision of 26 December 2026: no figure on a bill comes from the calendar, so a calendar that can't be read
+  // doesn't stop a bill. She is told, once a day. Any other source still stops it. The month's close dates do come from it,
+  // so a marker row says it wasn't read, and a message about the close stays urgent.
+  const read = (t: SourceTool) => d.sources.call(t, { as_of: now }).catch((e) => {
+    if (t !== "calendar_list" || !(e instanceof SourceBroken) || e.tool !== t) throw e;
+    noCalendar = true;
+    return [{ source_id: CALENDAR_UNREAD, at: now, summary: "" }] as Awaited<ReturnType<SourcesClient["call"]>>;
+  });
+  const rows = (await Promise.all(TOOLS.map(read))).flat() as SourceRow[];
+  if (noCalendar) await d.records.addInboxEntry(d.orgId, calendarEntry(now));
   return { books: booksFrom(rows, now), rows };
 }
 

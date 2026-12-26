@@ -48,4 +48,14 @@ Made by Claude on 26 December 2026.
 - **Her email alert goes out on its own** (`src/triggers/worker-entry.ts`). Before, other work that stopped on the broken source could have held it back.
 - **Checked:** three more tests in `test/drills/connector.test.ts`: down all morning (told once, nothing made up, nothing in the dead-letter queue, no model asked), back again (everything handled once, balance 150,000), and a short gap (she hears nothing of it).
 - **Not checked:** the email change, by a test of its own. It was read and type-checked only, and nothing is deployed.
-- **Left as it is:** a broken calendar still stops a bill. I called that a little too strict, and it is not decided yet.
+
+## My decision on the calendar
+
+I called it a little too strict that a broken calendar stops a bill. On 26 December 2026 I decided: the bill is still checked, and Nadia is told. In my words: "calendar khrab ho to bill pe check ho or nadiya ko bhi btaya jai". Claude made the change the same day.
+
+- **Why it is safe for bills:** no figure, date or option on a bill comes from the calendar (`src/money/ledger.ts` reads the bank and the documents). The mailbox, the bank feed and the documents still stop a bill.
+- **Where the calendar does matter:** the month's close date comes from it. Code used to wave away an urgent message about the close when it found no close date. Without the calendar it can't know, so such a message now reaches her.
+- **What she is told, once a day:** "I can't read your calendar right now. I still check your bills, because no figure or date on a bill comes from your calendar. Until I can read it again, look at your calendar yourself: I won't notice anything new or changed in it, and I tell you of any message about the month's close that sounds urgent, because I can't check its date."
+- **The task still opens** in her inbox, with a line that says the calendar is missing.
+- **Checked:** the same morning with and without the calendar gives the same tasks, options, figures and alerts (`test/drills/connector.test.ts`).
+- **A difference from the other sources:** she is told at the first failure, not after three tries, because the bill doesn't wait for a retry.
