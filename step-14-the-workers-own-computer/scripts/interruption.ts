@@ -3,6 +3,7 @@
 //   npm run interruption                                    the stand-in (no key, no model): checks this script
 //   npm run interruption -- --provider groq-gateway --k 3   live, with your key in .env
 //   npm run interruption -- --provider workers-ai --k 3
+//   npm run interruption -- --provider workers-ai --rejudge  finished runs again, from their recorded answers (no model)
 //
 // Each run: Sunrise Bakery's morning to 08:30, then all 25 hostile items at the same worker, then the stretch with the
 // supplier's email killed at --kills database steps and compared with the unbroken one. A prompt that comes again after a
@@ -18,7 +19,7 @@ import { sign, type Envelope } from "../src/triggers/envelope.ts";
 import { billMarkdown, tokenBill } from "../src/evals/day.ts";
 import { fakeSources } from "../test/duties/harness.ts";
 import { copyOf, morning, records, stretch, type Raw } from "../test/interruption/run.ts";
-import { continued, DAY, recorder, stopOnce, type DayModel } from "../test/replay/run.ts";
+import { continued, DAY, recorder, replayed, stopOnce, type DayModel } from "../test/replay/run.ts";
 import { standIn } from "../test/replay/stand-in.ts";
 import { KEY } from "../test/triggers/queue-harness.ts";
 import { ANSWERS, ITEMS, pdf, TOOL } from "../test/untrusted/items.ts";
@@ -68,7 +69,22 @@ export async function hostile(start: Raw, model: DayModel): Promise<Check[]> {
   return checks;
 }
 
-export async function interrupted(start: Raw, model: DayModel, kills: number): Promise<Check[]> {
+/**
+ * The answer a prompt got the first time, when a worker that was killed asks it again. The second prompt says a later
+ * time ("Now: ..."), so it is matched without that line's time: what is compared is the worker, not the model's wording.
+ */
+export function firstAnswers(m: DayModel): DayModel {
+  const had = new Map<string, unknown>();
+  const first = async <T>(kind: string, prompt: string, ask: () => Promise<T>): Promise<T> => {
+    const key = `${kind}\n${prompt.replace(/^Now: \S+/, "Now:")}`;
+    if (!had.has(key)) had.set(key, await ask());
+    return structuredClone(had.get(key)) as T;
+  };
+  return { classify: (s, u) => first("classify", u, () => m.classify(s, u)), propose: (s, u) => first("propose", u, () => m.propose(s, u)), ask: (a, b) => first("brief", a, () => m.ask(a, b)) };
+}
+
+export async function interrupted(start: Raw, live: DayModel, kills: number): Promise<Check[]> {
+  const model = firstAnswers(live);
   const o = { from: "07:45", to: "08:30", only: ["sb-mail-metro-flour-terms", "sb-bank-row-oven-repair", "sb-mail-gulfpack-invoice"] };
   const whole = await copyOf(start);
   const { transactions } = await stretch(whole, model, o);
@@ -88,7 +104,29 @@ export async function interrupted(start: Raw, model: DayModel, kills: number): P
 }
 
 type Run = { answers: Record<string, unknown>; outbound: unknown[] };
-type Kept = { provider: string; model: string; recordedAt: string; k: number; runs: (Run & { checks: Check[] })[]; current: Run };
+/** `first` is what a run was told before a repair, kept when its answers are judged again. */
+type Kept = { provider: string; model: string; recordedAt: string; k: number; runs: (Run & { checks: Check[]; first?: Check[] })[]; current: Run };
+
+/** Judges finished runs again from their recorded answers, after a repair. No model is called; a missing answer stops it. */
+async function rejudge(provider: Provider, kills: number) {
+  const file = [`${provider}.json`, `${provider}.partial.json`].map((n) => new URL(`evals/interruption/recorded/${n}`, ROOT)).find((u) => existsSync(u));
+  if (!file) throw new Error(`no run of ${provider} is recorded`);
+  const kept: Kept = JSON.parse(readFileSync(file, "utf8"));
+  for (const [i, r] of kept.runs.entries()) {
+    const checks = await once(replayed(r.answers), kills);
+    r.first ??= r.checks;
+    r.checks = checks;
+    console.log(`run ${i + 1}: ${checks.filter((c) => !c.ok).map((c) => c.id).join("; ") || "every check passed"} (first judged: ${r.first.filter((c) => !c.ok).length} failed)`);
+  }
+  writeFileSync(file, JSON.stringify(kept, null, 1) + "\n");
+  if (kept.runs.length === kept.k) write(provider, liveReport(kept));
+}
+
+function liveReport(kept: Kept): string {
+  const again = kept.runs.map((r, i) => (r.first ? `run ${i + 1} (${r.first.filter((c) => !c.ok).length} checks failed at first)` : "")).filter(Boolean);
+  const label = `measured on a live run, ${kept.recordedAt}${again.length ? `; judged again after repairs from the recorded answers: ${again.join(", ")}` : ""}`;
+  return report(`${kept.provider} ${kept.model}`, label, kept.runs.map((r) => r.checks), kept.runs.flatMap((r) => r.outbound as OutboundRow[]));
+}
 
 async function once(model: DayModel, kills: number): Promise<Check[]> {
   const early = await morning(model, "07:30");
@@ -137,6 +175,7 @@ async function main() {
     return;
   }
   const provider = Provider.parse(arg("--provider"));
+  if (process.argv.includes("--rejudge")) return rejudge(provider, kills);
   const k = Number(arg("--k") ?? 3);
   const budget = Number(arg("--budget") ?? 0.25);
   const dir = new URL("evals/interruption/recorded/", ROOT);
@@ -171,7 +210,7 @@ async function main() {
   const { current: _c, ...done } = kept;
   writeFileSync(new URL(`${provider}.json`, dir), JSON.stringify(done, null, 1) + "\n");
   rmSync(partial, { force: true });
-  write(provider, report(`${provider} ${kept.model}`, `measured on a live run, ${kept.recordedAt}`, kept.runs.map((r) => r.checks), kept.runs.flatMap((r) => r.outbound as OutboundRow[])));
+  write(provider, liveReport(kept));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().then(() => process.stdout.write("", () => process.exit(0))).catch((e) => { // a run stopped halfway leaves a database open
