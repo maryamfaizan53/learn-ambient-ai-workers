@@ -14,4 +14,6 @@ The founder runs every command, in the `step-08-the-inbox-in-the-chat` folder. S
 6. **ChatGPT:** the same address as a custom app, if the plan allows it. The same question. Screenshot: `chatgpt.png`.
 7. **Afterwards:** delete the demo Worker, and drop the database `inbox_demo`.
 
-The screenshots show the app's name and the item, and no email address or password.
+Both screenshots were taken on 26 December 2026, on free plans: the inbox and the Metro Flour item open as a screen in Claude and in ChatGPT, with the same figures. They show no email address of a real person and no password.
+
+**Seen in them, not repaired:** the owner's item lists her private calendar entry. In this made-up data its summary is only a label, and the entry's details aren't shown. In a real calendar the summary is the entry's own title, and it would reach the AI app she asks from. Before a real owner uses this in an AI app, that line should say only that she is busy.
