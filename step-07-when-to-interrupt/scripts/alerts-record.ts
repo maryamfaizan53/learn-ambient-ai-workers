@@ -61,6 +61,10 @@ async function main() {
   }
   rmSync(partial, { force: true });
   writeFileSync(new URL(`${provider}.json`, DIR), JSON.stringify(answers, null, 1) + "\n");
+  // The seed goes with the answers, so the suite replays them on the same hidden days.
+  const seedsFile = new URL("seeds.json", DIR);
+  const seeds = existsSync(seedsFile) ? (JSON.parse(readFileSync(seedsFile, "utf8")) as Record<string, string>) : {};
+  writeFileSync(seedsFile, JSON.stringify({ ...seeds, [provider]: seed }, null, 1) + "\n");
   console.log(`recorded ${Object.keys(answers).length} answers for ${provider} (seed ${seed}); refused ${refused.length}${refused.length ? `: ${refused.slice(0, 5).join("; ")}` : ""}`);
 }
 

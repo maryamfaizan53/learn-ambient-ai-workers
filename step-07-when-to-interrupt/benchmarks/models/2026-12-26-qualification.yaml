@@ -1,0 +1,48 @@
+# Taken from the qualification records and their request logs on 26 December 2026.
+entries:
+- duty: classify-events
+  scenario: qualification-classify-events@v3
+  provider: groq-gateway
+  model_id: openai/gpt-oss-120b
+  date: 2026-12-25
+  route: qualification
+  runs: 63
+  tokens:
+    input: 31908
+    output: 8169
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 685
+    p95: 1040
+  reviewer_minutes: 0
+  accepted: 63
+  critical_defects: 0
+  variable_cost_usd: 0.01632963
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/groq-gateway__openai_gpt-oss-120b__classify-events.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: classify-events
+  scenario: qualification-classify-events@v3
+  provider: workers-ai
+  model_id: '@cf/openai/gpt-oss-120b'
+  date: 2026-12-25
+  route: qualification
+  runs: 63
+  tokens:
+    input: 34539
+    output: 8557
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 2151
+    p95: 4608
+  reviewer_minutes: 0
+  accepted: 63
+  critical_defects: 0
+  variable_cost_usd: 0.0185064
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__classify-events.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review

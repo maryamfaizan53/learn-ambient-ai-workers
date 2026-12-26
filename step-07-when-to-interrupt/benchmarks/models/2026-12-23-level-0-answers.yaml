@@ -1,0 +1,25 @@
+# Written by npm run score from evals/recorded/reference-day-level0.json.
+entries:
+  - duty: level-0-answers
+    scenario: reference-day@v2
+    provider: groq
+    model_id: openai/gpt-oss-120b
+    date: 2026-12-23
+    route: single
+    runs: 3
+    tokens:
+      input: 66809
+      output: 7959
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 1844
+      p95: 3551
+    reviewer_minutes: 0
+    accepted: 24
+    critical_defects: 0
+    variable_cost_usd: 0.03379066
+    evidence:
+      label: measured
+      raw_output: evals/recorded/reference-day-level0.json
+    notes: reviewer minutes not timed yet

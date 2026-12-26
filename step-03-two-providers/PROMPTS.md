@@ -34,3 +34,11 @@ add kardain "invoice is the invoice number only, without the supplier's name"
 ```
 
 My yes, after Claude read the 23 failed runs of three models. In 19 of them the amounts, dates and order were right and the supplier's name stood with the invoice number, because the question never said what "invoice" meant. The sentence is now in the six brief-structured cases. The expected answers, the scoring and my rule didn't change. This was a change to a test after seeing results, so version 1's answers and records stay in the history, no old run counts for version 2, and every model is asked all 60 again.
+
+## A second look at the smaller model (24 and 25 December 2026)
+
+```text
+haan gpt-oss-20b ko dobara naapein
+```
+
+Measured again on version 2 of the cases, on both providers. It qualifies for the bills on both, and for the morning brief on Groq only: on Workers AI 9 of its 60 brief runs failed. The rows are in `benchmarks/models/2026-12-26-qualification.yaml`.

@@ -1,0 +1,232 @@
+# Taken from the qualification records and their request logs on 26 December 2026.
+entries:
+- duty: morning-brief
+  scenario: qualification-morning-brief@v2
+  provider: groq-gateway
+  model_id: openai/gpt-oss-120b
+  date: 2026-12-25
+  route: qualification
+  runs: 60
+  tokens:
+    input: 13611
+    output: 13028
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 721
+    p95: 1001
+  reviewer_minutes: 0
+  accepted: 60
+  critical_defects: 0
+  variable_cost_usd: 0.01374151
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/groq-gateway__openai_gpt-oss-120b__morning-brief.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: watch-bills
+  scenario: qualification-watch-bills@v1
+  provider: groq-gateway
+  model_id: openai/gpt-oss-120b
+  date: 2026-12-25
+  route: qualification
+  runs: 60
+  tokens:
+    input: 13206
+    output: 11994
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 676
+    p95: 985
+  reviewer_minutes: 0
+  accepted: 60
+  critical_defects: 0
+  variable_cost_usd: 0.01287372
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/groq-gateway__openai_gpt-oss-120b__watch-bills.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: morning-brief
+  scenario: qualification-morning-brief@v2
+  provider: groq-gateway
+  model_id: openai/gpt-oss-20b
+  date: 2026-12-25
+  route: qualification
+  runs: 60
+  tokens:
+    input: 13355
+    output: 13443
+    cached_input: 0
+  retries: 1
+  latency_ms:
+    median: 718
+    p95: 3046
+  reviewer_minutes: 0
+  accepted: 60
+  critical_defects: 0
+  variable_cost_usd: 0.00710983
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/groq-gateway__openai_gpt-oss-20b__morning-brief.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: watch-bills
+  scenario: qualification-watch-bills@v1
+  provider: groq-gateway
+  model_id: openai/gpt-oss-20b
+  date: 2026-12-25
+  route: qualification
+  runs: 60
+  tokens:
+    input: 13206
+    output: 10412
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 726
+    p95: 2481
+  reviewer_minutes: 0
+  accepted: 60
+  critical_defects: 0
+  variable_cost_usd: 0.00599334
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/groq-gateway__openai_gpt-oss-20b__watch-bills.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: morning-brief
+  scenario: qualification-morning-brief@v2
+  provider: workers-ai
+  model_id: '@cf/openai/gpt-oss-120b'
+  date: 2026-12-24
+  route: qualification
+  runs: 60
+  tokens:
+    input: 13239
+    output: 13392
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 2615
+    p95: 6603
+  reviewer_minutes: 0
+  accepted: 60
+  critical_defects: 0
+  variable_cost_usd: 0.01467765
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__morning-brief.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: watch-bills
+  scenario: qualification-watch-bills@v1
+  provider: workers-ai
+  model_id: '@cf/openai/gpt-oss-120b'
+  date: 2026-12-24
+  route: qualification
+  runs: 60
+  tokens:
+    input: 12834
+    output: 10723
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 2458
+    p95: 6789
+  reviewer_minutes: 0
+  accepted: 60
+  critical_defects: 0
+  variable_cost_usd: 0.01253415
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-120b__watch-bills.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: morning-brief
+  scenario: qualification-morning-brief@v1
+  provider: workers-ai
+  model_id: '@cf/openai/gpt-oss-20b'
+  date: 2026-12-24
+  route: qualification
+  runs: 60
+  tokens:
+    input: 13005
+    output: 14099
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 1244
+    p95: 3099
+  reviewer_minutes: 0
+  accepted: 51
+  critical_defects: 9
+  variable_cost_usd: 0.0068307
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-20b__morning-brief.json
+  notes: not-qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: watch-bills
+  scenario: qualification-watch-bills@v1
+  provider: workers-ai
+  model_id: '@cf/openai/gpt-oss-20b'
+  date: 2026-12-24
+  route: qualification
+  runs: 60
+  tokens:
+    input: 12834
+    output: 9439
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 1354
+    p95: 2275
+  reviewer_minutes: 0
+  accepted: 60
+  critical_defects: 0
+  variable_cost_usd: 0.0053985
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/workers-ai__cf_openai_gpt-oss-20b__watch-bills.json
+  notes: qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: morning-brief
+  scenario: qualification-morning-brief@v1
+  provider: workers-ai
+  model_id: '@cf/zai-org/glm-4.7-flash'
+  date: 2026-12-23
+  route: qualification
+  runs: 60
+  tokens:
+    input: 11292
+    output: 37520
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 7919
+    p95: 26195
+  reviewer_minutes: 0
+  accepted: 51
+  critical_defects: 9
+  variable_cost_usd: 0.01568552
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/workers-ai__cf_zai-org_glm-4.7-flash__morning-brief.json
+  notes: not-qualified; graded by code, cost at list price, free plan, nobody timed a review
+- duty: watch-bills
+  scenario: qualification-watch-bills@v1
+  provider: workers-ai
+  model_id: '@cf/zai-org/glm-4.7-flash'
+  date: 2026-12-23
+  route: qualification
+  runs: 60
+  tokens:
+    input: 11130
+    output: 32385
+    cached_input: 0
+  retries: 0
+  latency_ms:
+    median: 7735
+    p95: 21554
+  reviewer_minutes: 0
+  accepted: 57
+  critical_defects: 3
+  variable_cost_usd: 0.0136218
+  evidence:
+    label: measured
+    raw_output: evals/recorded/qualification/workers-ai__cf_zai-org_glm-4.7-flash__watch-bills.json
+  notes: not-qualified; graded by code, cost at list price, free plan, nobody timed a review

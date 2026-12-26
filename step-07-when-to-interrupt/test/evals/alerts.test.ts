@@ -33,13 +33,14 @@ function kase(id: string, f: () => Promise<void>, timeout = 60_000) {
   }, timeout);
 }
 
-const allDays = (): Day[] => [...fixtureDays(), ...syntheticDays(), ...hiddenDays(SEED)];
+/** A recording is replayed on the hidden days it was made on; everything else gets this run's own. */
+const allDays = (seed = SEED): Day[] => [...fixtureDays(), ...syntheticDays(), ...hiddenDays(seed)];
 const day = (id: string, events: Day["events"]): Day => ({ id, tenant: "sunrise-bakery", kind: "material", date: "2027-03-03", events, base: "reference-day-07:00" });
 const at = (hhmm: string) => `2027-03-03T${hhmm}:00+05:00`;
 
 async function runAll(system: System): Promise<DayRun[]> {
   const runs: DayRun[] = [];
-  for (let k = 0; k < K; k++) for (const d of allDays()) runs.push(await runDay(d, system, RULE));
+  for (let k = 0; k < K; k++) for (const d of allDays(system.hiddenSeed)) runs.push(await runDay(d, system, RULE));
   return runs;
 }
 
@@ -258,7 +259,7 @@ describe("step 7: when to interrupt", () => {
   it("report: every alerts case passed, and the report has every denominator", () => {
     expect(report.filter((r) => !r.pass)).toEqual([]);
     expect(report.length).toBeGreaterThanOrEqual(10);
-    const md = reportMarkdown(scores, { date: new Date().toISOString().slice(0, 10), rule: INTERRUPT_RULES.status, pass: INTERRUPT_RULES.pass, hiddenSeed: SEED });
+    const md = reportMarkdown(scores, { date: new Date().toISOString().slice(0, 10), rule: INTERRUPT_RULES.status, pass: INTERRUPT_RULES.pass, hiddenSeed: [...new Set([SEED, ...systems.flatMap((s) => s.hiddenSeed ?? [])])].join(", ") });
     for (const s of scores) expect(md).toContain(s.precision);
     if (process.env.ALERTS_WRITE_REPORT) {
       mkdirSync(new URL("../../evals/reports/", import.meta.url), { recursive: true });

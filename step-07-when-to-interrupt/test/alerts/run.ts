@@ -10,7 +10,7 @@ import { inQuietHours } from "../../src/triggers/quiet-hours.ts";
 import { fakeSources, PENDING } from "../duties/harness.ts";
 import { isQuietDay, type Day, type DayEvent } from "./days.ts";
 
-export type System = { name: string; evidence: "measured" | "recorded" | "code-only" | "scripted"; propose: () => Proposer & { calls?: number } };
+export type System = { name: string; evidence: "measured" | "recorded" | "code-only" | "scripted"; hiddenSeed?: string; propose: () => Proposer & { calls?: number } };
 
 /** A code-only baseline, no model: words and amounts. Reported as code-only, never as a model's result. */
 export const codeBaseline: System = {
@@ -36,8 +36,10 @@ export function recordedSystem(provider: string): System | undefined {
   const file = new URL(`../../evals/alerts/recorded/${provider}.json`, import.meta.url);
   if (!existsSync(file)) return undefined;
   const answers = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
+  const seeds = JSON.parse(readFileSync(new URL("../../evals/alerts/recorded/seeds.json", import.meta.url), "utf8")) as Record<string, string>;
   return {
     name: `recorded:${provider}`,
+    hiddenSeed: seeds[provider], // the hidden days it was asked about: no other seed's days have answers
     evidence: "recorded",
     propose: () => async (_s, user) => {
       const id = /^Source: (\S+)$/m.exec(user)?.[1];
