@@ -32,6 +32,7 @@ import { activeStops } from "../stops/stops.ts";
 import { connectSources, lazySources, type SourcesClient } from "../sources/client.ts";
 import type { Envelope } from "./envelope.ts";
 import { handleBatch, type IntakeDeps, type QueueMessage } from "./intake.ts";
+import { clockOf } from "./made-up-day.ts";
 import { safetyLines } from "./safety-lines.ts";
 import { TenantClock } from "./schedule.ts";
 import { createNeonScheduleStore } from "./schedule-store.ts";
@@ -64,6 +65,8 @@ export type TriggerEnv = {
   BROWSER_RUNNER?: RunnerNamespace; // step 13: one Durable Object per company, holding its browser
   COMPUTER?: ComputerNamespace; // step 14: one Durable Object per company, holding its computer
   SOURCES_URL?: string; // the sources Worker's /mcp URL
+  MADE_UP_DAY?: string; // a var, only in wrangler.free.jsonc: the day the trial lives on (src/triggers/made-up-day.ts)
+  MADE_UP_CLOCK?: string;
   TENANT_CLOCKS?: string; // a var: [{"tenant":"sunrise-bakery","timeZone":"Asia/Karachi"}]
   [k: string]: unknown; // KEY_<COMPANY>__<SERVICE>: the vault's secrets, read by src/identity/keys.ts alone
 };
@@ -108,7 +111,7 @@ export type ReadCorrections = (db: TenantDb, duties: DutyStore, tenant: string, 
 
 /** Everything one run of the worker needs, for every company it serves. */
 async function worker(env: TriggerEnv, db: TenantDb, corrections: ReadCorrections): Promise<{ intake: IntakeDeps; records: Records; duties: DutyStore; meter: Meter; guarded(tenant: string): Promise<SourcesClient>; policy(tenant: string, company: string, now: () => string): Promise<PolicyDeps | undefined>; closeAll(): Promise<void> }> {
-  const clocks = tenants(env);
+  const clocks = tenants(env), time = clockOf(env), now = () => new Date(time()).toISOString();
   const principals = new Map<string, Principal>();
   for (const { tenant } of clocks) {
     const p = await principalOf(db, tenant);
@@ -119,13 +122,12 @@ async function worker(env: TriggerEnv, db: TenantDb, corrections: ReadCorrection
   const duties = createNeonDutyStore(db);
   // Step 18: the month's checks. The gate takes one before a model is asked, and the meter refuses a call that took none.
   const allowance = createAllowance(db);
-  const meter = createNeonMeter(db, { checked: CHECKED });
+  const meter = createNeonMeter(db, { checked: CHECKED, now: time });
   const sources = sourcesFor(env, principals);
-  const port = companyPort(env, { db, meter, records, principal: (t) => principals.get(t), now: () => new Date().toISOString() });
+  const port = companyPort(env, { db, meter, records, principal: (t) => principals.get(t), now });
   const modelReady = async (t: string) => (await Promise.all([port.route("classify-events", t), port.route(BILLS_DUTY, t)])).every((r) => r.ok);
   const served = new Set(clocks.map((t) => t.tenant));
   // Step 12: nothing in the worker holds a company's raw sources. The guard leaves out what is hostile and what was disconnected.
-  const now = () => new Date().toISOString();
   const guarded = async (tenant: string) => guardSources(sources.get(tenant), companyOf(principals.get(tenant)!), revokedFor(db, tenant, BILLS_DUTY, now));
   const billsFor = async (tenant: string): Promise<BillsDeps> => {
     const safe = await guarded(tenant);
@@ -182,7 +184,8 @@ export async function email(message: InboundMessage, env: TriggerEnv): Promise<v
   }
 }
 
-export async function tick(at: number, env: TriggerEnv, corrections: ReadCorrections, ended: ReadEnded): Promise<void> {
+export async function tick(scheduled: number, env: TriggerEnv, corrections: ReadCorrections, ended: ReadEnded): Promise<void> {
+  const at = clockOf(env, () => scheduled)(), now = () => new Date(clockOf(env)()).toISOString();
   const db = neonTenantDb(env.DATABASE_URL);
   try {
     // Step 7: the morning brief runs, with what was kept for it. Its own answer needs a qualified model route (step 3's
@@ -221,7 +224,7 @@ export async function tick(at: number, env: TriggerEnv, corrections: ReadCorrect
           // Step 13: end the waits for a person that ran out, go on with a visit whose worker died, and offer the advices due.
           if (env.BROWSER_RUNNER && (await w.duties.get(tenant, STATEMENT_DUTY))?.status === "active") {
             await browserClient(env.BROWSER_RUNNER, tenant).wake();
-            const at = new Date().toISOString();
+            const at = now();
             await offerAdvices({ orgId: tenant, file: browserFileOf(tenant), records: w.records, duties: w.duties, books: (await companyView(await w.guarded(tenant), companyOf((await principalOf(db, tenant))!), at)).books, now: at });
           }
           // Step 14: from close day at 09:00, prepare the workbook, or go on with one that waits or was cut off. A finished
@@ -229,7 +232,7 @@ export async function tick(at: number, env: TriggerEnv, corrections: ReadCorrect
           const month = closeDue(new Date(at).toISOString());
           if (month && env.COMPUTER && (await w.duties.get(tenant, CLOSE_DUTY))?.status === "active" && (await computerStore(db, tenant, () => new Date(at).toISOString()).latest(CLOSE_DUTY, month))?.status !== "done")
             await computerClient(env.COMPUTER, tenant).prepareClose(month);
-          const p = await w.policy(tenant, names[tenant] ?? tenant, () => new Date().toISOString());
+          const p = await w.policy(tenant, names[tenant] ?? tenant, now);
           if (p) {
             const x = await carryOn(p, tenant);
             carried.done += x.done;

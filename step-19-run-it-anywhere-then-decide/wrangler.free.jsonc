@@ -1,0 +1,35 @@
+{
+  // Step 19's worker on free accounts, for a trial: one made-up bakery and the bills duty. Everything here is on Cloudflare's
+  // free plan (Queues are, since 4 February 2026). Left out, because they need the paid plan or a domain: the computer (step 14's
+  // container and its bucket) and the worker's own email. Left out because the trial doesn't use it: the browser.
+  // The bakery lives on 3 March 2027, so the worker's clock stands on that day: MADE_UP_DAY, only in this file.
+  // Secrets, never in this file: npm run free:secrets sets them (scripts/free-worker.ts has the list), npm run free:check the clock.
+  // SIGNUP_ALLOWLIST is left out on purpose: nobody can sign up. There is no actions key, so nothing here can pay or send.
+  "name": "ambient-step-19-free",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-24",
+  // global_fetch_strictly_public: without it, this Worker can't fetch the sources Worker on the same workers.dev account.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "placement": { "mode": "smart" },
+  "alias": { "@cloudflare/codemode": "./src/browser/no-codemode.ts" },
+  "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation", "WorkerCoordinator"] }],
+  "workflows": [
+    { "name": "ambient-step-19-free-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+    { "name": "ambient-step-19-free-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" },
+    { "name": "ambient-step-19-free-dream", "binding": "DREAM", "class_name": "Dream" }
+  ],
+  // Only the 15-minute wake: it takes up work that waits. The free plan allows 5 crons for the whole account.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "queues": { "producers": [{ "queue": "ambient-step-19-events", "binding": "EVENTS" }], "consumers": [{ "queue": "ambient-step-19-events", "max_batch_size": 25, "max_batch_timeout": 5, "max_retries": 5, "dead_letter_queue": "ambient-step-19-events-dlq" }] },
+  "observability": { "enabled": true },
+  "vars": {
+    "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "1", "DAILY_TOKEN_CAP_PER_SHOP": "1", // the older chat worker isn't part of the trial
+    "BETTER_AUTH_URL": "https://ambient-step-19-free.kiryana-ai.workers.dev",
+    "SOURCES_URL": "https://ambient-step-19-sources.kiryana-ai.workers.dev/mcp",
+    "TENANT_CLOCKS": "[{\"tenant\":\"sunrise-bakery\",\"timeZone\":\"Asia/Karachi\"}]",
+    "COMPANY_NAMES": "{\"sunrise-bakery\":\"Sunrise Bakery\"}",
+    "MADE_UP_DAY": "2027-03-03"
+  },
+  "version_metadata": { "binding": "CF_VERSION_METADATA" }
+}

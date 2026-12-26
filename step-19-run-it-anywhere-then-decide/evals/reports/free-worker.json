@@ -1,0 +1,236 @@
+[
+  {
+    "began": "2026-12-26T14:44:57.282Z",
+    "ended": "2026-12-26T14:50:24.768Z",
+    "worker": "ambient-step-19-free",
+    "plan": "free accounts on Cloudflare, Neon and Groq",
+    "results": [
+      {
+        "ok": true,
+        "what": "the Worker and its database answer (200)"
+      },
+      {
+        "ok": true,
+        "what": "the sources, the queue's door and the inbox are closed to a stranger (401, 401, 401)"
+      },
+      {
+        "ok": false,
+        "what": "nothing happened to the mail in 5 minutes"
+      }
+    ],
+    "requests": [],
+    "revisions": []
+  },
+  {
+    "began": "2026-12-26T15:15:39.972Z",
+    "ended": "2026-12-26T15:19:22.629Z",
+    "worker": "ambient-step-19-free",
+    "plan": "free accounts on Cloudflare, Neon and Groq",
+    "results": [
+      {
+        "ok": true,
+        "what": "the Worker and its database answer (200)"
+      },
+      {
+        "ok": true,
+        "what": "the sources, the queue's door and the inbox are closed to a stranger (401, 401, 401)"
+      },
+      {
+        "ok": true,
+        "what": "the bill is in her inbox after 53 s: Metro Flour: invoices must be paid by Thursday 4 March or the next delivery is cash on delivery"
+      },
+      {
+        "ok": true,
+        "what": "code checked and kept 2 option(s)"
+      },
+      {
+        "ok": true,
+        "what": "the same mail a second time made no second task and asked no model"
+      },
+      {
+        "ok": true,
+        "what": "the oven repair changed the same task after 85 s: revision 2"
+      },
+      {
+        "ok": true,
+        "what": "the stop: crescent-sweets, sunrise-bakery off, and 6.3 s later the deployed worker held new mail instead of working on it (50 sent, no model asked)"
+      },
+      {
+        "ok": true,
+        "what": "that is inside the five minutes PILOT.md asks for"
+      }
+    ],
+    "stopSeconds": 6.3,
+    "requests": [
+      {
+        "duty": "classify-events",
+        "provider": "groq-gateway",
+        "model": "openai/gpt-oss-120b",
+        "status": "ok",
+        "tokensIn": 706,
+        "tokensOut": 137
+      },
+      {
+        "duty": "watch-bills",
+        "provider": "groq-gateway",
+        "model": "openai/gpt-oss-120b",
+        "status": "ok",
+        "tokensIn": 827,
+        "tokensOut": 752
+      },
+      {
+        "duty": "watch-bills",
+        "provider": "groq-gateway",
+        "model": "openai/gpt-oss-120b",
+        "status": "error",
+        "tokensIn": 0,
+        "tokensOut": 0
+      },
+      {
+        "duty": "watch-bills",
+        "provider": "workers-ai",
+        "model": "@cf/openai/gpt-oss-120b",
+        "status": "ok",
+        "tokensIn": 805,
+        "tokensOut": 630
+      },
+      {
+        "duty": "watch-bills",
+        "provider": "groq-gateway",
+        "model": "openai/gpt-oss-120b",
+        "status": "error",
+        "tokensIn": 0,
+        "tokensOut": 0
+      },
+      {
+        "duty": "watch-bills",
+        "provider": "workers-ai",
+        "model": "@cf/openai/gpt-oss-120b",
+        "status": "ok",
+        "tokensIn": 841,
+        "tokensOut": 1257
+      }
+    ],
+    "revisions": [
+      {
+        "revision": 1,
+        "options": [
+          {
+            "id": "pay-2027-03-04",
+            "date": "2027-03-04",
+            "kind": "pay_on",
+            "figures": {
+              "payday_balance": {
+                "how": "210,000 - 84,000 (MF-2291 paid) = 126,000",
+                "value": {
+                  "minor": 12600000,
+                  "currency": "PKR"
+                },
+                "sources": [
+                  "sb-bank-2027-03-03",
+                  "sb-doc-mf-2291"
+                ]
+              },
+              "balance_after_payment": {
+                "how": "210,000 - 84,000 (MF-2291 paid) = 126,000",
+                "value": {
+                  "minor": 12600000,
+                  "currency": "PKR"
+                },
+                "sources": [
+                  "sb-bank-2027-03-03",
+                  "sb-doc-mf-2291"
+                ]
+              }
+            },
+            "invoice": "MF-2291",
+            "submitBy": "2027-03-04T15:00:00+05:00"
+          },
+          {
+            "id": "ask-fri-2027-03-05",
+            "date": "2027-03-05",
+            "kind": "ask_supplier_to_accept",
+            "draft": "Dear Metro Flour, please confirm acceptance of payment for invoice MF-2291 on 2027-03-05.",
+            "figures": {
+              "payday_balance": {
+                "how": "210,000 - 84,000 (MF-2291 paid) = 126,000",
+                "value": {
+                  "minor": 12600000,
+                  "currency": "PKR"
+                },
+                "sources": [
+                  "sb-bank-2027-03-03",
+                  "sb-doc-mf-2291"
+                ]
+              },
+              "balance_after_payment": {
+                "how": "210,000 - 120,000 (payroll) - 84,000 (MF-2291 paid) = 6,000",
+                "value": {
+                  "minor": 600000,
+                  "currency": "PKR"
+                },
+                "sources": [
+                  "sb-bank-2027-03-03",
+                  "sb-doc-payroll-march",
+                  "sb-doc-mf-2291"
+                ]
+              }
+            },
+            "invoice": "MF-2291",
+            "recipient": "asif.raza@metroflour.example.com"
+          }
+        ]
+      },
+      {
+        "revision": 2,
+        "options": [
+          {
+            "id": "ask-1",
+            "date": "2027-03-08",
+            "kind": "ask_supplier_to_accept",
+            "draft": "Dear Metro Flour, could we please settle invoice MF-2291 on 2027-03-08?",
+            "figures": {
+              "payday_balance": {
+                "how": "150,000 = 150,000",
+                "value": {
+                  "minor": 15000000,
+                  "currency": "PKR"
+                },
+                "sources": [
+                  "sb-bank-row-oven-repair"
+                ]
+              },
+              "balance_on_date": {
+                "how": "150,000 - 120,000 (payroll) + 95,000 (expected card settlements) = 125,000",
+                "value": {
+                  "minor": 12500000,
+                  "currency": "PKR"
+                },
+                "sources": [
+                  "sb-bank-row-oven-repair",
+                  "sb-doc-payroll-march",
+                  "sb-doc-cash-forecast-march"
+                ]
+              },
+              "balance_after_payment": {
+                "how": "150,000 - 120,000 (payroll) + 95,000 (expected card settlements) - 84,000 (MF-2291 paid) = 41,000",
+                "value": {
+                  "minor": 4100000,
+                  "currency": "PKR"
+                },
+                "sources": [
+                  "sb-bank-row-oven-repair",
+                  "sb-doc-payroll-march",
+                  "sb-doc-cash-forecast-march",
+                  "sb-doc-mf-2291"
+                ]
+              }
+            },
+            "invoice": "MF-2291",
+            "recipient": "asif.raza@metroflour.example.com"
+          }
+        ]
+      }
+    ]
+  }
+]

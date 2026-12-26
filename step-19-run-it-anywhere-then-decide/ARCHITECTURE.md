@@ -262,7 +262,7 @@ February's working folder expires before March's close in April. So March starts
 
 Known limits:
 
-- Nothing is deployed. The suite and the drills run the real scripts, policy, database and checks on a **stand-in machine** on this computer, with the network cut inside Node. Cloudflare's own isolation, start time and bill are not proven here.
+- Nothing is deployed. The suite and the drills run the real scripts, policy, database and checks on a **stand-in machine** on this computer, with the network cut inside Node. Cloudflare's own isolation, start time and bill are not proven here. Containers need Cloudflare's paid plan, and I decided on 26 December 2026 to use free plans only, so this stays unproven.
 - A real machine needs the Workers Paid plan, Docker to build the image, and the R2 bucket `ambient-step-19-folders`. Without them, the `containers` block stops a deploy of the top-level Worker. Staging and production have no computer.
 - Costs are Cloudflare's list prices times the machine's time, not a bill. The simulated script time (20 seconds) is an assumption.
 - The script matches a bank line with a book line by date, amount and wording it knows. What it can't match is left open for a person, never guessed.
@@ -410,14 +410,17 @@ Known limits:
 | Broken sources | `src/sources/client.ts`, `src/sources/broken.ts` | An answer in an unknown shape is an error. The event waits and the owner is told. |
 | Drift | `src/league/drift.ts`, `npm run drift` | The same cases asked again for each shop, against the answers the promotion rested on. |
 | The Pi rehearsal | `scripts/pi-rehearsal.ts` | A run waiting for a yes, opened from a copy by another Pi. |
+| The free trial | `wrangler.free.jsonc`, `scripts/free-worker.ts`, `src/triggers/made-up-day.ts` | The bills duty for one made-up bakery on free accounts, on a clock set to the made-up day. No paying, email, browser or computer. |
 
 Rules in code:
 
 - Nothing in the deployed worker imports `src/portability/`: only the database owner's scripts do.
+- The clock moves only when a config names a made-up day, and only `wrangler.free.jsonc` does.
 - An export is refused while an action's result isn't known, so two accounts never act on one approval.
 
 Known limits:
 
 - The export file isn't signed. Its check finds damage, not a deliberate change.
 - A sources Worker that doesn't answer is tried three times. Then the event waits and the owner is told once a day. The tick's own email step has no test of its own.
-- None of the three modes has been deployed.
+- When no provider answers, a mail that arrived goes into the next morning brief unsorted, and no bill is made from it. It isn't tried again by itself.
+- Only the free trial of mode 1 has been deployed: one made-up bakery, one duty, one morning.

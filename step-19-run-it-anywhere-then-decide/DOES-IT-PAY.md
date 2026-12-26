@@ -31,7 +31,7 @@ The hours and both rates are **estimates**. A payment fee and tax aren't in it.
 Proposed: **It doesn't pay yet.** On paper the margin is there, even with inference doubled. What is missing is evidence, not margin:
 
 - no shop has paid
-- no whole live day has passed: the first runs of step 9's reference day failed on both providers, and the next ones are still to come
+- no whole live day had passed when I wrote my verdict. Since then step 9's day passed 3 of 3 on both providers (25 and 26 December), and on 26 December one morning of bills ran on Cloudflare with this step's code ([RUN-IT.md](RUN-IT.md#on-free-accounts-a-trial-of-mode-1)). No whole live day has passed with this step's code
 - my own time, the largest cost, hasn't been measured
 
 What I would try next: pass step 9's live day on both providers, then time one real week of my own work. If those hold, the line becomes "it pays if at least 13 shops stay".

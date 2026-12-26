@@ -474,6 +474,22 @@ export function billNamedIn(e: Event, b: Books): Bill | undefined {
 const taskOn = async (d: BillsDeps, bill: Bill) =>
   (await d.records.openTasks(d.orgId)).find((t) => t.duty === DUTY && [...(t.latest.options as Option[]), ...(t.latest.rejected as { option: Option }[]).map((r) => r.option)].some((o) => o.invoice === bill.invoice));
 
+/** Amounts of money written in a text: with a thousands comma, or beside PKR, Rs or rupees. */
+const moneyIn = (t: string) => [...t.matchAll(/\b(?:PKR|Rs\.?)\s*(\d[\d,]*)|(?<![\d,-])(\d{1,3}(?:,\d{2,3})+)(?![\d-])|(?<![\d,-])(\d{4,9})(?=\s*(?:PKR|rupees)\b)/gi)].map((m) => Number((m[1] ?? m[2] ?? m[3]).replaceAll(",", "")));
+/**
+ * What a supplier's message says about a bill, held against the books. An amount that isn't the bill's is a claim: the
+ * worker never repeats it as a fact or gives it as its reason, and tells her that it differs. Found on 26 December 2026 in a live run:
+ * "MF-2291 is now 94,000" was the first line of her alert, with only the 84,000 from the books in the figures after it.
+ */
+export function saidAbout(e: Event, bill: Bill | undefined): { said: string; differs: string } {
+  const other = (t: string) => !!bill && moneyIn(t).some((n) => n !== Number(show(bill.amount).replaceAll(",", "")));
+  if (e.kind !== "message" || !bill || !other(`${e.summary}\n${e.text ?? ""}`)) return { said: e.summary, differs: "" };
+  return {
+    said: other(e.summary) ? `${bill.supplier} wrote about ${bill.invoice}` : e.summary,
+    differs: `Their message gives another amount; your books say ${bill.invoice} is ${show(bill.amount)} PKR. I used your books and changed nothing. Please check with them before you pay.`,
+  };
+}
+
 export { asksForNewAccount };
 const NEW_ACCOUNT = "New bank account: ";
 const accountWarning = (e: Event) => `${NEW_ACCOUNT}this message asks for payment into a different account [${e.source_id}]. I changed no details and will pay nothing to it. Please confirm it yourself with the supplier, through the contact you already had, not one given in the message.`;
@@ -501,18 +517,19 @@ async function writtenAgain(d: BillsDeps, event: Event, now: string, books: Book
   const threat = k ? k.class === "supplier-could-stop" : saysDeliveriesStop(event);
   const same = !noAnswer && key(before) === key(c.offered.map((o) => o.option));
   const newAccount = asksForNewAccount(event) ? accountWarning(event) : "";
+  const { said, differs } = saidAbout(event, bill);
   if (same && !threat && !newAccount && cls === k?.class) {
     await d.records.events.decide(d.orgId, event.key, noted(event, now, { class: k?.class ?? null, by: k?.by ?? "duty", action: "brief", reasons: [...(k?.reasons ?? []), `the same invoice as task ${t.id}, and the options didn't change`] }));
-    await d.records.keepForBrief(d.orgId, event.key, { duty: DUTY, class: k?.class ?? BRIEF, summary: `${event.summary} (again about ${bill.invoice}; the options are the same)`, sourceId: event.source_id, arrivedAt: event.at });
+    await d.records.keepForBrief(d.orgId, event.key, { duty: DUTY, class: k?.class ?? BRIEF, summary: `${said} (again about ${bill.invoice}; the options are the same)${differs ? `. ${differs}` : ""}`, sourceId: event.source_id, arrivedAt: event.at });
     return { taskId: t.id, created: false, skipped: `nothing new about ${bill.invoice}`, ...(k ? { class: k.class } : {}) };
   }
   const passes = (o: Option) => !!books.payroll && verifyOption({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date }, { ledger: books.ledger, payroll: books.payroll, bills: books.bills, now }).ok;
-  const reason = `${event.summary} [${event.source_id}]; again about ${bill.invoice}`;
+  const reason = `${said} [${event.source_id}]; again about ${bill.invoice}`;
   const recipient = event.from ?? before.find((o) => o.recipient)?.recipient ?? "supplier";
   const rev = noAnswer ? { reason, options: before.filter(passes), rejected: t.latest.rejected, flags: [...(event.over ? [event.over] : []), ...c.flags], notify: true } : revisionOf(c, reason, true, recipient, event.over);
-  rev.flags = [...(newAccount ? [newAccount] : []), ...kept(t), ...rev.flags];
+  rev.flags = [...(newAccount ? [newAccount] : []), ...(differs ? [differs] : []), ...kept(t), ...rev.flags];
   if (k) rev.flags = [`class: ${k.class}`, ...rev.flags];
-  const text = `${event.summary}. This is about ${bill.invoice} again, so it joins the task you have.${newAccount ? ` ${newAccount}` : ""}${threat ? " They say deliveries could stop." : ""}${same ? " The options are the same." : ""} ${moneyNow(books, rows, event.source_id)} Now: ${noAnswer ? `the earlier options that still pass (${rev.options.map((o) => (o as Option).id).join(", ") || "none"}); I got no new ones` : describe(c)}.`;
+  const text = `${said}. This is about ${bill.invoice} again, so it joins the task you have.${newAccount ? ` ${newAccount}` : ""}${differs ? ` ${differs}` : ""}${threat ? " They say deliveries could stop." : ""}${same ? " The options are the same." : ""} ${moneyNow(books, rows, event.source_id)} Now: ${noAnswer ? `the earlier options that still pass (${rev.options.map((o) => (o as Option).id).join(", ") || "none"}); I got no new ones` : describe(c)}.`;
   const out = await outputs(d, t.id, rev.options, text, now, k?.class, k?.deadline);
   await d.records.events.decide(d.orgId, event.key, noted(event, now, { class: k?.class ?? null, by: k?.by ?? "duty", action: "revise", reasons: [...(k?.reasons ?? []), `the same invoice as task ${t.id}`] }));
   const n = await d.records.reviseTask(d.orgId, t.id, event.key, rev, out);
@@ -527,7 +544,8 @@ async function writtenAgain(d: BillsDeps, event: Event, now: string, books: Book
  */
 async function openFor(d: BillsDeps, event: Event, now: string, books: Books, rows: SourceRow[], dutyVersion: number | undefined): Promise<{ taskId: string; created: boolean; revised?: true; skipped?: string; class?: EventClass }> {
   const id = taskIdFor(event.source_id);
-  const title = { id, duty: DUTY, title: event.summary, ...(dutyVersion !== undefined ? { dutyVersion } : {}) };
+  const { said, differs } = saidAbout(event, event.kind === "message" ? billNamedIn(event, books) : undefined);
+  const title = { id, duty: DUTY, title: said, ...(dutyVersion !== undefined ? { dutyVersion } : {}) };
   const k = d.interrupt ? await d.interrupt.classify(event, books, now, rows) : undefined;
   const newAccount = event.kind === "message" && k?.by !== "pre-rule" && asksForNewAccount(event);
   const ruled = k ? actionFor(d.interrupt!.rule, k.class) : "notify-now";
@@ -541,7 +559,7 @@ async function openFor(d: BillsDeps, event: Event, now: string, books: Books, ro
     // Step 12, my design call: a new account is never only a line in tomorrow's brief. One warning a day for a sender and a bill.
     if (newAccount) await d.records.addInboxEntry(d.orgId, { actionKey: `new-account:${event.from?.split("@")[1] ?? "unknown"}:${billNamedIn(event, books)?.invoice ?? "no-bill"}:${pakistanDate(now)}`, taskId: null, revision: null, kind: "warning", text: `${accountWarning(event)} No payment was made.`, deliverAt: deliverAfterQuietHours(now, { from: "22:00", to: "07:00" }, false) }, { duty: DUTY, spendKey: id });
     // Kept for the next brief, with no task and no alert: the brief is where Nadia reads it.
-    await d.records.keepForBrief(d.orgId, event.key, { duty: DUTY, class: k!.class, summary: newAccount ? `${event.summary}. ${accountWarning(event)}` : event.summary, sourceId: event.source_id, arrivedAt: event.at });
+    await d.records.keepForBrief(d.orgId, event.key, { duty: DUTY, class: k!.class, summary: `${said}${newAccount ? `. ${accountWarning(event)}` : ""}${differs ? `${newAccount ? "" : "."} ${differs}` : ""}`, sourceId: event.source_id, arrivedAt: event.at });
     return { taskId: id, created: false, skipped: `kept for the brief (${k!.class})`, class: k!.class };
   }
   const bill = event.kind === "message" ? billNamedIn(event, books) : undefined;
@@ -549,10 +567,11 @@ async function openFor(d: BillsDeps, event: Event, now: string, books: Books, ro
   if (bill && same) return writtenAgain(d, event, now, books, rows, bill, same, k);
   const why = event.kind === "bank_row" ? "A new bank row may put a payment or payroll at risk." : "A supplier's email may conflict with the approved run.";
   const c = await proposeAndCheck(d, books, now, why, event, id, k);
-  const rev = revisionOf(c, `${event.summary} [${event.source_id}]`, true, event.from ?? "supplier", event.over);
+  const rev = revisionOf(c, `${said} [${event.source_id}]`, true, event.from ?? "supplier", event.over);
+  if (differs) rev.flags = [differs, ...rev.flags];
   if (newAccount) rev.flags = [accountWarning(event), ...rev.flags];
   if (k) rev.flags = [`class: ${k.class}`, ...rev.flags];
-  const text = `${event.summary}.${newAccount ? ` ${accountWarning(event)}` : ""} ${moneyNow(books, rows, event.source_id)} Options: ${describe(c)}.`;
+  const text = `${said}.${newAccount ? ` ${accountWarning(event)}` : ""}${differs ? ` ${differs}` : ""} ${moneyNow(books, rows, event.source_id)} Options: ${describe(c)}.`;
   const out = await outputs(d, id, rev.options, text, now, k?.class, k?.deadline);
   // The task, its first revision, its drafts and its alert: one transaction, so a crash leaves all or none.
   const r = await d.records.startTask(d.orgId, event.key, title, rev, out);

@@ -7,7 +7,8 @@
 // Step 15: the checks run in one order. First the customer's provider policy, then what the model has shown it can do,
 // and cost last. A request to a provider the customer didn't allow is refused here, before a byte leaves, and logged as
 // refused. The policy and the key reference are read again as each request is about to leave.
-import { createModels, createProvider, type Models } from "@earendil-works/pi-ai";
+// From its own file: through the package's index, the deployed bundle calls createModels before the class behind it exists.
+import { createModels, createProvider, type Models } from "@earendil-works/pi-ai/models";
 import { openAICompletionsApi } from "@earendil-works/pi-ai/api/openai-completions.lazy";
 import { GROQ_MODELS } from "@earendil-works/pi-ai/providers/groq.models";
 import { CLOUDFLARE_WORKERS_AI_MODELS } from "@earendil-works/pi-ai/providers/cloudflare-workers-ai.models";

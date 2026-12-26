@@ -22,6 +22,23 @@ Written by `npm run score` from the records in `product/` and `models/`. Don't e
 | [2026-12-22-level-0-answers.yaml](models/2026-12-22-level-0-answers.yaml) | level-0-answers | groq | openai/gpt-oss-120b | 1 | 7 | 0 | 3 | 1391 / 2510 | 17217 / 2211 | $0.00803 | $0.00115 | measured |
 | [2026-12-23-level-0-answers.yaml](models/2026-12-23-level-0-answers.yaml) | level-0-answers | groq | openai/gpt-oss-120b | 3 | 24 | 0 | 0 | 1844 / 3551 | 66809 / 7959 | $0.03379 | $0.00141 | measured |
 | [2026-12-24-watch-bills.yaml](models/2026-12-24-watch-bills.yaml) | watch-bills | workers-ai | @cf/openai/gpt-oss-120b | 60 | 60 | 0 | 0 | 0 / 0 | 12834 / 10723 | $0.01253 | $0.00021 | measured |
+| [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | workers-ai | @cf/openai/gpt-oss-120b | 1 | 0 | 0 | 1 | 11309 / 30051 | 8794 / 1546 | $0.00424 | undefined | measured |
+| [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | groq-gateway | openai/gpt-oss-120b | 1 | 0 | 0 | 0 | 1651 / 1651 | 812 / 1131 | $0.00107 | undefined | measured |
+| [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | workers-ai | @cf/openai/gpt-oss-120b | 1 | 1 | 0 | 0 | 22350 / 22350 | 805 / 1389 | $0.00132 | $0.00132 | measured |
+| [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | groq-gateway | openai/gpt-oss-120b | 1 | 1 | 0 | 5 | 623 / 1640 | 29558 / 4400 | $0.01288 | $0.01288 | measured |
+| [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | workers-ai | @cf/openai/gpt-oss-120b | 1 | 1 | 0 | 0 | 2500 / 17677 | 24072 / 4036 | $0.01145 | $0.01145 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | morning-brief | groq-gateway | openai/gpt-oss-120b | 60 | 60 | 0 | 0 | 721 / 1001 | 13611 / 13028 | $0.01374 | $0.00023 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | watch-bills | groq-gateway | openai/gpt-oss-120b | 60 | 60 | 0 | 0 | 676 / 985 | 13206 / 11994 | $0.01287 | $0.00021 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | morning-brief | groq-gateway | openai/gpt-oss-20b | 60 | 60 | 0 | 1 | 718 / 3046 | 13355 / 13443 | $0.00711 | $0.00012 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | watch-bills | groq-gateway | openai/gpt-oss-20b | 60 | 60 | 0 | 0 | 726 / 2481 | 13206 / 10412 | $0.00599 | $0.00010 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | morning-brief | workers-ai | @cf/openai/gpt-oss-120b | 60 | 60 | 0 | 0 | 2615 / 6603 | 13239 / 13392 | $0.01468 | $0.00024 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | watch-bills | workers-ai | @cf/openai/gpt-oss-120b | 60 | 60 | 0 | 0 | 2458 / 6789 | 12834 / 10723 | $0.01253 | $0.00021 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | morning-brief | workers-ai | @cf/openai/gpt-oss-20b | 60 | 51 | 9 | 0 | 1244 / 3099 | 13005 / 14099 | $0.00683 | $0.00013 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | watch-bills | workers-ai | @cf/openai/gpt-oss-20b | 60 | 60 | 0 | 0 | 1354 / 2275 | 12834 / 9439 | $0.00540 | $0.00009 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | morning-brief | workers-ai | @cf/zai-org/glm-4.7-flash | 60 | 51 | 9 | 0 | 7919 / 26195 | 11292 / 37520 | $0.01569 | $0.00031 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | watch-bills | workers-ai | @cf/zai-org/glm-4.7-flash | 60 | 57 | 3 | 0 | 7735 / 21554 | 11130 / 32385 | $0.01362 | $0.00024 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | classify-events | groq-gateway | openai/gpt-oss-120b | 63 | 63 | 0 | 0 | 685 / 1040 | 31908 / 8169 | $0.01633 | $0.00026 | measured |
+| [2026-12-26-qualification.yaml](models/2026-12-26-qualification.yaml) | classify-events | workers-ai | @cf/openai/gpt-oss-120b | 63 | 63 | 0 | 0 | 2151 / 4608 | 34539 / 8557 | $0.01851 | $0.00029 | measured |
 
 ## Gate failures (our worker)
 

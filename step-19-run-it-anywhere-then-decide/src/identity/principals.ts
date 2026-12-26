@@ -44,6 +44,20 @@ export async function setWorkerStatus(q: Query, orgId: string, status: "on" | "o
   return (await q(`UPDATE worker_principals SET status = $2 WHERE org_id = $1 RETURNING org_id`, [orgId, status])).rows.length === 1;
 }
 
+/**
+ * Step 19: the stop for every shop at once, as PILOT.md asks. It says so when it can see no worker at all: with the wrong
+ * database user, row-level security hides every row, and "0 switched off" would look like a stop. Switching back on is one
+ * shop at a time (setWorkerStatus), so a shop that was off before stays off.
+ */
+export async function switchEveryoneOff(q: Query): Promise<{ shops: string[]; changed: number }> {
+  if (!(await q(`SELECT org_id FROM worker_principals`)).rows.length) throw new Error("I can see no worker here, so nothing was switched off. Use the database owner's address.");
+  const changed = (await q(`UPDATE worker_principals SET status = 'off' WHERE status <> 'off' RETURNING org_id`)).rows.length;
+  const now = (await q(`SELECT org_id, status FROM worker_principals ORDER BY org_id`)).rows as { org_id: string; status: string }[];
+  const on = now.filter((x) => x.status !== "off").map((x) => x.org_id);
+  if (on.length) throw new Error(`still on: ${on.join(", ")}`);
+  return { shops: now.map((x) => x.org_id), changed };
+}
+
 const SERVICES: Service[] = ["sources", "actions", "workers-ai", "ai-gateway"];
 const refs = (orgId: string) => Object.fromEntries([...SERVICES, ...browserFileOf(orgId).portals.map((p) => p.signIn as Service)].map((s) => [s, keyName(orgId, s)]));
 
