@@ -1,6 +1,6 @@
 # Drill 1: the sources connector breaks
 
-Drafted by Claude on 24 December 2026 from a run on made-up data. The repair is waiting for **my review** (last section).
+Drafted by Claude on 24 December 2026 from a run on made-up data. **Approved with a condition** by me on 26 December 2026 (my review, below). Claude then made the change the condition asks for (last section).
 
 **What broke.** The sources server was "updated": the bank feed's answer said `entries` where it used to say `items`, and in a second run amounts came as text. Both are changes a real vendor could make without telling us.
 
@@ -25,14 +25,27 @@ The first is an amount from no source, which my stop rules call a reason to stop
 
 **Still open.**
 
-- If the sources Worker doesn't answer at all, the event is retried, then goes to the dead-letter queue. Nadia isn't told.
+- If the sources Worker doesn't answer at all, the event is retried, then goes to the dead-letter queue. Nadia isn't told. *(True when I reviewed it. Changed since: see the last section.)*
 - Steps 4 to 18 still have the old client. Only step 19 is repaired.
 
 **My review of the repair** (I fill this in after reading the diff of those files):
 
 | Question | My answer |
 | --- | --- |
-| Does the message tell Nadia what she must do herself? | |
-| Is anything else changed that this fault didn't need? | |
-| Approved, or what must change | |
-| Date | |
+| Does the message tell Nadia what she must do herself? | Haan, message usay batata hai ke bank aur email khud check kare aur pending tasks par action na le. Lekin message mein yeh aur clear hona chahiye ke source theek hone tak kya nahi karna. |
+| Is anything else changed that this fault didn't need? | Nahi, changes isi problem ko fix karne ke liye hain. Lekin calendar kharab hone par bhi bill rukna thora zyada sakht lagta hai. |
+| Approved, or what must change | Approve, magar shart ke saath. Agar sources Worker bilkul response na de to Nadia ko bhi bataya jaye, sirf dead-letter queue mein event na chala jaye. |
+| Date | 26 December 2026 |
+
+**Meri main concern:** System ko kabhi bhi missing data ko zero ya normal result samajh kar nahi dikhana chahiye. Aur jab source bilkul band ho, Nadia ko khamoshi mein nahi rakhna chahiye.
+
+## After my review: the condition
+
+Made by Claude on 26 December 2026.
+
+- **A source that gives no answer** (`SourceDown` in `src/sources/client.ts`) is asked again by the queue. If the third try finds none either, about five minutes later, the event waits with its envelope like any other, and Nadia is told once that day. The dead-letter queue is no longer where it ends.
+- **What not to do** is now in the message: "Until I can read it again: look at your mail and your bank yourself, don't act on the options in an open task, and don't take my silence as a quiet day."
+- **Her email alert goes out on its own** (`src/triggers/worker-entry.ts`). Before, other work that stopped on the broken source could have held it back.
+- **Checked:** three more tests in `test/drills/connector.test.ts`: down all morning (told once, nothing made up, nothing in the dead-letter queue, no model asked), back again (everything handled once, balance 150,000), and a short gap (she hears nothing of it).
+- **Not checked:** the email change, by a test of its own. It was read and type-checked only, and nothing is deployed.
+- **Left as it is:** a broken calendar still stops a bill. I called that a little too strict, and it is not decided yet.
