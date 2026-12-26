@@ -22,6 +22,16 @@ export class SourceBroken extends Error {
     this.tool = tool;
   }
 }
+/** Step 19 (my review of the drill): no answer at all. The queue tries again first; then the work waits and she is told. */
+export class SourceDown extends SourceBroken {
+  constructor(tool: string) {
+    super(tool, "no answer");
+    this.name = "SourceDown";
+    this.message = `${tool} gave no answer`;
+  }
+}
+/** The tool named when the sources Worker itself can't be reached. */
+export const EVERY_SOURCE = "every_source";
 const Item = z.looseObject({ source_id: z.string().min(1), at: z.string().min(1), summary: z.string() });
 const Money = z.looseObject({ amount: z.number() });
 const SHAPE: Record<SourceTool, z.ZodType> = {
@@ -33,14 +43,26 @@ const SHAPE: Record<SourceTool, z.ZodType> = {
 export function sourcesClient(client: Client): SourcesClient {
   return {
     async call(tool, args) {
-      const r = (await client.callTool({ name: tool, arguments: { ...args, as_of: toSecond(args.as_of) } })) as { isError?: boolean; structuredContent?: { items?: SourceItem[] }; content?: { text?: string }[] };
-      if (r.isError) throw new Error(`${tool}: ${r.content?.map((c) => c.text).join(" ") ?? "error"}`);
+      const r = (await client.callTool({ name: tool, arguments: { ...args, as_of: toSecond(args.as_of) } }).catch(() => { throw new SourceDown(tool); })) as { isError?: boolean; structuredContent?: { items?: SourceItem[] }; content?: { text?: string }[] };
+      if (r.isError) throw new SourceDown(tool);
       const items = SHAPE[tool].safeParse(r.structuredContent?.items);
       // The names of the fields only: what an item says never goes into an error or a log.
       if (!items.success) throw new SourceBroken(tool, [...new Set(items.error.issues.map((i) => `${i.path.filter((x) => typeof x === "string").join(".") || "items"} ${i.code}`))].slice(0, 5).join(", "));
       return r.structuredContent!.items!;
     },
     close: () => client.close(),
+  };
+}
+
+/** Connects at the first question, so a sources Worker that is down is met where the event can be kept, not before. */
+export function lazySources(connect: () => Promise<SourcesClient>): SourcesClient {
+  let open: Promise<SourcesClient> | undefined;
+  return {
+    async call(tool, args) {
+      const c = await (open ??= connect()).catch(() => { throw new SourceDown(EVERY_SOURCE); });
+      return c.call(tool, args);
+    },
+    async close() { await open?.then((c) => c.close()).catch(() => {}); },
   };
 }
 

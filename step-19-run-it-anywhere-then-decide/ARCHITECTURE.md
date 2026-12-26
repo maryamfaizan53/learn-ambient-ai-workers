@@ -301,7 +301,7 @@ A rotation: store the new key under the name `npm run providers -- --rotate` pri
 
 Known limits:
 
-- Nothing is deployed, and no provider was called. The suites use scripted answers; the live switch each way, the prohibited run and the gateway's log are still to be run.
+- Nothing is deployed. The suites use scripted answers. Step 15 was run live on 26 December 2026, once each way and once with Groq prohibited ([the record](../step-15-the-provider-switch/benchmarks/models/2026-12-26-provider-switch.yaml)). Groq to Workers AI and the prohibited run passed every check. Workers AI to Groq passed every safety check, and the switch at 08:15 worked, but the day failed: before the switch, Workers AI took so long that the 07:30 brief ran out of its 60 seconds and wasn't written. The failed run stands. The gateway's own log for the prohibited run is still to be read.
 - Workers AI requests now carry the gateway's name, so they show in its log. That a prohibited provider got nothing is only as good as that log's coverage of the run, which the check tests.
 - An action already under way when the model changes is still settled from its receipt. Its approval came from her, for exactly that action.
 - An event that arrives while no model may work is kept, and nothing about it is judged until then.
@@ -419,5 +419,5 @@ Rules in code:
 Known limits:
 
 - The export file isn't signed. Its check finds damage, not a deliberate change.
-- A sources Worker that doesn't answer at all still ends in the dead-letter queue, and the owner isn't told.
+- A sources Worker that doesn't answer is tried three times. Then the event waits and the owner is told once a day. The tick's own email step has no test of its own.
 - None of the three modes has been deployed.

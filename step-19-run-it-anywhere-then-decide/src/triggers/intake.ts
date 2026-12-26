@@ -3,7 +3,7 @@
 // first, before the duty gate, the sources or any model call), and hand the event to the duty that watches it.
 // A failure retries the message; the queue's dead-letter queue keeps what failed every retry. A message that is not a
 // valid envelope is never retried: it is acknowledged and counted as rejected.
-import { SourceBroken } from "../sources/client.ts";
+import { SourceBroken, SourceDown } from "../sources/client.ts";
 import { BROKEN, brokenEntry } from "../sources/broken.ts";
 import { DUTY as BILLS, onBankRow, onMessage, type BillsDeps, type Event } from "../duties/bills.ts";
 import { open, type Envelope } from "./envelope.ts";
@@ -60,7 +60,7 @@ export async function handleBatch(messages: readonly QueueMessage[], d: IntakeDe
     const mine = per.get(tenant) ?? none();
     per.set(tenant, mine);
     try {
-      const out = await handleOne(opened.envelope, d);
+      const out = await handleOne(opened.envelope, d, m.attempts);
       if (opened.envelope.kind === "message" && !["quarantined", "waiting"].includes(out)) {
         const { from, summary } = opened.envelope.item as { from?: string; summary?: string };
         await d.arrived?.(tenant, { ...(from ? { from } : {}), summary: summary ?? "" }, d.now()).catch((e) => log({ at: "intake", tenant, arrived: e instanceof Error ? e.name : "error" }));
@@ -93,13 +93,16 @@ export class StillProcessing extends Error {
 
 export type Outcome = "waiting" | "duplicates" | "routine" | "skipped" | "tasksCreated" | "revised" | "asked" | "quarantined";
 
+/** A source that gives no answer is asked again by the queue this often before the owner hears of it: a short gap isn't news. */
+const DOWN_ATTEMPTS = 3;
+
 /** Step 19: wherever a broken source is met, the event waits with its envelope, and she is told once a day per source. */
-export async function handleOne(env: Envelope, d: IntakeDeps): Promise<Outcome> {
+export async function handleOne(env: Envelope, d: IntakeDeps, attempts = Infinity): Promise<Outcome> {
   const seen: { key?: string } = {};
   try {
     return await handleKnown(env, d, seen);
   } catch (e) {
-    if (!(e instanceof SourceBroken) || !seen.key) throw e;
+    if (!(e instanceof SourceBroken) || !seen.key || (e instanceof SourceDown && attempts < DOWN_ATTEMPTS)) throw e;
     const item = env.item as { source_id?: string; summary?: string; at?: string }, { records } = await d.billsFor(env.tenant), now = d.now();
     await records.events.decide(env.tenant, seen.key, { sourceId: item.source_id ?? env.source_event_id, summary: item.summary ?? "", arrivedAt: item.at ?? env.arrived_at, decidedAt: now, class: null, by: "sources", action: "waiting", reasons: [e.message] });
     await records.stopWork(env.tenant, { duty: env.duty ?? BILLS, spendKey: null, at: now, why: `${BROKEN}${e.message}`, entry: brokenEntry(e.tool, item.summary ?? "", now), waiting: { eventKey: seen.key, envelope: env } });

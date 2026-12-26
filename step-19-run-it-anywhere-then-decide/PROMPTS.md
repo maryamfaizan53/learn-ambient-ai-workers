@@ -30,6 +30,16 @@ Claude drafted this brief from the step's work items.
 - The broken connector gave no error at all: the old client read a changed answer as an empty one and said "Balance now: 0".
 - The first repair called the bank feed's own balance row broken. The drill's second half, after the repair, caught it.
 
+```text
+Approve, magar shart ke saath. Agar sources Worker bilkul response na de to Nadia ko bhi bataya jaye, sirf dead-letter
+queue mein event na chala jaye.
+```
+
+My condition from the review, word for word.
+
+- The connection was opened before the event was known, so there was nothing to keep and nobody to tell. It is opened at the first question now.
+- Telling her at the first failure would make news of every short gap, so the queue tries three times first.
+
 ## The papers
 
 ```text

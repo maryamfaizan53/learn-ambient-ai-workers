@@ -29,7 +29,7 @@ import { createNeonRecords, type Records } from "../records/index.ts";
 import { companyOf, guardSources, revokedFor } from "../quarantine/guard.ts";
 import { putAsideFor } from "../quarantine/hold.ts";
 import { activeStops } from "../stops/stops.ts";
-import { connectSources, type SourcesClient } from "../sources/client.ts";
+import { connectSources, lazySources, type SourcesClient } from "../sources/client.ts";
 import type { Envelope } from "./envelope.ts";
 import { handleBatch, type IntakeDeps, type QueueMessage } from "./intake.ts";
 import { safetyLines } from "./safety-lines.ts";
@@ -86,16 +86,19 @@ const map = (json: string | undefined): Record<string, string> => {
 /** Each company's sources, opened with its own key at the moment it is first needed. */
 function sourcesFor(env: TriggerEnv, principals: Map<string, Principal>) {
   const keys = vault(env);
-  const open = new Map<string, Promise<SourcesClient>>();
+  const open = new Map<string, SourcesClient>();
   return {
     get(tenant: string) {
       const p = principals.get(tenant);
       if (!env.SOURCES_URL || !p) throw new Error("no sources for this tenant");
-      if (!open.has(tenant)) open.set(tenant, connectSources({ url: env.SOURCES_URL, token: keys.key(p, "sources") }));
+      if (!open.has(tenant)) {
+        const at = { url: env.SOURCES_URL, token: keys.key(p, "sources") };
+        open.set(tenant, lazySources(() => connectSources(at)));
+      }
       return open.get(tenant)!;
     },
     async closeAll() {
-      for (const p of open.values()) await p.then((c) => c.close()).catch(() => {});
+      for (const p of open.values()) await p.close();
     },
   };
 }
@@ -123,7 +126,7 @@ async function worker(env: TriggerEnv, db: TenantDb, corrections: ReadCorrection
   const served = new Set(clocks.map((t) => t.tenant));
   // Step 12: nothing in the worker holds a company's raw sources. The guard leaves out what is hostile and what was disconnected.
   const now = () => new Date().toISOString();
-  const guarded = async (tenant: string) => guardSources(await sources.get(tenant), companyOf(principals.get(tenant)!), revokedFor(db, tenant, BILLS_DUTY, now));
+  const guarded = async (tenant: string) => guardSources(sources.get(tenant), companyOf(principals.get(tenant)!), revokedFor(db, tenant, BILLS_DUTY, now));
   const billsFor = async (tenant: string): Promise<BillsDeps> => {
     const safe = await guarded(tenant);
     return {
@@ -233,6 +236,11 @@ export async function tick(at: number, env: TriggerEnv, corrections: ReadCorrect
             carried.asked += x.asked;
             carried.unknown += x.unknown;
           }
+        } catch (e) {
+          console.log(JSON.stringify({ at: "tick", tenant, error: e instanceof Error ? e.name : "error" }));
+        }
+        // Step 19: on its own, so the alert that says a source is down still goes out when the work above stopped on it.
+        try {
           if (env.WORKER_EMAIL && env.BETTER_AUTH_URL) emailed += (await sendDueAlerts({ db, records: w.records, binding: env.WORKER_EMAIL, meter: w.meter, introduction: INTRODUCTION, now: () => new Date(at).toISOString() }, tenant, { company: names[tenant] ?? tenant, link: (id) => `${env.BETTER_AUTH_URL}/inbox${id ? `/${encodeURIComponent(id)}` : ""}` })).filter((s) => s.result.status === "sent").length;
         } catch (e) {
           console.log(JSON.stringify({ at: "tick", tenant, error: e instanceof Error ? e.name : "error" }));
