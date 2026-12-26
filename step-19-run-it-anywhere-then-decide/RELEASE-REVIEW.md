@@ -1,6 +1,6 @@
 # The release review
 
-**The decision is mine and isn't made yet.** Claude collected the evidence from 24 to 26 December 2026 and put nothing in the decision row. Commit `PILOT.md` before this file.
+**The decision is mine: not yet, on 26 December 2026.** Claude collected the evidence from 24 to 26 December 2026. The decision table at the end is in my own words. Claude corrected one sentence in it: what the 6.3 seconds measured. Commit `PILOT.md` before this file.
 
 ## What the evidence shows
 
@@ -59,7 +59,7 @@ By my decision of 26 December 2026, every live run uses free plans. Nothing was 
 
 | | |
 | --- | --- |
-| Release, release narrower, not yet, or stop | |
-| Why, from the rows above | |
-| What must be true before I look again | |
-| Date | |
+| Release, release narrower, not yet, or stop | **Not yet.** Mera faisla "Abhi nahi" hai. Worker filhal asli dukaanon ke liye band rahega. |
+| Why, from the rows above | Bills 53 seconds mein aaye, provider ki limit khatam hone par doosre provider ne kaam sambhal liya, aur band karne ki command ke 6.3 seconds baad sab band ho gaya. Lekin Cloudflare par sirf bills ka kaam ek subah chala. Poora worker, morning brief, email aur approval asli deployed environment mein test nahi hue. Main bina poori testing ke dukandaar ka hisaab risk mein nahi daalna chahti. |
+| What must be true before I look again | Step 19 ke code par poora din 3 mein se 3 baar pass ho, 3 din ki safety rehearsal complete ho aur approval ka deployed test ho. Email ko filhal release ki lazmi shart nahi banaungi, kyun ke apna domain abhi nahi hai. Main 2 January 2027 ko dobara release ka faisla dekhungi. |
+| Date | 26 December 2026 |
