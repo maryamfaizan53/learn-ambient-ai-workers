@@ -19,3 +19,13 @@ What came up while building it:
 - An approver who was removed and added back couldn't approve the same thing again, because the old approval blocked the new one. It is now closed first.
 - After a spending limit refused one call, a smaller call could still go. The limit now stops the duty.
 - A worker killed after a bank row had changed a task, and before that row was marked done, opened a second task and a second alert. Found on 25 December 2026, when every database step was tried and not only every seventh. The suite now also kills around each such write.
+
+## After the first live runs on Groq (26 December 2026)
+
+```text
+Read the recorded answers of both failed runs and find each cause. Repair the worker where it is wrong and the test where
+the test is wrong, never the answer key. Judge the same answers again without a model, and keep the first verdict beside
+the second.
+```
+
+Claude drafted this brief from my standing rules: nothing is run again just to get a pass, and every failed run stays on record. The causes and the repairs are in `evals/reports/interruption-changes.md`. The third run on Groq and all three on Workers AI wait for the free daily limits.
