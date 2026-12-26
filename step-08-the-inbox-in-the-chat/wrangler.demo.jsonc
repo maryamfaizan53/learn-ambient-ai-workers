@@ -1,0 +1,23 @@
+{
+  // The inbox shown inside Claude and ChatGPT, for the two screenshots of step 8. Made-up bakery, one synthetic moment.
+  // No crons, no queue and no model: nothing wakes by itself, and nothing here can pay or send.
+  // Secrets, never in this file: DATABASE_URL (its own database), BETTER_AUTH_SECRET, APPROVAL_LINK_SECRET, SOURCES_TOKENS_BY_TENANT.
+  // SIGNUP_ALLOWLIST is left out on purpose: nobody can sign up; the one account is made by `npm run seed:inbox-demo`.
+  "name": "ambient-step-08-inbox-demo",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-22",
+  "compatibility_flags": ["nodejs_compat"],
+  "placement": { "mode": "smart" },
+  "durable_objects": { "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }, { "name": "COORDINATOR", "class_name": "WorkerCoordinator" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation", "WorkerCoordinator"] }],
+  "workflows": [
+    { "name": "ambient-step-08-inbox-demo-udhaar-close", "binding": "UDHAAR_CLOSE", "class_name": "UdhaarClose" },
+    { "name": "ambient-step-08-inbox-demo-morning-reminder", "binding": "MORNING_REMINDER", "class_name": "MorningReminder" }
+  ],
+  "vars": {
+    "MODEL_ID": "openai/gpt-oss-120b", "DAILY_TOKEN_CAP": "1", "DAILY_TOKEN_CAP_PER_SHOP": "1",
+    "BETTER_AUTH_URL": "https://ambient-step-08-inbox-demo.kiryana-ai.workers.dev",
+    "SOURCES_URL": "https://ambient-step-01-sources.kiryana-ai.workers.dev/mcp",
+    "INBOX_DEMO_NOW": "2027-03-03T08:35:00+05:00"
+  }
+}

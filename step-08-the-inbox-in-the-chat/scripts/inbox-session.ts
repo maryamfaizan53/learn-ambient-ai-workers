@@ -14,6 +14,7 @@ import { NADIA, NADIA_DUTIES } from "../src/duties/nadia.ts";
 import { createNeonDutyStore } from "../src/duties/store.ts";
 import type { InboxDeps, Viewer } from "../src/inbox/inbox.ts";
 import { handleInbox } from "../src/inbox/web.ts";
+import type { TenantDb } from "../src/db/types.ts";
 import { createNeonRecords } from "../src/records/index.ts";
 import type { SourceItem, SourcesClient, SourceTool } from "../src/sources/client.ts";
 import { pgliteTenantDb } from "../test/contract/pglite-db.ts";
@@ -43,15 +44,16 @@ export const ITEMS: { name: string; from: string; events: [Event, Proposal][]; e
 ];
 
 /** One prepared item on its own copy of the database, with a clock that runs in real time from that item's moment. */
-export async function prepare(x: (typeof ITEMS)[number], real: () => number) {
+export async function prepare(x: (typeof ITEMS)[number], real: () => number, on?: { db: TenantDb; userId: string }) {
   const items = [...(bundle as unknown as { items: Item[] }).items.filter((i) => i.tenant === NADIA.orgId), ...x.extra];
   const sources: SourcesClient = { async call(tool, a) { return items.filter((i) => i.kind === KIND[tool] && Date.parse(i.at) <= Date.parse(a.as_of)).map(({ tenant: _t, ...i }) => i as SourceItem); }, async close() {} };
-  const db = await pgliteTenantDb();
+  const db = on?.db ?? (await pgliteTenantDb());
+  const nadia = on ? { ...NADIA, userId: on.userId } : NADIA;
   const duties = createNeonDutyStore(db);
   for (const d of NADIA_DUTIES.filter((d) => d.activateNow)) {
-    const r = await requestChange(duties, NADIA, d.change, d.words);
+    const r = await requestChange(duties, nadia, d.change, d.words);
     if (!r.ok) throw new Error(r.reason);
-    await confirm(duties, NADIA, r.dutyId, r.version, "haan");
+    await confirm(duties, nadia, r.dutyId, r.version, "haan");
   }
   const records = createNeonRecords(db);
   for (const [e, answer] of x.events) {

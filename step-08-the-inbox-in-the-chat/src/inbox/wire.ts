@@ -18,7 +18,14 @@ export function inboxRoleOf(db: TenantDb) {
   };
 }
 
-export type InboxEnv = { SOURCES_URL?: string; SOURCES_TOKENS_BY_TENANT?: string; BETTER_AUTH_URL: string };
+export type InboxEnv = { SOURCES_URL?: string; SOURCES_TOKENS_BY_TENANT?: string; BETTER_AUTH_URL: string; /** Set only by wrangler.demo.jsonc: the synthetic day the inbox is shown at. */ INBOX_DEMO_NOW?: string };
+
+/** The real time, or the demo day's. A value that isn't a time with its zone stops the inbox instead of showing a wrong day. */
+export function inboxClock(demoNow?: string): () => string {
+  if (!demoNow) return () => new Date().toISOString();
+  if (!/T.*(Z|[+-]\d\d:\d\d)$/.test(demoNow) || Number.isNaN(Date.parse(demoNow))) throw new Error("INBOX_DEMO_NOW must be a time with its zone");
+  return () => demoNow;
+}
 
 /** The inbox for one company, or undefined when its sources aren't connected (the inbox is then not offered). */
 export async function inboxFor(env: InboxEnv, db: TenantDb, companyId: string): Promise<(InboxDeps & { close(): Promise<void> }) | undefined> {
@@ -37,7 +44,7 @@ export async function inboxFor(env: InboxEnv, db: TenantDb, companyId: string): 
     records: createNeonRecords(db),
     duties: createNeonDutyStore(db),
     sources,
-    now: () => new Date().toISOString(),
+    now: inboxClock(env.INBOX_DEMO_NOW),
     itemLink: (_c, taskId) => `${env.BETTER_AUTH_URL}/inbox/${encodeURIComponent(taskId)}`,
     close: async () => {},
   };

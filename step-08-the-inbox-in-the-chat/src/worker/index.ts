@@ -131,6 +131,7 @@ export interface Env {
   // Step 8 (ambient): the inbox reads each company's own sources. Without them the inbox is not offered.
   SOURCES_URL?: string;
   SOURCES_TOKENS_BY_TENANT?: string; // a secret: {"<company>":"<token>"}
+  INBOX_DEMO_NOW?: string; // only in wrangler.demo.jsonc: the synthetic day the inbox is shown at
   // Founder, 13 Dec 2026: "mjhe free me karna hai sub". Tokens a day, kept under Groq's free-plan 200K tokens/day
   // for gpt-oss-120b (checked 13 Dec 2026 on console.groq.com/docs/rate-limits), so nothing is ever paid.
   DAILY_TOKEN_CAP: string;
