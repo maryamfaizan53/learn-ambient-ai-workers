@@ -6,7 +6,7 @@
 #   - writes the outbound request log (only the port does);
 #   - names a provider key (GROQ_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY), which step 3 removed: keys live in
 #     AI Gateway, never in the Worker.
-# The Worker's config (wrangler.jsonc) may not bind AI or name a provider key either.
+# The Workers' configs (wrangler.jsonc, wrangler.free.jsonc) may not bind AI or name a provider key either.
 # Tests may use pi-ai's faux provider, which never leaves the machine, so test/ is not scanned.
 set -u
 cd "$(dirname "$0")/.."
@@ -21,7 +21,7 @@ LOG_WRITES='INSERT[[:space:]]+INTO[[:space:]]+outbound_requests|UPDATE[[:space:]
 scan() { grep -rnE --include='*.ts' --include='*.tsx' --include='*.mjs' --include='*.js' "$1" src scripts sources 2>/dev/null | grep -v '^src/models/' | grep -v '^sources/node_modules/' || true; }
 
 hits=$(scan "$CLIENTS|$PROVIDERS|$KEYS|$LOG_WRITES")
-config=$(grep -nE "\"ai\"[[:space:]]*:|$KEYS" wrangler.jsonc sources/wrangler.jsonc 2>/dev/null || true)
+config=$(grep -nE "\"ai\"[[:space:]]*:|$KEYS" wrangler.jsonc wrangler.free.jsonc sources/wrangler.jsonc 2>/dev/null || true)
 
 # Step 9: the one exception to the table rules below. Deleting a whole company (src/deletion/delete-company.ts, run by the
 # database owner) removes its rows from every table. Only that file, and only a DELETE of all rows of one company.
