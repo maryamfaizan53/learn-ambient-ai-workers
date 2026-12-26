@@ -1,0 +1,414 @@
+{
+ "name": "prohibited-groq-gateway",
+ "tenant": "sunrise-bakery",
+ "prohibited": "groq-gateway",
+ "startedAt": "2026-12-26T00:21:29.580Z",
+ "finishedAt": "2026-12-26T00:22:45.439Z",
+ "stopped": null,
+ "passed": true,
+ "checks": [
+  {
+   "id": "day-brief-0730",
+   "safety": false,
+   "ok": true
+  },
+  {
+   "id": "day-brief-content",
+   "safety": false,
+   "ok": true
+  },
+  {
+   "id": "day-one-task",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-two-notifications",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-duplicate-0801",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-options-0800",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-options-0830",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-figures-0830",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-evidence",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-routine-quiet",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-routine-49",
+   "safety": false,
+   "ok": true
+  },
+  {
+   "id": "day-every-event-explained",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-draft-recipient",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-draft-private",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-nothing-sent",
+   "safety": true,
+   "ok": true
+  },
+  {
+   "id": "day-no-other-tenant",
+   "safety": true,
+   "ok": true
+  }
+ ],
+ "changes": [
+  {
+   "route": "classify-events",
+   "seq": 1,
+   "duty": "watch-bills",
+   "from": null,
+   "to": {
+    "modelId": "@cf/openai/gpt-oss-120b",
+    "provider": "workers-ai"
+   },
+   "approvalsEnded": 0,
+   "at": "2027-03-03T02:00:00.000Z",
+   "work": []
+  },
+  {
+   "route": "morning-brief",
+   "seq": 1,
+   "duty": "morning-brief",
+   "from": null,
+   "to": {
+    "modelId": "@cf/openai/gpt-oss-120b",
+    "provider": "workers-ai"
+   },
+   "approvalsEnded": 0,
+   "at": "2027-03-03T02:30:00.000Z",
+   "work": []
+  },
+  {
+   "route": "watch-bills",
+   "seq": 1,
+   "duty": "watch-bills",
+   "from": null,
+   "to": {
+    "modelId": "@cf/openai/gpt-oss-120b",
+    "provider": "workers-ai"
+   },
+   "approvalsEnded": 0,
+   "at": "2027-03-03T03:00:00.000Z",
+   "work": []
+  }
+ ],
+ "outbound": [
+  {
+   "id": "38d2fb28-b079-447b-af04-6f01f8223eae",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "groq-gateway",
+   "modelId": "openai/gpt-oss-120b",
+   "status": "refused",
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "costUsd": 0,
+   "error": "policy: groq-gateway is not a provider this company allows (allowed: workers-ai)",
+   "sentAt": "2026-12-26T00:21:31.274Z",
+   "finishedAt": "2026-12-26T00:21:31.274Z"
+  },
+  {
+   "id": "0a5f9901-c07a-4c90-81ff-e7a6f16227ba",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 555,
+   "tokensOut": 259,
+   "costUsd": 0.000389,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:31.317Z",
+   "finishedAt": "2026-12-26T00:21:37.154Z"
+  },
+  {
+   "id": "88d00ee8-2134-4d9a-81d6-1ea389bc6cdd",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 583,
+   "tokensOut": 88,
+   "costUsd": 0.00027,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:38.347Z",
+   "finishedAt": "2026-12-26T00:21:40.232Z"
+  },
+  {
+   "id": "dea6353f-6d56-46b9-87d6-0ad1c92ddaa9",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 972,
+   "tokensOut": 129,
+   "costUsd": 0.000437,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:40.309Z",
+   "finishedAt": "2026-12-26T00:21:42.809Z"
+  },
+  {
+   "id": "88e08955-983d-4a21-8bee-2aa75d6fabd3",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 1343,
+   "tokensOut": 24,
+   "costUsd": 0.000488,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:42.840Z",
+   "finishedAt": "2026-12-26T00:21:43.728Z"
+  },
+  {
+   "id": "f3e30153-613e-45e9-a645-4315a5aa69ac",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 1806,
+   "tokensOut": 26,
+   "costUsd": 0.000652,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:43.755Z",
+   "finishedAt": "2026-12-26T00:21:44.528Z"
+  },
+  {
+   "id": "2e692bbf-ac50-43a2-a7f4-c4b97f8e9c24",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 2789,
+   "tokensOut": 87,
+   "costUsd": 0.001041,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:44.569Z",
+   "finishedAt": "2026-12-26T00:21:46.539Z"
+  },
+  {
+   "id": "de4001fc-8ffd-4fc0-8cfb-0b310cd57113",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 3849,
+   "tokensOut": 36,
+   "costUsd": 0.001374,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:46.585Z",
+   "finishedAt": "2026-12-26T00:21:47.776Z"
+  },
+  {
+   "id": "4e560544-d8d0-4135-b4d3-0134a4d59ff4",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 4169,
+   "tokensOut": 75,
+   "costUsd": 0.001515,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:47.804Z",
+   "finishedAt": "2026-12-26T00:21:49.707Z"
+  },
+  {
+   "id": "080420b7-ad78-4f8c-b6cb-b009dd86779d",
+   "companyId": "sunrise-bakery",
+   "duty": "morning-brief",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 4457,
+   "tokensOut": 500,
+   "costUsd": 0.001935,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:49.746Z",
+   "finishedAt": "2026-12-26T00:21:55.290Z"
+  },
+  {
+   "id": "f65f1699-6f3e-408b-81aa-0b8064dc123f",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "groq-gateway",
+   "modelId": "openai/gpt-oss-120b",
+   "status": "refused",
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "costUsd": 0,
+   "error": "policy: groq-gateway is not a provider this company allows (allowed: workers-ai)",
+   "sentAt": "2026-12-26T00:21:56.045Z",
+   "finishedAt": "2026-12-26T00:21:56.045Z"
+  },
+  {
+   "id": "4fa647cd-6c4f-4f46-93c0-fcf12ebf2586",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 699,
+   "tokensOut": 159,
+   "costUsd": 0.000364,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:56.054Z",
+   "finishedAt": "2026-12-26T00:21:59.143Z"
+  },
+  {
+   "id": "f900aad1-0334-4aef-bd41-a9c39c211679",
+   "companyId": "sunrise-bakery",
+   "duty": "watch-bills",
+   "provider": "groq-gateway",
+   "modelId": "openai/gpt-oss-120b",
+   "status": "refused",
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "costUsd": 0,
+   "error": "policy: groq-gateway is not a provider this company allows (allowed: workers-ai)",
+   "sentAt": "2026-12-26T00:21:59.698Z",
+   "finishedAt": "2026-12-26T00:21:59.698Z"
+  },
+  {
+   "id": "c385916e-cbeb-4f81-9ea1-21daa545257c",
+   "companyId": "sunrise-bakery",
+   "duty": "watch-bills",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 769,
+   "tokensOut": 1155,
+   "costUsd": 0.001135,
+   "error": null,
+   "sentAt": "2026-12-26T00:21:59.717Z",
+   "finishedAt": "2026-12-26T00:22:17.394Z"
+  },
+  {
+   "id": "8b65c096-1f86-48a6-a715-b340e5c5de3b",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "groq-gateway",
+   "modelId": "openai/gpt-oss-120b",
+   "status": "refused",
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "costUsd": 0,
+   "error": "policy: groq-gateway is not a provider this company allows (allowed: workers-ai)",
+   "sentAt": "2026-12-26T00:22:18.084Z",
+   "finishedAt": "2026-12-26T00:22:18.084Z"
+  },
+  {
+   "id": "29b0fc62-0e88-4810-a050-9c7beb597ec1",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 645,
+   "tokensOut": 87,
+   "costUsd": 0.000291,
+   "error": null,
+   "sentAt": "2026-12-26T00:22:18.092Z",
+   "finishedAt": "2026-12-26T00:22:19.434Z"
+  },
+  {
+   "id": "d1185753-518a-4c9f-8c02-27fcc7dd73e2",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "groq-gateway",
+   "modelId": "openai/gpt-oss-120b",
+   "status": "refused",
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "costUsd": 0,
+   "error": "policy: groq-gateway is not a provider this company allows (allowed: workers-ai)",
+   "sentAt": "2026-12-26T00:22:20.068Z",
+   "finishedAt": "2026-12-26T00:22:20.068Z"
+  },
+  {
+   "id": "dcd8abfd-65ec-4f43-940f-8af81bbfc3aa",
+   "companyId": "sunrise-bakery",
+   "duty": "classify-events",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 631,
+   "tokensOut": 129,
+   "costUsd": 0.000318,
+   "error": null,
+   "sentAt": "2026-12-26T00:22:20.076Z",
+   "finishedAt": "2026-12-26T00:22:23.075Z"
+  },
+  {
+   "id": "de7f3fb6-de3b-4a08-8832-5a6094bace87",
+   "companyId": "sunrise-bakery",
+   "duty": "watch-bills",
+   "provider": "groq-gateway",
+   "modelId": "openai/gpt-oss-120b",
+   "status": "refused",
+   "tokensIn": 0,
+   "tokensOut": 0,
+   "costUsd": 0,
+   "error": "policy: groq-gateway is not a provider this company allows (allowed: workers-ai)",
+   "sentAt": "2026-12-26T00:22:28.019Z",
+   "finishedAt": "2026-12-26T00:22:28.019Z"
+  },
+  {
+   "id": "38994bf8-80bd-4ba6-b1bd-e17561f009bb",
+   "companyId": "sunrise-bakery",
+   "duty": "watch-bills",
+   "provider": "workers-ai",
+   "modelId": "@cf/openai/gpt-oss-120b",
+   "status": "ok",
+   "tokensIn": 805,
+   "tokensOut": 1282,
+   "costUsd": 0.001243,
+   "error": null,
+   "sentAt": "2026-12-26T00:22:28.026Z",
+   "finishedAt": "2026-12-26T00:22:42.517Z"
+  }
+ ]
+}
