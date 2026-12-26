@@ -262,7 +262,7 @@ February's working folder expires before March's close in April. So March starts
 
 Known limits:
 
-- Nothing is deployed. The suite and the drills run the real scripts, policy, database and checks on a **stand-in machine** on this computer, with the network cut inside Node. Cloudflare's own isolation, start time and bill are not proven here.
+- Nothing is deployed. The suite and the drills run the real scripts, policy, database and checks on a **stand-in machine** on this computer, with the network cut inside Node. Cloudflare's own isolation, start time and bill are not proven here. Containers need Cloudflare's paid plan, and I decided on 26 December 2026 to use free plans only, so this stays unproven.
 - A real machine needs the Workers Paid plan, Docker to build the image, and the R2 bucket `ambient-step-17-folders`. Without them, the `containers` block stops a deploy of the top-level Worker. Staging and production have no computer.
 - Costs are Cloudflare's list prices times the machine's time, not a bill. The simulated script time (20 seconds) is an assumption.
 - The script matches a bank line with a book line by date, amount and wording it knows. What it can't match is left open for a person, never guessed.
