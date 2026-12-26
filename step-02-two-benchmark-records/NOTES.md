@@ -2,6 +2,8 @@
 
 Route: On my own
 Hours: total 1
+Holdout: private repo `maryamfaizan53/ledger-desk-holdout`, outside this fork (location only, never its contents)
+Gate failing on purpose: https://github.com/maryamfaizan53/learn-ambient-ai-workers/actions/runs/51864648696 (branch `gate-fails-on-purpose`, k raised from 3 to 4)
 
 ## Decisions
 
