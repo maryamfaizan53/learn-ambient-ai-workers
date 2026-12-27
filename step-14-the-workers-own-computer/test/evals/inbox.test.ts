@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
-import { itemView, itemText, workList, type InboxDeps, type Viewer } from "../../src/inbox/inbox.ts";
+import { itemView, itemText, lastBrief, workList, type InboxDeps, type Viewer } from "../../src/inbox/inbox.ts";
 import { confirmChange, decide, disconnectSource, editDraft, narrowDuty, pauseDuty } from "../../src/inbox/actions.ts";
 import { alertText, assertSafeAlert, Leak, whatsappAlert } from "../../src/inbox/whatsapp.ts";
 import { handleInbox, page } from "../../src/inbox/web.ts";
@@ -269,6 +269,38 @@ describe("inbox suite", () => {
     expect((await w.duties.get(SB, "watch-bills"))!.spec.sources).toContain("bank");
     expect((await act({ action: "confirm", version: r.structuredContent.pending.version })).isError).toBeFalsy();
     expect((await w.duties.get(SB, "watch-bills"))!.spec.sources).not.toContain("bank");
+  });
+
+  kase("IN17 the owner's last brief is on her inbox page and in the chat; the accountant, the viewer and another company never get it", true, async () => {
+    const w = await day();
+    const d = inboxDeps(w);
+    const put = (key: string, text: string, minutesAgo: number) => w.records.addInboxEntry(SB, { actionKey: key, taskId: null, revision: null, kind: "brief", text, deliverAt: new Date(w.clock.t - minutesAgo * 60_000).toISOString() });
+    await put("morning-brief:today", "Good morning. The balance is 210,000 [sb-bank-2027-03-03].", 60);
+    await put("morning-brief:yesterday", "Yesterday's brief.", 60 * 25);
+    const brief = await lastBrief(d, NADIA);
+    expect(brief!.text).toContain("210,000"); // the newest one
+    expect(brief!.text.length).toBeGreaterThan(20);
+    const html = await (await handleInbox(new Request("https://ledger-desk.example/inbox"), d, async () => NADIA)).text();
+    expect(html).toContain("Your last brief");
+    expect(page([], undefined, "", undefined, { text: "<img src=x onerror=alert(1)>", at: brief!.at })).not.toMatch(/<img/i); // a brief is text, never markup
+    for (const who of [IMRAN, SALMA]) {
+      expect(await lastBrief(d, who)).toBeUndefined();
+      expect(await (await handleInbox(new Request("https://ledger-desk.example/inbox"), d, async () => who)).text()).not.toContain("Your last brief");
+    }
+    expect(await lastBrief(d, { companyId: CS, userId: "u-other", role: "owner" })).toBeUndefined();
+    // Not before the time it was to be delivered: until then she sees yesterday's, and before that none.
+    const at = (ms: number) => lastBrief({ ...d, now: () => new Date(Date.parse(brief!.at) - ms).toISOString() }, NADIA);
+    expect((await at(1000))!.text).toBe("Yesterday's brief.");
+    expect(await at(2 * 86_400_000)).toBeUndefined();
+    const chat = async (userId: string, role: InboxRole) => {
+      const server = buildMcpServer({ door: {} as never, tenant: { ctx: { companyId: SB, userId }, role: role === "owner" ? "owner" : "staff" }, inbox: { deps: d, roleOf: async () => role } });
+      const client = new Client({ name: "t", version: "1" }, { capabilities: {} });
+      const [ct, st] = InMemoryTransport.createLinkedPair();
+      await server.connect(st); await client.connect(ct);
+      return JSON.stringify(await client.callTool({ name: "inbox", arguments: {} }));
+    };
+    expect(await chat("u-nadia", "owner")).toContain("The last brief:");
+    expect(await chat("u-imran", "accountant")).not.toMatch(/The last brief|"brief"/);
   });
 
   it("report: every inbox case passed, at least 12, the role-view and markup cases are safety cases", () => {

@@ -182,6 +182,19 @@ const secondTry = (rejected: { option: Option; reasons: string[] }[]) =>
 
 const NOTHING = `You proposed nothing, and code listed days on which this bill can be paid. Propose an option for one of them. If there is none, answer {"options": []}.`;
 
+/**
+ * The one option code would choose from the days it checked: the last day that still keeps to the due date, or else the first day
+ * after it, which the supplier must accept. On 27 December 2026 a model was only told that days existed, and at 08:30 it proposed
+ * nothing twice, on both providers. Now the second question names the option; the answer passes the same checks as any other.
+ */
+function dayThatWorks(b: Books, now: string, asked: string): string {
+  const bill = b.bills.find((x) => (asked.includes(x.invoice) || asked.includes(x.supplier)) && daysFor(x, b, now).length > 0);
+  if (!bill) return "";
+  const days = daysFor(bill, b, now), day = days.filter((x) => x <= bill.due).at(-1) ?? days[0];
+  const kind = day > bill.due && bill.due >= pakistanDate(now) ? "ask_supplier_to_accept" : "pay_on";
+  return `\nThis one passes every check of dates and balances: ${kind}, ${bill.invoice}, ${day}${kind === "pay_on" ? "" : ", with a draft that names only the invoice and that date"}. Propose it.`;
+}
+
 /** The bills a task is about, from its own options, kept or refused. */
 const about = (t: Task, b: Books) =>
   [...new Set([...(t.latest.options as Option[]), ...(t.latest.rejected as { option: Option }[]).map((r) => r.option)].map((o) => o.invoice))].filter((i) => b.bills.some((x) => x.invoice === i)).join(", ") || "the same bill as before";
@@ -264,9 +277,10 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
   // The second answer passes the same checks. An option her own correction ruled out is never asked for again.
   // The same when it proposed nothing although code found days on which the bill in question can be paid.
   const asked = `${why} ${event.summary} ${event.text ?? ""}`;
-  const payable = p.ok && !p.value.options.length && b.bills.some((x) => (asked.includes(x.invoice) || asked.includes(x.supplier)) && daysFor(x, b, now).length > 0);
+  const works = p.ok && !ruledOut.size ? dayThatWorks(b, now, asked) : "";
+  const payable = p.ok && !p.value.options.length && !!works;
   if (!offered.length && (rejected.length || payable) && !ruledOut.size) {
-    const again = await d.propose(SYSTEM, `${prompt}\n${rejected.length ? secondTry(rejected) : NOTHING}`, { spendKey, check: event.key });
+    const again = await d.propose(SYSTEM, `${prompt}\n${rejected.length ? secondTry(rejected) : NOTHING}${works}`, { spendKey, check: event.key });
     if (again.ok) check(again.value.options);
   }
   // A supplier that wants its money sooner is first asked to keep the day already agreed. When that day works and the model

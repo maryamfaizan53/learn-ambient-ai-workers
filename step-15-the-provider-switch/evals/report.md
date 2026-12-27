@@ -18,7 +18,7 @@ Nothing failed.
 
 ## With a live model or a real person
 
-- **Measured** ([run.md](../run.md)): Groq to Workers AI, 16 of 16 checks, passed. Workers AI to Groq, 15 of 16, **failed**: the brief ran out of its 60 seconds. Groq prohibited: 0 requests sent, 16 of 16, passed.
+- **Measured** ([run.md](../run.md)): Groq to Workers AI, 16 of 16 checks, passed. Workers AI to Groq **failed twice**, 15 of 16 (the brief ran out of its 60 seconds) and 13 of 16 (no option at 08:30), and passed 16 of 16 after both were repaired. The repairs came after reading the failures, so this pass is weaker evidence. Groq prohibited: 0 requests sent, 16 of 16, passed.
 - **Not checked:** the zero requests against AI Gateway's own log.
 
 ## Regression gate

@@ -60,8 +60,8 @@ rows:
     plan: "Not planned here: one real connector for each customer's own books comes with a pilot"
   - n: 12
     capability: Model independence
-    ours: { says: "Two providers behind one port and a switch in the middle of a task, on scripted answers; one model has a passing record for one duty", label: measured, date: "2026-12-24", at: test/evals/switch.test.ts }
-    settles: "The live switch in both directions, and whether the product lets a customer choose the provider"
+    ours: { says: "Two providers behind one port and a live switch in the middle of a task, passed in both directions; Workers AI to Groq failed twice before its repairs", label: measured, date: "2026-12-27", at: ../step-15-the-provider-switch/run.md }
+    settles: "Whether the product lets a customer choose the provider"
   - n: 13
     capability: Obeys a provider ban
     ours: { says: "No request to a banned provider on any path, from the outbound log, on scripted answers", label: measured, date: "2026-12-24", at: test/evals/routes.test.ts }

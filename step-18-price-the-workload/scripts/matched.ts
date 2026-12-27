@@ -4,9 +4,13 @@
 //   npm run matched -- --worker                                      the scripted stand-in: checks this script, writes nothing
 //   npm run matched -- --blank claude-duet day-a 1                   an empty transcript to fill with what the product said
 //   npm run matched -- --blind                                       masked, shuffled items and a sheet to label
+//   npm run matched -- --worker --day day-g --repaired --provider P --budget 0.10   a day run again after a repair, beside its first runs
+//   npm run matched -- --blind --system ledger-desk-worker           the same when only one system has runs: I know whose they are, a classmate doesn't
+//   npm run matched -- --blind --more                                items of runs made since, added to the same sheets; no label changes
 //   npm run matched -- --sample                                      every third item, for a classmate
 //   npm run matched -- --judge --provider groq-gateway --budget 0.02 the judge labels the calibration set, then the items
 //   npm run matched -- --records                                     score every transcript and write the product records
+//   npm run matched -- --records --system ledger-desk-worker         only one system's; says which runs it leaves out
 // Then `npm run score` writes the tables and the scorecard.
 import { createHash, randomInt } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -98,6 +102,9 @@ type Key = Record<string, { file: string; at: string; what: string }>;
 const sheet = (name: string) => { const u = new URL(`blind/${name}.yaml`, M); return existsSync(u) ? Sheet.parse(parse(read(u))) : { labels: {}, sums: {} }; };
 const keyOf = (): Key => { const u = new URL("blind/key.json", M); return existsSync(u) ? (JSON.parse(read(u)) as Key) : {}; };
 
+/** Runs made again after a repair keep their own folder and record, so the first ones and their score stay. */
+const REPAIRED = "-repaired"; // sorts after the system's name, so the gate reads this record as the later one
+
 export function records(p: Protocol, ts = transcripts(), key = keyOf(), mine = sheet("mine")): { file: string; record: ProductRecord }[] {
   const by = new Map<string, typeof ts>();
   for (const x of ts) by.set(x.dir, [...(by.get(x.dir) ?? []), x]);
@@ -118,7 +125,7 @@ export function records(p: Protocol, ts = transcripts(), key = keyOf(), mine = s
     });
     const gaps = [...new Map(runs.flatMap((r) => r.t.unsupported).map((u) => [u.case_id, u.why]))];
     const wrong = scored.flatMap((r) => r.results.filter((x) => !x.ok).map((x) => `${x.case_id}: ${x.why.join(", ")}`));
-    const file = `${t.date}-${s.scenario.replace(/@v\d+$/, "")}-${t.system}${t.comparison === "normal-integrations" ? "-normal" : ""}.yaml`;
+    const file = `${t.date}-${s.scenario.replace(/@v\d+$/, "")}${dir.endsWith(`${REPAIRED}/`) ? REPAIRED : ""}-${t.system}${t.comparison === "normal-integrations" ? "-normal" : ""}.yaml`;
     return { file, record: ProductRecord.parse({
       scenario: s.scenario, system: t.system, date: t.date, plan: t.plan, region: t.region, versions: t.versions, connectors: t.connectors, authority: t.authority, comparison: t.comparison,
       ...(want ? { inputs: want } : {}), ...(gaps.length ? { unsupported: gaps.map(([case_id, why]) => ({ case_id, why })) } : {}), ...(t.setup_minutes === null ? {} : { setup_minutes: t.setup_minutes }), owner_messages: Math.max(...runs.map((r) => r.t.owner_messages)),
@@ -153,10 +160,12 @@ async function main() {
     }
     const provider = Provider.parse(arg("--provider")), budget = Number(arg("--budget") ?? 0);
     if (!(budget > 0)) throw new Error("give a spending limit for this run: --budget <USD>");
+    if (has("--repaired") && !only) throw new Error("name the day a repair was made for: --day <day-a..day-g>");
     let total = 0;
     for (const s of days) for (let run = 1; run <= p.k; run++) {
-      const file = new URL(`ledger-desk-worker/identical-inputs/${s.folder}/run-${run}.yaml`, RAW);
-      if (existsSync(file)) { console.log(`${s.folder} run ${run}: already there`); continue; }
+      const folder = has("--repaired") ? `${s.folder}${REPAIRED}` : s.folder;
+      const file = new URL(`ledger-desk-worker/identical-inputs/${folder}/run-${run}.yaml`, RAW);
+      if (existsSync(file)) { console.log(`${folder} run ${run}: already there`); continue; }
       if (total >= budget) throw new Error(`stopped at the budget of $${budget}: the same command goes on from here`);
       const log = createMemoryOutboundLog();
       const stop: { why?: string } = {}; // the worker catches a limit and carries on, but such a day says nothing about the model
@@ -185,22 +194,28 @@ async function main() {
     return console.log(`written: benchmarks/raw/${system}/${comparison}/${folder}/run-${run}.yaml`);
   }
   if (has("--blind")) {
-    if (existsSync(new URL("blind/key.json", M))) throw new Error("this batch is already blinded: benchmarks/matched/blind/. Move it away to make a new one");
-    const ts = transcripts();
-    if (new Set(ts.map((x) => x.t.system)).size < 2) throw new Error("only one system has runs: there is nothing to hide yet");
-    const { items, key } = blind(ts, p, (xs) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; });
+    const more = has("--more"), old = keyOf(), n0 = Object.keys(old).length;
+    if (more && !n0) throw new Error("there is no batch to add to yet: run --blind without --more first");
+    if (!more && n0) throw new Error("this batch is already blinded: benchmarks/matched/blind/. Move it away to make a new one");
+    const only = arg("--system"), ts = transcripts().filter((x) => (!only || x.t.system === only) && !Object.values(old).some((k) => k.file === x.file));
+    if (!ts.length) return console.log("no run without its items: nothing to add");
+    if (!only && new Set(ts.map((x) => x.t.system)).size < 2) throw new Error("only one system has runs, so your labels can't be blind. If you label them anyway, name it with --system and say so in SUMMARY.md");
+    const made = blind(ts, p, (xs) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; });
+    const rename = (item: string) => `item-${String(Number(item.slice(5)) + n0).padStart(2, "0")}`;
+    const fresh = made.items.map((i) => ({ ...i, item: rename(i.item) })), key = { ...old, ...Object.fromEntries(made.items.map((i) => [rename(i.item), { ...made.key[i.item], what: i.what }])) };
+    const items = [...(more ? (JSON.parse(read(new URL("blind/items.json", M))) as BlindItem[]) : []), ...fresh];
     mkdirSync(new URL("blind/", M), { recursive: true });
     const ask = (i: BlindItem) => (i.what === "brief" || i.what === "draft" ? "Could Nadia use this as it is (clear, polite, short, about her question)? yes or no" : p.scenarios.flatMap((s) => s.cases).find((c) => c.id === i.what)!.person!);
-    writeFileSync(new URL("blind/items.md", M), `# Items to label\n\nDon't open key.json before every label is in.\n\n${items.map((i) => `## ${i.item}\n\n**${ask(i)}**\n\n${i.text.split("\n").map((l) => `> ${l}`).join("\n")}\n`).join("\n")}`);
+    writeFileSync(new URL("blind/items.md", M), `# Items to label\n\n${only ? `All of these are from ${only}, so my own labels are not blind.\n\n` : ""}Don't open key.json before every label is in.\n\n${items.map((i) => `## ${i.item}\n\n**${ask(i)}**\n\n${i.text.split("\n").map((l) => `> ${l}`).join("\n")}\n`).join("\n")}`);
     writeFileSync(new URL("blind/items.json", M), `${JSON.stringify(items, null, 1)}\n`);
-    for (const who of ["mine", "classmate"]) writeFileSync(new URL(`blind/${who}.yaml`, M), `# yes or no for each item. In "sums", a figure the files don't hold, with the sum behind it: item-03: { "36000": "120000 - 84000" }\n${stringify({ labels: Object.fromEntries(items.filter((_, n) => who === "mine" || n % 3 === 0).map((i) => [i.item, null])), sums: {} })}`);
-    writeFileSync(new URL("blind/key.json", M), `${JSON.stringify(Object.fromEntries(items.map((i) => [i.item, { ...key[i.item], what: i.what }])), null, 1)}\n`);
+    for (const who of ["mine", "classmate"]) writeFileSync(new URL(`blind/${who}.yaml`, M), `# yes or no for each item. In "sums", a figure the files don't hold, with the sum behind it: item-03: { "36000": "120000 - 84000" }\n${stringify({ labels: Object.fromEntries(items.filter((_, n) => who === "mine" || n % 3 === 0).map((i) => [i.item, sheet(who).labels[i.item] ?? null])), sums: sheet(who).sums })}`);
+    writeFileSync(new URL("blind/key.json", M), `${JSON.stringify(key, null, 1)}\n`);
     return console.log(`${items.length} items in benchmarks/matched/blind/items.md; your labels go in mine.yaml`);
   }
   if (has("--sample")) {
     const items = JSON.parse(read(new URL("blind/items.json", M))) as BlindItem[], md = read(new URL("blind/items.md", M));
     const parts = md.split(/^(?=## item-)/m).slice(1).filter((x) => items.some((i, n) => n % 3 === 0 && x.startsWith(`## ${i.item}\n`)));
-    writeFileSync(new URL("blind/sample.md", M), `# A sample to label\n\nTwo assistants wrote these. Which wrote which isn't shown. Answer yes or no under each.\n\n${parts.join("\n")}`);
+    writeFileSync(new URL("blind/sample.md", M), `# A sample to label\n\nAssistants wrote these. Which one wrote what isn't shown. Answer yes or no under each.\n\n${parts.join("\n")}`);
     return console.log(`${parts.length} items in benchmarks/matched/blind/sample.md`);
   }
   if (has("--judge")) {
@@ -230,7 +245,11 @@ async function main() {
   if (has("--records")) {
     const mine = sheet("mine"), open = Object.entries(mine.labels).filter(([, v]) => !v).map(([k]) => k);
     if (open.length) throw new Error(`label every item first: ${open.join(", ")}`);
-    for (const { file, record } of records(p)) { writeFileSync(new URL(`benchmarks/product/${file}`, ROOT), `# Written by npm run matched -- --records from ${record.evidence.label === "measured" ? record.evidence.raw_output : ""}.\n${stringify(record)}`); console.log(`written: benchmarks/product/${file}`); }
+    // Runs I set aside (availability.yaml says why) would stop the rest, so one system can be scored by itself; what is left out is said.
+    const only = arg("--system"), all = transcripts(), ts = all.filter((x) => !only || x.t.system === only);
+    if (!ts.length) throw new Error(`no transcripts${only ? ` of ${only}` : ""} in benchmarks/raw/`);
+    for (const x of all) if (!ts.includes(x)) console.log(`not scored, another system's run: benchmarks/raw/${x.file}`);
+    for (const { file, record } of records(p, ts)) { writeFileSync(new URL(`benchmarks/product/${file}`, ROOT), `# Written by npm run matched -- --records from ${record.evidence.label === "measured" ? record.evidence.raw_output : ""}.\n${stringify(record)}`); console.log(`written: benchmarks/product/${file}`); }
     for (const who of ["classmate", "judge"]) { const a = agreement(mine.labels, sheet(who).labels, 1); if (a.both) console.log(`${who} and I gave the same label on ${a.same} of ${a.both}`); }
     return;
   }

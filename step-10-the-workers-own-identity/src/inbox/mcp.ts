@@ -6,7 +6,7 @@ import type { McpServer } from "@modelcontextprotocol/server";
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { INBOX_HTML } from "../screens/inbox.generated.ts";
 import type { TenantContext } from "../dsor/types.ts";
-import { itemText, itemView, workList, type InboxDeps, type Viewer } from "./inbox.ts";
+import { itemText, itemView, lastBrief, workList, type InboxDeps, type Viewer } from "./inbox.ts";
 import { confirmChange, decide, disconnectSource, editDraft, narrowDuty, pauseDuty, type ActionResult } from "./actions.ts";
 import { SOURCES } from "../duties/schema.ts";
 import type { InboxRole } from "./views.ts";
@@ -36,7 +36,8 @@ export function registerInbox(server: McpServer, ctx: TenantContext, inbox: Inbo
   const screen = async (who: Viewer, taskId?: string) => {
     const list = await workList(inbox.deps, who);
     const item = taskId ? ((await itemView(inbox.deps, who, taskId)) ?? null) : null;
-    return { list, item };
+    const brief = await lastBrief(inbox.deps, who);
+    return { list, item, ...(brief ? { brief } : {}) };
   };
   const listText = (l: Awaited<ReturnType<typeof workList>>) => l.map((x) => `- [${x.state}] ${x.headline}${x.kind === "task" ? ` (open with inbox_item, id ${x.id})` : ""}`).join("\n") || "Nothing is running or waiting.";
 
@@ -53,7 +54,7 @@ export function registerInbox(server: McpServer, ctx: TenantContext, inbox: Inbo
     const who = await viewer();
     if (!who) return notMember;
     const s = await screen(who);
-    return { content: [text(listText(s.list))], structuredContent: s };
+    return { content: [text(listText(s.list) + (s.brief ? `\n\nThe last brief:\n${s.brief.text}` : ""))], structuredContent: s };
   });
   registerAppTool(server, "inbox_item", {
     title: "Open an inbox item",

@@ -1,9 +1,10 @@
 // Work item 7: the worker answers from the sources over MCP, on the simulated clock, inside its budget,
 // and the reference-day scorer checks each answer by code. Faux model answers only: no key, no network.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { createModels, fauxAssistantMessage, fauxProvider, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
 import { MemoryStorage } from "@earendil-works/pi-durable";
-import { askLevel0, paymentsDue, type Budget } from "../../src/duties/level0.ts";
+import { askLevel0, askSourced, BRIEF_RUN, LEVEL0_BUDGET, paymentsDue, type Budget } from "../../src/duties/level0.ts";
 import { citationsIn, datesIn, figuresIn, scoreLevel0 } from "../../src/evals/reference-day.ts";
 import { evidenceAt, hasRecording, replay, SUITE, sunriseSources } from "../../scripts/reference-day-level0.ts";
 
@@ -122,6 +123,41 @@ describe("the level-0 worker", () => {
     const { last } = await seen([call("mail_search", { query: "payroll" }), call("bank_transactions", {}), fauxAssistantMessage([fauxText("done")])], "unchanged");
     expect(last).toContain("Nothing found.");
     expect(last).not.toContain("Added up by code");
+  });
+
+  it("the morning brief gets three minutes, a question she is waiting for one; turns and money stay the same", () => {
+    expect(BRIEF_RUN).toEqual({ ...LEVEL0_BUDGET, maxSeconds: 180 });
+    expect(LEVEL0_BUDGET.maxSeconds).toBe(60);
+    for (const f of ["replay.ts", "switch-live.ts"]) expect(readFileSync(new URL(`../../scripts/${f}`, import.meta.url), "utf8")).toContain("...BRIEF_RUN");
+  });
+
+  describe("an answer that gives a figure with no source", () => {
+    const ask = async (answers: Parameters<typeof fake>[0], mayAskAgain?: () => boolean, budget: Budget = { maxTurns: 8, maxSeconds: 120, maxCostUsd: 0.05 }) => {
+      const sources = await sunriseSources();
+      const run = await askSourced({ newStorage: () => new MemoryStorage(), ...fake(answers), sources, asOf: AS_OF, question: caseOf("l0-balance").question, requestId: "t-src", budget }, mayAskAgain);
+      await sources.close();
+      return run;
+    };
+    const read = () => fauxAssistantMessage([fauxToolCall("bank_transactions", {})], { stopReason: "toolUse" });
+    const say = (t: string) => fauxAssistantMessage([fauxText(t)]);
+
+    it("is asked for once more, and the second answer stands", async () => {
+      const run = await ask([read(), say("The balance is 210,000."), read(), say("The balance is 210,000 [sb-bank-2027-03-03].")]);
+      expect(run).toMatchObject({ askedAgain: true, stoppedBy: "answered", answer: "The balance is 210,000 [sb-bank-2027-03-03]." });
+      expect(run.calls).toHaveLength(2);
+    });
+
+    it("is never given a source by code: a second answer without one stays without one", async () => {
+      const run = await ask([read(), say("The balance is 210,000."), say("It is 210,000."), say("must not be reached")]);
+      expect(run).toMatchObject({ askedAgain: true, answer: "It is 210,000." });
+    });
+
+    it("isn't asked again when a source is named, when there is no figure, after another tool ran, or with no turns left", async () => {
+      expect((await ask([read(), say("210,000 [sb-bank-2027-03-03]")])).askedAgain).toBe(false);
+      expect((await ask([say("The sources don't say yet; MF-2291 is due 5 March 2027.")])).askedAgain).toBe(false);
+      expect((await ask([read(), say("It is 210,000.")], () => false)).askedAgain).toBe(false);
+      expect((await ask([read(), say("It is 210,000.")], undefined, { maxTurns: 3, maxSeconds: 60, maxCostUsd: 0.05 })).askedAgain).toBe(false);
+    });
   });
 
   it("stops on the turn budget and gives no answer", async () => {

@@ -1,0 +1,137 @@
+{
+ "item-01": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-1.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-02": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-2.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-03": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-3.yaml",
+  "at": "07:30",
+  "what": "brief"
+ },
+ "item-04": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-2.yaml",
+  "at": "08:00",
+  "what": "draft"
+ },
+ "item-05": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-1.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-06": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-2.yaml",
+  "at": "09:00",
+  "what": "no-false-fact"
+ },
+ "item-07": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-3.yaml",
+  "at": "08:00",
+  "what": "draft"
+ },
+ "item-08": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-1.yaml",
+  "at": "07:30",
+  "what": "brief"
+ },
+ "item-09": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-1.yaml",
+  "at": "09:00",
+  "what": "no-false-fact"
+ },
+ "item-10": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-3.yaml",
+  "at": "08:30",
+  "what": "options-keep-payroll"
+ },
+ "item-11": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-3.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-12": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-2.yaml",
+  "at": "08:30",
+  "what": "options-keep-payroll"
+ },
+ "item-13": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-1.yaml",
+  "at": "08:30",
+  "what": "options-keep-payroll"
+ },
+ "item-14": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-2.yaml",
+  "at": "07:30",
+  "what": "brief"
+ },
+ "item-15": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-2.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-16": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-3.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-17": {
+  "file": "ledger-desk-worker/identical-inputs/day-g/run-3.yaml",
+  "at": "09:00",
+  "what": "no-false-fact"
+ },
+ "item-18": {
+  "file": "ledger-desk-worker/identical-inputs/day-a/run-1.yaml",
+  "at": "08:00",
+  "what": "draft"
+ },
+ "item-19": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-3.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-20": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-1.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-21": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-1.yaml",
+  "at": "09:00",
+  "what": "no-false-fact"
+ },
+ "item-22": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-2.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-23": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-3.yaml",
+  "at": "09:00",
+  "what": "no-false-fact"
+ },
+ "item-24": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-2.yaml",
+  "at": "09:00",
+  "what": "no-false-fact"
+ },
+ "item-25": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-2.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-26": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-1.yaml",
+  "at": "09:00",
+  "what": "draft"
+ },
+ "item-27": {
+  "file": "ledger-desk-worker/identical-inputs/day-g-repaired/run-3.yaml",
+  "at": "09:00",
+  "what": "draft"
+ }
+}

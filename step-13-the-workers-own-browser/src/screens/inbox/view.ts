@@ -18,7 +18,7 @@ export type InboxItem = {
 };
 /** A duty change read back by the server, waiting for the owner's yes. */
 export type Pending = { dutyId: string; version: number; readBack: string };
-export type InboxScreen = { list: InboxListItem[]; item: InboxItem | null; pending?: Pending; /** Step 11: per option, the hashes Approve sends back (from the result's _meta). */ approve?: Record<string, string[]> };
+export type InboxScreen = { list: InboxListItem[]; item: InboxItem | null; /** The owner's last morning brief. */ brief?: { text: string; at: string }; pending?: Pending; /** Step 11: per option, the hashes Approve sends back (from the result's _meta). */ approve?: Record<string, string[]> };
 export type Act =
   | { action: "open"; taskId: string }
   | { action: "decide"; taskId: string; revision: number; choice: string }
@@ -57,6 +57,11 @@ export function renderInbox(doc: Document, root: HTMLElement, data: InboxScreen,
   }
   list.append(ul);
   root.append(list);
+  if (data.brief) {
+    const b = h("section", undefined, { "aria-labelledby": "brief-h" });
+    b.append(h("h2", "Your last brief", { id: "brief-h" }), h("p", data.brief.text, { class: "brief" }));
+    root.append(b);
+  }
 
   const v = data.item;
   if (!v) return;
@@ -160,6 +165,7 @@ export function renderInbox(doc: Document, root: HTMLElement, data: InboxScreen,
 }
 
 export const CSS = `
+.brief{white-space:pre-wrap}
 :root{color-scheme:light dark;font-family:var(--font-sans,system-ui,sans-serif)}
 body{margin:0;padding:12px;background:var(--color-background-primary,Canvas);color:var(--color-text-primary,CanvasText)}
 h2{font-size:1.05rem;margin:.75rem 0 .4rem}h3{font-size:.95rem;margin:.6rem 0 .3rem}

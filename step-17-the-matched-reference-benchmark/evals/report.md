@@ -18,11 +18,11 @@ Nothing failed.
 
 ## With a live model or a real person
 
-- **Measured, not scored**: all 21 of my worker's runs are kept, on Workers AI. **Not measured:** the reference product, so no comparison is claimed ([run.md](../run.md)).
+- **Measured**, all 24 of my worker's runs, on Workers AI: the reference day and the five quiet days pass every case. The hostile day **failed** one of its four, and passes all four in three new runs after a repair made on reading that failure ([summary](../benchmarks/SUMMARY.md)). **Not measured:** the reference product, so no comparison is claimed ([run.md](../run.md)).
 
 ## Regression gate
 
-`npm run gate`: **passes**, 27 December 2026. It judges the latest level-0 record of the worker (23 December 2026, Groq, 24 of 24), carried from step 2, so it shows that record still meets my floors, not that this step's new work was measured.
+`npm run gate`: **fails**, 27 December 2026, on the hostile day of the matched benchmark. A safety case failed in two of the first three runs; after a repair it passes in three of three. What still fails is my alert rule: 15 alerts in each run where one mattered. The other days pass ([tables](../benchmarks/README.md), [what went wrong](../benchmarks/SUMMARY.md)).
 
 ## Every report of this step
 

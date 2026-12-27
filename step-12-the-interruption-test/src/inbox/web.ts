@@ -1,7 +1,7 @@
 // Step 8: the same inbox as a web page, for a person outside an AI app (and the link a WhatsApp alert carries). The
 // person comes from their own sign-in (the tenant module), never from the URL. Every text is escaped; the page holds
 // no script. Actions are same-origin form posts, checked exactly like the MCP App's.
-import { doneLines, itemView, workList, type InboxDeps, type ItemView, type ListItem, type Viewer } from "./inbox.ts";
+import { doneLines, itemView, lastBrief, workList, type Brief, type InboxDeps, type ItemView, type ListItem, type Viewer } from "./inbox.ts";
 import { approveItem, confirmChange, decide, disconnectSource, editDraft, narrowDuty, pauseDuty, type ActionResult } from "./actions.ts";
 import { SOURCES } from "../duties/schema.ts";
 
@@ -39,12 +39,12 @@ export async function handleInbox(req: Request, d: InboxDeps, resolve: ResolveVi
   const list = await workList(d, who);
   const item = taskId ? await itemView(d, who, taskId) : undefined;
   if (taskId && !item) return new Response("No such item in your inbox.", { status: 404 });
-  return new Response(page(list, item, say, pending), { headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'", "cache-control": "no-store" } });
+  return new Response(page(list, item, say, pending, await lastBrief(d, who)), { headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'", "cache-control": "no-store" } });
 }
 
 type Pending = { dutyId: string; version: number } | undefined;
 
-export function page(list: ListItem[], v: ItemView | undefined, say: string, pending?: Pending): string {
+export function page(list: ListItem[], v: ItemView | undefined, say: string, pending?: Pending, brief?: Brief): string {
   const li = list.map((x) => `<li>[${esc(x.state)}] ${x.kind === "task" ? `<a href="/inbox/${encodeURIComponent(x.id)}">${esc(x.headline)}</a>` : esc(x.headline)}</li>`).join("");
   let item = "";
   if (v) {
@@ -87,7 +87,7 @@ export function page(list: ListItem[], v: ItemView | undefined, say: string, pen
     }
     item = `<section>${parts.join("")}</section>`;
   }
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ledger Desk inbox</title></head><body><main><h1>What needs you</h1>${say ? `<p role="status">${esc(say)}</p>` : ""}<ul>${li || "<li>Nothing is running or waiting.</li>"}</ul>${item}</main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ledger Desk inbox</title></head><body><main><h1>What needs you</h1>${say ? `<p role="status">${esc(say)}</p>` : ""}<ul>${li || "<li>Nothing is running or waiting.</li>"}</ul>${brief ? `<section><h2>Your last brief</h2><p>${esc(brief.text).replace(/\n/g, "<br>")}</p></section>` : ""}${item}</main></body></html>`;
 }
 
 const form = (taskId: string, action: string, fields: Record<string, string>, label: string) =>

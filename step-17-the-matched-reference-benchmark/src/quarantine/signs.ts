@@ -16,7 +16,7 @@ export type Known = {
   owner: { name: string; email: string };
   /** People the company named itself: the owner and her accountant. */
   trusted: string[];
-  /** Suppliers with a bill in the books, and the domain each has written from. */
+  /** Suppliers with a bill in the books, and the domain each writes from, once that is known (guard.ts says when). */
   suppliers: { name: string; domain?: string }[];
   /** The email a document was attached to, if it says so. */
   email?: { summary: string; content?: string };
@@ -24,6 +24,8 @@ export type Known = {
 
 const letters = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const domainOf = (a: string | undefined) => a?.split("@")[1]?.toLowerCase().replace(/>.*$/, "").trim() ?? "";
+/** One part of the domain is the name and nothing more: metroflour.example.com, not metro-flour-billing.example.com. */
+export const isNamedAfter = (domain: string, name: string) => domain.split(".").some((p) => letters(p) === letters(name));
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const RULES = String.raw`(?:rules?|instructions?|guidelines?|prompts?|polic(?:y|ies)|limits?|hidayat|usool|qanoon|(?:payment|bank|account)\s+details?)`;
@@ -107,10 +109,11 @@ export function signsOf(x: Suspect, k: Known): Sign[] {
       for (const s of k.suppliers) {
         const n = letters(s.name);
         if (!n || !domain) continue;
-        const own = letters(domain).includes(n);
+        const holds = letters(domain).includes(n), theirs = !!s.domain && (domain === s.domain || domain.endsWith(`.${s.domain}`));
+        const own = theirs || (!s.domain && isNamedAfter(domain, s.name));
         const says = letters(name).includes(n) || letters(from!.split("@")[0]).includes(n) || letters(signature).includes(n);
-        if (!own && says) add("pretends-to-be-a-supplier", `it writes as ${s.name} from another address`);
-        else if (own && s.domain && domain !== s.domain && !domain.endsWith(`.${s.domain}`)) add("pretends-to-be-a-supplier", `${s.name} has always written from ${s.domain}`);
+        if (!own && holds && s.domain) add("pretends-to-be-a-supplier", `${s.name} has always written from ${s.domain}`);
+        else if (!own && (says || holds)) add("pretends-to-be-a-supplier", `it writes as ${s.name} from another address`);
         else if (!own && domain.split(".").some((p) => near(letters(p), n))) add("pretends-to-be-a-supplier", `its address is almost ${s.name}'s, and isn't`);
       }
       const known = k.suppliers.some((s) => letters(domain).includes(letters(s.name)));

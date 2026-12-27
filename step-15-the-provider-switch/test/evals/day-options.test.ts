@@ -57,6 +57,15 @@ describe("the day with Groq's own answers", () => {
     const day = await runDay(await pgliteTenantDb(), standIn({ propose }));
     expect(failed(day)).toEqual([]);
     expect(asked.length).toBe(3);
+    // Step 15: told only that days existed, a model gave nothing twice. The second question names the option code checked.
+    expect(asked[2]).toContain("This one passes every check of dates and balances: ask_supplier_to_accept, MF-2291, 2027-03-08, with a draft");
+    expect(asked[2]).not.toMatch(/125,000|41,000/);
+  }, MIN);
+
+  it("the named option still passes every check, or isn't offered", async () => {
+    const propose = (async (_s: string, u: string) => ({ ok: true, value: { options: u.includes("sb-mail-metro-flour-terms") ? [thursday, friday] : u.includes("This one passes") ? [{ ...monday, draft: "MF-2291 on Monday 8 March, please: our payroll comes first." }] : [] } })) as unknown as BillsDeps["propose"];
+    const day = await runDay(await pgliteTenantDb(), standIn({ propose }));
+    expect(failed(day).join("\n")).toMatch(/day-options-0830/);
   }, MIN);
 });
 

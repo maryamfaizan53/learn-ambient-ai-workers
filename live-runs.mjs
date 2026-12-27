@@ -124,7 +124,11 @@ if (P === "switch") {
     if (not.length) end(`${p} has not qualified for ${not.join(", ")} yet: run the list for ${p} first`);
     await bring("15", day, p);
   }
-  await once("from workers-ai to groq", "15", "npm run switch:live -- --from workers-ai --to groq-gateway --budget 0.05");
+  // The first run (26 Dec 2026) failed: the 07:30 brief ran out of its 60 seconds on Workers AI. It is kept in step 15,
+  // evals/recorded/switch. A brief then got three minutes, because nobody waits at the screen for it.
+  // The second run (27 Dec 2026) passed the brief and failed at 08:30: asked twice, the model proposed nothing. Now the second
+  // question names the day code checked. Both failed runs are kept; this is the run after that change.
+  await once("from workers-ai to groq, with the checked day named in the second question", "15", "npm run switch:live -- --from workers-ai --to groq-gateway --budget 0.05");
   await once("from groq to workers-ai", "15", "npm run switch:live -- --from groq-gateway --to workers-ai --budget 0.05");
   await once("groq not allowed", "15", "npm run switch:live -- --prohibit groq-gateway --budget 0.05");
 } else {
@@ -142,10 +146,15 @@ if (P === "switch") {
   await bring("14", { "morning-brief": "03" });
   // Two runs of 27 Dec 2026 lost the workbook (Workers AI 3 of 3, Groq 1 of 3) and are kept in step 14, evals/reports/earlier.
   // This is the run after the repairs: code keeps the result as soon as a script made it.
-  await once("the computer's tools, with the result kept by code", "14", `npm run computer -- --provider ${P} --k 3`);
+  // After that Groq kept the workbook 3 of 3 times but gave the balance without its source once, so it is asked again when a
+  // figure has no source. Workers AI passed everything before that change and isn't run again.
+  await once(P === "groq-gateway" ? "the computer's tools, asked again when a figure has no source" : "the computer's tools, with the result kept by code", "14", `npm run computer -- --provider ${P} --k 3`);
   if (P === "workers-ai") {
     await bring("17", day);
     await once("my worker in the matched benchmark", "17", `npm run matched -- --worker --provider ${P} --budget 0.40`);
+    // On 27 Dec 2026 a person said two of the three hostile days took a false claim as true: an impostor who wrote first was
+    // believed to be the supplier. Repaired in steps 12 to 19. These three runs are kept beside the first ones.
+    await once("the hostile day again, after the repair of who a supplier is", "17", `npm run matched -- --worker --day day-g --repaired --provider ${P} --budget 0.10`);
   }
   await bring("15", day);
 }

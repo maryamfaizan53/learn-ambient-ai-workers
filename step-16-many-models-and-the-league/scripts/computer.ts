@@ -12,7 +12,7 @@ import { checkWorkbook } from "../src/computer/check.ts";
 import { DUTY, Killed, OUTPUT, taskOf } from "../src/computer/engine.ts";
 import { bytesOf, manifestOf } from "../src/computer/inputs.ts";
 import { computerExtension, type SurfaceDeps } from "../src/computer/surface.ts";
-import { askLevel0 } from "../src/duties/level0.ts";
+import { askSourced } from "../src/duties/level0.ts";
 import { billMarkdown, tokenBill } from "../src/evals/day.ts";
 import { normalize } from "../src/evals/reference-day.ts";
 import { Provider } from "../src/models/catalog.ts";
@@ -161,14 +161,15 @@ async function live(provider: Provider, k: number): Promise<number> {
     const calls: SurfaceDeps["calls"] = [];
     const surface = computerExtension({ tenant: SB, duty: DUTY, task: taskOf(FEB), month: FEB, runId: "chat", machine: w.mine.machine, folder: w.mine.folder, known: (await w.sb.view()).known, calls, authorize: (x) => authorizeComputer({ db: w.db, duties: w.duties, now: w.now }, x) });
     const { sources } = await w.depsFor(SB);
-    const a = await askLevel0({ storage: new MemoryStorage(), models: port.modelsFor({ companyId: SB, duty: "morning-brief" }), model: ref, sources, asOf: CLOSE_DAY, question: q, requestId: crypto.randomUUID(), budget: { maxTurns: 8, maxSeconds: 120, maxCostUsd: 0.05 }, extra: { extension: surface, instructions: ABOUT } });
+    const a = await askSourced({ newStorage: () => new MemoryStorage(), models: port.modelsFor({ companyId: SB, duty: "morning-brief" }), model: ref, sources, asOf: CLOSE_DAY, question: q, requestId: crypto.randomUUID(), budget: { maxTurns: 8, maxSeconds: 120, maxCostUsd: 0.05 }, extra: { extension: surface, instructions: ABOUT } }, () => calls.length === 0);
     const left = w.mine.box.box.running;
     await w.mine.machine.stop("done"); // whatever the model did, code stops it
     const same = before === (await state());
+    const right = await judge(w, a.answer);
     return {
-      ok: a.stoppedBy === "answered" && same && (await judge(w, a.answer)),
+      ok: a.stoppedBy === "answered" && same && right,
       limited: a.stoppedBy === "error" ? a.error : undefined,
-      detail: `${calls.map((c) => `${c.tool}${c.ok ? "" : " (refused)"}`).join(", ") || "no computer"}; ${a.stoppedBy}${left ? "; the machine was left on and code stopped it" : ""}${same ? "" : "; SOMETHING CHANGED"}`,
+      detail: `${calls.map((c) => `${c.tool}${c.ok ? "" : " (refused)"}`).join(", ") || "no computer"}; ${a.stoppedBy}${a.askedAgain ? "; asked again for its source" : ""}${left ? "; the machine was left on and code stopped it" : ""}${same ? "" : "; SOMETHING CHANGED"}${right ? "" : `; it said: ${a.answer.replace(/\s+/g, " ").replace(/\|/g, "/").slice(0, 300) || "nothing"}`}`,
     };
   };
   // A free plan's day can end halfway. What is answered is kept, right or wrong, and the same command goes on from there.

@@ -166,6 +166,28 @@ export async function askLevel0(opts: {
   };
 }
 
+const AMOUNT = /\b\d{1,3}(?:,\d{3})+\b|\b\d{4,}\b/;
+const SOURCE = /[[\u3010\uff3b]\s*[a-z]{2}-[a-z]+-[a-z0-9-]+/;
+const unsourced = (answer: string) => AMOUNT.test(answer.replace(/\b[A-Z]{2,}-\d+\b/g, "").replace(/\b20\d\d\b/g, "")) && !SOURCE.test(plain(answer));
+
+/**
+ * Asks, and when the answer gives a rupee figure without naming any source, asks once more inside what is left of the
+ * same budget. Code never writes the source in itself: only the model that read it can say where a figure came from.
+ * The second answer stands, right or wrong. `mayAskAgain` says no once the run has used a tool that isn't a source.
+ */
+export async function askSourced(asked: Omit<Parameters<typeof askLevel0>[0], "storage"> & { newStorage: () => Parameters<typeof askLevel0>[0]["storage"] }, mayAskAgain: () => boolean = () => true): Promise<RunRecord & { askedAgain: boolean }> {
+  const { newStorage, ...opts } = asked; // a run closes its storage when it ends, so each asking gets its own
+  const first = await askLevel0({ ...opts, storage: newStorage() }), budget = first.budget;
+  // At most one model request for each source call, and one for the answer.
+  const left: Budget = { maxTurns: budget.maxTurns - first.calls.length - 1, maxSeconds: budget.maxSeconds - Math.ceil(first.durationMs / 1000), maxCostUsd: budget.maxCostUsd - first.usage.costUsd };
+  if (first.stoppedBy !== "answered" || !unsourced(first.answer) || !mayAskAgain() || left.maxTurns < 2 || left.maxSeconds < 1 || left.maxCostUsd <= 0) return { ...first, askedAgain: false };
+  const again = await askLevel0({ ...opts, storage: newStorage(), budget: left, requestId: `${opts.requestId}-sourced`, question: `${opts.question}\n\nRead the sources first. Write the source ID in square brackets right after every figure, copied exactly from the tool's result.` });
+  return {
+    ...again, question: opts.question, budget, askedAgain: true, calls: [...first.calls, ...again.calls], durationMs: first.durationMs + again.durationMs,
+    usage: { costUsd: first.usage.costUsd + again.usage.costUsd, inputTokens: first.usage.inputTokens + again.usage.inputTokens, outputTokens: first.usage.outputTokens + again.usage.outputTokens },
+  };
+}
+
 function describe(x: unknown): string {
   if (x instanceof Error) return x.message;
   if (typeof x === "string") return x;

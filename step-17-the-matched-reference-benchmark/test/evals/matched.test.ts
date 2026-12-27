@@ -168,6 +168,12 @@ describe("the published result", () => {
     const [r] = records({ ...P, reference_raw: { kept_at: "https://github.com/me/private", opened_by: "me and my grader" } }, runs, {}, empty);
     expect(r.record).toMatchObject({ evidence: { raw_output: "https://github.com/me/private/claude-duet/identical-inputs/day-a/" }, raw_opened_by: "me and my grader", inputs: fingerprint(DAY_A) });
     expect(() => records(P, runs.slice(0, 2), {}, empty)).toThrow("the protocol needs 3");
+    // Runs made after a repair are a record of their own, and the one the gate reads last. The first record stays.
+    const own = runs.map((x) => ({ ...x, t: { ...x.t, system: "ledger-desk-worker" as const } })), again = own.map((x) => ({ ...x, dir: x.dir.replace(/\/$/, "-repaired/"), file: x.file.replace(/\/run-/, "-repaired/run-") }));
+    const files = records(P, [...own, ...again], {}, empty).map((x) => x.file);
+    expect(files).toHaveLength(2);
+    expect([...files].sort()).toEqual(files);
+    expect(files[1]).toContain("-repaired-ledger-desk-worker");
     expect(() => records(P, runs.map((x) => ({ ...x, t: { ...x.t, pack: "other" } })), {}, empty)).toThrow("read other files");
   });
 

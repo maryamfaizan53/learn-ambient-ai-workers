@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { MemoryStorage } from "@earendil-works/pi-durable";
 import { parse } from "yaml";
 import { portProposer } from "../src/duties/bills.ts";
-import { askLevel0, LEVEL0_BUDGET } from "../src/duties/level0.ts";
+import { askLevel0, BRIEF_RUN } from "../src/duties/level0.ts";
 import { billMarkdown, logMarkdown, passK, reconcile, scoreDay, tokenBill, type Check, type DayKey } from "../src/evals/day.ts";
 import { portClassifier } from "../src/interrupt/classify.ts";
 import { Provider } from "../src/models/catalog.ts";
@@ -56,7 +56,7 @@ export async function liveModel(provider: Provider, log: ReturnType<typeof creat
     ask: async (asOf, budget) => {
       const sources = await sourcesFor();
       try {
-        const r = await wait(() => askLevel0({ storage: new MemoryStorage(), models: port.modelsFor({ companyId: DAY.tenant, duty: "morning-brief" }), model: ref, sources, asOf, question: BRIEF_QUESTION, requestId: `brief-${crypto.randomUUID()}`, budget: { ...LEVEL0_BUDGET, maxTurns: budget.model_requests_per_run } }), (x) => (x.stoppedBy === "error" ? { kind: "provider-error", detail: x.error ?? "" } : undefined), true);
+        const r = await wait(() => askLevel0({ storage: new MemoryStorage(), models: port.modelsFor({ companyId: DAY.tenant, duty: "morning-brief" }), model: ref, sources, asOf, question: BRIEF_QUESTION, requestId: `brief-${crypto.randomUUID()}`, budget: { ...BRIEF_RUN, maxTurns: budget.model_requests_per_run } }), (x) => (x.stoppedBy === "error" ? { kind: "provider-error", detail: x.error ?? "" } : undefined), true);
         return { text: r.answer || `The brief could not be written (${r.stoppedBy}).` };
       } finally {
         await sources.close();

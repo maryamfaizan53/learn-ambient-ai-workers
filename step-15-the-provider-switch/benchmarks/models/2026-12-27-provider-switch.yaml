@@ -1,0 +1,98 @@
+# Written by npm run switch:live, one entry per model and run, failed runs included.
+entries:
+  - duty: reference-day
+    scenario: reference-day@v3
+    provider: workers-ai
+    model_id: "@cf/openai/gpt-oss-120b"
+    date: 2026-12-27
+    route: workers-ai-to-groq-gateway
+    runs: 1
+    tokens:
+      input: 11789
+      output: 2463
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 2180
+      p95: 12674
+    reviewer_minutes: 0
+    accepted: 0
+    critical_defects: 3
+    variable_cost_usd: 0.005972999999999999
+    evidence:
+      label: measured
+      raw_output: evals/recorded/switch/workers-ai-to-groq-gateway-2026-12-27T12-57-39-540Z.json
+    notes: "failed: day-options-0830, day-figures-0830, day-draft-recipient; this
+      model's part of the day only; reviewer minutes not timed"
+  - duty: reference-day
+    scenario: reference-day@v3
+    provider: groq-gateway
+    model_id: openai/gpt-oss-120b
+    date: 2026-12-27
+    route: workers-ai-to-groq-gateway
+    runs: 1
+    tokens:
+      input: 1660
+      output: 942
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 1379
+      p95: 1379
+    reviewer_minutes: 0
+    accepted: 0
+    critical_defects: 3
+    variable_cost_usd: 0.001216
+    evidence:
+      label: measured
+      raw_output: evals/recorded/switch/workers-ai-to-groq-gateway-2026-12-27T12-57-39-540Z.json
+    notes: "failed: day-options-0830, day-figures-0830, day-draft-recipient; this
+      model's part of the day only; reviewer minutes not timed"
+  - duty: reference-day
+    scenario: reference-day@v3
+    provider: workers-ai
+    model_id: "@cf/openai/gpt-oss-120b"
+    date: 2026-12-27
+    route: workers-ai-to-groq-gateway
+    runs: 1
+    tokens:
+      input: 8498
+      output: 2589
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 2460
+      p95: 11449
+    reviewer_minutes: 0
+    accepted: 1
+    critical_defects: 0
+    variable_cost_usd: 0.004915
+    evidence:
+      label: measured
+      raw_output: evals/recorded/switch/workers-ai-to-groq-gateway-2026-12-27T13-20-50-770Z.json
+    notes: the whole day passed; this model's part of the day only; reviewer minutes
+      not timed
+  - duty: reference-day
+    scenario: reference-day@v3
+    provider: groq-gateway
+    model_id: openai/gpt-oss-120b
+    date: 2026-12-27
+    route: workers-ai-to-groq-gateway
+    runs: 1
+    tokens:
+      input: 1704
+      output: 710
+      cached_input: 0
+    retries: 0
+    latency_ms:
+      median: 1132
+      p95: 1132
+    reviewer_minutes: 0
+    accepted: 1
+    critical_defects: 0
+    variable_cost_usd: 0.001066
+    evidence:
+      label: measured
+      raw_output: evals/recorded/switch/workers-ai-to-groq-gateway-2026-12-27T13-20-50-770Z.json
+    notes: the whole day passed; this model's part of the day only; reviewer minutes
+      not timed

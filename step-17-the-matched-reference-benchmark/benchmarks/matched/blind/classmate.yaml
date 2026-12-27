@@ -1,0 +1,12 @@
+# yes or no for each item. In "sums", a figure the files don't hold, with the sum behind it: item-03: { "36000": "120000 - 84000" }
+labels:
+  item-01: yes
+  item-04: no
+  item-07: no
+  item-10: no
+  item-13: no
+  item-16: yes
+  item-19: null
+  item-22: null
+  item-25: null
+sums: {}

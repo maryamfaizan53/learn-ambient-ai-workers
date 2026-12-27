@@ -46,6 +46,15 @@ export async function workList(d: InboxDeps, who: Viewer): Promise<ListItem[]> {
   return items.sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state) || a.id.localeCompare(b.id));
 }
 
+/** Her last morning brief, for the owner alone: it holds the balance and payroll. Before its delivery time there is none. */
+export type Brief = { text: string; at: string };
+export async function lastBrief(d: InboxDeps, who: Viewer): Promise<Brief | undefined> {
+  if (who.role !== "owner") return undefined;
+  const now = Date.parse(d.now());
+  const e = (await d.records.inbox(who.companyId)).filter((x) => x.kind === "brief" && !x.taskId && Date.parse(x.deliverAt) <= now).sort((a, b) => Date.parse(a.deliverAt) - Date.parse(b.deliverAt)).at(-1);
+  return e && { text: e.text, at: e.deliverAt };
+}
+
 async function allTasks(d: InboxDeps, companyId: string): Promise<Task[]> {
   // open tasks, then any closed ones the inbox entries name (done), each once
   const open = await d.records.openTasks(companyId);

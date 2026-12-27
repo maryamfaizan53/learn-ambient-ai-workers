@@ -17,6 +17,7 @@ Nothing failed.
 
 - **Measured**, the whole reference day: Groq 3 of 3 ([report](reports/reference-day-groq-gateway-2026-12-25.md)) and Workers AI 3 of 3 ([report](reports/reference-day-workers-ai-2026-12-26.md)). Earlier runs failed: Workers AI 0 of 3 first, and Groq once. The repairs came after reading those failures, so these passes are weaker evidence ([changes](reports/reference-day-changes.md)).
 - **My own oracle cases**: figure and decision right in 3 of 3. By my full rule, which asks for every source too, 0 of 3 matched at first and 3 of 3 after a repair made on reading that result ([oracle](../verification/oracle.md)).
+- **A person's view**: the inbox in a real browser at 07:30, 08:30 and after a restart. The brief's text was missing at 07:30; it was added and the pictures taken again ([browser](../verification/browser/README.md)).
 
 ## Regression gate
 

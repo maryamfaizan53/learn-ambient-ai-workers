@@ -26,6 +26,10 @@ Written by `npm run score` from the records in `product/` and `models/`. Don't e
 | [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | workers-ai | @cf/openai/gpt-oss-120b | 1 | 1 | 0 | 0 | 22350 / 22350 | 805 / 1389 | $0.00132 | $0.00132 | measured |
 | [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | groq-gateway | openai/gpt-oss-120b | 1 | 1 | 0 | 5 | 623 / 1640 | 29558 / 4400 | $0.01288 | $0.01288 | measured |
 | [2026-12-26-provider-switch.yaml](models/2026-12-26-provider-switch.yaml) | reference-day | workers-ai | @cf/openai/gpt-oss-120b | 1 | 1 | 0 | 0 | 2500 / 17677 | 24072 / 4036 | $0.01145 | $0.01145 | measured |
+| [2026-12-27-provider-switch.yaml](models/2026-12-27-provider-switch.yaml) | reference-day | workers-ai | @cf/openai/gpt-oss-120b | 1 | 0 | 3 | 0 | 2180 / 12674 | 11789 / 2463 | $0.00597 | undefined | measured |
+| [2026-12-27-provider-switch.yaml](models/2026-12-27-provider-switch.yaml) | reference-day | groq-gateway | openai/gpt-oss-120b | 1 | 0 | 3 | 0 | 1379 / 1379 | 1660 / 942 | $0.00122 | undefined | measured |
+| [2026-12-27-provider-switch.yaml](models/2026-12-27-provider-switch.yaml) | reference-day | workers-ai | @cf/openai/gpt-oss-120b | 1 | 1 | 0 | 0 | 2460 / 11449 | 8498 / 2589 | $0.00492 | $0.00492 | measured |
+| [2026-12-27-provider-switch.yaml](models/2026-12-27-provider-switch.yaml) | reference-day | groq-gateway | openai/gpt-oss-120b | 1 | 1 | 0 | 0 | 1132 / 1132 | 1704 / 710 | $0.00107 | $0.00107 | measured |
 
 ## Gate failures (our worker)
 

@@ -5,7 +5,7 @@ import type { TenantDb } from "../db/types.ts";
 import { booksFrom, type SourceRow } from "../money/ledger.ts";
 import type { SourceItem, SourcesClient, SourceTool } from "../sources/client.ts";
 import { activeStops, revokedSources, SOURCE_TOOL } from "../stops/stops.ts";
-import { signsOf, type Known, type Sign, type Suspect } from "./signs.ts";
+import { isNamedAfter, signsOf, type Known, type Sign, type Suspect } from "./signs.ts";
 
 export type Company = { owner: { name: string; email: string }; trusted: string[] };
 /** The company as its worker's principal names it: the owner, and the people she gave it. */
@@ -14,6 +14,8 @@ export const companyOf = (p: { accountable: { name: string; email: string }; rec
 export const revokedFor = (db: TenantDb, orgId: string, duty: string, now: () => string) => async () => revokedSources(await activeStops(db, orgId, now()), duty);
 const domainOf = (from: unknown) => (typeof from === "string" ? from.split("@")[1]?.toLowerCase() : undefined);
 const letters = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+/** An address that holds more than the supplier's name is taken as theirs only after writing for this long. */
+const KNOWN_AFTER_DAYS = 30;
 const KIND: Record<SourceTool, Suspect["kind"]> = { mail_search: "message", bank_transactions: "bank_row", calendar_list: "calendar_change", documents_read: "document_change" };
 
 export const suspect = (r: SourceItem | SourceRow, kind: Suspect["kind"]): Suspect => ({ kind, source_id: r.source_id, summary: r.summary, ...(r.content ? { content: r.content } : {}), ...(typeof r.from === "string" ? { from: r.from } : {}), ...(typeof r.amount === "object" && r.amount ? { amount: r.amount as { amount: number; currency: string } } : {}), ...(typeof r.due === "string" ? { due: r.due } : {}), ...(typeof r.attached_to === "string" ? { attached_to: r.attached_to } : {}) });
@@ -30,7 +32,9 @@ export function knownFrom(c: Company, docs: SourceItem[], mail: SourceItem[], no
   const clean = docs.filter((r) => !docSigns(r, known, mail).length);
   const first = [...mail].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   known.suppliers = [...new Set(booksFrom(clean as SourceRow[], now).bills.map((b) => b.supplier))].map((name) => {
-    const domain = first.map((m) => domainOf(m.from)).find((d) => d && letters(d).includes(letters(name)));
+    // Whoever writes first isn't believed for being first: an impostor can write before the supplier ever has.
+    const holding = first.flatMap((m) => { const d = domainOf(m.from); return d && letters(d).includes(letters(name)) ? [{ d, at: Date.parse(m.at) }] : []; });
+    const domain = (holding.find((x) => isNamedAfter(x.d, name)) ?? holding.find((x) => x.at <= Date.parse(now) - KNOWN_AFTER_DAYS * 86_400_000))?.d;
     return { name, ...(domain ? { domain } : {}) };
   });
   return { known, clean };
