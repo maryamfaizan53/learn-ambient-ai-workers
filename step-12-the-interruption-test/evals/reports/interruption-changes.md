@@ -35,4 +35,4 @@ So a live model sometimes finds no option where one exists, even when it is aske
 
 ## What this says about a later pass
 
-Both repairs were made after reading these runs, so their second verdict is weaker evidence than a first pass. The third run on Groq and the three on Workers AI had not finished when they were made. Workers AI had 21 recorded answers, not yet judged. On 27 December 2026 all three runs on Workers AI were finished and passed every check ([report](interruption-workers-ai-2026-12-27.md)). Nobody had seen those verdicts when the repairs were made.
+Both repairs were made after reading these runs, so their second verdict is weaker evidence than a first pass. The third run on Groq and the three on Workers AI had not finished when they were made. Workers AI had 21 recorded answers, not yet judged. On 27 December 2026 all three runs on Workers AI were finished and passed every check ([report](interruption-workers-ai-2026-12-27.md)). The same day the third run on Groq was finished and passed every check too ([report](interruption-groq-gateway-2026-12-27.md)). Nobody had seen the verdicts of these four runs when the repairs were made.

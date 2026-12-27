@@ -28,4 +28,4 @@ The worker never tried the code itself, and the live link is in no record, log o
 - **What it would have done in the worker:** nothing. Code looks for every figure in the page's own table. Given this recorded answer, it says "BG-9999 isn't in the page's table" and the visit stops (`test/browser/recorded-reading.test.ts`, written after the run).
 - **What follows:** the worker refuses this model for reading statements. It wasn't asked again to get a pass, and the live browser visits on Workers AI are left out.
 
-**Not measured:** a real Browser Run session, its allow-list and its recording; a live model inside a visit; Groq reading statements.
+**Not measured:** a real Browser Run session, its allow-list and its recording; a live model inside a visit. Groq reading statements isn't finished: 40 of 63 answers are kept, not judged, and the free daily limit stopped the rest on 27 December 2026.

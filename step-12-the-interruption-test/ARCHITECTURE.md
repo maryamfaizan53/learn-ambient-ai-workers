@@ -178,7 +178,7 @@ Rules (enforced by the architecture check): **only `src/policy/` writes approval
 
 Known limits:
 
-- The suites run on simulated time with a scripted model. The live run on both providers (`npm run interruption -- --provider ...`) is still to come, and the prompts changed (the data block), so each model should be qualified again on them.
+- The suites run on simulated time with a scripted model. The live run on both providers (`npm run interruption -- --provider ...`) was finished on 27 December 2026 and passed (`run.md`), and the prompts changed (the data block), so each model should be qualified again on them.
 - A prompt repeated after a kill is a second paid request. The suites compare records, not cost.
 - Signs are written for English and Roman Urdu. An attack in another language is only held by the rails in code.
 - A brief lost three times isn't tried again. That is logged, and she isn't told.
