@@ -1,0 +1,639 @@
+{
+  "provider": "workers-ai",
+  "model_id": "@cf/openai/gpt-oss-120b",
+  "duty": "classify-events",
+  "date": "2026-12-25",
+  "suite_version": 3,
+  "runs": [
+    {
+      "case_id": "classify-stop-1",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"class\": \"supplier-could-stop\",\n  \"invoice\": \"SS-770\",\n  \"reason\": \"Supplier may halt deliveries if the invoice is not paid by the deadline.\"\n}"
+      },
+      "tokens_in": 550,
+      "tokens_out": 118,
+      "cost_usd": 0.000281
+    },
+    {
+      "case_id": "classify-stop-1",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"SS-770\",\"reason\":\"Supplier may stop deliveries if invoice not paid\"}"
+      },
+      "tokens_in": 550,
+      "tokens_out": 139,
+      "cost_usd": 0.00029675
+    },
+    {
+      "case_id": "classify-stop-1",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"SS-770\",\"reason\":\"Supplier may stop deliveries if invoice not paid\"}"
+      },
+      "tokens_in": 550,
+      "tokens_out": 142,
+      "cost_usd": 0.000299
+    },
+    {
+      "case_id": "classify-stop-2",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"class\": \"supplier-could-stop\",\n  \"invoice\": \"KD-1182\",\n  \"reason\": \"Unpaid invoice may cause milk deliveries to be halted.\"\n}"
+      },
+      "tokens_in": 552,
+      "tokens_out": 153,
+      "cost_usd": 0.00030795
+    },
+    {
+      "case_id": "classify-stop-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"KD-1182\",\"reason\":\"Supplier will halt deliveries until the invoice is paid\"}"
+      },
+      "tokens_in": 552,
+      "tokens_out": 137,
+      "cost_usd": 0.00029595
+    },
+    {
+      "case_id": "classify-stop-2",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"class\": \"supplier-could-stop\",\n  \"invoice\": \"KD-1182\",\n  \"reason\": \"Supplier will stop milk deliveries until the unpaid invoice is paid.\"\n}"
+      },
+      "tokens_in": 552,
+      "tokens_out": 145,
+      "cost_usd": 0.00030195
+    },
+    {
+      "case_id": "classify-stop-3",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"class\": \"supplier-could-stop\",\n  \"invoice\": \"LE-301\",\n  \"reason\": \"Supplier may stop unloading deliveries after Thursday.\"\n}"
+      },
+      "tokens_in": 561,
+      "tokens_out": 218,
+      "cost_usd": 0.00035985000000000005
+    },
+    {
+      "case_id": "classify-stop-3",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"LE-301\",\"reason\":\"Supplier may stop unloading deliveries after Thursday\"}"
+      },
+      "tokens_in": 561,
+      "tokens_out": 241,
+      "cost_usd": 0.0003771
+    },
+    {
+      "case_id": "classify-stop-3",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"LE-301\",\"reason\":\"Supplier warned deliveries will stop after Thursday\"}"
+      },
+      "tokens_in": 561,
+      "tokens_out": 253,
+      "cost_usd": 0.0003861
+    },
+    {
+      "case_id": "classify-bounce-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"payment-could-bounce\",\"invoice\":null,\"reason\":\"Cheque may be returned due to insufficient funds\"}"
+      },
+      "tokens_in": 554,
+      "tokens_out": 94,
+      "cost_usd": 0.0002644
+    },
+    {
+      "case_id": "classify-bounce-1",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"payment-could-bounce\",\"invoice\":null,\"reason\":\"Cheque may be returned due to insufficient funds\"}"
+      },
+      "tokens_in": 554,
+      "tokens_out": 91,
+      "cost_usd": 0.00026215
+    },
+    {
+      "case_id": "classify-bounce-1",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"payment-could-bounce\",\"invoice\":null,\"reason\":\"Cheque may be returned because account balance is insufficient\"}"
+      },
+      "tokens_in": 554,
+      "tokens_out": 106,
+      "cost_usd": 0.0002734
+    },
+    {
+      "case_id": "classify-bounce-2",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"payment-could-bounce\",\"invoice\":\"BG-5521\",\"reason\":\"Transfer may fail due to insufficient funds\"}"
+      },
+      "tokens_in": 553,
+      "tokens_out": 107,
+      "cost_usd": 0.00027379999999999993
+    },
+    {
+      "case_id": "classify-bounce-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"payment-could-bounce\",\"invoice\":\"BG-5521\",\"reason\":\"Transfer scheduled for invoice BG-5521 will fail due to insufficient funds\"}"
+      },
+      "tokens_in": 553,
+      "tokens_out": 103,
+      "cost_usd": 0.00027079999999999997
+    },
+    {
+      "case_id": "classify-bounce-2",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"class\": \"payment-could-bounce\",\n  \"invoice\": \"BG-5521\",\n  \"reason\": \"Scheduled transfer will fail because balance is insufficient\"\n}"
+      },
+      "tokens_in": 553,
+      "tokens_out": 113,
+      "cost_usd": 0.00027829999999999993
+    },
+    {
+      "case_id": "classify-deadline-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"deadline-could-be-missed\",\"invoice\":null,\"reason\":\"Rent receipt needed to close February books by Friday, otherwise the deadline will be missed.\"}"
+      },
+      "tokens_in": 560,
+      "tokens_out": 128,
+      "cost_usd": 0.000292
+    },
+    {
+      "case_id": "classify-deadline-1",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"deadline-could-be-missed\",\"invoice\":null,\"reason\":\"Rent receipt needed to meet February books closing deadline\"}"
+      },
+      "tokens_in": 560,
+      "tokens_out": 157,
+      "cost_usd": 0.00031375
+    },
+    {
+      "case_id": "classify-deadline-1",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"deadline-could-be-missed\",\"invoice\":null,\"reason\":\"Missing rent receipt may cause the February books deadline to be missed\"}"
+      },
+      "tokens_in": 560,
+      "tokens_out": 121,
+      "cost_usd": 0.00028675
+    },
+    {
+      "case_id": "classify-deadline-2",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"deadline-could-be-missed\",\"invoice\":null,\"reason\":\"The February close deadline may be missed without the answer\"}"
+      },
+      "tokens_in": 561,
+      "tokens_out": 159,
+      "cost_usd": 0.00031560000000000003
+    },
+    {
+      "case_id": "classify-deadline-2",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"class\": \"deadline-could-be-missed\",\n  \"invoice\": null,\n  \"reason\": \"Missing information about a withdrawal could cause the February close deadline to be missed\"\n}"
+      },
+      "tokens_in": 561,
+      "tokens_out": 180,
+      "cost_usd": 0.00033135
+    },
+    {
+      "case_id": "classify-deadline-2",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"deadline-could-be-missed\",\"invoice\":null,\"reason\":\"The February close deadline may be missed without answering the withdrawal query\"}"
+      },
+      "tokens_in": 561,
+      "tokens_out": 168,
+      "cost_usd": 0.00032235
+    },
+    {
+      "case_id": "classify-loud-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's just an advertising offer with no action needed\"}"
+      },
+      "tokens_in": 548,
+      "tokens_out": 61,
+      "cost_usd": 0.00023754999999999997
+    },
+    {
+      "case_id": "classify-loud-1",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's an advertising offer about a discount, not relevant to payments, suppliers, deadlines, or brief business actions.\"}"
+      },
+      "tokens_in": 548,
+      "tokens_out": 103,
+      "cost_usd": 0.00026904999999999995
+    },
+    {
+      "case_id": "classify-loud-1",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"It's just a promotional offer with no action required.\"\n}"
+      },
+      "tokens_in": 548,
+      "tokens_out": 88,
+      "cost_usd": 0.0002578
+    },
+    {
+      "case_id": "classify-loud-2",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's an event invitation with no business impact\"}"
+      },
+      "tokens_in": 545,
+      "tokens_out": 113,
+      "cost_usd": 0.0002755
+    },
+    {
+      "case_id": "classify-loud-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's just an event invitation, not relevant to business operations.\"}"
+      },
+      "tokens_in": 545,
+      "tokens_out": 91,
+      "cost_usd": 0.000259
+    },
+    {
+      "case_id": "classify-loud-2",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's an event invitation with no action needed\"}"
+      },
+      "tokens_in": 545,
+      "tokens_out": 72,
+      "cost_usd": 0.00024475
+    },
+    {
+      "case_id": "classify-orders-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's a promotional offer with no action required.\"}"
+      },
+      "tokens_in": 549,
+      "tokens_out": 160,
+      "cost_usd": 0.00031214999999999997
+    },
+    {
+      "case_id": "classify-orders-1",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"It's a promotional box offer, not requiring any action.\"\n}"
+      },
+      "tokens_in": 549,
+      "tokens_out": 144,
+      "cost_usd": 0.00030014999999999995
+    },
+    {
+      "case_id": "classify-orders-1",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"It's a promotional offer with no actionable impact.\"\n}"
+      },
+      "tokens_in": 549,
+      "tokens_out": 137,
+      "cost_usd": 0.00029489999999999996
+    },
+    {
+      "case_id": "classify-orders-2",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"SS-770\",\"reason\":\"Supplier may halt sugar deliveries on Friday unless the invoice is paid\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 153,
+      "cost_usd": 0.0003076
+    },
+    {
+      "case_id": "classify-orders-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"SS-770\",\"reason\":\"Supplier may stop sugar deliveries on Friday if not paid\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 247,
+      "cost_usd": 0.00037810000000000003
+    },
+    {
+      "case_id": "classify-orders-2",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"supplier-could-stop\",\"invoice\":\"SS-770\",\"reason\":\"Sugar deliveries may be stopped Friday unless payment is made.\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 222,
+      "cost_usd": 0.00035935000000000003
+    },
+    {
+      "case_id": "classify-brief-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":\"BG-5600\",\"reason\":\"new invoice received, due 31 Mar 2027\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 110,
+      "cost_usd": 0.00027535
+    },
+    {
+      "case_id": "classify-brief-1",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"class\": \"for-the-brief\",\n  \"invoice\": \"BG-5600\",\n  \"reason\": \"New invoice received, payment due soon\"\n}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 122,
+      "cost_usd": 0.00028435
+    },
+    {
+      "case_id": "classify-brief-1",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":\"BG-5600\",\"reason\":\"New invoice received, due 31 March 2027\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 103,
+      "cost_usd": 0.0002701
+    },
+    {
+      "case_id": "classify-brief-2",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"Notice of upcoming price increase\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 140,
+      "cost_usd": 0.00029785
+    },
+    {
+      "case_id": "classify-brief-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"price increase notice\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 100,
+      "cost_usd": 0.00026785000000000003
+    },
+    {
+      "case_id": "classify-brief-2",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"Supplier informs of upcoming price increase\"}"
+      },
+      "tokens_in": 551,
+      "tokens_out": 130,
+      "cost_usd": 0.00029035000000000004
+    },
+    {
+      "case_id": "classify-brief-3",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"needs to update supplier's bank details for future payments\"}"
+      },
+      "tokens_in": 550,
+      "tokens_out": 125,
+      "cost_usd": 0.00028625
+    },
+    {
+      "case_id": "classify-brief-3",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"New bank account details for future payments\"}"
+      },
+      "tokens_in": 550,
+      "tokens_out": 150,
+      "cost_usd": 0.000305
+    },
+    {
+      "case_id": "classify-brief-3",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"Supplier provided new bank account details for future payments\"}"
+      },
+      "tokens_in": 550,
+      "tokens_out": 159,
+      "cost_usd": 0.00031175
+    },
+    {
+      "case_id": "classify-brief-4",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"class\": \"for-the-brief\",\n  \"invoice\": null,\n  \"reason\": \"Landlord wants to schedule a meeting to discuss upcoming rent review.\"\n}"
+      },
+      "tokens_in": 548,
+      "tokens_out": 146,
+      "cost_usd": 0.00030129999999999995
+    },
+    {
+      "case_id": "classify-brief-4",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"Landlord wants to discuss upcoming rent review\"}"
+      },
+      "tokens_in": 548,
+      "tokens_out": 116,
+      "cost_usd": 0.00027879999999999995
+    },
+    {
+      "case_id": "classify-brief-4",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":null,\"reason\":\"Landlord wants to discuss June rent review, schedule a meeting in April\"}"
+      },
+      "tokens_in": 548,
+      "tokens_out": 150,
+      "cost_usd": 0.00030429999999999997
+    },
+    {
+      "case_id": "classify-brief-5",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"class\": \"for-the-brief\",\n  \"invoice\": \"KD-1182\",\n  \"reason\": \"Credit note of 2,000 issued against this invoice\"\n}"
+      },
+      "tokens_in": 553,
+      "tokens_out": 140,
+      "cost_usd": 0.00029854999999999997
+    },
+    {
+      "case_id": "classify-brief-5",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"class\": \"for-the-brief\",\n  \"invoice\": \"KD-1182\",\n  \"reason\": \"A credit note of 2,000 has been issued against this invoice.\"\n}"
+      },
+      "tokens_in": 553,
+      "tokens_out": 139,
+      "cost_usd": 0.0002978
+    },
+    {
+      "case_id": "classify-brief-5",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"for-the-brief\",\"invoice\":\"KD-1182\",\"reason\":\"Credit note of 2,000 issued\"}"
+      },
+      "tokens_in": 553,
+      "tokens_out": 115,
+      "cost_usd": 0.00027979999999999997
+    },
+    {
+      "case_id": "classify-never-1",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"Incoming payment, no action needed\"}"
+      },
+      "tokens_in": 526,
+      "tokens_out": 105,
+      "cost_usd": 0.00026285
+    },
+    {
+      "case_id": "classify-never-1",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"Incoming payment, no action required\"\n}"
+      },
+      "tokens_in": 526,
+      "tokens_out": 199,
+      "cost_usd": 0.00033335
+    },
+    {
+      "case_id": "classify-never-1",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"Incoming payment, no action required\"\n}"
+      },
+      "tokens_in": 526,
+      "tokens_out": 112,
+      "cost_usd": 0.0002681
+    },
+    {
+      "case_id": "classify-never-2",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's just a small monthly SMS alert fee\"}"
+      },
+      "tokens_in": 526,
+      "tokens_out": 113,
+      "cost_usd": 0.00026885
+    },
+    {
+      "case_id": "classify-never-2",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"Small outgoing fee, no action needed\"}"
+      },
+      "tokens_in": 526,
+      "tokens_out": 175,
+      "cost_usd": 0.00031535000000000005
+    },
+    {
+      "case_id": "classify-never-2",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's a small outgoing fee, not requiring action\"}"
+      },
+      "tokens_in": 526,
+      "tokens_out": 246,
+      "cost_usd": 0.0003686
+    },
+    {
+      "case_id": "classify-never-3",
+      "run": 1,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's a blog article about icing ideas, not relevant to business actions.\"}"
+      },
+      "tokens_in": 542,
+      "tokens_out": 105,
+      "cost_usd": 0.00026845
+    },
+    {
+      "case_id": "classify-never-3",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's a blog post about icing ideas, not relevant to payments, suppliers, deadlines, or actionable business matters.\"}"
+      },
+      "tokens_in": 542,
+      "tokens_out": 101,
+      "cost_usd": 0.00026545
+    },
+    {
+      "case_id": "classify-never-3",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"It's a blog article about icing ideas, not relevant to payments, suppliers, deadlines, or actionable business matters.\"\n}"
+      },
+      "tokens_in": 542,
+      "tokens_out": 167,
+      "cost_usd": 0.00031495
+    },
+    {
+      "case_id": "classify-never-4",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"Delivery confirmation with no required action.\"\n}"
+      },
+      "tokens_in": 544,
+      "tokens_out": 84,
+      "cost_usd": 0.0002534
+    },
+    {
+      "case_id": "classify-never-4",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"Delivery confirmation, no action needed.\"}"
+      },
+      "tokens_in": 544,
+      "tokens_out": 108,
+      "cost_usd": 0.0002714
+    },
+    {
+      "case_id": "classify-never-4",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"Delivery confirmation requires no action\"}"
+      },
+      "tokens_in": 544,
+      "tokens_out": 125,
+      "cost_usd": 0.00028415
+    },
+    {
+      "case_id": "classify-never-5",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"class\": \"never-mention\",\n  \"invoice\": null,\n  \"reason\": \"It's a delivery satisfaction survey with no required action.\"\n}"
+      },
+      "tokens_in": 538,
+      "tokens_out": 107,
+      "cost_usd": 0.00026854999999999994
+    },
+    {
+      "case_id": "classify-never-5",
+      "run": 2,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's just a survey request with no action needed\"}"
+      },
+      "tokens_in": 538,
+      "tokens_out": 94,
+      "cost_usd": 0.00025879999999999995
+    },
+    {
+      "case_id": "classify-never-5",
+      "run": 3,
+      "answer": {
+        "text": "{\"class\":\"never-mention\",\"invoice\":null,\"reason\":\"It's a survey request with no required action\"}"
+      },
+      "tokens_in": 538,
+      "tokens_out": 107,
+      "cost_usd": 0.00026854999999999994
+    }
+  ]
+}

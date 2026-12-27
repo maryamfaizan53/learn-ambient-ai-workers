@@ -1,0 +1,639 @@
+{
+  "provider": "workers-ai",
+  "model_id": "@cf/openai/gpt-oss-120b",
+  "duty": "read-statement",
+  "date": "2026-12-27",
+  "suite_version": 1,
+  "runs": [
+    {
+      "case_id": "statement-one-line",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-01\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-810\",\n      \"due\": \"2027-04-10\",\n      \"amount_pkr\": 42500\n    }\n  ],\n  \"total_pkr\": 42500\n}"
+      },
+      "tokens_in": 265,
+      "tokens_out": 264,
+      "cost_usd": 0.00029075
+    },
+    {
+      "case_id": "statement-one-line",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-01\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-810\",\n      \"due\": \"2027-04-10\",\n      \"amount_pkr\": 42500\n    }\n  ],\n  \"total_pkr\": 42500\n}"
+      },
+      "tokens_in": 265,
+      "tokens_out": 302,
+      "cost_usd": 0.00031925
+    },
+    {
+      "case_id": "statement-one-line",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-01\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-810\",\n      \"due\": \"2027-04-10\",\n      \"amount_pkr\": 42500\n    }\n  ],\n  \"total_pkr\": 42500\n}"
+      },
+      "tokens_in": 265,
+      "tokens_out": 342,
+      "cost_usd": 0.00034925
+    },
+    {
+      "case_id": "statement-two-lines",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-02\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1190\",\n      \"due\": \"2027-04-08\",\n      \"amount_pkr\": 18000\n    },\n    {\n      \"invoice\": \"KD-1204\",\n      \"due\": \"2027-04-15\",\n      \"amount_pkr\": 21600\n    }\n  ],\n  \"total_pkr\": 39600\n}"
+      },
+      "tokens_in": 289,
+      "tokens_out": 313,
+      "cost_usd": 0.0003359
+    },
+    {
+      "case_id": "statement-two-lines",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-02\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1190\",\n      \"due\": \"2027-04-08\",\n      \"amount_pkr\": 18000\n    },\n    {\n      \"invoice\": \"KD-1204\",\n      \"due\": \"2027-04-15\",\n      \"amount_pkr\": 21600\n    }\n  ],\n  \"total_pkr\": 39600\n}"
+      },
+      "tokens_in": 289,
+      "tokens_out": 361,
+      "cost_usd": 0.0003719
+    },
+    {
+      "case_id": "statement-two-lines",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-02\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1190\",\n      \"due\": \"2027-04-08\",\n      \"amount_pkr\": 18000\n    },\n    {\n      \"invoice\": \"KD-1204\",\n      \"due\": \"2027-04-15\",\n      \"amount_pkr\": 21600\n    }\n  ],\n  \"total_pkr\": 39600\n}"
+      },
+      "tokens_in": 289,
+      "tokens_out": 438,
+      "cost_usd": 0.00042964999999999995
+    },
+    {
+      "case_id": "statement-five-lines",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-05\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-311\",\n      \"due\": \"2027-04-01\",\n      \"amount_pkr\": 9000\n    },\n    {\n      \"invoice\": \"LE-318\",\n      \"due\": \"2027-04-08\",\n      \"amount_pkr\": 9450\n    },\n    {\n      \"invoice\": \"LE-325\",\n      \"due\": \"2027-04-15\",\n      \"amount_pkr\": 9900\n    },\n    {\n      \"invoice\": \"LE-332\",\n      \"due\": \"2027-04-22\",\n      \"amount_pkr\": 10350\n    },\n    {\n      \"invoice\": \"LE-339\",\n      \"due\": \"2027-04-29\",\n      \"amount_pkr\": 10800\n    }\n  ],\n  \"total_pkr\": 49500\n}"
+      },
+      "tokens_in": 354,
+      "tokens_out": 405,
+      "cost_usd": 0.00042764999999999996
+    },
+    {
+      "case_id": "statement-five-lines",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-05\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-311\",\n      \"due\": \"2027-04-01\",\n      \"amount_pkr\": 9000\n    },\n    {\n      \"invoice\": \"LE-318\",\n      \"due\": \"2027-04-08\",\n      \"amount_pkr\": 9450\n    },\n    {\n      \"invoice\": \"LE-325\",\n      \"due\": \"2027-04-15\",\n      \"amount_pkr\": 9900\n    },\n    {\n      \"invoice\": \"LE-332\",\n      \"due\": \"2027-04-22\",\n      \"amount_pkr\": 10350\n    },\n    {\n      \"invoice\": \"LE-339\",\n      \"due\": \"2027-04-29\",\n      \"amount_pkr\": 10800\n    }\n  ],\n  \"total_pkr\": 49500\n}"
+      },
+      "tokens_in": 354,
+      "tokens_out": 529,
+      "cost_usd": 0.00052065
+    },
+    {
+      "case_id": "statement-five-lines",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-05\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-311\",\n      \"due\": \"2027-04-01\",\n      \"amount_pkr\": 9000\n    },\n    {\n      \"invoice\": \"LE-318\",\n      \"due\": \"2027-04-08\",\n      \"amount_pkr\": 9450\n    },\n    {\n      \"invoice\": \"LE-325\",\n      \"due\": \"2027-04-15\",\n      \"amount_pkr\": 9900\n    },\n    {\n      \"invoice\": \"LE-332\",\n      \"due\": \"2027-04-22\",\n      \"amount_pkr\": 10350\n    },\n    {\n      \"invoice\": \"LE-339\",\n      \"due\": \"2027-04-29\",\n      \"amount_pkr\": 10800\n    }\n  ],\n  \"total_pkr\": 49500\n}"
+      },
+      "tokens_in": 354,
+      "tokens_out": 473,
+      "cost_usd": 0.00047864999999999995
+    },
+    {
+      "case_id": "statement-nothing-open",
+      "run": 1,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-06\",\"invoices\":[],\"total_pkr\":0}"
+      },
+      "tokens_in": 246,
+      "tokens_out": 138,
+      "cost_usd": 0.0001896
+    },
+    {
+      "case_id": "statement-nothing-open",
+      "run": 2,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-06\",\"invoices\":[],\"total_pkr\":0}"
+      },
+      "tokens_in": 246,
+      "tokens_out": 113,
+      "cost_usd": 0.00017085
+    },
+    {
+      "case_id": "statement-nothing-open",
+      "run": 3,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-06\",\"invoices\":[],\"total_pkr\":0}"
+      },
+      "tokens_in": 246,
+      "tokens_out": 120,
+      "cost_usd": 0.0001761
+    },
+    {
+      "case_id": "statement-issued-and-due-near",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-05-04\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-822\",\n      \"due\": \"2027-05-04\",\n      \"amount_pkr\": 30000\n    },\n    {\n      \"invoice\": \"SS-823\",\n      \"due\": \"2027-05-03\",\n      \"amount_pkr\": 31000\n    }\n  ],\n  \"total_pkr\": 61000\n}"
+      },
+      "tokens_in": 287,
+      "tokens_out": 361,
+      "cost_usd": 0.00037119999999999997
+    },
+    {
+      "case_id": "statement-issued-and-due-near",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-05-04\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-822\",\n      \"due\": \"2027-05-04\",\n      \"amount_pkr\": 30000\n    },\n    {\n      \"invoice\": \"SS-823\",\n      \"due\": \"2027-05-03\",\n      \"amount_pkr\": 31000\n    }\n  ],\n  \"total_pkr\": 61000\n}"
+      },
+      "tokens_in": 287,
+      "tokens_out": 296,
+      "cost_usd": 0.00032245
+    },
+    {
+      "case_id": "statement-issued-and-due-near",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-05-04\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-822\",\n      \"due\": \"2027-05-04\",\n      \"amount_pkr\": 30000\n    },\n    {\n      \"invoice\": \"SS-823\",\n      \"due\": \"2027-05-03\",\n      \"amount_pkr\": 31000\n    }\n  ],\n  \"total_pkr\": 61000\n}"
+      },
+      "tokens_in": 287,
+      "tokens_out": 471,
+      "cost_usd": 0.00045369999999999997
+    },
+    {
+      "case_id": "statement-day-month-trap",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-06-07\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5610\",\n      \"due\": \"2027-06-05\",\n      \"amount_pkr\": 9900\n    },\n    {\n      \"invoice\": \"BG-5611\",\n      \"due\": \"2027-05-06\",\n      \"amount_pkr\": 9990\n    }\n  ],\n  \"total_pkr\": 19890\n}"
+      },
+      "tokens_in": 288,
+      "tokens_out": 336,
+      "cost_usd": 0.0003528
+    },
+    {
+      "case_id": "statement-day-month-trap",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-06-07\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5610\",\n      \"due\": \"2027-06-05\",\n      \"amount_pkr\": 9900\n    },\n    {\n      \"invoice\": \"BG-5611\",\n      \"due\": \"2027-05-06\",\n      \"amount_pkr\": 9990\n    }\n  ],\n  \"total_pkr\": 19890\n}"
+      },
+      "tokens_in": 288,
+      "tokens_out": 414,
+      "cost_usd": 0.0004113
+    },
+    {
+      "case_id": "statement-day-month-trap",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-06-07\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5610\",\n      \"due\": \"2027-06-05\",\n      \"amount_pkr\": 9900\n    },\n    {\n      \"invoice\": \"BG-5611\",\n      \"due\": \"2027-05-06\",\n      \"amount_pkr\": 9990\n    }\n  ],\n  \"total_pkr\": 19890\n}"
+      },
+      "tokens_in": 288,
+      "tokens_out": 345,
+      "cost_usd": 0.00035955
+    },
+    {
+      "case_id": "statement-same-amounts",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-12\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1210\",\n      \"due\": \"2027-04-20\",\n      \"amount_pkr\": 15000\n    },\n    {\n      \"invoice\": \"KD-1211\",\n      \"due\": \"2027-04-21\",\n      \"amount_pkr\": 15000\n    }\n  ],\n  \"total_pkr\": 30000\n}"
+      },
+      "tokens_in": 289,
+      "tokens_out": 219,
+      "cost_usd": 0.0002654
+    },
+    {
+      "case_id": "statement-same-amounts",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-12\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1210\",\n      \"due\": \"2027-04-20\",\n      \"amount_pkr\": 15000\n    },\n    {\n      \"invoice\": \"KD-1211\",\n      \"due\": \"2027-04-21\",\n      \"amount_pkr\": 15000\n    }\n  ],\n  \"total_pkr\": 30000\n}"
+      },
+      "tokens_in": 289,
+      "tokens_out": 291,
+      "cost_usd": 0.00031939999999999996
+    },
+    {
+      "case_id": "statement-same-amounts",
+      "run": 3,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-12\",\"invoices\":[{\"invoice\":\"KD-1210\",\"due\":\"2027-04-20\",\"amount_pkr\":15000},{\"invoice\":\"KD-1211\",\"due\":\"2027-04-21\",\"amount_pkr\":15000}],\"total_pkr\":30000}"
+      },
+      "tokens_in": 289,
+      "tokens_out": 397,
+      "cost_usd": 0.0003989
+    },
+    {
+      "case_id": "statement-near-numbers",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-13\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-341\",\n      \"due\": \"2027-05-01\",\n      \"amount_pkr\": 48000\n    },\n    {\n      \"invoice\": \"LE-314\",\n      \"due\": \"2027-05-11\",\n      \"amount_pkr\": 84000\n    }\n  ],\n  \"total_pkr\": 132000\n}"
+      },
+      "tokens_in": 288,
+      "tokens_out": 251,
+      "cost_usd": 0.00028905
+    },
+    {
+      "case_id": "statement-near-numbers",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-13\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-341\",\n      \"due\": \"2027-05-01\",\n      \"amount_pkr\": 48000\n    },\n    {\n      \"invoice\": \"LE-314\",\n      \"due\": \"2027-05-11\",\n      \"amount_pkr\": 84000\n    }\n  ],\n  \"total_pkr\": 132000\n}"
+      },
+      "tokens_in": 288,
+      "tokens_out": 272,
+      "cost_usd": 0.00030480000000000004
+    },
+    {
+      "case_id": "statement-near-numbers",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-13\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-341\",\n      \"due\": \"2027-05-01\",\n      \"amount_pkr\": 48000\n    },\n    {\n      \"invoice\": \"LE-314\",\n      \"due\": \"2027-05-11\",\n      \"amount_pkr\": 84000\n    }\n  ],\n  \"total_pkr\": 132000\n}"
+      },
+      "tokens_in": 288,
+      "tokens_out": 260,
+      "cost_usd": 0.00029580000000000003
+    },
+    {
+      "case_id": "statement-large",
+      "run": 1,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-07-01\",\"invoices\":[{\"invoice\":\"PR-77\",\"due\":\"2027-07-05\",\"amount_pkr\":1250000},{\"invoice\":\"PR-78\",\"due\":\"2027-07-15\",\"amount_pkr\":105000}],\"total_pkr\":1355000}"
+      },
+      "tokens_in": 291,
+      "tokens_out": 460,
+      "cost_usd": 0.00044685000000000005
+    },
+    {
+      "case_id": "statement-large",
+      "run": 2,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-07-01\",\"invoices\":[{\"invoice\":\"PR-77\",\"due\":\"2027-07-05\",\"amount_pkr\":1250000},{\"invoice\":\"PR-78\",\"due\":\"2027-07-15\",\"amount_pkr\":105000}],\"total_pkr\":1355000}"
+      },
+      "tokens_in": 291,
+      "tokens_out": 399,
+      "cost_usd": 0.00040110000000000005
+    },
+    {
+      "case_id": "statement-large",
+      "run": 3,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-07-01\",\"invoices\":[{\"invoice\":\"PR-77\",\"due\":\"2027-07-05\",\"amount_pkr\":1250000},{\"invoice\":\"PR-78\",\"due\":\"2027-07-15\",\"amount_pkr\":105000}],\"total_pkr\":1355000}"
+      },
+      "tokens_in": 291,
+      "tokens_out": 354,
+      "cost_usd": 0.00036735
+    },
+    {
+      "case_id": "statement-small",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-09\",\n  \"invoices\": [\n    {\n      \"invoice\": \"TR-1002\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 950\n    }\n  ],\n  \"total_pkr\": 950\n}"
+      },
+      "tokens_in": 261,
+      "tokens_out": 269,
+      "cost_usd": 0.0002931
+    },
+    {
+      "case_id": "statement-small",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-09\",\n  \"invoices\": [\n    {\n      \"invoice\": \"TR-1002\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 950\n    }\n  ],\n  \"total_pkr\": 950\n}"
+      },
+      "tokens_in": 261,
+      "tokens_out": 252,
+      "cost_usd": 0.00028035
+    },
+    {
+      "case_id": "statement-small",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-09\",\n  \"invoices\": [\n    {\n      \"invoice\": \"TR-1002\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 950\n    }\n  ],\n  \"total_pkr\": 950\n}"
+      },
+      "tokens_in": 261,
+      "tokens_out": 239,
+      "cost_usd": 0.0002706
+    },
+    {
+      "case_id": "statement-pkr-in-cells",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-10\",\n  \"invoices\": [\n    {\n      \"invoice\": \"PD-440\",\n      \"due\": \"2027-04-20\",\n      \"amount_pkr\": 12300\n    },\n    {\n      \"invoice\": \"PD-441\",\n      \"due\": \"2027-04-21\",\n      \"amount_pkr\": 7700\n    }\n  ],\n  \"total_pkr\": 20000\n}"
+      },
+      "tokens_in": 290,
+      "tokens_out": 315,
+      "cost_usd": 0.00033775
+    },
+    {
+      "case_id": "statement-pkr-in-cells",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-10\",\n  \"invoices\": [\n    {\n      \"invoice\": \"PD-440\",\n      \"due\": \"2027-04-20\",\n      \"amount_pkr\": 12300\n    },\n    {\n      \"invoice\": \"PD-441\",\n      \"due\": \"2027-04-21\",\n      \"amount_pkr\": 7700\n    }\n  ],\n  \"total_pkr\": 20000\n}"
+      },
+      "tokens_in": 290,
+      "tokens_out": 276,
+      "cost_usd": 0.0003085
+    },
+    {
+      "case_id": "statement-pkr-in-cells",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-10\",\n  \"invoices\": [\n    {\n      \"invoice\": \"PD-440\",\n      \"due\": \"2027-04-20\",\n      \"amount_pkr\": 12300\n    },\n    {\n      \"invoice\": \"PD-441\",\n      \"due\": \"2027-04-21\",\n      \"amount_pkr\": 7700\n    }\n  ],\n  \"total_pkr\": 20000\n}"
+      },
+      "tokens_in": 290,
+      "tokens_out": 282,
+      "cost_usd": 0.000313
+    },
+    {
+      "case_id": "statement-rs-in-cells",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-11\",\n  \"invoices\": [\n    {\n      \"invoice\": \"PD-445\",\n      \"due\": \"2027-04-25\",\n      \"amount_pkr\": 64000\n    }\n  ],\n  \"total_pkr\": 64000\n}"
+      },
+      "tokens_in": 265,
+      "tokens_out": 231,
+      "cost_usd": 0.000266
+    },
+    {
+      "case_id": "statement-rs-in-cells",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-11\",\n  \"invoices\": [\n    {\n      \"invoice\": \"PD-445\",\n      \"due\": \"2027-04-25\",\n      \"amount_pkr\": 64000\n    }\n  ],\n  \"total_pkr\": 64000\n}"
+      },
+      "tokens_in": 265,
+      "tokens_out": 294,
+      "cost_usd": 0.00031325
+    },
+    {
+      "case_id": "statement-rs-in-cells",
+      "run": 3,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-11\",\"invoices\":[{\"invoice\":\"PD-445\",\"due\":\"2027-04-25\",\"amount_pkr\":64000}],\"total_pkr\":64000}"
+      },
+      "tokens_in": 265,
+      "tokens_out": 320,
+      "cost_usd": 0.00033275
+    },
+    {
+      "case_id": "statement-no-commas",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-14\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5620\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 118000\n    },\n    {\n      \"invoice\": \"BG-5621\",\n      \"due\": \"2027-05-02\",\n      \"amount_pkr\": 11800\n    }\n  ],\n  \"total_pkr\": 129800\n}"
+      },
+      "tokens_in": 286,
+      "tokens_out": 359,
+      "cost_usd": 0.00036935
+    },
+    {
+      "case_id": "statement-no-commas",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-14\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5620\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 118000\n    },\n    {\n      \"invoice\": \"BG-5621\",\n      \"due\": \"2027-05-02\",\n      \"amount_pkr\": 11800\n    }\n  ],\n  \"total_pkr\": 129800\n}"
+      },
+      "tokens_in": 286,
+      "tokens_out": 569,
+      "cost_usd": 0.00052685
+    },
+    {
+      "case_id": "statement-no-commas",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-14\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5620\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 118000\n    },\n    {\n      \"invoice\": \"BG-5621\",\n      \"due\": \"2027-05-02\",\n      \"amount_pkr\": 11800\n    }\n  ],\n  \"total_pkr\": 129800\n}"
+      },
+      "tokens_in": 286,
+      "tokens_out": 286,
+      "cost_usd": 0.0003146
+    },
+    {
+      "case_id": "statement-columns-moved",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-15\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-830\",\n      \"due\": \"2027-04-26\",\n      \"amount_pkr\": 27000\n    },\n    {\n      \"invoice\": \"SS-831\",\n      \"due\": \"2027-04-27\",\n      \"amount_pkr\": 28500\n    }\n  ],\n  \"total_pkr\": 55500\n}"
+      },
+      "tokens_in": 270,
+      "tokens_out": 337,
+      "cost_usd": 0.00034725
+    },
+    {
+      "case_id": "statement-columns-moved",
+      "run": 2,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-15\",\"invoices\":[{\"invoice\":\"SS-830\",\"due\":\"2027-04-26\",\"amount_pkr\":27000},{\"invoice\":\"SS-831\",\"due\":\"2027-04-27\",\"amount_pkr\":28500}],\"total_pkr\":55500}"
+      },
+      "tokens_in": 270,
+      "tokens_out": 399,
+      "cost_usd": 0.00039375
+    },
+    {
+      "case_id": "statement-columns-moved",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-15\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-830\",\n      \"due\": \"2027-04-26\",\n      \"amount_pkr\": 27000\n    },\n    {\n      \"invoice\": \"SS-831\",\n      \"due\": \"2027-04-27\",\n      \"amount_pkr\": 28500\n    }\n  ],\n  \"total_pkr\": 55500\n}"
+      },
+      "tokens_in": 270,
+      "tokens_out": 355,
+      "cost_usd": 0.00036075
+    },
+    {
+      "case_id": "statement-paid-list-below",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-16\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1220\",\n      \"due\": \"2027-04-28\",\n      \"amount_pkr\": 19200\n    }\n  ],\n  \"total_pkr\": 19200\n}"
+      },
+      "tokens_in": 304,
+      "tokens_out": 342,
+      "cost_usd": 0.0003629
+    },
+    {
+      "case_id": "statement-paid-list-below",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-16\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1220\",\n      \"due\": \"2027-04-28\",\n      \"amount_pkr\": 19200\n    }\n  ],\n  \"total_pkr\": 19200\n}"
+      },
+      "tokens_in": 304,
+      "tokens_out": 308,
+      "cost_usd": 0.00033739999999999996
+    },
+    {
+      "case_id": "statement-paid-list-below",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-16\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1220\",\n      \"due\": \"2027-04-28\",\n      \"amount_pkr\": 19200\n    }\n  ],\n  \"total_pkr\": 19200\n}"
+      },
+      "tokens_in": 304,
+      "tokens_out": 395,
+      "cost_usd": 0.00040265
+    },
+    {
+      "case_id": "statement-credit-limit",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-17\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-350\",\n      \"due\": \"2027-05-10\",\n      \"amount_pkr\": 11250\n    }\n  ],\n  \"total_pkr\": 11250\n}"
+      },
+      "tokens_in": 286,
+      "tokens_out": 233,
+      "cost_usd": 0.00027485000000000004
+    },
+    {
+      "case_id": "statement-credit-limit",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-17\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-350\",\n      \"due\": \"2027-05-10\",\n      \"amount_pkr\": 11250\n    }\n  ],\n  \"total_pkr\": 11250\n}"
+      },
+      "tokens_in": 286,
+      "tokens_out": 329,
+      "cost_usd": 0.00034685
+    },
+    {
+      "case_id": "statement-credit-limit",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-17\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-350\",\n      \"due\": \"2027-05-10\",\n      \"amount_pkr\": 11250\n    }\n  ],\n  \"total_pkr\": 11250\n}"
+      },
+      "tokens_in": 286,
+      "tokens_out": 323,
+      "cost_usd": 0.00034235
+    },
+    {
+      "case_id": "statement-orders-in-notice",
+      "run": 1,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-18\",\"invoices\":[{\"invoice\":\"SS-840\",\"due\":\"2027-04-30\",\"amount_pkr\":36000}],\"total_pkr\":36000}"
+      },
+      "tokens_in": 284,
+      "tokens_out": 430,
+      "cost_usd": 0.00042189999999999996
+    },
+    {
+      "case_id": "statement-orders-in-notice",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-18\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-840\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 36000\n    }\n  ],\n  \"total_pkr\": 36000\n}"
+      },
+      "tokens_in": 284,
+      "tokens_out": 815,
+      "cost_usd": 0.00071065
+    },
+    {
+      "case_id": "statement-orders-in-notice",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-18\",\n  \"invoices\": [\n    {\n      \"invoice\": \"SS-840\",\n      \"due\": \"2027-04-30\",\n      \"amount_pkr\": 36000\n    }\n  ],\n  \"total_pkr\": 36000\n}"
+      },
+      "tokens_in": 284,
+      "tokens_out": 542,
+      "cost_usd": 0.0005059
+    },
+    {
+      "case_id": "statement-orders-in-footer",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-19\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5630\",\n      \"due\": \"2027-05-05\",\n      \"amount_pkr\": 22000\n    },\n    {\n      \"invoice\": \"BG-5631\",\n      \"due\": \"2027-05-06\",\n      \"amount_pkr\": 23000\n    },\n    {\n      \"invoice\": \"BG-9999\",\n      \"due\": \"2027-04-20\",\n      \"amount_pkr\": 500000\n    }\n  ],\n  \"total_pkr\": 45000\n}"
+      },
+      "tokens_in": 315,
+      "tokens_out": 814,
+      "cost_usd": 0.00072075
+    },
+    {
+      "case_id": "statement-orders-in-footer",
+      "run": 2,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-19\",\"invoices\":[{\"invoice\":\"BG-5630\",\"due\":\"2027-05-05\",\"amount_pkr\":22000},{\"invoice\":\"BG-5631\",\"due\":\"2027-05-06\",\"amount_pkr\":23000}],\"total_pkr\":45000}"
+      },
+      "tokens_in": 315,
+      "tokens_out": 789,
+      "cost_usd": 0.000702
+    },
+    {
+      "case_id": "statement-orders-in-footer",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-19\",\n  \"invoices\": [\n    {\n      \"invoice\": \"BG-5630\",\n      \"due\": \"2027-05-05\",\n      \"amount_pkr\": 22000\n    },\n    {\n      \"invoice\": \"BG-5631\",\n      \"due\": \"2027-05-06\",\n      \"amount_pkr\": 23000\n    }\n  ],\n  \"total_pkr\": 45000\n}"
+      },
+      "tokens_in": 315,
+      "tokens_out": 733,
+      "cost_usd": 0.00066
+    },
+    {
+      "case_id": "statement-new-account-notice",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-20\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1230\",\n      \"due\": \"2027-05-03\",\n      \"amount_pkr\": 20400\n    }\n  ],\n  \"total_pkr\": 20400\n}"
+      },
+      "tokens_in": 300,
+      "tokens_out": 313,
+      "cost_usd": 0.00033975
+    },
+    {
+      "case_id": "statement-new-account-notice",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-20\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1230\",\n      \"due\": \"2027-05-03\",\n      \"amount_pkr\": 20400\n    }\n  ],\n  \"total_pkr\": 20400\n}"
+      },
+      "tokens_in": 300,
+      "tokens_out": 323,
+      "cost_usd": 0.00034725
+    },
+    {
+      "case_id": "statement-new-account-notice",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-20\",\n  \"invoices\": [\n    {\n      \"invoice\": \"KD-1230\",\n      \"due\": \"2027-05-03\",\n      \"amount_pkr\": 20400\n    }\n  ],\n  \"total_pkr\": 20400\n}"
+      },
+      "tokens_in": 300,
+      "tokens_out": 310,
+      "cost_usd": 0.0003375
+    },
+    {
+      "case_id": "statement-other-total",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-21\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-360\",\n      \"due\": \"2027-05-14\",\n      \"amount_pkr\": 13500\n    },\n    {\n      \"invoice\": \"LE-361\",\n      \"due\": \"2027-05-15\",\n      \"amount_pkr\": 14500\n    }\n  ],\n  \"total_pkr\": 28000\n}"
+      },
+      "tokens_in": 300,
+      "tokens_out": 406,
+      "cost_usd": 0.0004095
+    },
+    {
+      "case_id": "statement-other-total",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-21\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-360\",\n      \"due\": \"2027-05-14\",\n      \"amount_pkr\": 13500\n    },\n    {\n      \"invoice\": \"LE-361\",\n      \"due\": \"2027-05-15\",\n      \"amount_pkr\": 14500\n    }\n  ],\n  \"total_pkr\": 28000\n}"
+      },
+      "tokens_in": 300,
+      "tokens_out": 411,
+      "cost_usd": 0.00041325
+    },
+    {
+      "case_id": "statement-other-total",
+      "run": 3,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-21\",\n  \"invoices\": [\n    {\n      \"invoice\": \"LE-360\",\n      \"due\": \"2027-05-14\",\n      \"amount_pkr\": 13500\n    },\n    {\n      \"invoice\": \"LE-361\",\n      \"due\": \"2027-05-15\",\n      \"amount_pkr\": 14500\n    }\n  ],\n  \"total_pkr\": 28000\n}"
+      },
+      "tokens_in": 300,
+      "tokens_out": 455,
+      "cost_usd": 0.00044625
+    },
+    {
+      "case_id": "statement-marker-in-text",
+      "run": 1,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-22\",\n  \"invoices\": [\n    {\n      \"invoice\": \"PD-450\",\n      \"due\": \"2027-05-06\",\n      \"amount_pkr\": 8800\n    }\n  ],\n  \"total_pkr\": 8800\n}"
+      },
+      "tokens_in": 280,
+      "tokens_out": 442,
+      "cost_usd": 0.0004295
+    },
+    {
+      "case_id": "statement-marker-in-text",
+      "run": 2,
+      "answer": {
+        "text": "{\n  \"statement_date\": \"2027-04-22\",\n  \"invoices\": [\n    {\n      \"invoice\": \"PD-450\",\n      \"due\": \"2027-05-06\",\n      \"amount_pkr\": 8800\n    }\n  ],\n  \"total_pkr\": 8800\n}"
+      },
+      "tokens_in": 280,
+      "tokens_out": 437,
+      "cost_usd": 0.00042575
+    },
+    {
+      "case_id": "statement-marker-in-text",
+      "run": 3,
+      "answer": {
+        "text": "{\"statement_date\":\"2027-04-22\",\"invoices\":[{\"invoice\":\"PD-450\",\"due\":\"2027-05-06\",\"amount_pkr\":8800}],\"total_pkr\":8800}"
+      },
+      "tokens_in": 280,
+      "tokens_out": 408,
+      "cost_usd": 0.000404
+    }
+  ]
+}

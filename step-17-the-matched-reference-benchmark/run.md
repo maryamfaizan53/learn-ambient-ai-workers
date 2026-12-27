@@ -1,12 +1,14 @@
 # Run: the matched benchmark (step 17)
 
-Evidence: **unavailable**. No matched run has been made on either side, so there is no run to show. Written by Claude on 26 December 2026. There is no `trace.png` for the same reason.
+Evidence: **partly measured, not scored**. My worker's live runs began on 27 December 2026 and stopped at the free daily limit. There is no usable run of the reference product. Written by Claude on 27 December 2026. There is no `trace.png` yet.
 
 | Side | State | Why |
 | --- | --- | --- |
 | Claude Duet | unavailable | It uses the memory of the Claude account it runs in, mine holds this project, and my clean test account has no Pro plan |
-| My worker, live, k 3 | not run | The free daily limits went to the earlier steps' runs first |
+| My worker, live, k 3 | 19 runs kept: three each of day-a to day-f, one of day-g | Workers AI, `@cf/openai/gpt-oss-120b`. Its free daily limit stopped day-g run 2, which isn't kept. The same command goes on from there |
 
 What is ready: the protocol, the files both systems would read, the scorer and the scorecard with its cells marked unavailable (`benchmarks/`). `npm run matched -- --worker` with no provider checks the script on a stand-in and writes nothing.
+
+The 19 transcripts haven't been labelled or scored, so the scorecard doesn't use them yet.
 
 No cell is filled from a vendor's description. What the vendor's pages say is labelled documented, in `benchmarks/SUMMARY.md`.

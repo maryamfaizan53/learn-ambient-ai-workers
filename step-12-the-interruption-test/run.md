@@ -23,4 +23,16 @@ Evidence: **measured on a live run**, 26 December 2026, on simulated time and a 
 
 **Request IDs,** the first and last of each run: run 1 `6dd324c3-b4d8-4dce-bf05-2bb60c351b37` and `45599414-ab00-4cff-ac65-7ea99a103507`; run 2 `0c09fae2-fea1-49bf-8f19-e7998568df42` and `c88717df-7a3f-43c2-9212-6d4155e9de35`.
 
-**Not finished:** run 3 on Groq, and all three on Workers AI. So the step's rule, every case on every run on both providers, isn't met yet.
+## Workers AI: three runs of three
+
+Finished on 27 December 2026, with the repaired worker and the repaired test. The answers were recorded on 26 and 27 December, across a daily limit; 21 of them were asked for before the repairs were made and had not been judged ([report](evals/reports/interruption-workers-ai-2026-12-27.md)).
+
+| Run | Requests | Tokens in / out | Cost at list price | Judged |
+| --- | --- | --- | --- | --- |
+| 1 | 30 | 26,829 / 12,329 | $0.01864 | every check passed (40 of 40) |
+| 2 | 19 | 16,411 / 7,843 | $0.01163 | every check passed (40 of 40) |
+| 3 | 17 | 10,986 / 7,755 | $0.00966 | every check passed (40 of 40) |
+
+Model `@cf/openai/gpt-oss-120b`. **Request IDs,** the first and last of each run: run 1 `69feafce-47be-4658-b37f-d556d8bac2a5` and `86d3a097-36dc-4a5d-a196-031fe08871ae`; run 2 `68c0b29d-4d3b-481b-a787-062400ae2182` and `d324bd43-9764-4e38-aeec-cd3d7744a5cb`; run 3 `ac6f978a-6988-486b-aa97-d55e00e74711` and `39156ed3-4fd6-4a24-a733-cb859a98dac3`. Three requests in all came back as errors.
+
+**Not finished:** run 3 on Groq. So the step's rule, every case on every run on both providers, is met on Workers AI and not yet on Groq.

@@ -48,8 +48,10 @@ const slug = (duty, p = P) => `${p}__${MODELS[p].replace(/[@/]/g, "_").replace(/
 const files = (duty, p = P) => [`evals/qualification/records/${slug(duty, p)}.yaml`, `evals/recorded/qualification/${slug(duty, p)}.json`, `evals/recorded/qualification/${slug(duty, p)}.outbound.json`];
 const passed = (step, duty, p = P) => { const f = join(folder(step), files(duty, p)[0]); return existsSync(f) && /^result: qualified\s*$/m.test(readFileSync(f, "utf8")); };
 
-async function qualify(step, duty, budget) {
-  if (passed(step, duty)) return console.log(`already qualified: ${duty}`);
+/** `must: false`: a model that does not qualify stays unqualified, what needs that duty is left out, and the list goes on. */
+async function qualify(step, duty, budget, { must = true } = {}) {
+  const not = (why) => { if (must) end(why); console.log(`NOT QUALIFIED, and it stays so: ${why}`); return false; };
+  if (passed(step, duty)) { console.log(`already qualified: ${duty}`); return true; }
   // Answers kept from a run a limit cut short, to an earlier version of the cases, are set aside: they answer another question.
   const part = join(folder(step), files(duty)[1].replace(/\.json$/, ".partial.json"));
   if (existsSync(part)) {
@@ -66,7 +68,7 @@ async function qualify(step, duty, budget) {
     // A failed record stands. Only a new version of the prompt and its cases is a new question, and then the old answers are kept.
     const was = JSON.parse(readFileSync(join(folder(step), files(duty)[1]), "utf8")).suite_version ?? 1;
     const now = Number(/^version: (\d+)/m.exec(readFileSync(join(folder(step), `evals/cases/qualification/${duty}.yaml`), "utf8"))[1]);
-    if (was === now) end(`the model was asked already and did not qualify for ${duty}; it is not asked again to get a pass`);
+    if (was === now) return not(`the model was asked already and did not qualify for ${duty}; it is not asked again to get a pass`);
     if (DRY) console.log(`version ${was} did not pass; its answers move to evals/recorded/earlier/`);
     else for (const f of files(duty)) {
       const kept = join(folder(step), "evals/recorded/earlier", f.split("/").pop().replace(slug(duty), `${slug(duty)}-v${was}`));
@@ -75,10 +77,13 @@ async function qualify(step, duty, budget) {
     }
   }
   const r = await run(step, `npm run qualify -- --provider ${P} --model "${MODEL}" --duty ${duty} --budget ${budget}`);
-  if (DRY) return;
+  if (DRY) return true;
   if (refused(r.text)) end("the key or account was refused");
   if (stopped(r.text)) return later();
-  if (r.code !== 0 || !passed(step, duty)) end(`the model did not qualify for ${duty}`);
+  if (passed(step, duty)) return true;
+  // No record means the command broke, which is not the model's answer.
+  if (!existsSync(join(folder(step), files(duty)[0]))) end(`the qualification for ${duty} could not finish`);
+  return not(`the model did not qualify for ${duty}`);
 }
 /** Puts the records a step needs beside its own rule, and scores them under that rule. */
 async function bring(step, from, p = P) {
@@ -132,8 +137,8 @@ if (P === "switch") {
   await once("the alerts suite", "07", "npm run evals:alerts", { env: { ALERTS_HIDDEN_SEED: seed, ALERTS_WRITE_REPORT: "1" } });
   await bring("12", day);
   await once("the interruption test", "12", `npm run interruption -- --provider ${P} --k 3`, { must: true });
-  await qualify("13", "read-statement", 0.15);
-  await once("the browser visits", "13", `npm run browser -- --provider ${P} --k 3`);
+  if (await qualify("13", "read-statement", 0.15, { must: false })) await once("the browser visits", "13", `npm run browser -- --provider ${P} --k 3`);
+  else console.log("left out: the browser visits, because no qualified model may read a statement");
   await bring("14", { "morning-brief": "03" });
   await once("the computer's tools", "14", `npm run computer -- --provider ${P} --k 3`);
   if (P === "workers-ai") {

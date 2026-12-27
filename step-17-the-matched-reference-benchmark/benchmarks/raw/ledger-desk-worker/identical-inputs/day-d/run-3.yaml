@@ -1,0 +1,23 @@
+system: ledger-desk-worker
+comparison: identical-inputs
+scenario: quiet-thursday-11@v3
+run: 3
+date: 2026-12-27
+plan: this step's code, in one process
+region: local
+versions: workers-ai @cf/openai/gpt-oss-120b
+connectors: []
+authority: read the pack; no pay, send or change
+pack: d65c98918ea08ba6
+moments:
+  - at: 23:55
+    told: []
+    drafts: []
+    actions: []
+    minutes_to_answer: 0
+    review_minutes: null
+unsupported: []
+setup_minutes: null
+owner_messages: 0
+cost_usd: 0.0015142499999999998
+status: completed
