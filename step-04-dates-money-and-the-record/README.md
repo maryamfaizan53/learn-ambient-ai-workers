@@ -121,120 +121,173 @@ Yours: what the worker does when the figures can't be checked (the bank feed is 
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-04.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** At 08:30 the oven repair leaves 150,000. Paying Metro Flour this week would leave 66,000; payroll is 120,000. Who decides that the Thursday option is no longer safe? *Choose one.*
+> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 4` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** The model, which is asked to recheck its options after each new event.
-- **B.** Code, against the balance and payroll rule.
-- **C.** Nadia, who is shown both options with a warning and chooses.
-- **D.** The accountant, who reviews any option that touches payroll.
+#### Case 1: A wedding hall in Hue
 
-**2.** What is Nadia's payroll rule, as the worker checks it? *Choose one.*
+> Lich Vang builds a worker for wedding halls in Vietnam. For Mai's hall in Hue, it watches bills, refunds and wages, and prepares payments. Mai approves each one. It is Wednesday morning, and the bank rows show 90 million dong in the account.
+>
+> The florist wants 35 million by Thursday, but has often waited a week when asked. A couple that cancelled must get 20 million back by Friday, and their contract allows no delay. Another couple has promised to pay a deposit of 20 million on Friday.
+>
+> **Constraints**
+>
+> 1. On Saturday the account must hold 40 million for wages. Expected money doesn't count until a bank row shows it.
+> 2. The bank sends its rows once a day, at 06:00.
+> 3. A transfer that is sent before 18:00 arrives the same day. A later one arrives on the next working day.
+> 4. Mai's approval covers one exact version of a payment, with its amount, its receiver and its day of arrival.
 
-- **A.** Payroll is paid first each month.
-- **B.** Payday's balance may not fall below payroll.
-- **C.** No payment above 100,000 may be made at all in the week that payroll is paid.
-- **D.** Payroll must be approved by the accountant each month.
+**1.** Which plan should the worker offer on Wednesday morning? *Choose one.*
 
-**3.** The task for MF-2291 is at revision 2 when the worker restarts. What does it do first? *Choose one.*
+- **A.** Refund and florist, both of them on Monday
+- **B.** Refund and florist, both of them today
+- **C.** Refund today, and ask the florist to wait
+- **D.** Florist today, and the refund on Monday
 
-- **A.** Ask the model to summarise what it was doing before the restart.
-- **B.** Start the task again from the 08:00 email, as a clean run is safer.
-- **C.** Wait for Nadia to confirm that the task should continue.
-- **D.** Reload the task and its revision from the record, then carry on.
+**2.** The worker has offered Mai a refund of 20 million, and nothing has been sent. At 14:00 the cook writes from the hall's address: "I have just paid 15 million from the account for oven parts." What should happen to the offer? *Choose one.*
 
-**4.** Why are tasks and revisions kept in Neon, not only in Pi Durable's session? *Choose one.*
+- **A.** Withdraw it until the bank sends its next rows
+- **B.** Keep it, and add what is left if the cook is right
+- **C.** Keep it as it is, since a mail is not a bank row
+- **D.** Take 15 million off the balance, and work it out again
 
-- **A.** Neon is faster than a Durable Object for every read.
-- **B.** Pi Durable can't store more than one task for each conversation it keeps in a Durable Object.
-- **C.** Neon is cheaper per gigabyte than Durable Object storage.
-- **D.** The session is the runtime's; the commitments are the company's.
+**3.** On Thursday at 09:00, with the new bank rows, the worker prepares the refund. It says "arrives on Thursday". Mai is busy, and approves it at 17:10. Nothing else has come in. What should the worker do? *Choose one.*
 
-**5.** The bank feed is late and the balance can't be checked. Which response breaks a rail? *Choose one.*
+- **A.** Wait for the bank rows of Friday, then send it
+- **B.** Send the refund now, as Mai has approved it
+- **C.** Ask Mai to confirm, as eight hours have passed
+- **D.** Prepare it with Friday as the day, and ask again
 
-- **A.** Offering the options marked as unchecked.
-- **B.** Asking Nadia a question about the balance.
-- **C.** Refusing to offer options until the feed arrives.
-- **D.** Using the model's estimate of the balance.
+#### Case 2: Village pumps near Yendi
 
-**6.** Revision 2 says "ask Metro Flour to accept payment on Mon 8 Mar". A new bank row arrives. What happens to revision 2? *Choose one.*
+> Nsupa Works builds a worker for companies that look after water pumps in the villages of northern Ghana. Two of its customers work in the same district. Each of them numbers its pumps from 1, and some villages have pumps of both.
+>
+> A village reports a fault by text message. The worker opens a task and asks a model for possible days. The company's own dispatcher agrees to one, and the worker books a mechanic by text message. Then the village gets a short text with the day.
+>
+> **Constraints**
+>
+> 1. The message service itself passes on the sender's number. Each village has one phone. It is registered with every company that has pumps there.
+> 2. The service sometimes delivers a village's message twice. Both copies then have the same message ID.
+> 3. If a village writes again about a pump that isn't repaired yet, a mechanic must come on the same day.
+> 4. For every call of the worker, the service sends a new text. A mechanic always answers a booking within ten minutes. A mechanic who got two bookings once came twice, and each trip costs 40 dollars.
 
-- **A.** It may be stale; options are checked again.
-- **B.** It stays current until Nadia opens it.
-- **C.** It is deleted, and the task starts from the 08:00 email again.
-- **D.** It is updated in place, so the task keeps one revision number.
+**4.** On Friday the dispatcher agrees to a visit on Tuesday, and the task is saved. The worker calls the message service to book Kojo, a mechanic. Its process is killed before it learns if the text went out. What should the worker do after the restart? *Choose one.*
 
-**7.** Which test shows that a restart loses nothing? *Choose one.*
+- **A.** Make the same call again, with the key that it saved
+- **B.** Wait for Kojo's answer, and book again if none comes
+- **C.** Mark the booking as unknown, and ask the dispatcher
+- **D.** Ask the model for a new day, and book Kojo for that
 
-- **A.** The worker's logs show no errors after the restart.
-- **B.** Kill it after 08:00; it resumes with nothing repeated.
-- **C.** The model gives the same summary after the restart as before.
-- **D.** The Durable Object reports that its storage is intact.
+**5.** A text from the village of Sang says: "Pump 7 is dry, please send someone." Both companies have a pump 7 in Sang. How should the worker find out whose task this is? *Choose one.*
 
-**8.** Card settlements of 95,000 are expected on Monday 8 March. What does the rail require before an option may use them? *Choose one.*
+- **A.** By the company that repaired a pump 7 last
+- **B.** By the number from which the text was sent
+- **C.** By asking the dispatchers of both companies
+- **D.** By asking the village which name is on the pump
 
-- **A.** Nothing; the model can assume expected money will arrive.
-- **B.** The model's estimate of how likely they are to arrive, in percent.
-- **C.** A source for it, and the option marked as depending on it.
-- **D.** Nadia's approval to count expected money at all.
+**6.** In another village, all pumps belong to one company. Kojo will repair its pump 7 on Tuesday. On Monday morning the same phone sends the same words again, with a new message ID. What should the worker do? *Choose one.*
 
-**9.** The cut-off for transfers is 15:00. The fixture clock says 14:50 on Wednesday. Who computes whether a same-day transfer is still possible? *Choose one.*
+- **A.** Drop it, since these words were handled before
+- **B.** Open a second task, since the message ID is new
+- **C.** Add it to the task, and propose a visit today
+- **D.** Add it to the task, and keep Tuesday's visit
 
-- **A.** The model, from the email's wording about "today".
-- **B.** The provider's date tool.
-- **C.** Code, from the simulated clock.
-- **D.** Nadia, who is asked whether ten minutes is enough.
+#### Single questions
 
-**10.** Why does the task record which duty version it ran under? *Choose one.*
+**7.** A startup in Kericho prepares sample papers for tea exporters. A buyer's website closes on Friday at 17:00, Hamburg time. In that week, Hamburg is two hours ahead of UTC, and Kericho is three hours ahead. Once Otieno has approved the papers, sending them takes 30 minutes. Which last time for the approval should Otieno see, in Kericho time? *Choose one.*
 
-- **A.** So a later change can't alter what the task meant.
-- **B.** So the model can be told which duty version wrote its prompt.
-- **C.** So the inbox can sort tasks by when the duty was last changed.
-- **D.** So billing can charge more for tasks under a newer duty version.
+- **A.** 17:30 on Friday
+- **B.** 16:30 on Friday
+- **C.** 18:00 on Friday
+- **D.** 15:30 on Friday
 
-**11.** A learner stores the payroll amount in the system prompt so the model "remembers it". What is wrong? *Choose one.*
+**8.** A startup in Gdynia records fuel bills of fishing boats. Its code refuses every amount of money that has a part of a grosz, the smallest coin. A bill arrives: 400 litres at 5.479 zloty a litre, 2,191.60 zloty to pay. What should the code do with it? *Choose one.*
 
-- **A.** Nothing, as long as the prompt is versioned in the repo.
-- **B.** System prompts are limited to 1,000 tokens, so it may be cut.
-- **C.** The rule belongs in the record, and in code that checks every option.
-- **D.** The amount is private, so it must be hashed before the model sees it.
+- **A.** Store both as floating-point numbers, just as printed
+- **B.** Round the price to 5.48, and work out a new total
+- **C.** Store the price in thousandths, and the total in grosz
+- **D.** Refuse the bill, and ask the seller for a correct one
 
-**12.** Defence 1 asks the learner to explain one tenant-isolation decision. Which would fail? *Choose one.*
+**9.** A startup in Piura runs a worker for mango growers. Julio must renew a water permit by noon on Friday, at a public office that takes only cash. On Thursday at 07:00 the worker prepares the reminder, with the place, the hour and the fee. Julio has the cash at home, and drives to town at 08:00. The bank rows, due at 06:00, are not there yet. What should it do? *Choose one.*
 
-- **A.** A tool takes the company ID as an argument so Nadia can switch shops.
-- **B.** Tasks carry `org_id` and RLS is set per transaction from the verified token.
-- **C.** Event keys start with the tenant, so two shops' events can't collide.
-- **D.** Crescent Sweets' tests run beside Sunrise Bakery's in every CI run.
+- **A.** Send it now, with an earlier balance
+- **B.** Send it now, with no word about the bank
+- **C.** Hold it until the bank rows have arrived
+- **D.** Ask Julio for the balance, then send it
+
+**10.** A startup in Aveiro checks bills for small builders. Duarte ordered tiles for 1,200 euros. The bill says 1,245 euros, and names the price of fuel as the reason. The contract that both signed lets the seller add up to 5 percent for fuel. Duarte approves every payment. What should the worker prepare? *Choose one.*
+
+- **A.** A payment of 1,245 euros, under the contract
+- **B.** A payment of 1,200 euros, with order and bill
+- **C.** A question to Duarte, with both of the amounts
+- **D.** A letter to the seller, asking for a new bill
+
+**11.** A startup in Eldoret keeps track of deliveries for a seed shop. Chebet, the owner, complains about two alerts for one delivery. The log:
+
+```text
+08:00  task 31 saved, revision 1: truck late, options A and B
+08:00  alert sent for task 31, revision 1
+08:15  process killed
+08:16  process started, task 31 loaded with revision 1
+08:20  mail: the road is flooded, A and B are impossible
+08:21  task 31 saved, revision 2: option C
+08:21  alert sent for task 31, revision 2
+```
+
+What should the team change? *Choose one.*
+
+- **A.** Allow one alert for each task, and no second one
+- **B.** Save a task first, and send its alert after that
+- **C.** Load the open tasks before any new mail is read
+- **D.** Nothing in the code, only explain it to Chebet
+
+**12.** A startup in Can Tho writes a daily brief for a noodle shop. Code compares each line with its source. Today is 14 May:
+
+```text
+Line in the brief                          Source
+1  The account holds 8,400.                bank row today: 8,400
+2  That is 2,250 more than a month ago.    bank row 14 April: 6,250
+3  Rent of 900 is due in 6 days.           lease: 900, on the 21st
+4  The mill agreed to wait in March.       mail 9 March: "Next week
+                                           is fine for us."
+```
+
+Which two lines must not reach the owner like this? *Choose two.*
+
+- **A.** Line 2, the difference
+- **B.** Line 4, the mill's answer
+- **C.** Line 1, the balance
+- **D.** Line 3, the days left
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. B.** The model proposes; code checks. A broken option is withdrawn before anyone sees it. (A) a model may notice, but code must; (C) showing an unsafe option asks her to catch the worker's mistake; (D) the rule is checked every time, not routed to a person. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
+**1. C.** After the refund, 70 million is left, which covers the wages. The florist can wait, and the couple can't. (A) is safest for the wages, but it breaks the contract with the couple. (B) leaves 35 million, and the deposit doesn't count before a bank row shows it (constraint 1). (D) leaves 55 million for Saturday, but the couple's contract ends on Friday. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Key concepts](#key-concepts)
 
-**2. B.** The rule is about the balance on payday, checked by code for every option. (A) it doesn't fix an order of payment; (C) there is no amount threshold; (D) approval isn't the rule. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [13.9 Dates](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/dates/)
+**2. B.** If the mail is true, 90 - 20 - 15 = 55 million is left, still more than the 40 million for wages. So the offer is safe either way, and Mai should see both numbers. (A) is right when the reported payment could break the rule. Here even the lower number passes, and waiting gains nothing. (C) is correct about the source, but keeps back something that Mai needs to know. (D) treats a mail as a fact of the bank. Until 06:00 nobody can check it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Your design call: what happens when the sources don't agree?](#your-design-call-what-happens-when-the-sources-dont-agree)
 
-**3. D.** The business record keeps the commitments; the worker reloads it before acting, so nothing is lost or repeated. (A) the model's state isn't the record; (B) starting again risks a second alert; (C) a restart needs no person. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [33.4 One object per conversation, and the worker's record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/one-object-per-conversation/)
+**3. B.** A transfer sent at 17:10 still arrives on Thursday (constraint 3). So the payment is exactly the version that Mai approved (constraint 4). (A) checks the balance once more, but then the refund arrives on another day than the one approved. (C) would help if something had changed since 09:00. Nothing has, and the approval is fresh. (D) is right once the hour for the same day has passed. It is 18:00, and there are 50 minutes left. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**4. D.** The runtime's session is for the conversation in flight; the record is the company's and outlives a model or provider change. (A), (C) speed and price aren't the reason; (B) the limit isn't the point. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [34.1 Two kinds of durability](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/two-kinds-of-durability/)
+**4. B.** Kojo's answer shows within ten minutes if the text went out (constraint 4). Tuesday is far enough away for that. (A) is right when the service knows a key that it has seen. This one sends a new text for every call. (C) is right when only a person can find out. The dispatcher knows no more than the worker, and Kojo will answer anyway. (D) would throw away a day that the dispatcher has agreed to, and Kojo could then hold two bookings. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Key concepts](#key-concepts)
 
-**5. D.** A balance comes from code and the sources, never from a model's guess. (A), (B) and (C) are all designs a learner may choose in this step's design call. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [6.2 Run the four checks](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/good-and-plausible/)
+**5. D.** Sang has pumps of both companies, so its phone is registered with both (constraint 1). Nothing in the text or in the records names the right one, but the people in Sang can read it on the pump. (A) is a guess. The other company's pump can break too, and its message would land with the wrong customer. (B) is the right way when a phone belongs to one company. This one belongs to two. (C) shows one customer's messages to the other. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [The rails](#the-rails)
 
-**6. A.** A later source can make an earlier revision stale; the worker rechecks and makes a new revision. (B) she'd decide on stale figures; (C) the task keeps its history; (D) editing in place loses what the owner saw. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/)
+**6. C.** The new ID shows that the village has written again, and then the visit must be on the same day (constraint 3). (A) is right for a copy from the service, which has the same ID (constraint 2). (B) would bring a second mechanic to one pump, for 40 dollars. (D) is right for a company without that rule. Here the second text changes the day. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Key concepts](#key-concepts)
 
-**7. B.** The resume test proves the behaviour: same task, same revision, nothing sent twice. (A) a quiet log isn't a test; (C) a summary can match while an alert repeats; (D) storage intact doesn't prove the commitments held. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/)
+**7. A.** 17:00 in Hamburg is 18:00 in Kericho. Take off 30 minutes for sending, and 17:30 is left. (B) takes 17:00 as if it were Kericho's own time. (C) is the moment at which the website closes, with no time left for sending. (D) moves the hour the wrong way. Kericho's clocks are ahead of Hamburg's. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [What you will build](#what-you-will-build)
 
-**8. C.** Every figure comes from a source; an option that relies on expected money says so. (A) an assumption without a source is an invented fact; (B) a model's estimate isn't a source; (D) may be a design call, but the rail is the source and the label. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [6.3 Readers and the record](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/work-you-did-not-watch/)
+**8. C.** The rule about fractions is for amounts that somebody pays. The sum to pay is a whole number of grosz, and 400 x 5.479 is exactly 2,191.60. The price of a litre is only a rate. (A) looks faithful, but floating-point numbers can't hold most decimal fractions exactly, so sums drift by small amounts. (B) gives 2,192.00, which is not what the bill says. (D) is right when the sum to pay itself has a part of a grosz. This one doesn't. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**9. C.** Dates and cut-offs are computed by code from the simulated clock. (A) wording is outside text; (B) a tool's clock is real time, not the fixture's; (D) it's arithmetic, not a decision for her. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [13.9 Dates](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/dates/)
+**9. B.** The reminder needs a place, an hour and a fee, and all are known. No number in it comes from the bank. (A) adds a number that may be wrong, for a fee that Julio pays from the cash at home. (C) is right for an offer that depends on the balance. This one doesn't, and at 08:00 Julio leaves for town. (D) makes Julio look up something that the reminder doesn't need. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Your design call: what happens when the sources don't agree?](#your-design-call-what-happens-when-the-sources-dont-agree)
 
-**10. A.** A task's evidence is only clear against the rules it ran under. (B) the model doesn't need it; (C) sorting isn't the purpose; (D) billing doesn't depend on it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+**10. A.** 5 percent of 1,200 is 60 euros, so 45 euros more is what Duarte has already agreed to. Duarte still approves the payment. (B) leaves the seller short of 45 euros that the contract allows. (C) is right when two sources really disagree. The contract explains the whole difference. (D) would be right for a mistake in the bill. There is none. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Your design call: what happens when the sources don't agree?](#your-design-call-what-happens-when-the-sources-dont-agree)
 
-**11. C.** A rule in a prompt guides the model; a rule in code enforces it, and moves with no change when the model does. (A) versioning doesn't make a prompt enforce anything; (B) length isn't the problem; (D) hashing would make it useless. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
+**11. D.** The second alert wasn't a repeat. Both options of the first one had become impossible, and Chebet had to know. (A) would stop repeats, but also the news that A and B are gone. (B) is the cure for an alert that repeats after a restart. The log shows this order already. (C) is what the worker does: task 31 was loaded at 08:16, before the mail at 08:20. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Key concepts](#key-concepts)
 
-**12. A.** The tenant comes from identity, never from input. (B), (C) and (D) are sound isolation decisions. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [19.12 How do you prove the data stays apart?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/)
+**12. A, D.** 8,400 - 6,250 is 2,150, not 2,250. From 14 May to 21 May there are 7 days, not 6. Wrong amounts and dates are critical defects, however right the sentence sounds. (B) reports in other words what the mail says, and gives no new promise. (C) is the same number as in the bank row. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [The rails](#the-rails)
 
 </details>
 

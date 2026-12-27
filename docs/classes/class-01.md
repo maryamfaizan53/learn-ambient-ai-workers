@@ -180,7 +180,7 @@ Plan about 10 to 14 hours, less if you pass Step 00's checks quickly. Short of t
 
 **1. Finish the work** from the brief above, writing your own prompts and keeping them in `PROMPTS.md`. Step 00: instructions 5 and 6, then tag `step-00-done` and push; Step 01: work items 5 to 8, then tag `step-01-done` and push. Then go through each step's **Acceptance: tests and evals** and **Submission checklist** in its README.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code (or Codex, or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the objective of each miss).
+**2. Practice questions,** on their own page: [step 1](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-01.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the objective of each miss). Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 1.

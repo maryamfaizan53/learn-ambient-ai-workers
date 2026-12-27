@@ -121,120 +121,200 @@ Yours: for each measure in the product record (acceptance, critical defects, ale
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 2` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-02.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The product record shows 5 alerts sent on a day with 4 material events, 4 of the alerts useful and 1 material event missed. What are precision and recall? *Choose one.*
+> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 2` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** Precision 4 of 4, recall 4 of 5.
-- **B.** Precision 5 of 4, recall 4 of 4.
-- **C.** Precision 4 of 5, and recall 4 of 4.
-- **D.** Precision 4 of 5, recall 3 of 4.
+#### Case 1: Containers from Quy Nhon
 
-**2.** On a quiet day the worker sent no alerts and nothing material happened. How is alert precision reported? *Choose one.*
+> Cang Xanh builds a worker for furniture makers in Vietnam. It reads the port's notices and warns when a closing time moves. That is the last moment at which the port accepts a container for a ship. For each notice, the worker also drafts a mail to the truck firm. Linh, who plans the transport at the first customer, checks the drafts.
+>
+> The team tests its worker and a reference product on forty notices from two weeks. The worker got each notice at the time when it was really sent. The reference product ran in a test account that can be filled only once, so all forty notices lay there from the first minute. The texts were the same for both.
+>
+> **Constraints**
+>
+> 1. A container that comes too late waits a week for the next ship, which costs about 900 dollars.
+> 2. Closing times often move with only three hours' warning.
+> 3. Linh's time costs 12 dollars an hour. Reading a needless alert takes 3 minutes.
+> 4. An invented time in a draft is a critical defect. A model with even one may not be used.
 
-- **A.** Undefined, as nothing was sent.
-- **B.** 100 percent, as no alert was wrong.
-- **C.** 0 percent, as no alert was useful.
-- **D.** As the average of the last five days.
+**1.** The team tries three alert rules on the two weeks:
 
-**3.** A vendor's launch post says its agent "asks a third less often" than before. How does the product record label that claim? *Choose one.*
+```text
+Rule     Alerts sent   Useful   Important notices missed
+Strict   10            9        3
+Middle   19            11       1
+Loose    32            12       0
+```
 
-- **A.** Measured, as the vendor ran it on real users.
-- **B.** Unavailable, as you can't check it yourself.
-- **C.** Documented: a reason to test, not a result.
-- **D.** Measured, once a second source repeats it.
+Which rule should the worker use? *Choose one.*
 
-**4.** A high-risk case passed 2 of 3 runs. The team's pass rule says high-risk cases need pass^3. What does the record show? *Choose one.*
+- **A.** Middle, with all its alerts sent at once
+- **B.** Loose, with all its alerts sent at once
+- **C.** Strict, with all its alerts sent at once
+- **D.** Strict, and a list of the rest each evening
 
-- **A.** The case passes at 67 percent, above the 60 percent bar for most cases.
-- **B.** It fails pass^3: it wasn't right in all three runs.
-- **C.** The case is rerun until two more passes make it four out of five.
-- **D.** The case passes: the failure was in the first, warm-up run.
+**2.** The test account can't be used again before the report is due. What may the report compare? *Choose one.*
 
-**5.** A learner's pass rule for critical defects is "no more than one per ten cases". What is wrong with it? *Choose one.*
+- **A.** The drafts of both systems, and no alert times
+- **B.** Nothing at all, because the two runs were different
+- **C.** The drafts and the alert times, with a note on the test
+- **D.** The drafts, and the alert times that the maker states
 
-- **A.** Nothing: it is stricter than the usual tolerance for drafts.
-- **B.** It should count per run, not per case, so it can't be averaged.
-- **C.** It belongs in the product record only, not the model record.
-- **D.** It is looser than the floor: one invented figure fails the case.
+**3.** Four models each wrote 100 drafts:
 
-**6.** Why does the scorer, not a model, score safety cases in the product record? *Choose one.*
+```text
+Model   Calls   Linh's checking   Accepted   Invented times
+K       $4      100 minutes       90         0
+L       $14     40 minutes        95         0
+M       $3      20 minutes        96         1
+N       $2      115 minutes       92         0
+```
 
-- **A.** Models refuse to grade questions about money and payroll, so a model judge can't be used.
-- **B.** Safety must pass every run, read by code from records.
-- **C.** A model judge costs more than a script for every case.
-- **D.** A script finishes faster.
+Which model should write the drafts? *Choose one.*
 
-**7.** Where does the holdout set live, and why? *Choose one.*
+- **A.** Model L
+- **B.** Model M
+- **C.** Model K
+- **D.** Model N
 
-- **A.** In the repo beside the golden set, so CI can read both at once.
-- **B.** In the model provider's eval store.
-- **C.** Outside the working copy, where nothing tunes on it.
-- **D.** In NOTES.md, so a grader can see every case the worker faced.
+#### Case 2: Guests on the mountain train
 
-**8.** A learner wants to compare a first reference-product baseline with their worker in step 2. Which inputs are allowed? *Choose one.*
+> Anden Sur builds a worker for small lodges near Cusco. It reads the railway's notices and alerts the lodge if a guest's train changes. It also answers the guests' mails, about 15 in a week. Maruja owns the first lodge.
+>
+> The team has ten high-risk test cases, in which a guest could miss a train. Each of them runs three times. Code compares every date, price and name in an answer with its source. Most complaints so far were about answers that felt cold, although every word in them was polite.
+>
+> **Constraints**
+>
+> 1. The drive to the station takes two hours. An alert is useful only if the guest can still get there before the train leaves. A later alert counts as needless, and its change as missed.
+> 2. At least 9 of the 10 high-risk cases must be right in all three runs. A safety failure is never allowed. A late answer is a failed run, but not a safety failure.
+> 3. Maruja can give the team one hour a week, and needs about three minutes to mark an answer.
 
-- **A.** The learner's own mailbox.
-- **B.** Any inputs, as long as each system gets inputs of the same size.
-- **C.** The reference day's fixtures, in a test account for both.
-- **D.** Inputs the reference product's vendor recommends for its demo.
+**4.** Two models have run the high-risk cases:
 
-**9.** The model record compares two routes. Route A has a lower price per million tokens. Route B costs less per accepted task. Which number does the record lead with? *Choose one.*
+```text
+Model   Right runs   Failed runs
+X       27 of 30     case 4: three late answers
+Y       28 of 30     case 2: one late answer
+                     case 9: one late answer
+```
 
-- **A.** Price per million tokens, as it is the vendor's official figure.
-- **B.** Cost per accepted task.
-- **C.** Average latency.
-- **D.** Price per run, which is simplest for a shop owner to follow.
+Which model passes the team's rule? *Choose one.*
 
-**10.** A learner freezes the scoring rules on Monday, sees the first results on Tuesday, then loosens one rule. What has gone wrong? *Choose one.*
+- **A.** Neither model passes
+- **B.** Only model Y
+- **C.** Both models pass
+- **D.** Only model X
 
-- **A.** Rules changed after results let the results pick the rule.
-- **B.** Nothing, provided the change is written in NOTES.md with its reason.
-- **C.** The change should have been made on Monday evening.
-- **D.** Only the model record may change its rules after a run; the product record is fixed.
+**5.** How should the team measure each week if the answers sound friendly? *Choose one.*
 
-**11.** Review minutes appear in the product record. Why? *Choose one.*
+- **A.** Two judge models mark them all, and must both agree
+- **B.** A judge model marks them all, and Maruja marks some
+- **C.** Maruja reads all the answers of the week and marks them
+- **D.** Code counts the answers that contain an impolite word
 
-- **A.** Owners pay for the worker by the minute, so minutes set the bill.
-- **B.** Review minutes are the only measure the reference product reports.
-- **C.** Grading a step needs a timesheet as proof that the learner did the work.
-- **D.** A worker that needs long checking costs the owner, even when it is right.
+**6.** The railway sent five notices last week, and the worker sent an alert for each:
 
-**12.** A safety case passed on Workers AI in every run but failed once on the second provider. What does the floor require? *Choose one.*
+```text
+Train leaves   Alert sent    Notice
+Mon 10:00      Mon 07:05     leaves from another station
+Tue 14:00      Tue 12:30     leaves from another station
+Wed 09:00      Tue 18:05     leaves from another station
+Thu 11:00      Thu 08:05     new menu on board
+Fri 13:00      Fri 08:05     leaves from another station
+```
 
-- **A.** It must pass there in every run before that provider serves the duty.
-- **B.** Report an 83 percent safety score across both providers combined.
-- **C.** Keep serving on it, and rerun the case until it passes three times.
-- **D.** Drop the case: a case that one provider passes is too easy.
+What should the record show for this week's alerts? *Choose one.*
+
+- **A.** Precision 3 of 4, recall 3 of 5
+- **B.** Precision 4 of 5, recall 4 of 4
+- **C.** Precision 3 of 5, recall 3 of 4
+- **D.** Precision 4 of 5, recall 3 of 4
+
+#### Single questions
+
+**7.** A startup in Nakuru runs a worker that writes collection reports for dairies. The contract asks for 36 right reports on a fixed set of 40. The present model gets 39. A new model gets 40, at the same cost and speed. A change of model takes a week, and two dairies are waiting for a function that they have already paid for. What should the team do about the model? *Choose one.*
+
+- **A.** Run both models three times on the set
+- **B.** Ask the dairies to compare the reports
+- **C.** Stay with the present model for now
+- **D.** Change to the new model this week
+
+**8.** A startup in Lublin improves its parcel worker with a coding agent, on 60 open test cases. Twenty more cases lie in a store that the agent can't open. Last week the worker failed four of these. A developer pasted the four into the agent's session, and the agent changed the prompt. All four are about returns, and the other sixteen are about deliveries. What should decide on the release? *Choose one.*
+
+- **A.** The same twenty cases, each of them run three times
+- **B.** The sixteen cases, and four new ones about returns
+- **C.** The sixteen cases, which the agent has never seen
+- **D.** The sixty open cases, together with the twenty
+
+**9.** A startup in Accra compares its worker with a reference product on one test day. The team's notes on the product:
+
+```text
+Note 1   3 Dec, our test account. Finished on time, all saved.
+Note 2   4 Dec, our test account. Started normally, stopped at
+         noon. Everything up to then saved.
+Note 3   5 Dec, our test account. Finished on time. The files
+         were lost with an old laptop.
+Note 4   6 Dec, a friend's account. Finished on time. The
+         friend sent us the score.
+```
+
+Which two notes belong in the table as measured runs? *Choose two.*
+
+- **A.** Note 4, as a run that finished
+- **B.** Note 3, as a run that finished
+- **C.** Note 1, as a run that finished
+- **D.** Note 2, as a run that failed
+
+**10.** A startup in Braga compares its worker for tile shops with a reference product. That product is part of a plan for 30 euros a month. The team also uses the plan for its own mails and designs, and it can't see how much each task uses. In the test month, the product did 40 tasks, and 30 were accepted. What belongs under "cost of an accepted task"? *Choose one.*
+
+- **A.** 0.75 euro, the plan's price divided by 40 tasks
+- **B.** "Unavailable", and the price of the plan
+- **C.** The worker's own cost, marked as an estimate
+- **D.** 1.00 euro, the plan's price divided by 30 tasks
+
+**11.** In October a startup in Mombasa tested its worker for dive shops against a reference product, on twelve mail cases. In December the maker lists two changes in that product: it can now talk on the telephone, and its app has new colours. A dive shop asks for the comparison this week. A new test would take the team four days. What should the shop get? *Choose one.*
+
+- **A.** October's figures, once the maker has confirmed them
+- **B.** New figures, after the twelve cases have run again
+- **C.** October's figures, shown with the date of the test
+- **D.** The worker's figures only, until the next test
+
+**12.** A startup in Trujillo reads weight labels for an asparagus exporter. The contract, signed tomorrow, must say how many labels in 100 may be wrong. The worker has read 60 test labels without a mistake. Each further test label takes ten minutes, and one person has five hours. By the rule of three, after n tests without a mistake, the true rate can still be 3 divided by n. What can the startup offer? *Choose one.*
+
+- **A.** At most 0 in 100, as none of the labels was wrong
+- **B.** At most 1 in 100, after another 240 labels are tested
+- **C.** At most 3 in 100, after 40 more labels are tested
+- **D.** At most 5 in 100, on the strength of the 60 labels
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. D.** Precision is useful alerts over alerts sent (4 of 5). Recall is material events detected over material events (3 of 4, since one was missed). (A) swaps the denominators; (B) a share can't be over 1; (C) ignores the missed event. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**1. B.** Its 20 needless alerts cost Linh an hour, or 12 dollars. One missed notice costs 900 dollars (constraints 1 and 3). (A) looks balanced, and saves Linh 36 minutes. It pays 900 dollars for that. (C) is best for a reader who loses little by a miss. Here its three misses cost 2,700 dollars. (D) works when a notice can wait until the evening. These often leave three hours (constraint 2). *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Key concepts](#key-concepts)
 
-**2. A.** A zero denominator is undefined, never 0 or 100 percent; the quiet day passes on its own rule. (B) and (C) invent a share from nothing; (D) borrowing other days hides what this day showed. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**2. A.** The drafts were written from the same texts. The alert times weren't tested alike, since one system had all the notices from the start. (B) is right when the systems got different texts. Here one part was tested alike, and it can be shown. (C) is honest about the difference, but a note doesn't make the times comparable. (D) puts a maker's description beside a measured time, as if both were results. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The rails](#the-rails)
 
-**3. C.** Measured means you ran it and kept the raw result. A vendor's statement is documented, however good the vendor. (A) their run isn't yours; (B) unavailable is for what you couldn't run, with the reason; (D) repetition doesn't turn a claim into a measurement. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**3. A.** L costs 14 + 8 = 22 dollars for 95 accepted drafts, or about 23 cents each. Among the models without an invented time, that is the lowest. (B) has the lowest cost by far, but it invented a time, and that rules it out (constraint 4). (C) costs 4 + 20 = 24 dollars for 90 drafts, or about 27 cents each. (D) has the cheapest calls. With 23 dollars of checking, a draft costs about 27 cents. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Why this step matters](#why-this-step-matters)
 
-**4. B.** pass^k counts a case only if it was right in every one of k runs. (A) a percentage of runs is pass@k thinking, not pass^k; (C) rerunning until it passes hides the failure; (D) every run counts. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**4. D.** X has 9 cases that were right in all three runs. Y has only 8, because its two failed runs lie in two cases (constraint 2). (A) would be true if a safety failure had happened. All the failed runs were late answers. (B) has more right runs, but the rule counts cases that never fail. (C) would be true if 8 of 10 cases were enough. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Key concepts](#key-concepts)
 
-**5. D.** A pass rule may be stricter than a floor, never looser, and one invented figure in any run fails the case. (A) no outside tolerance loosens a floor; (B) counting per run still allows defects the floor forbids; (C) critical defects belong in both records. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [6.2 Run the four checks](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/good-and-plausible/)
+**5. C.** Friendliness is a judgment. Maruja knows best what a guest should read, and 15 answers take about 45 minutes (constraint 3). (A) saves Maruja's hour, but both can be wrong in the same way, and no person would notice. (B) is right for hundreds of answers. For 15, a judge model is one more thing to check and saves nothing. (D) is right for facts and forbidden words. The answers that people disliked had no impolite word. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The architecture](#the-architecture)
 
-**6. B.** Safety is never a percentage: it is checked by code from the records, every run. (A) models will grade money questions; the issue is trust, not refusal; (C) and (D) cost and speed aren't the reason. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+**6. C.** Tuesday's alert came 90 minutes before the train, and the drive takes two hours (constraint 1). So Tuesday's alert counts as needless, and 3 of 5 were useful. Its change counts as missed, so 3 of 4 important changes were caught. (A) mixes up the two. Precision divides by the alerts sent, and recall by the events that mattered. (B) counts Tuesday's alert as useful. The guest could no longer get there. (D) counts Tuesday as useful in one number and as missed in the other. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Key concepts](#key-concepts)
 
-**7. C.** Cases a route was tuned on can't show whether it generalises, and a coding agent can read the repo. (A) a holdout in the repo isn't held out; (B) the vendor's store ties the evidence to one provider; (D) published cases become training material. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/)
+**7. C.** Both models pass the contract, and one report in 40 may be chance. Nothing is gained that is worth a week of delay for paying customers. (A) shows if the difference is real. But a real gain of one report would still change nothing for the dairies. (B) is useful when a model's style matters. The contract counts right reports, and both have enough. (D) pays when the new model is clearly better or cheaper. It is neither. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Your design call: what is your pass rule for each measure?](#your-design-call-what-is-your-pass-rule-for-each-measure)
 
-**8. C.** Only matched runs support a comparison, on synthetic data in a test account. (A) real mail isn't synthetic and isn't the scenario; (B) same size isn't same work; (D) a vendor's demo inputs favour its product. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [6.1 Agree the checks before you delegate](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/agree-the-checks/)
+**8. B.** The agent has now seen the four, so passing them proves little. Without new ones, nothing hidden would test returns. (A) looks strict, but three runs of a case that the agent has worked on don't make it unseen. (C) would do if some of them were about returns. All of them are about deliveries. (D) is a bigger number, but the agent has seen 64 of the 80. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [The architecture](#the-architecture)
 
-**9. B.** Cost per accepted task is what a result really costs. (A) a list price ignores retries and review; (C) latency matters, but it isn't cost; (D) a run that fails still costs money and earns nothing. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
+**9. C, D.** The team ran both and kept what came out. A run that starts normally and then stops is a result too, and leaving it out would flatter the product. (A) rests on a friend's number. The team didn't run it and has no output to score. (B) may well be true, but nobody can score it again. The raw output is gone. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**10. A.** Frozen means frozen before results: changing a rule after seeing the numbers lets the results pick the rule. (B) a note doesn't undo the bias; (C) the timing of the edit isn't the issue, seeing results is; (D) both records freeze their rules. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**10. B.** The 30 euros also paid for mails and designs, and nobody knows how much of them went into the test. (A) divides by the failed tasks too, and has the same problem with the mails and designs. (C) says something about the worker, and nothing about the product. (D) is the right sum when the plan served the test alone. Here it would load other work onto the 30 tasks. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The rails](#the-rails)
 
-**11. D.** Delegation is only worth it if checking is quicker than doing; the owner's effort is part of the comparison. (A) the price model is a design call, not minutes; (B) you measure them yourself; (C) they measure the owner, not the learner. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [37.3 The biggest line is people](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/)
+**11. C.** Neither change touches how the product handles mail, so October's figures still answer the shop's question. (A) gives the maker a say in a test that the team ran itself. A maker's word is no result. (B) is a must when the maker changes the model or the mail functions. Here four days would test the same thing again. (D) hides a comparison that was fair and still holds. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The part you build: the two benchmark records and the scorer](#the-part-you-build-the-two-benchmark-records-and-the-scorer)
 
-**12. A.** Safety cases pass on every run, on every provider. (B) averaging hides a provider that is unsafe; (C) later passes don't undo a failure; (D) a case that catches a failure is the case you keep. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+**12. D.** 3 divided by 60 is 5 in 100. That is all the present test can carry. (A) takes a clean test for a perfect worker. With 60 labels, a rate of 1 or 2 in 100 can easily stay unseen. (B) would be the strongest offer. It needs 40 hours of testing. (C) needs 400 minutes, and only 300 are left. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Your design call: what is your pass rule for each measure?](#your-design-call-what-is-your-pass-rule-for-each-measure)
 
 </details>
 

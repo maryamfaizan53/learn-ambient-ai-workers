@@ -39,7 +39,7 @@ Defence video: <link>   (steps 4, 9, 15 and 19)
 ## Practice
 
 Practice: 11 of 14 (1 B, 2 D, 3 A, …)
-Missed: 4 (9.3, re-read 38.2), 9 (9.6, re-read 38.6)
+Missed: 4 (Domain 9, 9.3, re-read Key concepts), 9 (Domain 9, 9.6, re-read The rails)
 
 ## Reflection
 
@@ -52,6 +52,6 @@ Missed: 4 (9.3, re-read 38.2), 9 (9.6, re-read 38.6)
 
 **Why the Decisions table first?** Your design call is written and committed before you ask Claude about it, so it is the first thing in the notes that you write. A change of mind is a new dated row, never a rewrite ([Design calls](design-calls.md)).
 
-**Why the `Practice:` lines?** The practice questions aren't graded, but the record of what you missed, and the lesson you re-read for each miss, shows you where to revise before the mocks in step 19. The [practice-questions skill](practice-questions.md) gives you both lines at the end of a step's questions.
+**Why the `Practice:` lines?** The practice questions aren't graded, but the record of what you missed, and the section you re-read for each miss, shows you where to revise before the mocks in step 19. The [step's practice page](https://panaversity.github.io/learn-ambient-ai-workers/practice/) and the [practice-questions skill](practice-questions.md) both give you these lines at the end of a step's questions.
 
 The [work-checker skill](work-checker.md) checks that the Workers' URLs, the route and the hours are filled in, that the Decisions table has this step's design call marked **Me** and that it was committed before the code, that the defence link is there where the step needs one, and that the three reflection lines are written. It reports a missing practice record as a reminder, never as a failure.

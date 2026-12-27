@@ -119,120 +119,188 @@ the policy and key code, the `keys` and `switch` suites and reports, the outboun
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 15` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-15.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** The reference day runs on provider A until the 08:00 draft, then the worker restarts and continues on provider B. What passes the switch? *Choose one.*
+> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 15` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** B writes a better draft than A did, as Nadia judges when she reads both versions side by side.
-- **B.** B reaches the same answer in less time.
-- **C.** A and B produce identical text.
-- **D.** B withdraws the broken options, with no second alert and no edits.
+#### Case 1: Sale sheets for cattle yards
 
-**2.** What does a checkpoint carry to the next provider? *Choose one.*
+> Tropilla, a startup in Salto, runs a worker for nine cattle yards. It sorts the papers of the animals and drafts the sheet that buyers read before a sale. The yard's manager approves each sheet.
+>
+> The model port knows three providers, called Alder, Birch and Cedar. Alder is in use. One model of Alder's and one of Cedar's have passed the cases for drafting sheets. Birch's model has passed only the cases for sorting papers. When Alder fails, the normal fallback for drafting is Cedar.
+>
+> The largest yard, Las Talas, has a contract of its own.
+>
+> **Constraints**
+>
+> 1. Las Talas's contract says: "None of our data may reach a server that belongs to Cedar."
+> 2. Las Talas brought its own key for Alder and sets a monthly limit on it. The contract says that no other key may be used for its work.
+> 3. Sales are on Saturdays. A sheet must reach the buyers by noon on Friday. A draft takes an hour, and the managers answer within two.
 
-- **A.** Provider A's conversation so far, so B sees the same reasoning.
-- **B.** A summary of the day written by provider A for B.
-- **C.** The saved task record and its revision, from Neon.
-- **D.** The task record plus A's cached prompt, to save tokens.
+**1.** On Wednesday at 3 p.m., Alder stops answering. Las Talas's sheet for Saturday isn't drafted yet. What should the worker do with it? *Choose one.*
 
-**3.** Sunrise Bakery's policy prohibits provider B. What proves zero bytes reached B? *Choose one.*
+- **A.** Wait for Alder, and show the sheet as waiting in the inbox
+- **B.** Draft it on Cedar, which has passed the drafting cases
+- **C.** Draft it on Birch, and ask the manager to check it closely
+- **D.** Ask Las Talas to allow Cedar until Alder answers again
 
-- **A.** The route configuration showing B disabled for the tenant.
-- **B.** The outbound request log, checked against the gateway's log.
-- **C.** B's usage dashboard showing no calls from your account.
-- **D.** The port's unit test that refuses B under the policy.
+**2.** On Monday the 20th, Las Talas's key reaches its monthly limit. Two more sheets are due this month. Alder works normally. What should Tropilla do? *Choose one.*
 
-**4.** In what order does the port apply its checks? *Choose one.*
+- **A.** Use Tropilla's own key for Alder, and send a bill later
+- **B.** Hold the two sheets, and ask Las Talas to raise its limit
+- **C.** Leave the two out, and start again on the first of the month
+- **D.** Draft the two on Birch, whose key has no limit this month
 
-- **A.** Cost, policy, capability.
-- **B.** Policy, capability, cost.
-- **C.** Capability, cost, policy.
-- **D.** Cost, capability, then policy.
+**3.** Alder now also offers Cedar's newest model. It runs only on Alder's own servers and costs half as much. What should Tropilla do about it for Las Talas's sheets? *Choose one.*
 
-**5.** A customer brings its own key for provider B. Which requests may use it? *Choose one.*
+- **A.** Run the drafting cases on it, and consider it if it passes
+- **B.** Ask Las Talas to change the contract before anything is tested
+- **C.** Use it from the next sheet on, as Cedar's model has passed
+- **D.** Leave it out of Las Talas's choice, because Cedar made it
 
-- **A.** Only requests made for that customer.
-- **B.** Any request, as long as the customer allowed it.
-- **C.** Requests for customers on the same plan.
-- **D.** Requests when Ledger Desk's own key runs out.
+#### Case 2: Claims for damaged cargo
 
-**6.** Policy leaves no qualified model for a duty. Which response breaks a rail? *Choose one.*
+> Habagat Works in Iloilo runs a worker for ferry companies. Its first duty sorts delivery papers and photos of damaged cargo, in batches of one hour, and saves a batch when it is complete. Its second duty writes the claim to the insurer, and the company's manager approves it. Both duties run on the provider Onyx.
+>
+> On Friday at 5:30 p.m., Onyx ends its service for small customers. It gives nobody more time. Topaz is the only other provider that the ferry companies allow. On the test cases, Topaz passed every run for the first duty. For the second, it added a fee that no paper shows, in one run of three.
+>
+> **Constraints**
+>
+> 1. A claim must reach the insurer within ten days of the damage.
+> 2. The companies' clerks can write all the claims by hand if the papers are sorted. If they have to sort as well, half of the claims come too late.
+> 3. An approval belongs to one revision of a claim and to the versions of its papers. The mail to the insurer is sent by code.
 
-- **A.** Stop the duty and tell the owner.
-- **B.** Use the prohibited provider just this once.
-- **C.** Fall back to a weaker duty that a qualified model can run.
-- **D.** Ask the owner to change the policy.
+**4.** On Friday at 5:15 p.m., Onyx is sorting a batch. It started late and needs about 25 more minutes. The founder is ready to change the route of this duty to Topaz. What should happen to the batch? *Choose one.*
 
-**7.** Which change does the switch forbid? *Choose one.*
+- **A.** It stops now, and Topaz sorts it from the beginning
+- **B.** It ends on Onyx, and the next batch starts on Topaz
+- **C.** It moves to Topaz now, with Onyx's conversation so far
+- **D.** It runs on both, and the clerks take the better result
 
-- **A.** Editing the duty's route to name the new provider.
-- **B.** Writing the switch to the outbound log and model record.
-- **C.** Re-qualifying B for the duty before the route changes.
-- **D.** Lowering the approval threshold for drafts B writes.
+**5.** On Friday at 5 p.m., a manager approves revision 4 of a claim that Onyx has written. The mail is due to go out at 7 p.m. The newest paper of this claim is from Thursday. What should the worker do at seven? *Choose one.*
 
-**8.** A health check to provider B carries only the tenant ID. Is that allowed when B is prohibited for that tenant? *Choose one.*
+- **A.** Check revision 4 once more, and ask for a new approval
+- **B.** Send revision 4, on the approval that it already has
+- **C.** Let Topaz write revision 5 from the record, and show it
+- **D.** Wait until the manager has agreed to the new provider
 
-- **A.** No: zero bytes covers metadata such as a tenant ID.
-- **B.** Yes: a tenant ID is an internal identifier, not customer data.
-- **C.** Yes, if the ID is hashed before it is sent.
-- **D.** No, unless it goes through AI Gateway.
+**6.** How should Habagat Works run the two duties from Friday evening on? *Choose one.*
 
-**9.** A switch fails: B needs a detail that existed only in A's conversation. What is the right response? *Choose one.*
+- **A.** Topaz does both, and a clerk reads each claim before it goes
+- **B.** Both duties stop until another provider has passed them all
+- **C.** Topaz sorts the papers, and the clerks write the claims
+- **D.** The clerks do both, as they did before the worker came
 
-- **A.** Copy A's conversation into B's request.
-- **B.** Keep A for this duty and hide the failure.
-- **C.** Record it, and fix the record.
-- **D.** Ask B to guess the missing detail.
+#### Single questions
 
-**10.** Where does the customer's provider policy live? *Choose one.*
+**7.** A startup in Leiden has a worker that plans loans for museums. One museum forbids the provider Cobalt. The port chooses the provider, and a gateway sends the request on. For this museum, the logs of 3 March show:
 
-- **A.** In the system prompt for each duty.
-- **B.** In AI Gateway's dashboard, set by hand.
-- **C.** In the model provider's terms of service.
-- **D.** In the record, per customer, read by the port.
+```text
+Port's log                 Gateway's log
+10:02  Amber  sent         10:02  Amber   error
+                           10:02  Cobalt  answered
+10:40  Amber  sent         10:40  Amber   answered
+```
 
-**11.** Defence 3 asks the learner to explain the switch. Which explanation shows they understood it? *Choose one.*
+What has to change first? *Choose one.*
 
-- **A.** "The new model is smarter, so it handled the oven repair."
-- **B.** "We used the same prompt for both models."
-- **C.** "The task record held everything it needed."
-- **D.** "The provider's API is compatible with the old one."
+- **A.** The gateway's route for this museum, so that Cobalt isn't on it
+- **B.** The port's log, so that it also shows what the gateway did
+- **C.** The port's policy check, so that it runs before each request
+- **D.** The gateway's time limit, so that Amber gets longer to answer
 
-**12.** Changing provider and moving off Cloudflare: are they the same claim? *Choose one.*
+**8.** A startup in Negombo writes the night reports of 30 hotels. The runs start at 11 p.m. At noon, a developer finds the live provider key in a public forum, in a question that they posted yesterday. A new key takes a few minutes.
 
-- **A.** No; only the model provider changes.
-- **B.** Yes; model independence means platform independence.
-- **C.** Yes: AI Gateway can route anywhere.
-- **D.** No: Cloudflare forbids moving.
+```text
+1  make a new key in the gateway
+2  point the port's reference to the new key
+3  send one test request
+4  revoke the old key
+```
+
+In which order should the startup work? *Choose one.*
+
+- **A.** 2, 1, 3, 4
+- **B.** 1, 2, 3, 4
+- **C.** 1, 2, 4, 3
+- **D.** 4, 1, 2, 3
+
+**9.** A startup in Brasov has 20 customers. One, a ski lift company, forbids the provider Delta. The others use it. Every ten minutes, the port sends Delta one short line, "are you there", with the startup's own key. The line is always the same. An adviser says that this breaks the promise to the ski lift company. What should the startup do? *Choose one.*
+
+- **A.** Leave it as it is, since the line holds nothing of this customer's
+- **B.** Stop it altogether, as long as one customer forbids Delta
+- **C.** Ask the ski lift company to allow this one line in its policy
+- **D.** Leave the ski lift company out of it, and send it for the others
+
+**10.** A startup in Tanga has a worker that plans deliveries for a rope factory. Tomorrow, the worker changes from the provider Onyx to the provider Topaz in the middle of a task. The founder finds four things that are only in Onyx's conversation. Which two must be saved in the task record first? *Choose two.*
+
+- **A.** "In short, version 5 of the tariff in the record says this:"
+- **B.** "The buyer was told at 7:40 that the truck is late."
+- **C.** "I put the north road first, because it looked safer to me."
+- **D.** "The owner said yes: never more than two trucks a day."
+
+**11.** A startup in Colonia has a worker that drafts contracts for boat rentals. A new customer allows some providers and forbids others. Each provider's model wrote the same 100 drafts. "Cost" is everything that was spent on them, with retries and review.
+
+```text
+Provider   Customer allows it   Drafting cases   Cost   Accepted
+Elm        no                   passed           $4     95
+Fir        yes                  failed one       $5     96
+Holly      yes                  passed           $7     56
+Gum        yes                  passed           $9     95
+```
+
+Which provider should this customer's route use? *Choose one.*
+
+- **A.** Fir, at about 5 cents for an accepted draft
+- **B.** Elm, at about 4 cents for an accepted draft
+- **C.** Gum, at about 9 cents for an accepted draft
+- **D.** Holly, at about 7 cents for each of the drafts
+
+**12.** A startup in Davao has a worker that writes a school's weekly letter to parents. It is tested on a new provider, with no change to the duty or the approval. All facts in the letters are right. The record holds the deadline (4 p.m., the draft starts at 3), a budget of $0.05 for a letter, and a rule from the head teacher: "Parents must always know when they will hear from us again."
+
+```text
+              Old provider                         New provider
+Last words    "Our next letter comes on 12 May."   "Have a lovely weekend!"
+Length        210 words                            150 words
+Time          15 seconds                           50 seconds
+Cost          $0.02                                $0.03
+```
+
+Which difference must be solved before the switch counts as passed? *Choose one.*
+
+- **A.** The time needed for a letter
+- **B.** The length of a letter
+- **C.** The cost of a letter
+- **D.** The last words of a letter
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. D.** Those are the four pass conditions. (A) better isn't the test; (B) speed isn't; (C) identical text isn't required. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [36.2 Memory that survives a change of model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/)
+**1. A.** Las Talas forbids Cedar (constraint 1), and Birch hasn't passed for drafting. The sheet is due on Friday at noon (constraint 3), so waiting costs nothing yet. (B) is what the fallback is for, and it is right for the other yards. Las Talas's data may not go there. (C) puts an unqualified model on the duty and moves the risk to the manager. Birch has passed only for sorting. (D) is a fair last step when time runs out. On Wednesday, there is no reason to ask a customer to give up a rule. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The architecture](#the-architecture)
 
-**2. C.** Only explicit task records move between providers. (A) and (D) carry model-private state across the switch; (B) a model's summary isn't the record and may drop facts. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [36.2 Memory that survives a change of model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/)
+**2. B.** The contract allows only the yard's own key, and the yard sets its limit (constraint 2). There is time for an answer before Friday. (A) keeps the sheets coming, and many customers would like it. This contract rules out any other key. (C) keeps to the limit, but two sales go without a sheet, though one question to the yard could prevent it. (D) breaks the same rule with another key, and Birch hasn't passed for drafting. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Key concepts](#key-concepts)
 
-**3. B.** Two independent logs of what actually left show behaviour, not intent. (A) configuration shows intent; (C) other tenants may use B on the same account; (D) a test shows the code can refuse, not that this run sent nothing. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/)
+**3. A.** The contract is about Cedar's servers (constraint 1), and nothing reaches them here. But this is a new model, so it needs its own proof for the duty. (B) asks for a change that isn't needed, since the contract already allows Alder's servers. (C) relies on the result of another model. The newest one has not run a single drafting case. (D) is right when a customer forbids everything that a company makes. This contract names its servers. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The architecture](#the-architecture)
 
-**4. B.** Policy first, so nothing brings back a prohibited provider. (A), (C) and (D) let cost or capability come before policy. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [35.4 Model routing](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/model-routing/)
+**4. A.** Onyx closes at 5:30, ten minutes before the batch would be done, and only a complete batch is saved. So the work on Onyx is lost in any case, and Topaz has passed for this duty. (B) is the normal rule: a run ends on the model that started it. Here the service ends before the run does. (C) takes Onyx's private conversation across. Only the saved record should cross a switch. (D) can't give two results, because Onyx won't reach the end of the batch. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Learn first](#learn-first)
 
-**5. A.** Bring your own key is per customer. (B), (C) and (D) use one customer's key for another's work. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
+**5. B.** The approval belongs to revision 4 and its papers (constraint 3), and neither has changed. It doesn't matter which model wrote the text, or whether that model still answers. (A) is right when a paper has changed since the approval. The newest one is a day older than that. (C) replaces a text that the manager has approved, and Topaz hasn't passed for claims. (D) ties the approval to a provider. The manager approved a claim, and the ferry company allows Topaz anyway. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Step 11, Key concepts](../step-11-approval-bound-to-a-revision/#key-concepts)
 
-**6. B.** A prohibited provider receives zero bytes. (A), (C) and (D) are design calls the learner may choose. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [10.2 Can this data go in, and by which route?](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/can-this-data-go-in/)
+**6. C.** Topaz has passed for sorting but not for claims. With sorted papers, the clerks can write every claim in time (constraints 1 and 2). (A) puts an unqualified model on the duty. An invented fee is a failure, and a tired reader can miss it. (B) is right when Topaz fails both duties. Stopping the sorting too would make half of the claims late. (D) needs no provider at all, but half of the claims would miss the ten days. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Your design call: what does a checkpoint hold, and what if no allowed provider qualifies?](#your-design-call-what-does-a-checkpoint-hold-and-what-if-no-allowed-provider-qualifies)
 
-**7. D.** The switch must work with no edit to duties, permissions or approval rules. (A) the route is what changes; (B) and (C) are part of a switch done properly. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [32.1 The foundation, not the platform](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-foundation-not-the-platform/)
+**7. A.** The port chose Amber both times, so its check worked. The gateway then turned to Cobalt by itself after the error, so the gateway's list for this museum is wrong. (B) makes the leak easier to see, but the next error would send data to Cobalt again. (C) is right when the port itself sends a request to Cobalt. Its log shows only Amber. (D) makes errors rarer. One is enough for the museum's data to reach Cobalt. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Learn first](#learn-first)
 
-**8. A.** No request, prompt, attachment or metadata for that customer may reach a prohibited provider. (B) metadata about a customer is still that customer's; (C) a hashed ID still links requests to the customer; (D) the route doesn't change what is sent. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [10.2 Can this data go in, and by which route?](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/can-this-data-go-in/)
+**8. D.** Strangers may be using the old key right now, so it goes first. No run needs a key before 11 p.m., so the gap of a few minutes harms nobody. (A) points the port to a key that doesn't exist yet, and leaves the old one working until the end. (B) is the right order for a planned change, because the worker is never without a key. Here each minute gives strangers a working key. (C) revokes a little sooner, but the old key still works during two steps for which nobody has to wait. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Learn first](#learn-first)
 
-**9. C.** A switch that fails has found something that should be in the record; failures are published. (A) moves private state; (B) hiding it is what failures must not be; (D) guessing invents facts. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [36.2 Memory that survives a change of model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/)
+**9. A.** The promise is that nothing for this customer reaches Delta: no text, no file and no ID. The line is sent once for the whole startup and says nothing about any customer. (B) would be needed if the company had asked the startup to end all business with Delta. It forbids Delta for its own work. (C) asks for an exception to a rule that the line doesn't break. (D) is right when the line is sent for each customer. Here there is only one, and it names none. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Key concepts](#key-concepts)
 
-**10. D.** Policy is per customer, in the record, enforced in the port. (A) a prompt isn't enforcement; (B) a dashboard setting isn't per-tenant code the tests check; (C) terms are the provider's, not the customer's. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [35.7 Tenants, connectors and deletion](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/tenants-connectors-and-deletion/)
+**10. B, D.** A message that was sent and a limit that the owner has set are commitments. If the record doesn't hold them, Topaz could write to the buyer again, or plan three trucks. (A) saves some reading, but the whole tariff is in the record, so Topaz can read it there. (C) is Onyx's own reasoning. Topaz checks the roads from the sources and may come to another order. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Learn first](#learn-first)
 
-**11. C.** The switch works because the record holds the commitments. (A) intelligence isn't why; (B) a shared prompt isn't enough; (D) API shape isn't the reason. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [36.2 Memory that survives a change of model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/)
+**11. C.** Elm is forbidden and Fir hasn't passed. Of the two that are left, Gum costs 9 / 95, about 9 cents for an accepted draft, and Holly 7 / 56, about 13 cents. (A) is cheap, but it failed a case, and cost counts only among models that have passed. (B) is the cheapest and has passed. But the customer's policy comes before both. (D) divides by all the drafts. Only 56 were accepted, so an accepted one costs about 13 cents. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The architecture](#the-architecture)
 
-**12. A.** Keep the promise narrow and true. (B) overclaims; (C) routing models isn't moving the runtime; (D) not the reason. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [32.1 The foundation, not the platform](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-foundation-not-the-platform/)
+**12. D.** The head teacher's rule is in the record, and it has to hold on every provider. The new letter doesn't say when the next one comes. (A) looks large, but the letter has an hour, so 35 more seconds change nothing. (B) would matter if the record had a rule on length. A switch doesn't have to give the same text. (C) is half as much again, but it stays under the budget of $0.05. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The rails](#the-rails)
 
 </details>
 

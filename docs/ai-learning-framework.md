@@ -113,7 +113,7 @@ Teaching from the steps also makes classes easier to run the same way. Every cla
 
 ## Competence first; the certificate follows
 
-This bootcamp prepares you for Domain 9 of PCSF-F, with practice questions in every step and two Domain 9 mocks, but its proof is the work: a worker that passes Ledger Desk's reference day, a live provider switch, two honest benchmark records and four defences. Preparing for the exam is a consequence of that work, not a substitute for it.
+This bootcamp prepares you for Domain 9 of PCSF-F, with practice questions in every step and two Domain 9 mocks and two full mocks, but its proof is the work: a worker that passes Ledger Desk's reference day, a live provider switch, two honest benchmark records and four defences. Preparing for the exam is a consequence of that work, not a substitute for it.
 
 ## Three rules that make it work
 

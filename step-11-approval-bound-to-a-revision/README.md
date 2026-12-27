@@ -117,138 +117,223 @@ Yours: which actions, if any, an owner may grant standing permission for (a remi
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Fourteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 11` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-11.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Nadia approves revision 2, "ask to pay Mon 8 Mar". Before the message is sent, a new bank row arrives and makes revision 3. What happens? *Choose one.*
+> 📝 **Practice for PCSF-F.** Fourteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first seven are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 11` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** The approval no longer matches, so the worker asks her again.
-- **B.** The message is sent: she approved the plan.
-- **C.** The message is sent with a note that figures changed.
-- **D.** Revision 2 is restored so that her approval still applies.
+#### Case 1: Grapes for the port
 
-**2.** What goes into the revision hash? *Choose one.*
+> Parral Systems in Curico sells a worker to fruit exporters. It prepares bookings of cold containers on ships. Every day, the packing house sends a table with a row for each lot. A booking is worked out from the rows of its lots. Grapes get only the room that cherries leave, so a grape booking also uses all cherry rows.
+>
+> The shipping line fixes the final price only in its receipt. So each item shows the ship, the lots, the containers and the list price of the whole booking. A yes also accepts a final price up to $100 above that.
+>
+> Ximena, the export manager, has given one standing grant. If a ship is cancelled, the worker may move a booking to the line's next ship without asking. That ship must sail within three days, and the whole booking may cost at most $200 more.
+>
+> **Constraints**
+>
+> 1. An approval covers the action, its details, and the rows from which the booking was worked out.
+> 2. Ximena may approve any booking. Rodrigo, the night planner, may approve bookings up to $5,000. The owner sees every item, but may approve none.
+> 3. The line charges $900 for every cancelled booking.
 
-- **A.** The model's name and the time of the run.
-- **B.** Everything the approver saw.
-- **C.** Only the amount and the payee.
-- **D.** The approver's user ID and password.
+**1.** At 10:01, Ximena approves a booking for the grapes in lots 12 and 13. Before the worker books, the new table arrives:
 
-**3.** Which is a standing grant, as step 11 defines it? *Choose one.*
+```text
+lot   fruit      old table   new table
+12    grapes     18.0 t      18.0 t
+13    grapes     21.5 t      21.5 t
+14    cherries    9.0 t      11.2 t
+```
 
-- **A.** The model's decision that an action is safe enough to skip approval.
-- **B.** A supplier's request that future payments go out automatically.
-- **C.** Nadia's narrow permission for one duty, with limits.
-- **D.** A permanent permission for all actions under 1,000.
+What should the worker do now? *Choose one.*
 
-**4.** The sandbox returns a receipt for a payment-run change. What is checked? *Choose one.*
+- **A.** Ask Ximena to approve the booking again
+- **B.** Add room for lot 14 and make the booking
+- **C.** Ask the packing house which table is right
+- **D.** Make the booking that Ximena approved
 
-- **A.** That the receipt arrived within the timeout set for the sandbox call.
-- **B.** That the model agrees the change was done.
-- **C.** That it matches what was approved.
-- **D.** That the receipt has the sandbox's logo.
+**2.** The ship of a booking with two containers is cancelled. The line's next ship sails two days later, and costs $90 more for each container. What should the worker do? *Choose one.*
 
-**5.** The role matrix doesn't list "change payment run" for the accountant role. Imran tries it. What happens? *Choose one.*
+- **A.** Move one container now, and ask Ximena about the other
+- **B.** Cancel the booking, and look for a ship of another line
+- **C.** Ask for an approval of the new ship and the new price
+- **D.** Move both containers to the next ship, and tell Ximena
 
-- **A.** It is allowed: he is a trusted adviser.
-- **B.** It is sent to Nadia to approve on his behalf.
-- **C.** It is allowed if the amount is small.
-- **D.** It is denied; anything not listed is denied.
+**3.** For another booking, the worker compares what Ximena approved with the receipt:
 
-**6.** Nadia replies "yes" on WhatsApp to an alert. What does the worker do? *Choose one.*
+```text
+              item          receipt
+ship          Lago Azul     Lago Azul
+lots          21, 22        21, 22
+containers    2             2
+price         $4,100        $4,150
+```
 
-- **A.** Treats it as approval of the current revision.
-- **B.** Treats it as approval if her phone number matches.
-- **C.** Points her to the signed-in inbox to approve.
-- **D.** Treats it as approval for amounts under the standing grant only.
+What should the worker do with this task? *Choose one.*
 
-**7.** Why does step 11 run sends and payments only in a sandbox? *Choose one.*
+- **A.** Cancel it, and book again at $4,100
+- **B.** Close it, and keep the receipt with it
+- **C.** Tell Ximena that the price doesn't match
+- **D.** Mark it as unknown, and ask the line
 
-- **A.** Sandboxes are faster than real banks.
-- **B.** Real money waits for the pilot; first the rails are proved.
-- **C.** The reference product uses a sandbox for payments too, so this keeps the match fair.
-- **D.** Real banks block AI Workers from sending payments.
+**4.** At eleven at night, a new booking with a list price of $4,600 waits for a decision. The line takes bookings for this ship until four. Ximena's plane lands at seven. What should the worker do? *Choose one.*
 
-**8.** Policy is checked when the draft is made. Why check it again at execution? *Choose one.*
+- **A.** Make the booking under the grant
+- **B.** Leave the item for Ximena at seven
+- **C.** Bring the item to Rodrigo's inbox
+- **D.** Bring the item to the owner's inbox
 
-- **A.** Because the model may have changed its mind.
-- **B.** Because the first check is only a guess.
-- **C.** Because the sandbox requires two checks.
-- **D.** Roles, grants or sources may have changed.
+#### Case 2: New prices by Monday
 
-**9.** Two approvals for the same revision arrive within a second. What prevents a double payment? *Choose one.*
+> Fanar Desk in Alexandria sells a worker to printing houses. When paper gets dearer, it prepares a price letter for each customer. Mariam, the sales lead, approves the letters in the inbox.
+>
+> This Sunday there are 64 letters, all with Monday's date. 52 go to small customers. Their text is the same, and all their prices stand in one table. The other 12 go to large customers, and each has its own text and terms. Mariam needs two minutes to check one letter, and ten minutes for the table with its text. Mariam has 45 minutes before a flight, and can't be reached until Tuesday.
+>
+> **Constraints**
+>
+> 1. All letters must be out by ten o'clock on Monday.
+> 2. The finance lead sets the highest discount. On Monday at eight, it falls from 15 to 10 percent, for all letters that are dated Tuesday or later.
+> 3. The mail service knows each letter by its key, and ignores a letter that it had before. Its list of sent letters is ready on the next morning.
 
-- **A.** The action key, which lets the action happen only once.
-- **B.** The second approval is slower, so it loses the race.
-- **C.** The model notices it has already paid.
-- **D.** Nadia is asked which approval is real.
+**5.** In which form should the worker ask Mariam for the approvals? *Choose one.*
 
-**10.** Which action fits this step's "always needs a fresh approval" list for most shops? *Choose one.*
+- **A.** One grant for all price letters, which ends on Monday evening
+- **B.** One for each of the 64 letters, with its text and its price
+- **C.** One for the table with its text, and one for each large customer
+- **D.** One for the table with its text, and a grant for the large ones
 
-- **A.** Reading the bank feed.
-- **B.** Changing the approved payment run.
-- **C.** Drafting a reminder for Nadia to review.
-- **D.** Adding an item to the work list.
+**6.** Mariam approved everything on Sunday. Three of the letters to large customers give a discount of 12 percent. What should happen to these three on Monday at nine? *Choose one.*
 
-**11.** Who records the approval, and where? *Choose one.*
+- **A.** They go out as Mariam approved them
+- **B.** They wait for an exception from the finance lead
+- **C.** They go out with a discount of 10 percent
+- **D.** They wait until Mariam has seen the new limit
 
-- **A.** The model, in its context.
-- **B.** The supplier, in a reply confirming the new date.
-- **C.** WhatsApp, which keeps the chat as a record.
-- **D.** The signed-in person, in the record.
+**7.** On Monday the worker crashes while it sends the 52 letters of the table. At 09:20 it is back, and reads its record:
 
-**12.** A standing grant lets the worker send reminders to suppliers. A reminder would say a new payment date. What happens? *Choose one.*
+```text
+sent, receipt saved              30 letters
+sent, no answer saved             1 letter (no. 31)
+not sent yet                     21 letters
+```
 
-- **A.** It needs a fresh approval, as a new date isn't a reminder.
-- **B.** It is sent, as reminders are covered.
-- **C.** It is sent: the date came from the model's options.
-- **D.** It is dropped silently, as out of scope.
+What should it do? *Choose one.*
 
-**13.** Nadia approves the 08:00 payment-run change. The worker marks the approval used, then crashes before recording the action. What should a correct design have done? *Choose one.*
+- **A.** Send the 21 letters, and leave no. 31 to Mariam
+- **B.** Look for no. 31 in the list, then send the rest
+- **C.** Ask for a new approval of the 22 letters
+- **D.** Send the 22 letters that have no receipt
 
-- **A.** Kept the approval marked used, so that no retry could act on it twice.
-- **B.** Saved the mark and the action in one transaction, so a retry acts once.
-- **C.** Asked Nadia to approve again after the restart, to be safe each time.
-- **D.** Acted first, and marked the approval used only once the action had succeeded.
+#### Single questions
 
-**14.** Nadia approved paying Metro Flour 84,000 for MF-2291. The worker now wants to pay Metro Flour 84,000 for a different invoice on the same task. What does the approval allow? *Choose one.*
+**8.** A worker in Melaka books halls for a wedding planner. The planner approves an item. It shows the hall, the day, a deposit of RM 6,000, the hall's account from the record, and the text of the mail. Before the worker pays and sends, something changes. Which two changes mean that it has to ask again? *Choose two.*
 
-- **A.** The payment, because the payee and the amount are both exactly as approved.
-- **B.** The payment, as long as it runs before the approval's time limit expires.
-- **C.** Not this one: it covers one action's hash, and another invoice changes it.
-- **D.** The payment, as long as Nadia's role still allows her to approve payments.
+- **A.** The hall sends a new offer: same price, but a shorter time to cancel
+- **B.** The record gets a new bank account for the hall, entered by the office
+- **C.** The startup moves the worker to a newer model, tested on this duty
+- **D.** The hall writes again, and asks the planner to pay as early as possible
+
+**9.** A firm in Port Harcourt repairs cold rooms, and its owner approves every action of the worker. The owner wants to give a standing grant for one kind of action. One wrong action may cost at most $50, and the grant should save as many approvals as possible. The startup has worked this out:
+
+```text
+action                          times a month   worst loss of one
+send a bill to a client               60            $900
+order parts, up to $200 each          40            $200
+move a visit within the week          25             $30
+change the text of a reminder          3              $5
+```
+
+For which action should the grant be? *Choose one.*
+
+- **A.** Send a bill to a client
+- **B.** Change the text of a reminder
+- **C.** Order parts, up to $200 each
+- **D.** Move a visit within the week
+
+**10.** A worker in Vaasa orders parts for ship engines. Its customer has a rule: an order above 10,000 euros needs the approval of two people. An order of 14,200 euros stands at revision 7. The record shows:
+
+```text
+08:02  revision 6 approved   user u-204
+08:15  revision 7 saved      new delivery date
+08:20  revision 7 approved   user u-118, phone
+08:21  revision 7 approved   user u-118, laptop
+```
+
+What should the worker do? *Choose one.*
+
+- **A.** Place the order, as revision 7 has two approvals
+- **B.** Place the order, as two people have approved it
+- **C.** Ask u-204 to look at revision 7
+- **D.** Ask both people to approve revision 7 once more
+
+**11.** A worker in Piraeus books repair places for fishing boats. On Tuesday at noon, a yard offers a place at a price that holds for 48 hours. The yard writes when it changes an offer, but not when an offer runs out. The place itself must be booked by Friday evening. The boat's owner usually answers within two days. When should the approval of this booking end? *Choose one.*
+
+- **A.** As soon as the offer changes
+- **B.** One day after it was given
+- **C.** On Friday, in the evening
+- **D.** On Thursday, at noon
+
+**12.** A worker in Fayoum orders seed for vegetable farms. It proposes 12 sacks, because the supplier sells 12 or more. A farm's owner opens the item, changes the 12 to 10, and taps "Approve". What should the worker do? *Choose one.*
+
+- **A.** Order ten sacks, and ask the supplier for an exception
+- **B.** Order 12 sacks, because the item was made for 12
+- **C.** Order nothing yet, and show why ten isn't possible
+- **D.** Order ten sacks, because the owner approved this number
+
+**13.** A worker in Ibadan plans deliveries for a furniture shop. A driver is signed in to the inbox. The driver asks it to bring a sofa to another street this afternoon, because the customer has moved. The shop's list of rights says:
+
+```text
+action                                   owner     dispatcher  driver
+change a delivery (day, place, amount)   may look  approves    may ask
+cancel a delivery                        approves  no          no
+change a price                           approves  no          no
+```
+
+What should the worker do? *Choose one.*
+
+- **A.** Prepare the change, and ask the owner
+- **B.** Make the change, as the driver has signed in
+- **C.** Refuse, as the list has no line for addresses
+- **D.** Prepare the change, and ask the dispatcher
+
+**14.** A worker in Kuching reserves a truck for a rice mill. The owner approved it at two o'clock, and the approval holds until six. The truck firm's system answers at once: "Not accepted. No reservation was made. System busy, please try later." It is now three o'clock, and neither the offer nor the item has changed. What should the worker do? *Choose one.*
+
+- **A.** Close the task as failed, and report it to the owner
+- **B.** Ask the owner to approve the reservation again
+- **C.** Send the same reservation again, under the same approval
+- **D.** Look in the firm's list first, to see if a reservation is there
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. A.** An approval binds to the revision hash; a newer source invalidates it. (B) and (C) act on a stale approval; (D) rewinding hides the new fact. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
+**1. A.** The booking was also worked out from the cherry rows, and lot 14 has changed. So a row that the approval covers is no longer the same (constraint 1). (B) changes the booking after the approval, and nobody has approved room for lot 14. (C) is for tables that contradict each other. A new day brings new weights, and this is the newer table. (D) is right when the changed row plays no part in the booking. More cherries leave less room for these grapes. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**2. B.** Everything the approver saw. (A) the model doesn't define what was approved; (C) leaves out the sources; (D) passwords are never hashed into approvals. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
+**2. D.** Two containers cost $180 more, and two days are within the three. Ximena's grant covers exactly this, so the worker may act. (A) splits a booking for no reason. The grant is about the whole booking, and both containers fit under it. (B) costs $900 (constraint 3), and nobody has approved that. (C) is right when the change goes past the grant. The grant allows $200 for the whole booking, and this one needs $180. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**3. C.** A standing grant is the owner's, narrow, per duty, with limits. (A) a model can't grant; (B) a supplier can't; (D) "all actions" is not narrow. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [7.1 Decide what it may do](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/envelope-brief-permissions/)
+**3. B.** The item shows the list price, and Ximena's yes also accepts up to $100 more. So $4,150 is inside the approval, and everything else agrees. (A) costs $900 (constraint 3) to win back $50. (C) is right when the receipt goes past what was approved. Here that begins above $4,200. (D) is right when no clear answer has come. This receipt is complete. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**4. C.** The receipt is checked against the approval. (A) timing isn't correctness; (B) the model's opinion isn't proof; (D) a logo proves nothing. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [11.1 Stop, read the record, and check it worked](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/stop-first/)
+**4. C.** Rodrigo may approve bookings up to $5,000 (constraint 2), and works at night. This is a full approval, not a way around Ximena. (A) stretches the grant. It moves a booking whose ship was cancelled, and doesn't make new ones. (B) is right when nobody else may decide. Here the ship would be lost for no reason. (D) goes to the most senior person, but the owner may approve no booking. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**5. D.** Deny by default. (A) trust isn't in the matrix; (B) the matrix doesn't route; (C) there's no unlisted exception. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/)
+**5. C.** Ten minutes and 12 x 2 minutes make 34, so Mariam can see everything that goes out. Each approval still covers exactly what was checked. (A) is quick, but letters would go out that nobody has looked at. (B) is the cleanest form, but it takes 128 minutes, and Mariam has 45. (D) saves 24 minutes that Mariam has. And the large customers' letters are the ones with terms of their own. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**6. C.** A message is never an approval. (A) and (B) can't prove which revision or who; (D) a standing grant needs no reply at all. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
+**6. A.** The worker checks the limits again before it sends. The new one is only for letters dated Tuesday or later, so 15 percent still holds for these. (B) asks for an exception from a rule that doesn't cover these letters. (C) changes terms that Mariam has approved, and nobody has agreed to 10 percent. (D) is right when the present rules forbid the letters. They don't, and Mariam can't be reached before Tuesday. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [What you will learn](#what-you-will-learn)
 
-**7. B.** Synthetic data and no real money until the pilot. (A) speed isn't the reason; (C) the match isn't about sandboxes; (D) not the reason. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [10.4 Before it leaves: who signs, and who can open it](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/when-a-human-must-sign/)
+**7. D.** Letter 31 may have gone out or not. The service ignores a letter that it had before (constraint 3), so sending it again is safe, and all are out by ten. (A) may leave one customer without a letter, and Mariam can't be reached before Tuesday. (B) is right when the service sends every letter that it gets, and its list is up to date. This list is ready on Tuesday, and the letters must be out today. (C) asks again for something that was approved. Mariam's yes still covers all 52 letters. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [The architecture](#the-architecture)
 
-**8. D.** Authority is re-checked right before a consequential action. (A) the model doesn't hold authority; (B) the first check is real, but things change; (C) not the reason. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
+**8. A, B.** The offer and the account are behind the item that the planner approved. Both are different now, although the amount is the same. (C) changes who writes the next text. This one is already written and approved, word for word. (D) brings no new fact about the hall, the day, the money or the account. A wish to be quick changes nothing. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**9. A.** An action key makes the action idempotent. (B) timing isn't a guarantee; (C) a model's memory isn't a lock; (D) both may be hers, and it doesn't matter. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/)
+**9. D.** Two actions stay under $50 for one mistake. Moving visits saves 25 approvals a month, and the reminders only 3. (A) would save the most approvals, but one wrong bill can cost $900. (B) is the safest one, but it saves only three approvals a month. (C) has a limit, and that is good practice. But one wrong order can lose four times what the owner accepts. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Your design call: which actions may ever run on a standing grant?](#your-design-call-which-actions-may-ever-run-on-a-standing-grant)
 
-**10. B.** Changing a payment run moves money; reading and drafting don't. (A), (C) and (D) are preparation, not consequential actions. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [7.3 Break the risky pair, and let the system check](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/untrusted-input/)
+**10. C.** Revision 7 has the approval of one person, given twice. The approval of u-204 is for revision 6, which had another delivery date. (A) counts devices, not people. The rule asks for two people. (B) is right when both have approved the same revision. The person u-204 hasn't seen the new date. (D) asks one person too many. The approval of u-118 for revision 7 is good. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**11. D.** Approval is evidence in the record, tied to what was approved. (A) a model's context isn't a record; (B) the supplier doesn't approve; (C) a chat isn't the record. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [33.5 Waiting for a person](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/waiting-for-a-person/)
+**11. D.** The 48 hours end on Thursday at noon, and with them the price that the owner approved. No message will tell the worker, so the end time has to do it. (A) works for a change that the worker hears about. The yard is silent when an offer runs out. (B) is a usual choice. But an approval given on Wednesday at five would still hold after the offer has ended. (C) is right when the price holds as long as the place is free. Here, the worker could book at a price that nobody has approved. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [What you will build](#what-you-will-build)
 
-**12. A.** A grant is narrow; anything beyond it needs approval. (B) and (C) stretch the grant; (D) silent drops hide work. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [7.1 Decide what it may do](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/envelope-brief-permissions/)
+**12. C.** The change makes a new version, and code checks it like any other. Ten is below what the supplier sells, so the owner has to choose again. (A) begins something new with the supplier that the owner knows nothing about. (B) buys two sacks that the owner has just taken away. (D) is right when ten passes the checks. An approval doesn't make an order possible that the supplier doesn't take. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Step 4, Key concepts](../step-04-dates-money-and-the-record/#key-concepts)
 
-**13. B.** Using an approval is one transaction: marked used and the action recorded together, so a crash leaves both or neither. (A) the approval is spent and nothing was done, so Nadia's decision is lost; (C) asking again after every crash teaches people to click yes; (D) a crash after acting and before marking lets a retry act twice. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
+**13. D.** A new street is a new place, and the first line covers that. A driver may ask for it, and the dispatcher may approve it. (A) is right for a cancelled delivery or a new price. For a change like this one, the owner may only look. (B) mixes up two things: the sign-in shows who asks, and the list says what this person may do. (C) is right for an action that no line covers. This one is there, under another word. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**14. C.** An approval covers one action hash, so a different invoice is a different action that needs its own approval. (A) the same payee and amount isn't the same action; (B) the time limit is one condition, not the scope; (D) the role check still runs, but it can't widen what was approved. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
+**14. C.** The answer is clear: nothing was reserved. The approval still holds, and it covers exactly this action, so the worker may finish it. (A) gives up at three, although the firm says "try later" and there is time until six. (B) is right when the approval has ended or something in the item has changed. Neither has happened. (D) is right when no answer came back. Here the firm has said that it made no reservation. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [The architecture](#the-architecture)
 
 </details>
 

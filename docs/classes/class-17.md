@@ -114,7 +114,7 @@ Plan about 12 to 18 hours, plus the four mocks (about 8 hours of timed sittings)
 
 **1. Finish the work** from the brief above, writing your own prompts and keeping them in `PROMPTS.md`. Step 19: work items 3 to 5, then tag `step-19-done` and push. Then go through each step's **Acceptance: tests and evals** and **Submission checklist** in its README. Record defence 4 in one take ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)) and put its link in `NOTES.md`.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code (or Codex, or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the objective of each miss).
+**2. Practice questions,** on their own page: [step 19](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-19.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the objective of each miss). Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 17.
@@ -126,7 +126,7 @@ Want more? The book's own lesson quizzes for the same steps:
 Use the practice-questions skill for the book's questions for step 19.
 ```
 
-**3. The four mocks** (step 19's readiness gate): the Domain 9 Mock A (20 questions, 35 minutes) and, at least two days later, Mock B; then Full Mock A (125 questions, 210 minutes) and, at least two days later, Full Mock B, against the gate in [step 19](../../step-19-run-it-anywhere-then-decide/README.md#the-readiness-gate-and-booking). Sit each one timed, in one sitting: in a new session with the practice-questions skill, which shows one question at a time, records your answer and gives no verdict and no help until you finish, then marks the sitting and goes through what you missed; or on paper, with every AI app closed. Never paste a mock question into a chat yourself.
+**3. The four mocks** (step 19's readiness gate): the Domain 9 Mock A (20 questions, 35 minutes) and, at least two days later, Mock B; then Full Mock A (125 questions, 210 minutes) and, at least two days later, Full Mock B, against the gate in [step 19](../../step-19-run-it-anywhere-then-decide/README.md#the-readiness-gate-and-booking). Sit each one timed, in one sitting: in a new session with the practice-questions skill, which shows one question at a time, records your answer and gives no verdict and no help until you finish, then marks the sitting and goes through what you missed; or with every AI app closed, on its own page ([Mock A](https://panaversity.github.io/learn-ambient-ai-workers/practice/mock-a.html), [Mock B](https://panaversity.github.io/learn-ambient-ai-workers/practice/mock-b.html), [Full Mock A](https://panaversity.github.io/learn-ambient-ai-workers/practice/full-a.html), [Full Mock B](https://panaversity.github.io/learn-ambient-ai-workers/practice/full-b.html)), which keeps the time and shows no answer before the end, or on paper. Never paste a mock question into a chat yourself.
 
 ```text
 Mock A

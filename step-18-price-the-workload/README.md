@@ -116,120 +116,178 @@ Yours: whether ambient duties are inside the monthly fee, an add-on, or priced p
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 18` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-18.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A shop's month runs at 3x and reaches its allowance on the 20th. On the 24th a supplier demands payment before Friday's cut-off. What happens? *Choose one.*
+> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 18` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** It is deferred to next month, like other work.
-- **B.** It is dropped, and the owner is told that the month's allowance is already spent.
-- **C.** It is handled silently, as urgent work is free.
-- **D.** It is handled, flagged, and she decides the cost.
+#### Case 1: Durian for export
 
-**2.** When does the allowance warn the owner? *Choose one.*
+> Niran's startup in Chanthaburi sells an ambient worker to packing houses that export durian. The worker reads the mails of farms, truck firms and box sellers. It warns the house when something goes wrong, and prepares an answer.
+>
+> A packing house is quiet for ten months of the year. In May and June, it works day and night. Serving one house costs Niran 300 baht in a quiet month and 4,500 baht in a harvest month.
+>
+> **Constraints**
+>
+> 1. In January, a house signs for a full year. It pays the same amount every month, and the contract can't be ended early.
+> 2. Niran wants at least 3,000 baht a year left over from each house.
+> 3. For the houses, urgent means that fruit could spoil or a truck could stand still. When a house has used up its monthly allowance, all other work waits until the next month, and the house is told.
+> 4. A truck warning must be ready within 30 minutes. At least 95 of 100 must be accepted by the house.
 
-- **A.** Every day after 50 percent.
-- **B.** Only at 100 percent.
-- **C.** Never; it defers silently.
-- **D.** Once, at 80 percent.
+**1.** Which is the lowest of these monthly prices that Niran can offer? *Choose one.*
 
-**3.** What is contribution? *Choose one.*
+- **A.** 4,750 baht
+- **B.** 1,000 baht
+- **C.** 550 baht
+- **D.** 1,250 baht
 
-- **A.** Price minus all of Ledger Desk's costs.
-- **B.** Revenue per customer per year.
-- **C.** The share of tasks the owner accepted.
-- **D.** Price minus that customer's variable cost.
+**2.** On 24 May, the allowance of one house is used up. A box seller writes: "URGENT! Five percent off all boxes, but only if you order today." What should the worker do? *Choose one.*
 
-**4.** Which number belongs in the workload model? *Choose one.*
+- **A.** Handle the mail today, and mark it as over the allowance
+- **B.** Stop all work for the house until it has paid for a larger allowance
+- **C.** Leave the mail for June, and tell the house that it waits
+- **D.** Handle the mail today, and take the cost from June's allowance
 
-- **A.** The vendor's estimate of tokens per task.
-- **B.** Review minutes from the inbox.
-- **C.** A guess at how many shops will sign up.
-- **D.** The price of a competitor's plan.
+**3.** Niran has tested four routes for truck warnings. Review is paid by the minute.
 
-**5.** At 10x volume no candidate price covers the cost. What does step 18 do about it? *Choose one.*
+```text
+100 warnings     Models   Review    Accepted   95 are ready within
+Route K         90 baht  300 baht     96         4 minutes
+Route L         40 baht  290 baht     97         50 minutes
+Route M         30 baht  240 baht     91         3 minutes
+Route N        210 baht  240 baht     98         2 minutes
+```
 
-- **A.** Raises the price until even a 10x month is covered by every plan.
-- **B.** Drops customers who reach 10x.
-- **C.** Bounds busy months with an allowance.
-- **D.** Ignores 10x as unlikely.
+Which route should write the warnings? *Choose one.*
 
-**6.** Why is a quiet month not free? *Choose one.*
+- **A.** Route N
+- **B.** Route K
+- **C.** Route M
+- **D.** Route L
 
-- **A.** The provider charges a monthly fee per tenant.
-- **B.** It still reads events to decide nothing matters.
-- **C.** The owner pays for unused alerts.
-- **D.** Cloudflare charges for idle Durable Objects.
+#### Case 2: Water for the roof tanks
 
-**7.** Where is the allowance enforced? *Choose one.*
+> Tala's startup in Irbid sells an ambient worker to companies that look after apartment buildings. The water comes by truck and is kept in tanks on the roofs. Sensors report the level of each tank every few minutes, though it often stays the same for hours. The worker sees when a tank will run dry, and prepares an order for a truck.
+>
+> Three companies have used it in a pilot. When a tank does run dry, an emergency truck comes within hours, at the same price as a planned one. In the pilot, each company needed four fewer of them a month.
+>
+> **Constraints**
+>
+> 1. The companies want to approve every order above 100 dinars themselves. For smaller ones, they say, no person is needed. A planned truck costs about 40 dinars.
+> 2. The companies pay their caretakers by the hour. Twice a day, a caretaker used to come and look at each tank. On the pilot's time sheets, a company has 60 hours less a month.
+> 3. A contract runs from 1 September to 31 August, at a price that can't change.
 
-- **A.** In code, in the trigger handler and the model port.
-- **B.** In the model's prompt.
-- **C.** In the monthly invoice.
-- **D.** In the owner's settings page only.
+**4.** Tala's records show what one company costs in a month:
 
-**8.** A deferred brief is moved to the next period. What is the owner told? *Choose one.*
+```text
+Approving orders (90)            18.00 dinars
+Reading level reports (9,400)     7.50
+Writing the orders (90)           2.10
+Runtime and storage               0.15
+```
 
-- **A.** Nothing; deferral is invisible to the owner by design.
-- **B.** That it was deferred, and why.
-- **C.** That the worker failed.
-- **D.** That they must upgrade.
+Which change lowers this cost the most? *Choose one.*
 
-**9.** Which price figure needs a date beside it? *Choose one.*
+- **A.** Let small orders go to the truck firm without an approval
+- **B.** Let a cheaper model that has passed its cases write the orders
+- **C.** Let code drop repeated levels before a model reads them
+- **D.** Let one small computer run all day, so that nothing has to wake
 
-- **A.** Every provider price used.
-- **B.** Only prices that changed this month.
-- **C.** None, as prices are public.
-- **D.** Only Ledger Desk's own plan prices.
+**5.** It is July. After several changes, models now cost 3 dinars a month for one company. The provider has just published its prices from 1 January: twice as high. What should Tala plan for models, for one company, in the next contract? *Choose one.*
 
-**10.** A buyer's calculation says the worker saves 10 hours a month. What label does that figure need? *Choose one.*
+- **A.** 72 dinars
+- **B.** 60 dinars
+- **C.** 36 dinars
+- **D.** 54 dinars
 
-- **A.** None, as it is a sales figure.
-- **B.** Measured: it is an estimate.
-- **C.** Its evidence label.
-- **D.** Documented: the owner said it in an interview.
+**6.** Tala writes down what a company saves with the worker. Which line belongs there as money? *Choose one.*
 
-**11.** Where does the chosen price go? *Choose one.*
+- **A.** The hours that caretakers don't spend on the roofs
+- **B.** The emergency trucks that have now become planned ones
+- **C.** The tenants who don't move out because of dry taps
+- **D.** The always-on assistant that isn't needed any more
 
-- **A.** Into a new billing system built for ambient work.
-- **B.** Into the provider catalog.
-- **C.** Into Ledger Desk's existing plans.
-- **D.** Into each duty's record.
+#### Single questions
 
-**12.** How does the workload model treat a failed run? *Choose one.*
+**7.** A startup in Osijek sells planning software to 150 greenhouses, for 40 euros a month. It has now built a night watch, which calls the owner when the heating fails. The watch costs the startup 9 euros a month for each greenhouse. A heating fails about twice a year. Twelve owners want the watch, and the others have staff there at night. Customers can leave after any month. How should the watch be sold? *Choose one.*
 
-- **A.** As cost that brought no accepted task.
-- **B.** As free: nothing was delivered.
-- **C.** As half a task.
-- **D.** As a refund to the customer.
+- **A.** Free until its first alarm, and then monthly
+- **B.** Inside the 40 euros, for all the greenhouses
+- **C.** As an extra with a monthly price of its own
+- **D.** At a price for each failure that it reports
+
+**8.** Kirsten's startup in Aalborg serves 14 animal clinics with an ambient worker. A vet checks each draft, and is paid for each one. The phone company sends a monthly bill for each clinic's number. One support person has a fixed salary, and time for about 40 clinics. A security firm tests the whole system once a year. Kirsten asks what one more clinic would leave over each month. Which two costs belong in the sum? *Choose two.*
+
+- **A.** The clinic's share of the yearly security test
+- **B.** The clinic's share of the support salary
+- **C.** The vet's pay for the clinic's drafts
+- **D.** The bill for the clinic's phone number
+
+**9.** Zeynab's startup in Multan serves 25 wedding halls. For each hall, models cost 90 rupees a month, and people cost 2,400. Today a provider halved the price of a good model, which could do the same work for 45. To test it on the hidden cases, Zeynab would need four working days, and each is worth about 10,000 rupees to the startup. The present model passes all its cases. What should Zeynab do? *Choose one.*
+
+- **A.** Keep the present model, and look again when there are far more halls
+- **B.** Test the new model on the hidden cases, and change over if it passes
+- **C.** Give the simple mails to the new model today, and test it on the rest
+- **D.** Run the new model beside the old one for a month, and compare them
+
+**10.** A startup in Santa Cruz watches deliveries for hardware shops. A customer pays 400 bolivianos a month, with an allowance of 300. The startup needs 100 left over from each customer. One customer writes: "I use every report, but many reach me a month late."
+
+```text
+Month        Shops   Cost of the work asked for
+May            1       110 bolivianos
+June           3       320
+July           3       345
+August         3       335
+```
+
+What should change for this customer? *Choose one.*
+
+- **A.** Nothing, because the allowance does what it was made for
+- **B.** An allowance of 350, at the same price that the customer pays today
+- **C.** A plan for three shops, with a higher price and allowance
+- **D.** Fewer reports, so that the work of a month fits into 300
+
+**11.** A startup in Hyderabad, Pakistan, sells a worker to bangle makers. Serving one workshop costs 900 rupees a month, and the startup wants to keep at least 60 percent of its price. Today a workshop pays 8,000 rupees a month to have the same checks done by hand. Workshops sign when they save at least a third of that. In a test, as many signed at 5,000 as at 2,250. Which monthly price fits best? *Choose one.*
+
+- **A.** 1,440 rupees
+- **B.** 5,000 rupees
+- **C.** 2,250 rupees
+- **D.** 6,500 rupees
+
+**12.** A startup in Esbjerg watches cool containers for thirty fish exporters. The containers send about 200 million readings a month, as many at night as by day. To wake the worker for a million readings costs 0.40 dollars. One small computer costs 35 dollars a month, and can check all the readings of all exporters. A container that gets warm must be noticed within a minute. What should receive the readings? *Choose one.*
+
+- **A.** The worker, which wakes once an hour for all of them
+- **B.** One small computer, which runs all the time
+- **C.** The worker, which wakes for every reading
+- **D.** One small computer for each exporter, which runs all the time
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. D.** Urgent events are never deferred silently. (A) and (B) drop urgent work; (C) hides the overrun. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
+**1. D.** A year costs 10 x 300 + 2 x 4,500 = 12,000 baht. With 3,000 left over (constraint 2), that is 15,000, or 1,250 a month. (A) covers a harvest month by itself. That is needed when customers can leave after any month, but these houses pay for the ten quiet months too (constraint 1). (B) covers the year's cost exactly, and nothing is left over: 12 x 1,000 = 12,000. (C) covers a quiet month with 250 baht left over, and loses far more than that in May and June. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [What you will build](#what-you-will-build)
 
-**2. D.** Warn once at 80 percent, in plain words. (A) is noise; (B) is too late; (C) deferral is always said. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
+**2. C.** No fruit spoils and no truck stands still, so this is other work (constraint 3). The sender's word doesn't make it urgent, and the house can still look at the offer itself. (A) is right for what the houses call urgent. A discount isn't. (B) would also stop a warning about a truck, and that must never wait. (D) hides that the limit was reached, and June is a harvest month that needs its own allowance. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The architecture](#the-architecture)
 
-**3. D.** Contribution is per customer, against variable cost. (A) is profit; (B) is revenue; (C) is acceptance. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [37.1 Contribution, not profit](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/contribution-not-profit/)
+**3. B.** Only K and N are fast enough and good enough (constraint 4). An accepted warning costs 390 / 96 = 4.06 baht on K, and 450 / 98 = 4.59 on N. (A) is the fastest and the best. K meets both limits too, and costs less for each accepted warning. (C) is the cheapest, 270 / 91 = 2.97 baht, but 91 accepted is below what the houses need. (D) costs less, 330 / 97 = 3.40 baht, but many warnings come after the 30 minutes. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Step 16, Key concepts](../step-16-many-models-and-the-league/#key-concepts)
 
-**4. B.** Every figure comes from a record or a dated price; review time is cost. (A) is documented; (C) is a forecast, not workload; (D) is a market price. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [37.3 The biggest line is people](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/)
+**4. A.** A truck costs about 40 dinars, so almost no order needs a person (constraint 1). Nearly all of the 18.00 dinars can go. (B) is sound, but it can save 2.10 dinars at most. (C) is a good step too, because levels often stay the same for hours. But it can save 7.50 dinars at most. It would be the best one if a person had to see every order. (D) works on the smallest line. At best, it saves 0.15 dinars. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The part you build: workload economics and the allowance](#the-part-you-build-workload-economics-and-the-allowance)
 
-**5. C.** The allowance bounds cost without dropping urgent work. (A) prices out the typical customer; (B) and (D) avoid the question. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
+**5. B.** The contract covers four months at the old price and eight at the new one (constraint 3): 4 x 3 + 8 x 6 = 60. Tala can't raise the price in January. (A) is twelve months at the new price. That fits a contract that starts in January. (C) is twelve months at today's price. It is right as long as no new price has been published. (D) is twelve months at the average of the two prices. That fits only if each price holds for half of the contract. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The architecture](#the-architecture)
 
-**6. B.** Idle cost: watching costs something, even when the answer is silence. (A), (C) and (D) aren't why. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [32.3 The model is the biggest bill](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-model-is-the-biggest-bill/)
+**6. A.** The caretakers are paid by the hour, and the time sheets show 60 hours less (constraint 2). That money really stays in the company. (B) is a clear success of the pilot. But both kinds of truck have the same price, so it is good news for the tenants, and no money for the company. (C) could be worth much, but the pilot didn't measure it. (D) counts only for a company that pays for one now. Nothing says that these companies do. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Learn first](#learn-first)
 
-**7. A.** Enforced by code, as data. (B) a prompt doesn't enforce; (C) and (D) come after the cost. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/)
+**7. C.** Few owners need it, and it costs money every month. An extra lets these twelve pay for it, in quiet months too. (A) makes the start easy, but the startup may pay for half a year before the first alarm. (B) is simple, and fits something that nearly everybody uses. Here it would cost 150 x 9 = 1,350 euros a month, for twelve owners who want it. (D) follows the result, and works when results come often. With two a year, an owner can leave before the startup has earned anything. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Your design call: how is watching priced?](#your-design-call-how-is-watching-priced)
 
-**8. B.** Deferral is said plainly. (A) hides it; (C) and (D) misstate it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [9.4 Explain what runs, and who still checks](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/explaining-value-and-limits/)
+**8. C, D.** These two grow with each new clinic. That is the cost which one more clinic brings. (A) is a real cost of the company. It is the same with 14 clinics or with 15. (B) belongs there when a new clinic means more paid support. With time for 40 clinics and only 14 there, the salary stays the same. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Key concepts](#key-concepts)
 
-**9. A.** Every price is dated, because prices change. (B), (C) and (D) leave figures undated. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/)
+**9. A.** The change would save 25 x 45 = 1,125 rupees a month, and the test costs about 40,000. It would take almost three years to pay for the test. (B) is the right order for a change that is worth making. This saving is too small to pay for the test. (C) puts a model to work before it has passed anything. A lower price is no reason for that. (D) tests on real work without any risk. But it takes time as well, for the same small saving. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Why this step matters](#why-this-step-matters)
 
-**10. C.** Every claim carries its label. (A) sales figures still need it; (B) an estimate isn't measured; (D) depends on how it was known. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**10. C.** Since June, the customer has had three shops, and every month is now over the limit. This is the new normal size, and the price has to grow with it. (A) is right when one unusual month goes over the limit. Here it is every month, and useful reports come late each time. (B) would end the waiting, but it leaves only 50 bolivianos, and the startup needs 100. (D) keeps the present price, and suits a customer who doesn't need all the reports. This one uses them all. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [What you will learn](#what-you-will-learn)
 
-**11. C.** The price lives in Ledger Desk's existing plans. (A) don't build a new system; (B) and (D) are the wrong places. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [32.4 Price your own worker](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/price-your-own-worker/)
+**11. B.** The highest price that saves a third is about 5,300 rupees, and 5,000 lost no customer in the test. It is also far above the lowest possible price, 900 / 0.4 = 2,250. (A) adds 60 percent to the cost. Of this price, the startup keeps only 540 rupees, or 37.5 percent. (C) is the lowest price that keeps 60 percent. It is right when customers can't pay more, but here it gives away 2,750 rupees for nothing. (D) keeps even more, but a workshop would save only 1,500 rupees, which is less than a third. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Learn first](#learn-first)
 
-**12. A.** Failures cost money and earn nothing; they raise cost per accepted task. (B) hides cost; (C) invents a part-task; (D) isn't the model. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
+**12. B.** To wake for every reading costs 200 x 0.40 = 80 dollars a month. The load is high and even, so one computer that is always busy does it for 35. (A) wakes far less often, but a warm container could wait almost an hour. (C) is the cheaper design when work comes seldom, with quiet hours between. Here there are none. (D) keeps the exporters well apart, but costs 30 x 35 = 1,050 dollars for work that one computer can do. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Learn first](#learn-first)
 
 </details>
 

@@ -117,138 +117,223 @@ Yours: which fields a shop owner may set in words, which have safe defaults they
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Fourteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 5` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-05.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Nadia types: "keep an eye on my suppliers". What does the worker do before the duty starts? *Choose one.*
+> 📝 **Practice for PCSF-F.** Fourteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first seven are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 5` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** Starts watching all suppliers at once.
-- **B.** Asks the model to turn her sentence into a system prompt for the duty.
-- **C.** Sends her a form with every field of the duty schema to fill in.
-- **D.** Reads the duty back in plain words for her to confirm.
+#### Case 1: Lifts in forty buildings
 
-**2.** Which of these is a field of a standing duty rather than a preference the model infers? *Choose one.*
+> Defne's startup in Izmir builds a worker for building managers. Tolga manages 40 apartment buildings and owns two duties. The repair duty reads the buildings' mailbox and drafts an order for each fault that a resident reports. The safety duty reads the same mailbox for letters from the lift inspector. It puts their dates in Tolga's brief, which comes every morning.
+>
+> In May the worker proposed a third duty: compare the cleaning firm's bills with its contract each month. Tolga declined and named 1 October as the date to ask again. On his order forms, the box "small" stands for repairs under 3,000 lira.
+>
+> **Constraints**
+>
+> 1. The worker may write to residents about their own reports without asking. Every order needs Tolga's approval.
+> 2. A paused duty does no work. What comes in for it is recorded, and Tolga sees it when the pause ends.
+> 3. Work that no duty covers becomes a proposal, and nothing starts without Tolga's yes.
 
-- **A.** The actions that need her approval.
-- **B.** The tone Nadia likes in a supplier email.
-- **C.** How often she reads the morning brief.
-- **D.** Which suppliers she trusts most.
+**1.** On 3 September Tolga writes in the signed-in chat: "From now on, leave out the small ones." What should the worker do? *Choose one.*
 
-**3.** Nadia pauses the supplier-payment duty on Friday. A supplier email arrives on Saturday. What happens? *Choose one.*
+- **A.** Ask which repairs he calls small, with two or three examples
+- **B.** Skip repairs under 3,000 lira from now on, and say so in the brief
+- **C.** Propose a separate duty for the repairs under 3,000 lira
+- **D.** Read back a new version that skips repairs under 3,000 lira
 
-- **A.** The email is read and a draft is prepared, ready for Monday.
-- **B.** The worker sends one alert to ask whether to resume the duty.
-- **C.** Nothing runs for that duty; the event is recorded, but not acted on.
-- **D.** The model decides whether the email is urgent enough to override.
+**2.** Tolga pauses the repair duty from Friday to Monday. On Saturday the lift inspector writes that they will visit building 12 on Thursday. What should the worker do? *Choose one.*
 
-**4.** Under step 5's rules, Nadia narrows the duty from "all suppliers" to "Metro Flour and Gulf Pack only". What happens to a task already open for another supplier? *Choose one.*
+- **A.** Send Tolga an alert about the visit today
+- **B.** Draft an order to the lift firm for his yes
+- **C.** List the visit in the next morning brief
+- **D.** Record the letter, and show it on Monday
 
-- **A.** It finishes under the old duty version it recorded.
-- **B.** It is deleted without trace: it is now out of scope.
-- **C.** It continues: a narrowing applies only to new events.
-- **D.** It stops at its next step, and the inbox says why.
+**3.** On 3 September the cleaning firm's bill for August comes in. It is above the contract, like the four bills before it. What should the worker do about it? *Choose one.*
 
-**5.** An instruction can't be mapped to any duty field: "be smart about cash". What should the worker do? *Choose one.*
+- **A.** Propose the monthly check again, with this bill as new evidence
+- **B.** Drop the pattern, because Tolga has already said no to it
+- **C.** List the difference in the brief, as a task of the repair duty
+- **D.** Keep the bill as evidence, and stay silent about it for now
 
-- **A.** Store it in the system prompt as a general guideline.
-- **B.** Ignore it, as it doesn't fit the duty schema.
-- **C.** Ask what she means, with examples.
-- **D.** Let the model decide how to apply it case by case.
+**4.** A resident reported a leak. Now they write to ask when the plumber comes. The order that Tolga approved says Tuesday at 10. What should the worker do? *Choose one.*
 
-**6.** Who may change the duty's quiet hours for Sunrise Bakery? *Choose one.*
+- **A.** Tell the resident that Tolga will write to them about it
+- **B.** Answer the resident that the plumber comes on Tuesday at 10
+- **C.** Draft the answer, and send it once Tolga has approved it
+- **D.** List the question in the brief, so that the office can answer
 
-- **A.** Nadia, or a role the duty allows.
-- **B.** The model, when it sees she replies late at night.
-- **C.** Any user in Ledger Desk with a support role.
-- **D.** Metro Flour, if it asks for replies before 07:00.
+#### Case 2: School trips by bus
 
-**7.** Why is a duty a versioned record and not a document in Nadia's shared drive? *Choose one.*
+> Ilham's startup in Rabat builds a worker for bus companies. When a school asks for a trip, the worker drafts an offer. One customer is Tarik Cars. Its planner, Karim, owns the offer duty there. The price for each kilometre is a field of the duty.
+>
+> Karim also plans the trips of a second customer, Oued Bus, and owns the offer duty there too. The two companies are separate. He has a sign-in and an inbox at each of them. Hanae is the director of Tarik Cars.
+>
+> **Constraints**
+>
+> 1. Karim alone can change what his duty does. The duty also lets the director stop its work for a time.
+> 2. A request keeps the rules that applied when it came in, because schools compare offers from the same day.
+> 3. The company for every change comes from the sign-in.
 
-- **A.** Runs read it, and tasks record its version.
-- **B.** Shared drives can't be read by MCP tools.
-- **C.** Documents are too long for a model's context window.
-- **D.** Versioned records are cheaper to store than documents.
+**5.** A school asks Tarik Cars for a trip of 200 kilometres:
 
-**8.** Nadia's duty says the target maturity level is 4. What does that mean for today? *Choose one.*
+```text
+2 March, 08:00   Version 6 is active: 12 dirham a kilometre
+9 March, 10:00   Version 7 is written: 14 dirham a kilometre
+9 March, 11:20   The school's request comes in
+9 March, 15:00   Karim accepts version 7
+9 March, 16:10   The worker drafts the offer
+```
 
-- **A.** The worker may execute approved actions from today.
-- **B.** Where she wants it; evidence and her yes decide when.
-- **C.** The worker skips levels 1 to 3 for this duty.
-- **D.** The model is told in its prompt to behave at level 4 from now on, for this duty only.
+What should the draft say? *Choose one.*
 
-**9.** Nadia cancels a duty. What must remain in the record? *Choose one.*
+- **A.** Both prices, for Karim to choose
+- **B.** No price, until the school asks again
+- **C.** 2,400 dirham, by version 6
+- **D.** 2,800 dirham, by version 7
 
-- **A.** Nothing; cancelling deletes the duty and every task under it.
-- **B.** Only the last version: older ones are no longer needed.
-- **C.** The model's notes about the duty.
-- **D.** Its versions and past tasks, marked cancelled.
+**6.** At noon Hanae writes in the signed-in chat: "No more offers until I have talked to Karim tonight." What should the worker do? *Choose one.*
 
-**10.** Where does the duty's tenant come from when it is saved? *Choose one.*
+- **A.** Pause the duty now, and record that Hanae did it
+- **B.** Save it as a new version, which waits for Karim's yes
+- **C.** Finish the offers of today, and pause the duty tonight
+- **D.** Tell Hanae that a duty listens only to its owner
 
-- **A.** The `org_id` field the owner fills in on the duty form.
-- **B.** The model's reading of the shop name in the duty text.
-- **C.** The verified identity of the signed-in user.
-- **D.** The first source event the duty receives.
+**7.** In his inbox at Tarik Cars, Karim writes: "Oued Bus should offer night trips as well." What should the worker do? *Choose one.*
 
-**11.** A duty includes "pay Metro Flour invoices under 50,000 without asking". What does this step do with it? *Choose one.*
+- **A.** Change nothing, and ask him to sign in at Oued Bus
+- **B.** Read back a new version of the Oued Bus duty for his yes
+- **C.** Save it at Tarik Cars, as a proposal for Oued Bus
+- **D.** Ask him to confirm the company, then change that duty
 
-- **A.** Saves it, and the worker pays under 50,000 from today.
-- **B.** Saves it as a wish; acting needs a grant later.
-- **C.** Rejects it, as standing duties can never cover payments.
-- **D.** Asks the model whether the amount sounds reasonable for a bakery of this size, then saves it.
+#### Single questions
 
-**12.** Which is the best test that a read-back is honest? *Choose one.*
+**8.** For five months, a worker's stock duty has drafted good weekly orders for Jitka's brewery in Brno, at level 3. From the delivery notes, the worker proposed a second duty: follow late hop deliveries. Jitka accepts it today and sets its target to level 3. The startup's scale:
 
-- **A.** The model rates its own read-back as accurate.
-- **B.** It is made from the saved fields, and a test compares them.
-- **C.** Nadia says it sounds right during the demo.
-- **D.** The read-back is shorter than 100 words.
+```text
+Level           The duty ...             Needed before
+1 Observe       follows and notes        the owner's yes
+2 Anticipate    warns early              its own good record at level 1
+3 Prepare       drafts for approval      its own good record at level 2
+```
 
-**13.** Over three months, Ledger Desk's worker sees Sunrise Bakery's large supplier bills arrive in the same week as payroll. No duty covers this. What should the worker do? *Choose one.*
+What should the new duty do in its first weeks? *Choose one.*
 
-- **A.** Start a new duty that lists those bills each month, and mention it in the brief.
-- **B.** Store a proposed duty with its evidence, and run nothing until Nadia accepts.
-- **C.** Send Nadia an alert right away, since a squeeze in payroll week could cost her money.
-- **D.** Nothing, because work outside every duty is out of scope and shouldn't be looked for.
+- **A.** Draft a letter to each late supplier for her approval
+- **B.** Warn Jitka early when a delivery may come late
+- **C.** Follow the deliveries, and note which ones are late
+- **D.** Wait, and follow deliveries once it has evidence
 
-**14.** Metro Flour asked for a remittance advice on Tuesday, in the mailbox the supplier-payment duty watches, and nobody has answered for two working days. What happens? *Choose one.*
+**9.** Roisin grows oysters near Galway. Before she says yes to a new duty, the founder compares three texts:
 
-- **A.** It becomes a proposed duty that waits for Nadia to accept it.
-- **B.** The worker replies to the supplier at once, as the duty covers it.
-- **C.** Nothing happens, because nobody assigned the work to the worker.
-- **D.** It becomes a task under that duty, listed in the morning brief.
+```text
+Roisin wrote:  "Write to a restaurant yourself when its delivery is late.
+              Ask me before you cancel one."
+The record:   needs approval: [write to restaurant, cancel delivery]
+Read-back:    "When a delivery is late, I write to the restaurant.
+              I ask you before I cancel a delivery."
+```
+
+What should the founder do? *Choose one.*
+
+- **A.** Correct the record, and build the read-back from its fields
+- **B.** Leave both, and ask Roisin which of the two she wants
+- **C.** Leave the record, and build the read-back from its fields
+- **D.** Correct the record, and leave the read-back as it stands
+
+**10.** A physiotherapy clinic in Medellin has these duties. Every night, the worker looks for questions that nobody has answered for two days:
+
+```text
+Duty             Status      Source
+Visit plan       active      calendar
+Supplier bills   paused      supplier mailbox
+Room use         proposed    room list
+Text reminders   cancelled   text messages
+```
+
+Which find may the worker put in the brief as a task? *Choose one.*
+
+- **A.** A therapist's note in the calendar, open for two days
+- **B.** A supplier's last reminder, open for nine days
+- **C.** A patient's text message, open for six days
+- **D.** A question in the room list about Friday, open for three days
+
+**11.** A worker for a printing house in Bandung proposes a duty when it has seen a pattern twice. It raises a question that nobody has answered after two days. After eight weeks:
+
+```text
+Proposals accepted                       4 of 24
+  pattern seen two or three times        0 of 18
+  pattern seen four times or more        4 of 6
+Raised questions that were still open    28 of 30
+```
+
+The owner has begun to skip the proposals. What should the founder change? *Choose one.*
+
+- **A.** Raise a question only after four days
+- **B.** Propose a duty only after four sightings
+- **C.** End the proposals, and keep the questions
+- **D.** Put all proposals in one monthly list
+
+**12.** At a garden centre in Sligo, Niamh owns the order duty. The duty's rule: shop staff may suggest changes, Niamh decides, and other roles may only read. Four messages arrive in the signed-in chat:
+
+```text
+1  Cian, sells plants in the shop:        "Fewer bulbs in June, please."
+2  Niamh:                                 "Leave out roses until May."
+3  Fergal, the centre's accountant:       "Stop the pots, we are over budget."
+4  Una, the owner of the building:        "Niamh agreed to order less soil."
+```
+
+Which two should the worker turn into a new version for Niamh's yes? *Choose two.*
+
+- **A.** Cian's message about the bulbs
+- **B.** Fergal's message about the pots
+- **C.** Niamh's message about the roses
+- **D.** Una's message about the soil
+
+**13.** Luz runs boat tours in Cartagena. A worker will confirm bookings for her. It reads the booking mailbox and the staff calendar, and no other source can be added this season. Luz describes the duty and adds: "Don't confirm the small boats when the waves are high." What should the worker do with this sentence? *Choose one.*
+
+- **A.** Give the sentence to the model as advice for each booking
+- **B.** Say that it can't see the waves, and leave the small boats to her
+- **C.** Ask how high the waves must be, and save her number
+- **D.** Read back the duty without this rule, and confirm all boats
+
+**14.** A firm sells pet food in two shops, one in Bursa and one in Eskisehir. Both order from the same three suppliers, and a worker will prepare the weekly orders. Each shop's manager has a budget of their own, and stops all orders in the week when the shop counts its stock. The weeks differ. How should the founder set this up? *Choose one.*
+
+- **A.** As three duties, one for each of the suppliers
+- **B.** As one duty for both shops, owned by the head office
+- **C.** As one duty for both shops, with two owners
+- **D.** As two duties, each owned by the manager of the shop
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. D.** A duty is shown back in plain words before activation; a duty the owner can't read back wasn't really given. (A) learning the scope by acting is acting without a scope; (B) a prompt isn't a duty record; (C) a raw schema isn't plain words. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [9.1 Decide what runs without you, and who does each step](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/fit-the-workflow/)
+**1. D.** Tolga's own order form says what "small" means, so the sentence fits the duty's scope. A change is still shown back before it applies. (A) is right for an instruction that the worker can't fit to a field. Here the form has already answered the question. (B) is quicker, but a change applies only after Tolga has seen it read back and said yes. (C) is for work that no duty covers. These repairs are in the repair duty now, and he wants them out. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The architecture](#the-architecture)
 
-**2. A.** What needs approval is set in the duty, by the owner, and enforced in code. (B), (C) and (D) may be learned corrections or observations, not the duty's rules. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [7.1 Decide what it may do](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/envelope-brief-permissions/)
+**2. C.** The letter belongs to the safety duty, which reads the same mailbox and isn't paused. That duty puts dates in the brief. (A) goes further than the safety duty, which uses the brief. The visit is five days away. (B) is work of the repair duty, which is paused, and nobody has reported a fault. (D) is right for mail that only the paused duty covers (constraint 2). The safety duty is still active. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Key concepts](#key-concepts)
 
-**3. C.** A paused duty doesn't run; the stop record is read before every run. (A) preparing work is running; (B) asking is an interruption the pause was meant to stop; (D) a model can't override the owner's pause. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**3. D.** No active duty covers these bills, and Tolga set 1 October for the next question. A declined proposal isn't raised again before the owner's date. (A) is what the worker may do from 1 October. Until then, the answer is still no. (B) goes too far. Tolga gave a date, so he is willing to look at it again. (C) would be right if a duty covered the cleaning bills. The repair duty covers faults that residents report. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The architecture](#the-architecture)
 
-**4. D.** A task records its duty version; after a narrowing, work outside the new scope stops at its next step and the owner is told. (A) finishing out-of-scope work ignores her change; (B) deleting hides history; (C) her change applies to work in flight too. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**4. B.** Tolga has allowed messages to residents about their own reports (constraint 1), and the date comes from an order that he approved. (A) promises a letter in Tolga's name that he knows nothing about. (C) is the rule for an order. For this kind of message, Tolga gave his permission in advance. (D) leaves the resident waiting for a fact that the worker has and may pass on. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [The architecture](#the-architecture)
 
-**5. C.** An instruction the worker can't map is clarified, not guessed at or dropped. (A) and (D) give the model a rule nobody can check; (B) ignoring her loses what she wanted. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [3.2 The first 10 percent: intent, scope, authority, review contract](https://agentfactory.panaversity.org/ai-worker-paradigm/the-10-80-10-operating-rhythm/first-10-percent/)
+**5. C.** At 11:20, version 7 was only a proposal, so the request came in under version 6 and keeps it (constraint 2). 200 x 12 = 2,400. (A) asks him to decide something that constraint 2 has settled. (B) delays an offer for which every fact is known. (D) takes the version that was active when the draft was written. The request is older than Karim's yes. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**6. A.** The owner (C) another company's staff have no say; (D) outside text can't change preferences; (or a role the duty names) changes a duty, and the change is recorded. (B) the model never edits a duty. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [7.1 Decide what it may do](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/envelope-brief-permissions/)
+**6. A.** Normally only the owner may pause a duty. This duty names the director as well (constraint 1), and Hanae is signed in and asks for a stop, not for other rules. (B) is right when someone other than the owner wants the duty to do something else. A stop doesn't wait for Karim here. (C) goes on with exactly what she wants to stop before the talk. (D) would be true if the duty named nobody else. This one lets the director stop it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The architecture](#the-architecture)
 
-**7. A.** A duty is data the application reads on every run, with versions tasks can point to. (B) MCP can read drives; (C) length isn't the reason; (D) cost isn't the reason. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [35.3 The control plane](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-control-plane/)
+**7. A.** He is signed in at Tarik Cars. The company comes from the sign-in, never from the words of a message (constraint 3). (B) is the next step once he writes from his inbox at Oued Bus. From here, it would reach into another company. (C) puts one company's plans into the record of the other. (D) still takes the company from what he types. A second message proves no more than the first. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [The rails](#the-rails)
 
-**8. B.** A target is where the duty is heading; evidence makes a level possible and the owner makes it allowed. (A) a target grants nothing; (C) each level builds on the one before; (D) a prompt can't raise a level. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**8. C.** The new duty has Jitka's yes but no record of its own, so it starts at level 1. A target says where a duty is going, not where it stands. (A) is level 3, which the stock duty has earned. Its record doesn't count for another duty. (B) is level 2. It comes when this duty has a good record at level 1. (D) would never start, because the evidence comes from following the deliveries. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**9. D.** Cancelling stops future runs; it doesn't erase evidence of what happened. (A) deleting history loses the audit; (B) old versions explain old tasks; (C) the model's notes aren't the record. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [35.7 Tenants, connectors and deletion](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/tenants-connectors-and-deletion/)
+**9. A.** The record asks for approval of every message, which Roisin didn't want. And the read-back says something different from the record, so it wasn't made from it and can be wrong again. (B) asks for something that her two sentences have already answered. (C) is right when the record holds what the owner said. This one doesn't. (D) repairs today's mistake only. A read-back that isn't made from the record can hide the next one. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The architecture](#the-architecture)
 
-**10. C.** The tenant comes from identity, never from input. (A), (B) and (D) all let input choose the company. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/)
+**10. A.** The worker looks for unassigned work only in the sources of active duties, and the calendar is the only one here. (B) looks more serious, but the owner has paused the one duty that reads this mailbox. (C) comes from a source whose duty has ended, so the worker shouldn't be reading it. (D) comes from a source that only a proposed duty names. A proposal starts nothing. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The rails](#the-rails)
 
-**11. B.** Permissions to act are granted and checked later (C) a standing grant may be possible later; (D) the model doesn't set limits; (step 11), only in a sandbox; a duty records the wish. (A) there's no real money and no grant yet. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [7.1 Decide what it may do](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/envelope-brief-permissions/)
+**11. B.** All 18 proposals from weak patterns were declined, and 4 of the 6 from strong ones were accepted. A higher threshold removes the noise and keeps what is useful. (A) would be right if staff had answered most questions on the third day. Here 28 of 30 were really open. (C) also throws away the four duties that the owner wanted. (D) sends the same 18 weak proposals, only later. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**12. B.** If the read-back is made from the record, a test can prove they match. (A) self-rating isn't evidence; (C) one demo isn't a test; (D) length says nothing about accuracy. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/)
+**12. A, C.** The role decides here. Cian is shop staff and may suggest, Niamh may decide, and each change is still read back for her yes. (B) has a good reason behind it. At Ledger Desk an accountant may propose changes, but this duty's rule lets only shop staff do so. Fergal can talk to Niamh, who may then ask for the change. (D) reports what Niamh is said to have agreed. Only Niamh herself can bring that in. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The rails](#the-rails)
 
-**13. B.** Work outside every duty becomes a proposal, stored with status `proposed`, `proposedBy: "worker"` and the events that suggested it; nothing runs until the owner accepts it. (A) a duty the worker gives itself widens its own authority; (C) a pattern over months belongs in the brief, not an interruption; (D) finding work nobody assigned is wanted, as a proposal. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**13. B.** Neither source shows the waves, so the worker can't keep this rule. Luz has to know that, and the small boats stay with a person who can look at the sea. (A) hides the gap. The model doesn't see the waves either, and nobody could check what it did. (C) is the usual way to make a vague word exact. But a number doesn't help when nothing can be compared with it. (D) would be right if the sentence were only a wish about style. Here it drops a safety limit without a word to her. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Your design call: how much can a duty say?](#your-design-call-how-much-can-a-duty-say)
 
-**14. D.** Work inside a duty becomes a task under that duty's rules: it goes in the brief, not an alert, unless a deadline is at risk. (A) a proposal is for work outside every duty; (B) a reply is an action under the duty's approval rules, not something discovery does on its own; (C) finding unassigned work in a duty's own sources is what discovery is for. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**14. D.** Each manager must be able to stop their own orders while the other shop goes on. That needs a duty with its own scope and owner for each shop. (A) splits the work by supplier, while budgets and pauses go by shop. (B) is simpler, and it is right when one person sets the rules for both. Here a pause would also stop the other shop. (C) lets one manager pause or change the orders of the other. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The part you build: duties](#the-part-you-build-duties)
 
 </details>
 

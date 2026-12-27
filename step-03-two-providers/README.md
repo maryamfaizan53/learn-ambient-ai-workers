@@ -121,120 +121,207 @@ Yours: the qualification rule per duty (which cases, how many runs, what counts 
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 3` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-03.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A developer adds a quick call to a provider's SDK in the trigger handler, "just to classify the email". What catches it? *Choose one.*
+> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 3` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** The provider, which rejects calls that don't come through AI Gateway.
-- **B.** Code review, if the reviewer happens to notice the new import.
-- **C.** The architecture check that CI runs.
-- **D.** The outbound request log.
+#### Case 1: Windows cut in Lodz
 
-**2.** What does the provider catalog record for each model? *Choose one.*
+> Szybka Rama builds a worker for window makers in Poland. At Marta's workshop in Lodz it has two duties. One sorts each mail into orders, questions and complaints, and passes on any size in the text to the saw. The other reads the width and height from a drawing and sends them to the saw.
+>
+> All model calls go through one port. It uses provider A today. Provider B is cheaper, and its models have passed the tests for both duties. Many drawings arrive as crooked photos, and every model reads more sizes wrongly on those. A developer has found PhotoLine, a free library that straightens them. PhotoLine measures the edges of the paper and turns the photo by simple geometry, inside the worker.
+>
+> **Constraints**
+>
+> 1. A drawing shows the address of a home. Marta's contract allows drawings, and anything made from them, at provider A only.
+> 2. Nobody looks at a size between the worker and the saw. A window with a wrong size is thrown away.
+> 3. An order must be read by the end of the next working day. Provider A has never been down for more than three hours.
 
-- **A.** Only the model ID, as prices change too often to record.
-- **B.** The vendor's marketing name.
-- **C.** The exact model ID, its price and abilities, dated.
-- **D.** The model's benchmark score, copied from the vendor's own published leaderboard.
+**1.** On Monday at 10:00, provider A stops answering. Three drawings that came in this morning are waiting. What should the port do? *Choose one.*
 
-**3.** Why does step 3 need two *independent* providers, not two models from one provider? *Choose one.*
+- **A.** Return them to Marta, to be read by hand
+- **B.** Send them to provider B, and log the change
+- **C.** Cut off the addresses, and use provider B
+- **D.** Keep them, and try provider A again later
 
-- **A.** Two models from one provider can't be compared on the same cases.
-- **B.** One outage or one customer's ban removes both models.
-- **C.** Independent providers are always cheaper than a provider's second model.
-- **D.** Pi AI can only route one model per provider through each Worker.
+**2.** A small model of provider A costs a tenth of the present one. In the tests it put all 60 mails into the right group. It made two mistakes: once in a drawing and once in a mail, it read 1,248 mm as 1,284 mm. What may it run? *Choose one.*
 
-**4.** A model passes every case for the morning brief but invents a date in one payment case. What does qualification decide? *Choose one.*
+- **A.** The sorting of mails, but not the reading of drawings
+- **B.** Neither duty, until it copies every size correctly
+- **C.** Both duties, with code that refuses impossible sizes
+- **D.** Both duties, with every tenth size read a second time
 
-- **A.** It may run both duties: it passed most of the cases.
-- **B.** It may run neither duty until the vendor releases a new version.
-- **C.** It may run the payment duty.
-- **D.** It may run the brief, not the payment duty.
+**3.** The developer wants to use PhotoLine for the drawings. Where should the worker call it? *Choose one.*
 
-**5.** What does the outbound request log record, and when? *Choose one.*
+- **A.** In a small service beside the worker
+- **B.** Nowhere, as models can turn photos
+- **C.** In the code that receives the photo
+- **D.** In the port, with a row in its log
 
-- **A.** What each request held and where it went, before it leaves.
-- **B.** The model's answers, written after each response arrives.
-- **C.** Only the failed requests, written down when a provider returns an error code.
-- **D.** A daily total of tokens per provider, written at midnight UTC.
+#### Case 2: Roses for February
 
-**6.** On Cloudflare, how does the worker reach a third-party model without holding the provider's key? *Choose one.*
+> Bustani Post builds a worker for rose farms near Naivasha. In the evening, buyers in Europe send their orders by mail. At night the worker turns each mail into one line of the packing list, with the colour, the length and the number of stems. The packers start at 05:00 and need the whole list.
+>
+> Each duty names one exact model version, and a model may run a duty only after it has passed the duty's tests. A full test takes two weeks. One version from provider A has read the orders since August.
+>
+> **Constraints**
+>
+> 1. The night's work starts at 22:00. There are 420 mails, read one after the other. All must be read by 04:00, so that buyers can still answer questions.
+> 2. From 1 to 14 February, nothing in the worker may change. The farms earn a third of their year in these two weeks.
+> 3. Each buyer has signed a standing order. Its number of stems counts if a mail gives none. Buyers answer other questions within the hour, also at night. A guessed number has once cost a farm its best customer.
 
-- **A.** Through a Worker secret holding the key, read by the port at call time.
-- **B.** Through Neon, where the key is stored encrypted beside the policy.
-- **C.** Through AI Gateway, which stores the credential the request uses.
-- **D.** Through the provider's SDK, with the key set in cloudflare.config.ts.
+**4.** One buyer writes: "Red, 60 cm, for Friday please." The model's answer has no number of stems, so the port refuses it. Where should the worker get the number? *Choose one.*
 
-**7.** A route runs 10 cases: 8 accepted, 2 failed. All 10 cost money; review took 20 minutes. How is cost per accepted case computed? *Choose one.*
+- **A.** From the last order that the buyer has sent
+- **B.** From the buyer, by a question in the night
+- **C.** From the model, by sending back the error
+- **D.** From the standing order in the farm's records
 
-- **A.** All 10 runs' cost plus the review's, divided by 8.
-- **B.** The cost of the 8 accepted runs only, divided by all 10 of the attempts.
-- **C.** The cost of all 10 runs, divided by 10.
-- **D.** The cost of the 8 accepted runs, divided by 8.
+**5.** Four models have passed the tests for reading orders:
 
-**8.** A new version of a model appears under the same name. What does the catalog do? *Choose one.*
+```text
+Model   Seconds for one mail   Cost of one accepted line
+P       8                      5 cents
+Q       25                     3 cents
+R       45                     2 cents
+S       55                     1 cent
+```
 
-- **A.** Point the name at the new version.
-- **B.** Use the newest version for the morning brief and the old one elsewhere.
-- **C.** Remove the model until the vendor publishes a changelog for it.
-- **D.** Keep the pinned ID until the new one qualifies.
+Which model should read the orders at night? *Choose one.*
 
-**9.** The port picks a model for the supplier-payment duty. In what order are the rules applied? *Choose one.*
+- **A.** Model R
+- **B.** Model Q
+- **C.** Model S
+- **D.** Model P
 
-- **A.** Cost first, then capability, then the customer's policy.
-- **B.** Capability first, then cost, then policy.
-- **C.** Whichever order gives the lowest cost per accepted task.
-- **D.** Policy first, then capability, then cost.
+**6.** On 20 January, provider A writes that the version in use will be switched off on 25 February. A newer version is ready, but not tested here. Provider B's model has passed the tests, but costs twice as much. What should the team do? *Choose one.*
 
-**10.** Why does step 3 ask the learner to pin model IDs, not use a provider's "latest" alias? *Choose one.*
+- **A.** Test the newer version now, and change on 15 February
+- **B.** Wait until 14 February is over, then test and change
+- **C.** Test the newer version now, and change after the test
+- **D.** Change to provider B's model by the end of January
 
-- **A.** Aliases cost more per token than pinned IDs do.
-- **B.** An alias can change the model without evidence.
-- **C.** Pi AI doesn't accept aliases in its model registry.
-- **D.** A pinned ID gets a faster answer from the provider's servers than an alias does.
+#### Single questions
 
-**11.** Where do the step's provider keys live during local development? *Choose one.*
+**7.** A startup in Porto plans trips for taxi firms with a model from North AI. Last month North AI was down for five hours, and no trip was planned. The team wants a route for such hours. All four of these have passed the tests:
 
-- **A.** In `cloudflare.config.ts`, under the variables for the dev mode.
-- **B.** In `.dev.vars`, which is git-ignored and stays on your machine.
-- **C.** In `.dev.vars.example`, so classmates can run the step.
-- **D.** In `.env.local`, committed so CI can run the live tests.
+```text
+Route   Model                      Who runs it                      1,000 trips
+1       North AI's largest model   North AI                         $9
+2       North AI's present model   Easy API, which passes each      $6
+                                   call on to North AI
+3       an open model              East Cloud                       $7
+4       West Lab's model           West Lab                         $12
+```
 
-**12.** A learner's qualification rule says a model qualifies after one clean run of each case. What is the risk? *Choose one.*
+Which two routes would have helped? *Choose two.*
 
-- **A.** One clean run proves little; high-risk cases need k of at least 3.
-- **B.** One run is too slow: qualification should be done in parallel.
-- **C.** One run costs too much: every case should be sampled instead.
-- **D.** One run is fine: a model gives the same answer every time.
+- **A.** Route 2, at 6 dollars
+- **B.** Route 4, at 12 dollars
+- **C.** Route 1, at 9 dollars
+- **D.** Route 3, at 7 dollars
+
+**8.** A startup in Takoradi matches delivery slips to orders for cocoa warehouses. A scanner reads the printed code on each slip, and twelve lines of code find the order. This has worked for all 5,000 slips so far. The team now chooses a tested model for each duty. A small one passes the tests for the slips and would cost 2 dollars a month. How should the slips be matched? *Choose one.*
+
+- **A.** By the code, with the model as a check on it
+- **B.** By the small model, as it passed the tests
+- **C.** By the model, with the code as a check on it
+- **D.** By the twelve lines of code, with no model
+
+**9.** A startup in Hanoi reads booking mails for river cruises. It can use two providers. Some dates come out wrong. Each customer's country is stored in the account.
+
+```text
+Customer   In the mail       Provider A   Provider B
+Paris      4/5/2027          2027-05-04   2027-05-04
+Boston     4/5/2027          2027-05-04   2027-05-04
+Boston     April 5, 2027     2027-04-05   2027-04-05
+
+In Boston, people write the month first.
+```
+
+Where should the team correct this? *Choose one.*
+
+- **A.** In provider B's adapter, by turning dates round
+- **B.** In the schema, by allowing one date format only
+- **C.** In the duty, by using the customer's country
+- **D.** In the route, by naming a stronger model
+
+**10.** A startup in Poznan reads claims for a bicycle insurer. Two models have passed the tests. Yesterday the price of model K fell by half. For 100 claims, the figures are now:
+
+```text
+Model      Calls   Checking by a person   Accepted
+K          $5      $6                     80
+L (used)   $8      $4                     90
+```
+
+What should the team do? *Choose one.*
+
+- **A.** Test K once more, and then change to it
+- **B.** Stay with L, and note K's new price
+- **C.** Give half of the claims to each model
+- **D.** Change to K, which has the lower total
+
+**11.** A startup in Iquitos tests a model on fuel bills of river boats. It has 14 of 20 cases right. A stronger model costs five times as much. The team's notes on the 20 cases:
+
+```text
+Cases              Pages of the bill   Input tokens   Total
+14 right cases     1                   about 900      correct
+cases 3, 7, 8      2                   about 900      missing
+cases 12, 15, 19   2                   about 900      missing
+```
+
+What should the team do next? *Choose one.*
+
+- **A.** Keep the model for bills of one page only
+- **B.** Test the stronger model on the 20 cases
+- **C.** Tell the model to look at every page
+- **D.** Repair the tool that passes on the pages
+
+**12.** A startup in Tamale still calls models from four places in its code. Moving one place into its port takes a day. The port can refuse a provider for one customer. Tomorrow a contract with Volta Foods starts, and it forbids provider B for all of Volta's papers. Only today is left.
+
+```text
+Place in the code      Provider   Sends                        Calls a day
+sort incoming mails    A          mails of all customers       900
+translate public menus B          public menus                 400
+read delivery notes    B          notes of all customers       30
+write sales reports    A          the startup's own sales      12
+```
+
+Which place should move today? *Choose one.*
+
+- **A.** Read delivery notes
+- **B.** Write sales reports
+- **C.** Sort incoming mails
+- **D.** Translate public menus
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. C.** Only the model port talks to a model, and a CI check enforces it. (A) a direct key works fine with most providers; (B) a review may miss it; a check doesn't; (D) a call that skips the port never reaches its log. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [15.10 Architecture is the control](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)
+**1. D.** The contract leaves only provider A (constraint 1), and the orders have time until Tuesday evening (constraint 3). (A) would be right if an order were due before provider A could be back. (B) is what a second provider is for. This customer's contract forbids it for drawings. (C) removes the address, but a cut drawing is still made from the drawing, and the contract covers that too. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Learn first](#learn-first)
 
-**2. C.** A dated, exact catalog is what qualification and cost are computed from. (A) prices are recorded with their date because they change; (B) a marketing name can point to different versions; (D) a vendor's score is documented, not your evidence. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+**2. B.** Both duties pass sizes on to the saw, and nobody sees a wrong one before it is cut (constraint 2). (A) is right when sorting copies no number. This duty also passes on the sizes that customers write in their mails. (C) catches a size of 12 metres. But 1,284 mm is a normal size, so it would pass. (D) would find one mistake in ten at best. The other windows are already cut. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Key concepts](#key-concepts)
 
-**3. B.** Independence is what makes a switch or a prohibition survivable. (A) two models can be compared anywhere; (C) price varies; independence isn't about cost; (D) Pi AI routes many models. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [32.1 The foundation, not the platform](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-foundation-not-the-platform/)
+**3. C.** The port is for calls to models. PhotoLine is ordinary code, and no photo leaves the worker. (A) suits a program that the worker can't run. This one runs inside it. (B) would save a library, but the models make more mistakes on crooked photos. (D) is right for a library that sends the photo to a model behind the scenes. This one sends nothing. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The part you build: the model port](#the-part-you-build-the-model-port)
 
-**4. D.** Qualification is per duty: a model earns the duties whose cases it passes. (A) a critical defect isn't averaged away; (B) failing one duty doesn't disqualify it from another it passed; (C) a checking model is still guessing; dates are code's job. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/)
+**4. D.** The buyer has signed that the standing order counts when a mail gives no number (constraint 3). So the worker looks it up, and nobody has to guess or ask. (A) may come close, but it is a guess. Nobody has agreed that the last order counts. (B) is right for something that no record answers. The buyer has answered this one in advance. (C) helps when the model has missed something that is in the text. Here it isn't there. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The rails](#the-rails)
 
-**5. A.** Written before the request leaves, it is how you later prove what went where, including zero bytes to a prohibited provider. (B) answers alone don't show what was sent; (C) successful requests matter most for the proof; (D) a daily total can't show which tenant's data went where. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/)
+**5. A.** From 22:00 to 04:00 there are 21,600 seconds for 420 mails, about 51 each. R is the cheapest model that fits, and it is ready at 03:15. (B) would be safe too, but it costs half as much again as R, and R is ready in time. (C) needs 23,100 seconds and ends at 04:25. That is before the packers start, but too late for the last answers from buyers. (D) is the fastest, but nobody waits for a single line at night. It costs more than twice as much as R. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Learn first](#learn-first)
 
-**6. C.** Pi AI routes third-party models through AI Gateway, which holds the credential, so the Worker holds no provider key. (A) a Worker secret still means the Worker holds the key; (B) Neon holds key references, never keys; (D) the config file is committed to the fork. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
+**6. A.** The test ends on 3 February, inside the two weeks in which nothing may change (constraint 2). The version in use works until 25 February. (B) starts too late. A test from 15 February would end on 1 March, four days after the old version stops. (C) would be the normal way. This test ends on 3 February, and nothing may change then. (D) keeps to the rule and is tested, but it pays double for a change that nothing forces before 25 February. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [Key concepts](#key-concepts)
 
-**7. A.** Every variable cost, failed runs and review included, divided by the cases that passed. (B) and (C) divide by attempts, which flatters a route that fails; (D) leaves out the failures and the review. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
+**7. B, D.** Only these two run on machines that don't belong to North AI. (A) has another name and a good price, but its calls still end at North AI. (C) helps if one model has a fault. When the whole provider is down, its largest model is down too. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [What you will learn](#what-you-will-learn)
 
-**8. D.** Models are pinned; a new version is a challenger that must qualify. (A) an unpinned name changes the worker without evidence; (B) any duty's switch needs qualification first; (C) a changelog is documented, not proof. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+**8. D.** The code has never failed at this task, so a model can add only cost and new mistakes. (A) brings alarms to look at each time the model is wrong, about matches that were right. (B) is fair for a task that needs reading. A printed code doesn't. (C) is a good pattern when the model proposes something that code can't find. Here the code finds it alone. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Learn first](#learn-first)
 
-**9. D.** A prohibited provider must be removed before anything can bring it back; then the model must be able to do the duty; then cost decides. (A) and (B) let cost or capability outrank a customer's policy; (C) cost can't override policy. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [35.4 Model routing](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/model-routing/)
+**9. C.** Both providers make the same mistake, and only with customers who write the month first. The account shows who they are. (A) is the place for something that one provider does differently. Here the two agree in every line. (B) already holds: every answer has the same format, also the wrong one. (D) can't help, because the text alone doesn't say what comes first. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The part you build: the model port](#the-part-you-build-the-model-port)
 
-**10. B.** What runs must be what qualified. (A) price isn't the reason; (C) and (D) aren't the problem; the problem is an unannounced change. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/)
+**10. B.** K costs 11 dollars for 80 accepted claims, about 13.8 cents each. L costs 12 dollars for 90, about 13.3 cents each. (A) is needed when the model has changed. Only its price has, and L is still cheaper for each accepted claim. (C) spreads the risk of a failure, but every claim that goes to K costs more. (D) compares 11 with 12 dollars, but K's total brings ten accepted claims fewer. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Key concepts](#key-concepts)
 
-**11. B.** Secrets go in git-ignored files and secret stores, never in a committed file. (A) the config file is committed; (C) the example file is committed and holds placeholders only; (D) a committed file is public in a fork. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [23.10 Where is each person's token kept?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-vault-per-person-and-company/)
+**11. D.** A bill of two pages gave the model no more text than a bill of one. So the second page never reached it. No model can read a page that it didn't get. (A) is a way to start today, but it leaves the longer bills undone. The model isn't what fails on them. (B) is the next step when the model has everything and still reads it wrongly. (C) helps with a model that overlooks a page. This one was given only the first. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Learn first](#learn-first)
 
-**12. A.** A few clean runs prove little about a model that varies; high-risk cases run at least three times. (B) and (C) speed and cost aren't the risk; (D) models aren't deterministic. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**12. A.** This is the only place that would send Volta's papers to provider B tomorrow. (B) is a small and safe place to begin. It has nothing to do with tomorrow's contract. (C) is the busiest place and holds Volta's mails. They go to provider A, which the contract allows. (D) sends the most to provider B, but the menus are public and don't belong to Volta. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The rails](#the-rails)
 
 </details>
 

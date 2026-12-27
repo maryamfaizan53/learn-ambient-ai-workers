@@ -80,7 +80,7 @@ Yours: which kinds of correction the worker may keep (about suppliers? about tim
 3. The `memory` suite, then `src/memory/`, with the replay of earlier cases before a correction is used.
 4. The day's token bill, reconciled with AI Gateway.
 5. The matched run with the reference product, recorded with its permissions and evidence label.
-6. Verify at four levels ([how](../docs/agentic-app-verification.md)): write your own oracle cases first, then have Claude replay the day on staging, drive a real browser to the inbox at 07:30, 08:30 and after a restart as your test user (you sign in), compare it and the records with the answer key and your cases, and stop at the mismatches before changing code. Write `VERIFICATION.md`.
+6. Verify at four levels ([how](../agentic-app-verification.md)): write your own oracle cases first, then have Claude replay the day on staging, drive a real browser to the inbox at 07:30, 08:30 and after a restart as your test user (you sign in), compare it and the records with the answer key and your cases, and stop at the mismatches before changing code. Write `VERIFICATION.md`.
 7. Record your defence.
 
 #### Evidence to commit
@@ -116,7 +116,7 @@ Plan about 8 to 12 hours. Short of time? See [what to cut first](../semester-edi
 
 **1. Finish the work** from the brief above, writing your own prompts and keeping them in `PROMPTS.md`. Step 09: work items 3 to 7, then tag `step-09-done` and push. Then go through each step's **Acceptance: tests and evals** and **Submission checklist** in its README. Record defence 2 in one take ([SUBMITTING, section 10](../../SUBMITTING.md#10-defend-your-project)) and put its link in `NOTES.md`.
 
-**2. Practice questions,** with the practice-questions skill, in a new session of Claude Code (or Codex, or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the objective of each miss).
+**2. Practice questions,** on their own page: [step 9](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-09.html). Answer each one on your own first, then read the answer and the reasons. At the end, the page gives you the step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the objective of each miss). Or practise with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). It gives you the same lines, and Claude or Codex also answers your questions:
 
 ```text
 Practice questions for class 8.

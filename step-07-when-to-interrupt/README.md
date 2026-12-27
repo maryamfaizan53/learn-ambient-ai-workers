@@ -109,129 +109,225 @@ the labels and key version, the rules, the `alerts` suite and report, the maturi
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 7` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-07.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A supplier confirms an order that matches the agreed terms. What does the interruption rule say? *Choose one.*
+> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 7` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** Alert Nadia, so she knows the order is confirmed.
-- **B.** The next brief, or nothing; it isn't material.
-- **C.** Ask the model whether she would want to know.
-- **D.** Send it to the accountant instead of to Nadia.
+#### Case 1: Nine greenhouses in January
 
-**2.** At 23:30 a bank notice says the payroll transfer for tomorrow failed. Nadia's quiet hours are 22:00 to 07:00. What may happen? *Choose one.*
+> Yasemin grows tomatoes in nine greenhouses near Antalya, and a startup's worker watches them. It reads the thermometers and the buyers' mail. At 06:30 it sends a brief, which she reads at once.
+>
+> Below 4 degrees, the plants are damaged after two hours. Greenhouses 1 to 5 have heaters that start by themselves. In 6 to 9, Yasemin has to walk over and light a stove, which takes her fifteen minutes. Buyers usually want an answer to an offer by 08:00, and she needs ten minutes for one.
+>
+> **Constraints**
+>
+> 1. Quiet hours are 22:00 to 06:00. Only the class "frost" may break them: less than 4 degrees in a greenhouse where a person must light the stove. At other times, she wants an alert for what can't wait for the brief.
+> 2. A lit stove needs an hour to bring a greenhouse above 4 degrees.
+> 3. An alert is in time if she can still prevent the damage.
 
-- **A.** An alert, if the urgent class in her rule covers it.
-- **B.** Nothing until 07:00: her quiet hours have no exceptions at all.
-- **C.** A brief at 23:30 with every item from the day.
-- **D.** An alert to every member of the shop's team.
+**1.** At 05:40 a buyer offers a high price for nine tonnes. This buyer needs the answer by 06:35. What should the worker do? *Choose one.*
 
-**3.** A worker sends 20 alerts in a week, all useful, but misses 3 of 8 material events. What does this show? *Choose one.*
+- **A.** Alert her at 06:00, before the brief goes out
+- **B.** Alert her now, as the offer will not wait long
+- **C.** Put the offer first in the brief at 06:30
+- **D.** Ask the buyer for time until 08:00
 
-- **A.** High precision, low recall.
-- **B.** High recall, low precision: it catches everything, but it is noisy about it.
-- **C.** Both are high.
-- **D.** Both are low, as it sent too many alerts.
+**2.** At 02:10, the thermometer in greenhouse 3 shows 3 degrees. The heater there reports that it has been running since 02:05. What should the worker do? *Choose one.*
 
-**4.** Why are events labelled material or not by a person before the precision and recall are computed? *Choose one.*
+- **A.** Alert her at once, but ask her only to look at it
+- **B.** Alert her at 06:00, when her quiet hours have ended
+- **C.** List it in the 06:30 brief, and send nothing before
+- **D.** Alert her at once, because the plants are at risk
 
-- **A.** So the model can learn the labels during the run.
-- **B.** So the scorer runs faster on a smaller set.
-- **C.** So the measure has a key the worker didn't write.
-- **D.** So the alerts can be sent on to that same person, who reviews each one.
+**3.** In January there were four nights with frost in greenhouses 6 to 9. No other alerts were sent.
 
-**5.** A duty prepares good morning briefs but has only been tested on two days. Which maturity level does the evidence support for drafting supplier messages? *Choose one.*
+```text
+Night    Greenhouse   Below 4 degrees from   Alert at
+3 Jan    7            01:00                  01:05
+9 Jan    6            02:20                  03:50
+17 Jan   8            23:30                  23:40
+28 Jan   9            04:00                  -
+```
 
-- **A.** Level 3 for messages, as the briefs show it anticipates well.
-- **B.** Level 4 for messages, if Nadia says she trusts the worker.
-- **C.** None yet for messages: the evidence is two days of briefs.
-- **D.** Level 2 for messages, one step below the briefs.
+Which recall should the startup report for these nights? *Choose one.*
 
-**6.** What does level 2, Anticipate, require as evidence? *Choose one.*
+- **A.** 2 of 3
+- **B.** 2 of 4
+- **C.** 3 of 4
+- **D.** 3 of 3
 
-- **A.** An exact approval or a standing grant, and a receipt.
-- **B.** Raising it in time, with misses and false alarms counted.
-- **C.** Answers with source links and no access beyond scope.
-- **D.** Corrections with provenance, expiry and a way to reverse them.
+#### Case 2: Closed roads in the mountains
 
-**7.** The worker meets level 4's evidence for the reminder duty. Nadia hasn't granted it. What may it do? *Choose one.*
+> Valentina's startup in Manizales builds a worker for a delivery firm. It reads the road office's notices of closed roads. A model marks each notice as material or routine. Then code applies the interruption rule of Camilo, the dispatcher, who owns the duty.
+>
+> So far, the worker has only sent alerts. Camilo phones the drivers himself and sends them another way. He finds the new routes on the map. At the end of May, Valentina wrote version 4 of the rule, from the alerts that had gone wrong that month.
+>
+> **Constraints**
+>
+> 1. Camilo wants an alert for a closed road if a truck will reach it in one to four hours. When it is closer, the driver has already heard about it on the radio.
+> 2. A new version of the rule must pass on 20 labelled days that played no part in making it. It may miss no material event, and at least 8 of 10 alerts must be material.
+> 3. Camilo labels the days himself, at the end of each month.
+> 4. A detour of more than 30 minutes costs extra wages. Paula, who owns the firm, approves this money, and she has given that right to nobody.
 
-- **A.** Execute reminders.
-- **B.** Execute one reminder as a test, then ask her.
-- **C.** Ask the model to judge whether she would object.
-- **D.** Keep preparing and asking.
+**4.** The model marks a notice as material. A truck will reach the closed road in 35 minutes. What should happen? *Choose one.*
 
-**8.** How does the maturity scale differ from the autonomy ladder of lesson 7.1? *Choose one.*
+- **A.** The driver gets the alert directly, instead of Camilo
+- **B.** Camilo gets a question: should this go to the driver?
+- **C.** Camilo gets an alert at once, with the truck's position
+- **D.** No alert goes out, and the task keeps the reason
 
-- **A.** They are the same scale, with different names for each level.
-- **B.** The scale is for managers who run a team, and the ladder is only for the builders.
-- **C.** The ladder applies to people; the scale applies to AI Workers.
-- **D.** The ladder limits actions; the scale measures a duty's initiative.
+**5.** It is 1 July, and version 3 is still in use. The results so far:
 
-**9.** Nadia gets an alert at 08:00 for MF-2291, then the facts change at 08:30. What should the inbox show at 08:30? *Choose one.*
+```text
+Line   Labelled days   Version   Events caught   Alerts material
+1      1 to 20 April   3         11 of 11        11 of 13
+2      1 to 20 May     4         9 of 9          9 of 10
+3      1 to 20 June    4         8 of 8          8 of 10
+```
 
-- **A.** The same task, at a new revision, with an update but no new alert.
-- **B.** A second alert on the same task, so that she knows the options have changed.
-- **C.** A new task for the oven repair, with its own alert.
-- **D.** Nothing until she opens the first item.
+Which line decides if version 4 may be used? *Choose one.*
 
-**10.** A learner's interruption rule is "alert on everything above 10,000". The labelled week shows low precision. What is the honest next step? *Choose one.*
+- **A.** Lines 2 and 3, as they cover forty days
+- **B.** None, as version 4 needs days new to it
+- **C.** Line 2, where it had its best result
+- **D.** Line 3, where 8 of 10 is just enough
 
-- **A.** Raise the threshold until precision looks good, then report that.
-- **B.** Change the rule in a new version, and re-measure on held-out days.
-- **C.** Remove the low-precision days from the labelled set.
-- **D.** Ask the model to drop alerts it thinks are unimportant.
+**6.** Since July the worker has also sent trucks another way, each time after the yes that it needed. In October Camilo writes: "From now on, do this without asking me." The record so far:
 
-**11.** Where is a duty's maturity level recorded? *Choose one.*
+```text
+Detour                Trucks   Route changed   Arrived as
+                               by Camilo       planned
+up to 30 minutes      31       0               31
+more than 30 minutes  28       0               28
+```
 
-- **A.** In the model's prompt, so it behaves at that level.
-- **B.** In Nadia's memory, as she grants each level in person.
-- **C.** In the provider catalog.
-- **D.** In a maturity record with the evidence for it.
+What should the worker do from now on? *Choose one.*
 
-**12.** On a labelled day with no material events, the worker sent one alert. How is recall reported? *Choose one.*
+- **A.** Ask Camilo about every detour, as an action needs a new yes
+- **B.** Send trucks alone up to 30 minutes, and ask Paula above that
+- **C.** Send trucks alone up to 30 minutes, and ask Camilo above that
+- **D.** Send trucks alone on every detour, as it has made no mistake
 
-- **A.** 0 percent, as nothing material was caught.
-- **B.** 100 percent, and precision 100 percent too.
-- **C.** Undefined; precision is 0 of 1.
-- **D.** 1 of 1, as one alert was sent.
+#### Single questions
 
-**13.** The worker saves MF-2291's task, its first revision and its alert in one transaction, and crashes halfway through. What does Nadia's inbox show after the restart? *Choose one.*
+**7.** A firm in Plzen rents out scaffolding. Its manager checks every alert at the desk, in 3 minutes. An hour of work costs 600 crowns. Events must be handled the same day, and a missed one costs 4,000 crowns on average. The founder has tested two rules on the same labelled month:
 
-- **A.** The task alone, with no revision, until the worker fills it in.
-- **B.** Nothing from that run; the redelivered event saves all three together.
-- **C.** The alert alone, since telling Nadia in time matters more than the record.
-- **D.** The task and its revision, with the alert sent once it restarts.
+```text
+          Material events caught   Alerts sent   Alerts material
+Rule A    10 of 10                 40            10
+Rule B    8 of 10                  8             8
+```
+
+Which rule should the firm use? *Choose one.*
+
+- **A.** Rule B, with a longer brief each morning
+- **B.** Rule B, as none of its alerts is useless
+- **C.** Rule A, as its extra alerts cost less
+- **D.** Neither, as each one fails on one number
+
+**8.** Hicham's startup in Agadir watches cold rooms for fish traders. In 30 test days, the owner labelled every event before the run. All the rooms stayed cold, and the worker sent no alert. A trader asks: "Can I sleep well with this?" What should Hicham do first? *Choose one.*
+
+- **A.** Add days with failures from a test file, and run them
+- **B.** Add 30 more normal days, to double the test period
+- **C.** Show the trader the 30 days and their zero alerts
+- **D.** Give the trader precision and recall for the 30 days
+
+**9.** Sinead plans weddings in Limerick. Her duty says: one alert for each problem, and one more message if her choices change. At 14:00 an alert tells her that the tent for Saturday is cancelled and that two other firms are free. At 14:20, one of the two raises its delivery fee by 20 euro. She hasn't opened the item yet. What should the worker do? *Choose one.*
+
+- **A.** Leave the item as it is, until she has opened it
+- **B.** Save a new revision, and send no message about it
+- **C.** Save a new revision, and send an update on the task
+- **D.** Open a second task, with an alert of its own
+
+**10.** A dive centre on Bali wants to know at once when a maker recalls equipment that is on a boat today. In a test, the worker marked all four recalls correctly and sent four alerts:
+
+```text
+Mail came   Alert sent   Boat left
+07:05       08:00        07:30
+09:10       10:00        11:00
+12:40       13:00        12:55
+14:20       15:00        16:00
+```
+
+What should the founder change? *Choose one.*
+
+- **A.** Start the worker with each mail that comes in
+- **B.** Give the model more examples of such mails
+- **C.** Alert the centre about every mail from a maker
+- **D.** Send each alert to the boat's guide as well
+
+**11.** Petra tests a worker for shoe repair shops in Zlin on 20 days. Before she computes precision and recall, she reads her notes:
+
+```text
+Days 1 to 10    labelled by the shops' owner before the run
+Days 11 to 20   labelled by Petra, beside the list of alerts
+Day 4           van for 12:00 cancelled at 09:00, alert at 13:30,
+                counted as caught
+Day 8           worker's mail connection failed during the run,
+                a cancelled order missed, counted as missed
+Day 13          nothing material, no alert, counted as quiet day
+```
+
+Which two changes does she have to make? *Choose two.*
+
+- **A.** Give day 13 a recall of 100 percent, as it was correct
+- **B.** Label days 11 to 20 again, without the alerts in sight
+- **C.** Count the cancelled van of day 4 as a missed event
+- **D.** Take day 8 out, since the worker could read no mail
+
+**12.** A furniture maker in Semarang gets too many alerts. Last month:
+
+```text
+Kind of event         Alerts   Material
+Wood comes late       9        8
+Price change          16       1
+Customer complaint    3        3
+```
+
+The one price that mattered was for teak. It rose by 3 percent, and an offer with teak ended that same evening. What should the next version of the rule say? *Choose one.*
+
+- **A.** Alert only on prices that rise by more than 10 percent
+- **B.** Alert on a price that is in an offer ending today
+- **C.** Let the model choose the price changes that matter
+- **D.** Move all the price changes to the morning brief
+
+**13.** A blood laboratory in Casablanca has three cold rooms. At 15:10, rooms 1 and 2 report that they have no power. In the same minute, room 3 reports that its door has stood open for ten minutes. Ghita, who runs the laboratory, can start a generator for rooms 1 and 2. The door has to be closed by hand, and samples spoil after half an hour. How should the worker tell her? *Choose one.*
+
+- **A.** With three alerts, one for the task of each cold room
+- **B.** With one alert about the power, and the door in the brief
+- **C.** With two alerts, one about the power and one about the door
+- **D.** With one alert, which lists all three rooms and their faults
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. B.** Only material events (C) the rule is set by the learner's design call, not a model's guess; (D) moving noise to someone else is still noise; (a payment, a supplier or the close at risk) interrupt. (A) an alert for routine news is noise. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**1. A.** An offer may not break the quiet hours, which end at 06:00 (constraint 1). An alert then leaves her 35 minutes, while the brief would leave her five for an answer that takes ten. (B) is right for an offer that comes after 06:00. At 05:40, only the class "frost" may wake her. (C) is right for buyers who wait until 08:00, as they usually do. For this one, she would read it too late. (D) writes to a buyer without her yes, about a deadline that she can meet. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [The part you build: the interruption rules](#the-part-you-build-the-interruption-rules)
 
-**2. A.** Only the urgent class may break quiet hours, as the owner defined it. (B) quiet hours have a defined exception; (C) a brief isn't an urgent alert; (D) alerting everyone widens the interruption. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**2. C.** The heater is running, so nobody has to light a stove, and the event is outside the class "frost" (constraint 1). (A) still wakes her. A softer text doesn't change the rule. (B) gives her nothing to do half an hour before the brief. (D) is right for greenhouses 6 to 9, where she has to act within the hour. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Key concepts](#key-concepts)
 
-**3. A.** Precision is about what it sent; recall about what it caught. Missing 3 of 8 is low recall. (B) reverses them; (C) ignores the misses; (D) volume isn't precision. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**3. B.** On 9 January, damage began at 04:20, so the stove had to burn by 03:20 and the alert had to come by 03:05. The one at 03:50 was too late (constraints 2 and 3), and on 28 January there was none. (A) leaves out 28 January. A material event without an alert belongs in the number below the line. (C) counts the alert of 9 January, which came when the plants couldn't be saved any more. (D) counts the alerts that were sent for frost. That says something about precision, not about what was missed. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Key concepts](#key-concepts)
 
-**4. C.** Without labels made apart from the worker, it would be grading itself. (A) labels aren't training data during a run; (B) and (D) aren't the reason. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
+**4. D.** The rule leaves out roads that are less than an hour away (constraint 1). The model's mark is a proposal, and the rule on the duty decides. (A) tells the driver what the radio has said, and nobody has allowed the worker to write to drivers. (B) is an interruption too, about something that Camilo has already decided. (C) is right for a truck that needs an hour or more. This driver knows already. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [The architecture](#the-architecture)
 
-**5. C.** The scale is judged per duty and per behaviour, on evidence for it; two days of briefs say nothing about messages. (A) good briefs are evidence for briefs; (B) trust isn't evidence; (D) a level still needs its own evidence, even a lower one. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**5. D.** Version 4 was written at the end of May, from the mistakes of that month. So the June days played no part in it, and there it meets both parts of the rule (constraint 2). (A) mixes a fair test with days that version 4 already knew. (B) would be right if only the May days had been run. The June days are new to it, and they are labelled. (C) shows version 4 on the days from which it was made. A good result there was to be expected. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [What you will build](#what-you-will-build)
 
-**6. B.** Level 2 is about spotting risk early and measuring interruptions. (A) is level 4; (C) is level 0; (D) is level 5. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**6. B.** The record is good for both kinds, but a yes covers only what its giver may decide. The extra wages of a longer detour are Paula's decision (constraint 4). (A) was right until now. For the short detours, there is a record and a standing yes from the duty's owner. (C) is right when the longer detours have a weaker record. Here the record is good, and Camilo can't approve the wages. (D) has the evidence on its side, but nobody with the right to do so has allowed the longer ones. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [The ambient worker: keep the worker, change the model: How much initiative it has earned: the maturity scale](../docs/ambient-worker.md#how-much-initiative-it-has-earned-the-maturity-scale)
 
-**7. D.** Evidence makes a level possible; the owner makes it allowed. (A) and (B) act without permission; (C) a model can't grant authority. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**7. C.** Rule A sends 30 needless alerts: 90 minutes, or 900 crowns. Rule B misses two events, which cost about 8,000. (A) adds reading time and catches nothing on the day itself. (B) would win if a miss were cheap. Good precision alone hides the two events that were lost. (D) asks for a perfect rule. Both numbers have a price here, so the two rules can be compared. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Your design call: when may the worker interrupt Nadia?](#your-design-call-when-may-the-worker-interrupt-nadia)
 
-**8. D.** A duty can be at level 3 and still have every send at "execute with approval". (A) they answer different questions; (B) and (C) aren't the distinction. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [7.1 Decide what it may do](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/envelope-brief-permissions/)
+**8. A.** No room failed, so recall is undefined: nothing could be caught or missed. A trader sleeps well only if a failure would wake them, and only days with a failure can show that. (B) makes the same result stronger, but still contains no failure. (C) shows half of the answer: the worker stays quiet when all is well. (D) is right when the days hold events that could be caught or missed. Here both numbers are undefined. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [What you will build](#what-you-will-build)
 
-**9. A.** Two notifications in all, on one task: the 08:00 alert and the 08:30 update. The revision changes inside the task, and no second alert is sent. (B) a second alert for the same task is noise; (C) it's the same decision; (D) the item must show the current revision when opened. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**9. B.** She still has the same two firms to choose from, so her rule asks for no second message. The item shows the new fee when she opens it. (A) would show her an old price at the moment when she decides. (C) is right when a new fact takes away or adds a choice. The new fee does neither. (D) splits one decision into two, and interrupts her for 20 euro. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**10. B.** A rule changed after results must be tested on days it wasn't tuned on. (A) tuning to the measured days overfits; (C) dropping data hides the problem; (D) moves the rule into a model nobody can check. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/)
+**10. A.** Two of the four alerts came after the boat had left. The worker looks at its mail only on the hour, so the time is lost before it starts. (B) helps when mails are marked wrongly. Here all four were marked correctly. (C) adds needless alerts, and they would still wait for the next full hour. (D) reaches one more person, but at 08:00 and 13:00 as before. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Step 6, The part you build: triggers](../step-06-triggers-once-per-event/#the-part-you-build-triggers)
 
-**11. D.** The level is a record backed by evidence, readable by code. (A) a prompt can't enforce a level; (B) a grant is recorded, not remembered; (C) the level belongs to the duty, though a model switch must keep it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [35.3 The control plane](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-control-plane/)
+**11. B, C.** Labels made next to the alerts may just repeat what the worker did. And an alert at 13:30 can't help with a van that was due at 12:00. (A) invents a number. With no material event, recall is undefined, and the day already counts as a quiet day. (D) would make the result look better. The worker's own source failed during a valid run, and the shop would have lost the order. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Key concepts](#key-concepts)
 
-**12. C.** Recall's denominator is zero, so it is undefined; precision is 0 of 1, a false alarm. (A) invents a share; (B) precision is 0 of 1, not 100 percent; (D) confuses alerts with material events. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**12. B.** The teak price mattered because of the offer that ended that day. The new rule keeps this alert and drops the other kinds of price change. (A) sounds strict, but it would have dropped the one price that mattered, with its 3 percent. (C) gives up a rule that people can read and code can check. (D) removes the same noise, but the teak price would have come the next morning, after the offer had ended. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [What you will learn](#what-you-will-learn)
 
-**13. B.** One transaction saves all three or none, and the event isn't `done`, so the retry saves the task, revision and alert once. (A) a task with no revision can't be shown or approved; (C) every notification links to exactly one task; (D) a half-saved set is what the transaction prevents, and a late alert could go out twice. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**13. C.** Rooms 1 and 2 have one cause and need one action. The door has its own, so there are two tasks, and each has its alert. (A) is right when each room needs its own action. Rooms 1 and 2 need one generator. (B) is right for a door that can wait. These samples spoil within half an hour. (D) is right when one cause stands behind all three reports. Here the door would be hidden in news about the power. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
 </details>
 

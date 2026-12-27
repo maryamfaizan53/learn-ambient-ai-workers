@@ -127,129 +127,189 @@ Yours: which of Nadia's duties run on a schedule, which on events and which on b
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 6` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-06.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Metro Flour's 08:00 email arrives twice, once at 08:01 with the same Message-ID. When is the duplicate caught? *Choose one.*
+> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 6` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** After the model reads both, by comparing the two drafts it wrote.
-- **B.** When Nadia sees two items in her inbox and dismisses one.
-- **C.** At the end of the day, when the scorer checks for repeated alerts.
-- **D.** Before any model call, by the event key already being recorded.
+#### Case 1: Ice before sunrise
 
-**2.** Cloudflare Queues deliver each message at least once. What does that mean for the consumer? *Choose one.*
+> Wayan's startup in Denpasar sells a worker to ice plants on fishing islands. Captains order ice by mail, a day ahead or during the night. The subject holds the boat's number and the day, and the rest is free text. At 05:30 the worker sends the plant's manager a brief with the orders of the day.
+>
+> The power company sends notices of planned cuts, in free text. They come at any hour, and the last ones at about 05:25. The worker compares them with the plan for the day.
+>
+> **Constraints**
+>
+> 1. At 06:00 the manager starts the machines from the brief. Nothing can be added after that, and nobody looks at the brief of an earlier day.
+> 2. A boat takes ice once a day. Many captains have two boats and write for both from the same address.
+> 3. A captain who gets no answer writes again, often in other words.
 
-- **A.** Every write it makes must be idempotent, as duplicates will come.
-- **B.** Messages may be lost, so each one is sent twice by the producer.
-- **C.** Order is guaranteed, so a later event always follows an earlier one.
-- **D.** A duplicate is rare enough to log and skip without a check.
+**1.** The worker is down from Monday at 22:00 to Wednesday at 05:00. What should it send the manager when it is back? *Choose one.*
 
-**3.** What makes up the event key? *Choose one.*
+- **A.** One brief at 05:30, with the orders for Wednesday
+- **B.** Nothing, until the manager says which briefs to send
+- **C.** One brief at once, with the orders for both days
+- **D.** The missed brief at once, marked late, and the next one at 05:30
 
-- **A.** The email subject and the time it arrived.
-- **B.** The tenant, the duty and the source's own event ID.
-- **C.** A hash of the model's own short summary of the event.
-- **D.** The supplier's name and the invoice amount.
+**2.** Two mails about the same order must not open two tasks. What should the worker compare, before any model call? *Choose one.*
 
-**4.** The draft reply and its inbox entry must be saved together. Why? *Choose one.*
+- **A.** The boat's number and the text
+- **B.** The ID that the mail service gives
+- **C.** The sender's address and the day
+- **D.** The boat's number and the day
 
-- **A.** So the model writes them in a single call.
-- **B.** So Nadia receives one notification instead of two.
-- **C.** So a crash can't leave one without the other.
-- **D.** So the inbox can show the draft without a second database read.
+**3.** Wayan tests four ways to read the notices of the power company, each on the same 60 notices:
 
-**5.** The worker was down from 07:00 to 09:00 and missed the 07:30 brief. What happens when it returns? *Choose one.*
+```text
+                   Right      Cost a day   Time for a notice
+Code with rules    41 of 60   $0.00        less than a second
+Model A            60 of 60   $0.02        up to 9 minutes
+Model B            60 of 60   $0.11        up to 10 seconds
+Model C            60 of 60   $0.64        up to 6 seconds
+```
 
-- **A.** The brief is skipped; the next one runs tomorrow at 07:30.
-- **B.** The missed brief runs once, marked late, with no duplicate.
-- **C.** Every scheduled run: the last success runs, one per minute missed.
-- **D.** Nadia is alerted that the worker was down and asked what to do.
+Which one should the worker use? *Choose one.*
 
-**6.** Why does every intended action get an action key? *Choose one.*
+- **A.** Model C, at $0.64 a day
+- **B.** Model B, at $0.11 a day
+- **C.** Code with rules, at $0 a day
+- **D.** Model A, at $0.02 a day
 
-- **A.** So that one intended action can't happen twice.
-- **B.** So the model can refer to actions by a short name in its prompts.
-- **C.** So the inbox can sort actions by the time they were planned.
-- **D.** So each action is billed once to the customer's monthly allowance.
+#### Case 2: Costumes after the last night
 
-**7.** On a quiet day with 30 routine events and no material ones, which idle cost is the target? *Choose one.*
+> Alzbeta's startup in Olomouc builds a worker for a house that rents costumes to theatres. When a costume comes back, the scanner at the door sends an event with photos. The worker studies the photos for damage, which takes up to eight minutes. The theatre's driver waits at the door to sign for any damage, but never longer than 20 minutes. If the worker finds damage, it saves a fee and drafts a letter to the theatre.
+>
+> Then the costume is cleaned and photographed again, and the worker checks the fee against the new photos. The owner of the house, Zdenek, finds the drafts in his inbox and decides on each one.
+>
+> **Constraints**
+>
+> 1. When the two sets of photos differ, the later one counts, because many stains disappear.
+> 2. Zdenek opens his inbox on Fridays. He wants no messages about it on other days or in the evening.
+> 3. A claim without a decision ends on the evening of its 14th day, and the theatre pays nothing.
 
-- **A.** The same as a busy day.
-- **B.** Zero, as events on a quiet day are not processed at all.
-- **C.** Whatever the cheapest model costs for 30 full runs.
-- **D.** Small: most events end before any model call.
+**4.** A run crashed at the start. The next run took over only when the lease of the first one had ended, after 60 minutes. The queue delivers an unfinished event again every minute. Which lease should Alzbeta set? *Choose one.*
 
-**8.** Two shops use the same bank and receive a bank row with the same row ID. What keeps the events apart? *Choose one.*
+- **A.** 10 minutes
+- **B.** Half an hour
+- **C.** 15 minutes
+- **D.** 5 minutes
 
-- **A.** The model notices the shop name in the row.
-- **B.** The tenant is the first part of every event key.
-- **C.** Row IDs are globally unique across all banks.
-- **D.** The second shop's row is processed one minute later.
+**5.** It is Friday evening. Zdenek has decided on every draft except two. One is 4 days old, and the other is 14 days old today. What should the worker do with them? *Choose one.*
 
-**9.** Which duty fits a schedule better than an event trigger? *Choose one.*
+- **A.** Leave both open, and remind him this evening
+- **B.** Leave both open until he comes back next Friday
+- **C.** End both, since he has seen them and passed on
+- **D.** End the older one, and leave the other one open
 
-- **A.** Reacting to a supplier's payment demand.
-- **B.** Noticing a large bank withdrawal.
-- **C.** Sending the 07:30 morning brief.
-- **D.** Handling Nadia's reply to a draft.
+**6.** The worker studied the photos from the door and saved a fee of 900 crowns. Then it crashed, before it wrote the letter. After the restart, the record also holds the second set of photos. One stain is gone in it. What should the worker do? *Choose one.*
 
-**10.** Nadia approves a revision at 10:15. What kind of trigger continues the task? *Choose one.*
+- **A.** Show Zdenek the two sets, and let him set the fee himself
+- **B.** Take the saved fee, and write the letter that is missing
+- **C.** Study the second set, and save the result as a new revision
+- **D.** Study the first set once more, to see if the fee is right
 
-- **A.** A resume after the approval.
-- **B.** A schedule that checks every hour for approvals.
-- **C.** A new source event, handled just as if the approval had arrived as an email.
-- **D.** A missed wakeup, recovered when the worker next starts.
+#### Single questions
 
-**11.** A learner dedupes Metro Flour emails by invoice number. A real second email asks about a new invoice with the same number by mistake. What does this show? *Choose one.*
+**7.** Grainne in Killybegs sells fish at an auction in Iceland. It opens at 09:00 local time, and Iceland never changes its clocks. Irish clocks move one hour in spring and in autumn. Grainne wants a price brief one hour before the auction opens. How should the duty store the time? *Choose one.*
 
-- **A.** Invoice numbers are always unique, so the supplier's error can be ignored.
-- **B.** Dedupe should be done by the model.
-- **C.** What counts as the same event is a design call to test.
-- **D.** Dedupe should be turned off for suppliers, who rarely send twice.
+- **A.** As 08:00 in Grainne's time zone
+- **B.** As 08:00 in Iceland's time zone
+- **C.** As two duties, for summer and winter
+- **D.** As an event, at the auction's first price
 
-**12.** Where is the event key recorded? *Choose one.*
+**8.** A worker watches an ice rink in Erzurum. The booking page sends an event for each booking, confirmation and cancellation. The cooling plant sends the temperature of the ice every ten minutes. Which two duties also need a check by the clock? *Choose two.*
 
-- **A.** In the model's context.
-- **B.** In a log file the scorer reads at the end of the day.
-- **C.** In the Durable Object's in-memory map for the tenant.
-- **D.** In the business record, with a unique constraint.
+- **A.** Say when the ice is warmer than minus 3 degrees
+- **B.** Say when a club cancels less than a day before its hour
+- **C.** Say when a school hasn't confirmed two days before its visit
+- **D.** Say when the cooling plant has sent nothing for an hour
 
-**13.** The worker claims a bank event at 08:01 and crashes before marking it done. The queue redelivers it at 08:02 and again at 08:20. The lease is five minutes. What should happen? *Choose one.*
+**9.** A taxi firm in Tangier reads card payments from its bank's feed. The bank sometimes sends a row twice. When it corrects a row, it sends a new one that names the old one:
 
-- **A.** Both copies are dropped, because a key for that same event is already recorded.
-- **B.** The 08:02 copy runs it again at once, because the first run never finished.
-- **C.** The 08:02 copy does nothing; the 08:20 copy reclaims it and finishes it once.
-- **D.** Both wait until a person clears the event, because a crash is a safety stop.
+```text
+Received   ID     Amount   Card   Replaces
+09:14      7101   45.00    22     -
+09:14      7102   45.00    22     -
+09:15      7101   45.00    22     -
+09:20      7103   54.00    22     7102
+```
+
+Which payments should the worker count? *Choose one.*
+
+- **A.** One only, which is 7103
+- **B.** Three: 7101, 7102 and 7103
+- **C.** Two: 7101 and 7102
+- **D.** Two: 7101 and 7103
+
+**10.** Andres's startup in Cali runs a worker for each customer. On a Sunday without any events, one customer cost as much as on a busy day. The log:
+
+```text
+Starts of "check for replies"    1,440
+Briefs sent                           1
+Model calls                           1
+Hours asleep                          0
+Tasks that wait for a reply           2
+onWake handler                      set
+Warnings                           none
+```
+
+What should Andres change first? *Choose one.*
+
+- **A.** Add a handler that lets the worker sleep as it waits
+- **B.** Let a reply wake the worker, and remove the check
+- **C.** End the two waiting tasks, and reopen them on Monday
+- **D.** Move the daily brief to a model with a lower price
+
+**11.** Ketut owns two small hotels on Lombok. Each is a company of its own and a customer of the same worker product. The laundry sends one mail to both hotels: from Monday, it collects at 06:00. Both copies have the same message ID. What should the worker do? *Choose one.*
+
+- **A.** Open one task, and stop the second copy as a repeat
+- **B.** Open a task for each hotel, in that hotel's record
+- **C.** Open one task for Ketut, which both hotels can see
+- **D.** Open no task until Ketut says which hotel is meant
+
+**12.** A pottery in Safi sells to shops that often have several unpaid invoices. The worker sends a reminder 7 days after an invoice is due, and a firmer one after 14 days. Neither may go out twice, even after a crash. What should the action key hold, besides the company? *Choose one.*
+
+- **A.** The shop, and the day of the reminder
+- **B.** The invoice that the reminder is about
+- **C.** The invoice, and first or second reminder
+- **D.** The invoice, and the minute of sending
+
+**13.** A spa hotel in Karlovy Vary sets the prices for all open dates again each morning at 05:45. At 02:10 a travel agent asks by mail for an offer. The manager must approve every mail that goes out. Her quiet hours are 21:00 to 06:00, and she reads her inbox at 06:30. What should the worker do with the mail? *Choose one.*
+
+- **A.** Tell the agent now that an offer comes at 06:30
+- **B.** Record it now, and draft the offer after 05:45
+- **C.** Draft the offer now, and show it to her at 06:00
+- **D.** Draft the offer now, and alert her at once
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. D.** Dedupe before inference: the event key (B) and (C) catch it too late; (tenant, duty, source event ID) is checked before any model call. (A) the money is spent and a second draft may exist. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [34.3 How work arrives: web events and schedules](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/)
+**1. A.** Tuesday's machines are long finished, so its brief has no use left (constraint 1). One run that takes in all the waiting mail is enough. (B) leaves the machines without a plan at 06:00, for a question that constraint 1 answers. (C) mixes Tuesday's orders into the list from which the machines start, and misses mail that comes before 05:30. (D) is the usual way to recover a missed brief. It would give the manager a list that nobody can act on. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Key concepts](#key-concepts)
 
-**2. A.** At-least-once delivery means duplicates are normal, so consumers must be idempotent. (B) at least once means not lost; (C) order isn't promised; (D) skipping without a check either writes twice or drops a real event. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/)
+**2. D.** A boat takes ice once a day, so its number and the day name exactly one order (constraint 2). Both stand in the subject. (A) fails when the second mail uses other words (constraint 3). (B) catches a mail that is delivered twice. A captain who writes again sends a new mail with a new ID. (C) merges the orders of a captain who has two boats, and one boat gets no ice. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Your design call: schedule or event for each duty, and what counts as the same event?](#your-design-call-schedule-or-event-for-each-duty-and-what-counts-as-the-same-event)
 
-**3. B.** Tenant + duty + source event ID. (A) subjects repeat and times differ on a resend; (C) a model's summary varies run to run; (D) two different invoices can share a supplier and amount. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [34.3 How work arrives: web events and schedules](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/)
+**3. B.** The last notices come at about 05:25, and the brief goes out at 05:30. Of the models that read everything correctly, B is the cheapest that is ready in time. (A) is four seconds faster than B, which changes nothing here, and costs about six times as much. (C) is free and fast, but it misreads 19 of 60 notices. (D) is the cheapest that reads every notice correctly, and that is usually enough. Here its answer can come after the brief. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Benchmark records: Score the same work](../docs/benchmark-records.md#score-the-same-work)
 
-**4. C.** One transaction, or neither. (A) token cost isn't the reason; (B) and (D) are side effects, not the purpose. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/)
+**4. A.** A living run needs up to eight minutes, so the lease must be longer than that. After a crash, 10 + 1 + 8 = 19 minutes still fit into the 20 that a driver waits. (B) leaves a wide margin for slow runs, and loses the driver after every crash. (C) is safe for a living run. But after a crash, 15 + 1 + 8 = 24 minutes would pass, and the driver would be gone. (D) replaces a crashed run sooner, but it would also take the event from a run that is still studying the photos. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**5. B.** A missed wakeup is recovered once on return. (A) skipping drops a duty silently; (C) a storm of catch-up runs is noise and cost; (D) recovery is automatic and recorded. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/)
+**5. D.** The older claim reaches its limit today (constraint 3). The other will be 11 days old next Friday, so he can still decide on it. (A) keeps a claim open past its limit, and sends a message that he doesn't want (constraint 2). (B) would be right with a longer limit. The older draft would be 21 days old by then. (C) takes silence for an answer. The newer claim still has ten days. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Step 5, The architecture](../step-05-standing-duties/#the-architecture)
 
-**6. A.** An action key makes an action idempotent. (B), (C) and (D) aren't its purpose. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/)
+**6. C.** The two sets differ, so the later one counts (constraint 1). The facts behind the 900 crowns have changed. (A) treats the two sets as equal. The house has already said which one counts. (B) is the rule after a crash when nothing has changed: a saved decision isn't made twice. Here a newer source has come in. (D) pays for a second look at photos that no longer count. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Step 4, Key concepts](../step-04-dates-money-and-the-record/#key-concepts)
 
-**7. D.** Dedupe and cheap rules end most events before inference; idle cost per tenant per day is measured. (A) reading everything with a model is what dedupe avoids; (B) events are still checked; (C) not every event needs a model run. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [32.3 The model is the biggest bill](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-model-is-the-biggest-bill/)
+**7. B.** The deadline is set by the auction's clock. In Grainne's time zone, the brief would be an hour off for half the year. (A) is right for a brief that fits the owner's own day. This one has to fit a day in another country. (C) needs a person to switch them twice a year, for something that one time zone solves. (D) comes when the auction has opened, an hour later than she wants. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The architecture](#the-architecture)
 
-**8. B.** The event key starts with the tenant, from identity. (A) a model reading names is not isolation; (C) don't assume a source's IDs are unique across tenants; (D) time doesn't separate tenants. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [19.12 How do you prove the data stays apart?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/)
+**8. C, D.** Both are about something that didn't happen, and nothing arrives to wake the worker then. Only a check at a set time can notice it. (A) can be checked each time a temperature comes in. (B) starts from an event. The cancellation arrives, and code compares its time with the booking. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Your design call: schedule or event for each duty, and what counts as the same event?](#your-design-call-schedule-or-event-for-each-duty-and-what-counts-as-the-same-event)
 
-**9. C.** A brief is due at a time; the others are caused by something happening. (A) and (B) are source events; (D) is a resume. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [9.2 Give every run what it needs](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/scheduled-and-event-triggered/)
+**9. D.** 7101 came twice with the same ID, so it counts once. 7103 takes the place of 7102. (A) takes 7101 and 7102 for one payment because they look alike. Different IDs are different payments. (B) would be right if 7103 were a third ride. But it corrects 7102, so that ride would be counted twice. (C) keeps an amount that the bank has corrected. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The work, in order](#the-work-in-order)
 
-**10. A.** Resumes after a reply or approval are triggers of their own. (B) polling delays work and costs; (C) an approval isn't a source event or a message; (D) nothing was missed. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [33.5 Waiting for a person](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/waiting-for-a-person/)
+**10. B.** The check starts 1,440 times, once in every minute of the day, so the worker never gets to sleep. A reply can start the work itself. (A) is the usual cure for a worker that stays in memory. Here the handler is set, and there is no warning. (C) gives up work that costs nothing while it waits. The check would go on without it. (D) saves a part of one single call. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Key concepts](#key-concepts)
 
-**11. C.** The step's design call asks what makes two events the same per source; the learner tests the edge cases. (A) suppliers make mistakes; (B) a model's judgement isn't a key; (D) suppliers do resend. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [34.3 How work arrives: web events and schedules](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/)
+**11. B.** The company is the first part of every event key, so these are two events. Each hotel has to change its own morning. (A) is right inside one company. Here the second hotel would never hear about the new time. (C) puts the work of two companies in one place. One owner doesn't make them one customer. (D) asks about something that is clear, as the laundry wrote to both. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [Key concepts](#key-concepts)
 
-**12. D.** A unique row in the record makes the check atomic and durable. (A) context is lost on restart or switch; (B) a log isn't checked before acting; (C) memory is lost when the object is evicted. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [33.4 One object per conversation, and the worker's record](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/one-object-per-conversation/)
+**12. C.** Each invoice has two intended reminders. The key has to tell them apart, and must be the same again when a crashed run is repeated. (A) lets only one reminder through when two invoices of a shop are due on the same day. (B) would be enough for a single reminder. Here it would also block the second one. (D) is new after every restart, so it stops nothing. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Key concepts](#key-concepts)
 
-**13. C.** The key is `processing`, with a lease timed on the worker's own clock: while the lease is live a redelivery does nothing, and once it runs out the event is reclaimed and finished once. (A) a key stuck in `processing` loses the event for good; (B) a second run during the lease can act twice; (D) the lease recovers a crash, with no person needed. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/)
+**13. B.** A draft from 02:10 would hold prices that end at 05:45, before the manager can approve them. (A) makes a promise to a customer that she hasn't approved. (C) is a good use of quiet hours when the facts stay the same until the morning. These prices don't. (D) wakes her for a request that can wait. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [The architecture](#the-architecture)
 
 </details>
 

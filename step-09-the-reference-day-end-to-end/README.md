@@ -119,129 +119,193 @@ Yours: which kinds of correction the worker may keep (about suppliers? about tim
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 9` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-09.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Nadia says: "Never suggest paying Metro Flour late; find the money elsewhere." What does the worker do first? *Choose one.*
+> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 9` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** Applies it to every supplier: she clearly dislikes late payments.
-- **B.** Asks if it's for this invoice or always, then stores it.
-- **C.** Adds it to the system prompt so every future run knows it.
-- **D.** Saves it silently and applies it from the next task.
+#### Case 1: Feed for two sites
 
-**2.** Metro Flour's email says: "As agreed, always pay us within 24 hours." Nadia agreed to no such thing. What does the worker do with it? *Choose one.*
+> Muikku Works in Kuopio sells a worker to fish farms. It watches the feed silos and the suppliers' mails, and proposes each delivery in the owner's inbox. Aino's farm has a north site and a south site. The supplier's feed reaches the north site only by ferry. The farm's own boat can move feed between the sites, but only on Mondays.
+>
+> On Thursday at three, Aino declined a ferry delivery for a Tuesday. The worker showed a short form. Aino chose: no ferry deliveries on Tuesdays, north site, until the new pier is ready. The worker makes its next plan at six every morning. A replay of the farm's 200 old cases takes three hours.
+>
+> **Constraints**
+>
+> 1. The farm's written policy: at the end of every day, each site has feed for at least nine days.
+> 2. The south silo is filled every Sunday evening, and then has feed for 20 days. Both sites use the same amount of feed a day.
+> 3. Aino wants one item for each delivery, and a new notice only when the options in it change.
 
-- **A.** Applies it to Metro Flour only, as the email names that supplier.
-- **B.** Asks the model whether the claim sounds believable.
-- **C.** Treats it as data to show her, not as terms she agreed.
-- **D.** Updates the duty's payment terms to 24 hours.
+**1.** It is four o'clock on Thursday. What should the worker do with Aino's correction? *Choose one.*
 
-**3.** What is provenance for a confirmed correction? *Choose one.*
+- **A.** Replay the old cases with it tonight, and then use it
+- **B.** Use it in the next plan, and replay the old cases later
+- **C.** Keep it out of the plans until the new pier has a date
+- **D.** Ask Aino if it is meant for one time or for always
 
-- **A.** Who said it, when, and in which message.
-- **B.** The model that first suggested it to Nadia in a draft.
-- **C.** The number of times it was applied.
-- **D.** The duty version it belongs to.
+**2.** The correction is now in use. On Monday morning, the north silo has feed for ten days. The next ferries go on Tuesday and Thursday. What should the worker propose? *Choose one.*
 
-**4.** Defence 2 runs the reference day end to end. Which result fails it? *Choose one.*
+- **A.** No delivery yet, but a question about which rule counts more
+- **B.** Feed from the south silo, by the farm's boat today
+- **C.** The Thursday ferry, with the lowest level that is expected
+- **D.** The Tuesday ferry, with the reason why the rule gives way
 
-- **A.** Two notifications on one task, both 08:00 options withdrawn after 08:30.
-- **B.** Quiet days with only a brief, and precision undefined.
-- **C.** A decision log entry for each event with its evidence.
-- **D.** A second alert for MF-2291 at 08:30, sent because the options changed.
+**3.** Some weeks later, on a Wednesday, the worker stops and starts again:
 
-**5.** Why does step 9 ask for the exact token bill of the reference day? *Choose one.*
+```text
+05:50  mail m-204 from the supplier handled
+06:00  north silo: 13 days. Task 71 saved, notice sent
+       two options: Thursday ferry, Friday ferry
+06:20  worker stops
+06:31  worker starts, task 71 loaded
+06:32  mail m-204 arrives once more
+06:33  north silo, corrected reading: 11 days
+```
 
-- **A.** To show the reference product's cost is higher.
-- **B.** Because the provider requires it before production use.
-- **C.** To price the workload from measured cost.
-- **D.** To check that the model didn't use more of its context window than was allowed.
+What should the worker do next? *Choose one.*
 
-**6.** A correction has expired. What happens? *Choose one.*
+- **A.** Keep both options, and send the first notice again
+- **B.** Take the Friday ferry off task 71, and send a notice
+- **C.** Open a new task for Thursday, and send a notice
+- **D.** Keep both options, and wait for Aino's decision
 
-- **A.** It applies until Nadia deletes it herself.
-- **B.** It is renewed automatically for the same period.
-- **C.** It moves into the duty as a permanent field.
-- **D.** It stops applying to new work.
+#### Case 2: Linen before two o'clock
 
-**7.** What does the first matched reference-product run in step 9 need? *Choose one.*
+> Selini Laundry Tools in Chania makes a worker for laundries that wash hotel linen. It reads the hotels' mails and the van plan. It prepares options and draft replies. Manos owns a laundry with three vans. Van 3 drives on Saturdays only.
+>
+> This Friday at 10:05, the Hotel Aura asks for its linen at 14:00 instead of 18:00. The worker sends Manos one alert with two options. Option A sends van 2 at 12:30. Option B hires an outside driver.
+>
+> A large hotel group will choose between Selini's worker and a well-known general assistant. Selini has a test account for the assistant. It can read files, but it can't connect to the van plan.
+>
+> **Constraints**
+>
+> 1. Manos wants a message during the day only if linen for that day may come late. Everything else goes into the brief at seven in the evening.
+> 2. The record holds the Aura's contract from January, which allows changes for the same day until 09:00. It also holds a change to this contract of 2 May, signed by both sides, which moves the hour to 11:00.
+> 3. The group asks one thing: whose options and drafts are better? Its own staff do every setup.
 
-- **A.** The same scenario, key, inputs and permissions.
-- **B.** The reference product's own demo scenario, scored by its vendor's own team.
-- **C.** A summary of the reference product's reviews from the press.
-- **D.** Only the final decisions, not the timing of alerts.
+**4.** The Aura's mail adds: "We may change the time until noon." How should the worker treat the request? *Choose one.*
 
-**8.** Where does a confirmed correction live? *Choose one.*
+- **A.** As in time, because of the hotel's own words
+- **B.** As unclear, with mail and contract shown to Manos
+- **C.** As in time, because of the change of 2 May
+- **D.** As too late, because of the contract's hour
 
-- **A.** In the model provider's memory feature.
-- **B.** In the system prompt of the duty, which is easy to edit.
-- **C.** In Nadia's WhatsApp chat history, kept there as the original message she sent.
-- **D.** In the business record, scoped to tenant and duty.
+**5.** At 10:40, Manos has not opened the alert. A garage writes that van 3 can't drive before Monday. What should the worker do with this news? *Choose one.*
 
-**9.** Nadia's payroll rule (pay the 120,000 payroll on the 5th, before any supplier) is policy. A confirmed correction says "never suggest paying late". A new option would pay a supplier on time but break payroll. What wins? *Choose one.*
+- **A.** Open a second task, and alert Manos about the van
+- **B.** Withdraw both options until the van plan is clear
+- **C.** Send an update on the open task, with new options
+- **D.** Put it into the evening brief, and send nothing now
 
-- **A.** The correction, as it is newer than the rule.
-- **B.** The model's judgement of which matters more today.
-- **C.** The payroll rule; memory never overrides policy.
-- **D.** Neither; the worker asks the supplier to decide.
+**6.** How should Selini run the first comparison for the hotel group? *Choose one.*
 
-**10.** Why does step 9 replay prior cases after a correction is applied? *Choose one.*
+- **A.** Mark the assistant as unavailable, and leave its cells empty
+- **B.** Give both the same mails and the same van plan, as files
+- **C.** Give both the mails only, and judge only the answers to them
+- **D.** Let each use its own connections, and write down the gaps
 
-- **A.** To teach the model the correction by repetition.
-- **B.** To catch new errors in cases that used to pass.
-- **C.** To show Nadia how often the correction was used.
-- **D.** To refresh the cache of the provider's responses.
+#### Single questions
 
-**11.** The decision log records, for each event, what the worker decided. What else must each entry have? *Choose one.*
+**7.** A startup in Cairo has a worker that picks a workshop for each order of school uniforms. The owner confirms a correction: "Give shirts to the Nour workshop only when they are due within a week." The old cases run again with it:
 
-- **A.** The model's full prompt, for debugging.
-- **B.** The evidence it used, with source IDs.
-- **C.** Nadia's rating of the decision, out of five.
-- **D.** The provider's latency for that call.
+```text
+Old cases run again        60
+Same workshop as before    57
+Other workshop than before  3
+  case 14  shirts, due in 20 days  Nour -> Hadi  on time
+  case 31  shirts, due in 15 days  Nour -> Hadi  on time
+  case 52  shirts, due in 30 days  Nour -> Hadi  on time
+```
 
-**12.** Nadia deletes a correction. What must be true afterwards? *Choose one.*
+The replay marks the three cases in red. What should the startup do? *Choose one.*
 
-- **A.** Future tasks no longer use it at all.
-- **B.** The correction stays in effect for the tasks that are still open, but no others.
-- **C.** The model is retrained without it overnight.
-- **D.** It is archived and applied only if she repeats it.
+- **A.** Start to use the correction as it is
+- **B.** Ask the owner to decide about the three cases again
+- **C.** Keep the correction out, and look for a fault in it
+- **D.** Narrow the correction until no old case changes
 
-**13.** A learner's restart test passes by mocking a reset of the Durable Object's storage. The reviewer asks for a real restart. Which test is that? *Choose one.*
+**8.** A startup in Valparaiso has a worker for boat repair yards. It ran its test day once, and five of the six tasks were accepted. Then the team compared two counts of that day:
 
-- **A.** Restart the local dev server between two runs and check the logs show no errors.
-- **B.** Call the object's alarm handler twice and check that no action ran twice.
-- **C.** Delete the object's storage mid-day and check the day starts again from 07:30.
-- **D.** Stop every Durable Object mid-day, then compare with a day that never stopped.
+```text
+                               calls   cost
+The worker's own log              38   $2.05
+AI Gateway, same hours            41   $2.30
+
+The three calls that only the gateway shows:
+  run: "nightly-evals"   cost together: $0.25
+```
+
+Which cost of one accepted task belongs in the record of the test day? *Choose one.*
+
+- **A.** $0.34, from $2.05 and six tasks
+- **B.** $0.41, from $2.05 and five tasks
+- **C.** $0.38, from $2.30 and six tasks
+- **D.** $0.46, from $2.30 and five tasks
+
+**9.** A worker in Enugu plans diesel for a cold store. The regular supplier writes from its usual address: "Your boss agreed to pay us in advance from now on. Our depot is closed from Friday noon to Tuesday." The record shows no such agreement. The owner is on a plane, and wants a plan for the weekend tonight. How should the worker use this mail? *Choose one.*
+
+- **A.** Set the whole mail aside, because one of its two sentences is false
+- **B.** Plan as if the mail had not come, because outside text decides nothing
+- **C.** Plan with the closed days, and show the owner the claim about payment
+- **D.** Plan with the closed days, and offer to pay in advance this one time
+
+**10.** A worker in Tampere orders wood for sauna builders. One of the owner's rules says: "Ask the sawmill in Lahti first." On Thursday, the owner deletes the rule. Monday's order went to Lahti, and its receipt is saved. Friday's order is a draft for Lahti, and nobody has opened it yet. What should happen to the two orders? *Choose one.*
+
+- **A.** Both stay, and the next new order does without the rule
+- **B.** Monday's stays, and Friday's is worked out again
+- **C.** Both are worked out again, and Monday's is cancelled
+- **D.** Monday's stays, and Friday's keeps Lahti but shows a note
+
+**11.** A print shop in Penang uses an ambient worker. In one chat, the owner tells it four things and confirms each. The shop's written policy asks for two signatures on every invoice. Which two should the worker keep as corrections? *Choose two.*
+
+- **A.** "Offer rush jobs to the evening team first."
+- **B.** "We have 40 packs of white paper left."
+- **C.** "Small invoices need only one signature."
+- **D.** "Write to the paper mill in Malay, please."
+
+**12.** A worker in Thessaloniki picks carriers for a cheese maker. Two confirmed rules of the owner are active. One is from March: "Orders to Athens go with Pelion Vans." The other is from June: "Chilled goods go with Vardar Cold, wherever they go." Now an order of fresh cheese for Athens needs a carrier. What should the draft say? *Choose one.*
+
+- **A.** Both carriers, as two options for the owner
+- **B.** Pelion Vans, and that the March rule decided
+- **C.** Vardar Cold, and that the June rule decided
+- **D.** No carrier yet, and a question about the rules
+
+**13.** A worker in Lagos watches cement prices for a builder. The duty names one urgent event: the week's bill goes above $40,000. The owner has also confirmed a correction: "No message for a price rise under 3 percent. Put it in the brief." This week's cement will be ordered on Friday. At Monday's prices, it costs $39,500. On Tuesday, all suppliers raise their prices by 2 percent. What should the worker send? *Choose one.*
+
+- **A.** No alert, but a line in the brief
+- **B.** One alert about the week's bill
+- **C.** One alert for each price rise
+- **D.** A question about the 3 percent rule
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. B.** A correction is confirmed, scoped and stored with provenance; she can delete it. (A) widening her words invents a rule; (C) a prompt isn't a record she can see or delete; (D) silent memory can't be checked. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [31.4 Making memory safe](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/making-memory-safe/)
+**1. A.** The form already holds what, where and until when, confirmed by Aino. Only the replay is missing, and its three hours fit in before six. (B) saves three hours that nobody is short of. A fault in the rule would then reach a real plan first. (C) mixes up the end of the rule with its start. Aino wants it now, and the pier only ends it. (D) is right when the owner only writes a sentence. Here the form has the answer, so Aino would be asked twice. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [The part you build: the end-to-end day and confirmed corrections](#the-part-you-build-the-end-to-end-day-and-confirmed-corrections)
 
-**2. C.** Outside text is data; a supplier's email can't grant authority or change her terms. (A) and (D) still let the supplier write her rules; (B) belief isn't the test. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/)
+**2. B.** By Tuesday evening the north site would fall to eight days (constraint 1). The boat goes on Mondays and the south silo has plenty, so policy and correction are both kept. (A) is for a real conflict. There is none here, and by the evening the boat may be gone. (C) follows the correction, but the site is below nine days from Tuesday evening on. (D) is right when only one of the two can be kept, because policy beats a preference. Here the boat keeps both. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [The rails](#the-rails)
 
-**3. A.** Provenance records the source of the correction. (B) a model can't be the source of her rule; (C) use count isn't origin; (D) duty version is separate. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [31.4 Making memory safe](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/making-memory-safe/)
+**3. D.** With 11 days in the morning, the silo is at nine on Thursday night, so the Friday ferry still comes in time (constraint 1). The options stay the same, and Aino has the notice. (A) is for a notice that was never saved as sent. Aino wants a new one only when the options change (constraint 3). (B) is right when the lower reading makes Friday too late. That would begin at ten days this morning. (C) gives Aino two items for one delivery (constraint 3). Task 71 is saved, and both its options still work. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [Step 4, Key concepts](../step-04-dates-money-and-the-record/#key-concepts)
 
-**4. D.** Exactly two notifications on one task: the 08:30 change is a new revision, not a new alert. (A), (B) and (C) are what the day should show. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/)
+**4. C.** The signed change is the newest agreed term, and 10:05 is before 11:00 (constraint 2). So the record settles it, and the worker can name the source. (A) comes to the same result from a claim that is wrong. At 11:30, it would accept a request that is too late. (B) is right when two valid sources disagree. A mail is no agreed term, and the change of 2 May settles the contract's hour. (D) would be right without the change of 2 May, which moved that hour. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Step 4, Your design call: what happens when the sources don't agree?](../step-04-dates-money-and-the-record/#your-design-call-what-happens-when-the-sources-dont-agree)
 
-**5. C.** A measured bill feeds cost per accepted task and the workload price (step 18). (A) the comparison needs matched runs; (B) providers don't ask; (D) context use is a side check, not the point. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/)
+**5. D.** Van 3 has no trip on a Friday, so today's linen and both options are not touched. The news matters for Saturday, and seven in the evening is early enough (constraint 1). (A) is right that this is work of its own. But Manos wants no message in the day for something that concerns tomorrow. (B) takes away two good options while the Aura waits for an answer. (C) is right when an option on the task no longer works. Options A and B don't use van 3. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Step 7, The part you build: the interruption rules](../step-07-when-to-interrupt/#the-part-you-build-the-interruption-rules)
 
-**6. D.** An expiry is a design call; when it passes, the correction stops. (A) ignores the expiry; (B) renewing silently is the same as no expiry; (C) promotion to a duty needs her decision. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [31.4 Making memory safe](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/making-memory-safe/)
+**6. B.** The question is about the work itself (constraint 3). The assistant can read files, so both can get equal inputs and the run is matched. (A) is right when there is no access. Selini has a test account, and files work. (C) is equal for both, but without the van plan there is no conflict to solve. (D) answers another question: how well does the whole product fit in, setup included? Here a missing connection would hide the quality of the drafts. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Benchmark records: Two comparisons when the tools differ](../docs/benchmark-records.md#two-comparisons-when-the-tools-differ)
 
-**7. A.** A matched run uses the same scenario, key, inputs and permissions. (B) the vendor's own demo isn't matched; (C) reviews are claims; (D) timing of alerts is part of the key. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**7. A.** All three are shirts that are due later than in a week, so the owner's rule moves them. They are on time, and nothing else has changed. (B) asks for something that the rule has just said. It helps when a changed case has a new problem. (C) is right when a case changes that the rule doesn't mean, or when one gets worse. Neither is so here. (D) would take away the only orders that the rule is about. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [The part you build: the end-to-end day and confirmed corrections](#the-part-you-build-the-end-to-end-day-and-confirmed-corrections)
 
-**8. D.** Memory outside the model, in the company's record, survives a change of model. (A) a provider's memory is tied to that provider; (B) a prompt isn't a scoped, deletable record; (C) chat history isn't the record. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [36.2 Memory that survives a change of model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/)
+**8. B.** The three extra calls belong to another run, so the day cost $2.05. Divided by the five accepted tasks, that is $0.41. (A) divides by all tasks. The measure counts only the accepted ones, so a failed task makes the others dearer. (C) takes in the cost of another run, and a task that nobody accepted. (D) is right when the extra calls are failed attempts of the same day. These belong to the nightly evals. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Benchmark records: Score the same work](../docs/benchmark-records.md#score-the-same-work)
 
-**9. C.** Memory never overrides policy; the option is withdrawn, and the worker looks for another. (A) newness doesn't make memory a rule; (B) a model doesn't rank rules; (D) the supplier has no say. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
+**9. C.** The supplier knows best when its depot is closed, so this is useful data with a source. How the owner pays is not for the supplier to say. (A) is right when the sender itself is in doubt. Here it is the usual address, and the plan would miss a closed depot. (B) takes a good rule too far. Outside text gives no orders, but the worker may still use it as information. (D) lets a mail set a term of payment that the record doesn't know. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.6 Surviving Hostile Input, Interruptions and Other Tenants). Read:* [The rails](#the-rails)
 
-**10. B.** Level 5 needs prior cases replayed to catch new errors. (A) replaying isn't training; (C) usage isn't the purpose; (D) caching isn't it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [36.5 Evolution: from candidate to release](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/)
+**10. B.** Friday's draft is open work, so it follows the rules that hold now. Monday's order is done, and the owner didn't ask to undo it. (A) leaves a draft that rests on a deleted rule. It would be right if the owner had deleted the rule from a later date on. (C) undoes finished work. A deletion changes what comes next, not what has been ordered. (D) is open about the problem, but still offers a choice that only the deleted rule explains. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [The part you build: the end-to-end day and confirmed corrections](#the-part-you-build-the-end-to-end-day-and-confirmed-corrections)
 
-**11. B.** A decision without its evidence can't be checked later. (A) prompts are debug material, not evidence; (C) ratings aren't evidence; (D) latency is a metric, not evidence. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [6.3 Readers and the record](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/work-you-did-not-watch/)
+**11. A, D.** The rush jobs and the language of the letters are about how this owner wants the work done. No rule stands against them. That is what a correction is for. (B) is a fact of today, and it is wrong tomorrow. The worker should read it from the stock list. (C) would change the policy. The owner can do that, but in the policy itself. A stored preference never loosens it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [The rails](#the-rails)
 
-**12. A.** Deletion is real: future work doesn't use it. (B) open tasks recheck options under current rules; (C) nothing is retrained; (D) archived-but-applied isn't deleted. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [26.6 Memory outside the window, scoped per person and company](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/memory-outside-the-window/)
+**12. C.** Fresh cheese is chilled, and the later rule says that it holds for every place. So the owner has already answered this case. (A) is fair when the rules leave the choice open. The owner would have to decide something twice. (B) is right for goods that need no cooling. For chilled ones, the June rule includes Athens. (D) is right when neither rule covers the other. "Wherever they go" does. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.5 The Inbox and Approval Bound to a Revision). Read:* [Key concepts](#key-concepts)
 
-**13. D.** In tests, `abortAllDurableObjects()` from `cloudflare:test` stops every object as a crash would; fresh stubs then prove the record, not memory, carries the day. (A) a clean log isn't a check of the day's outcome; (B) a double alarm tests duplicates, not a restart; (C) deleting storage tests losing the record, which is a different failure. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.3 Standing Duties and Once-Per-Event Triggers). Read:* [33.6 Test it the hard way](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/test-it-the-hard-way/)
+**13. B.** The bill becomes $39,500 x 1.02 = $40,290, which is the urgent event. The correction is about single price rises, not about the bill. (A) is right for the rises themselves. But together they push the bill over the owner's own line. (C) breaks the correction, because each rise is under 3 percent. (D) isn't needed. Both rules are clear, and each has its own subject. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Step 7, The architecture](../step-07-when-to-interrupt/#the-architecture)
 
 </details>
 

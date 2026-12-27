@@ -29,7 +29,7 @@ That is the shift this bootcamp is about: **from a chat you prompt to a colleagu
 | --- | --- | --- |
 | **Introduced** | 21 October 2026, research preview; out of research preview 10 December 2026 | 29 September 2026; GPT-6.1 Terra added 3 November 2026 |
 | **Where it lives** | Its own app: iOS, Android, Mac and the web (claude.ai/duet), with one ongoing thread and separate channels for work streams | Inside ChatGPT (desktop, web, mobile), and in Slack and Microsoft Teams; voice calls in ChatGPT; texting "coming soon" |
-| **Model** | Claude Opus 5.5 by default | GPT-6 Astra at launch, with GPT-6.1 Terra added; a dot can use different models for different parts of its work |
+| **Model** | Claude Opus by default (checked 23 December 2026) | GPT-6 Astra at launch, with GPT-6.1 Terra added; a dot can use different models for different parts of its work |
 | **Its own computer** | Its own computer and browser in the cloud; you can watch the browser and take over | Its own cloud computer and browser, which you can inspect at any time |
 | **Your computer** | With permission, your Chrome browser on sites you're signed in to; on a Mac, opt-in computer use or read-only access to chosen files | With permission, your laptop |
 | **Working unasked** | Checks connected tools such as email and calendar, sends a morning brief, follows up on promises, keeps working after you close the app | Looks for ways to help in the background using read-only tools, and keeps working toward your goals after you close the chat |

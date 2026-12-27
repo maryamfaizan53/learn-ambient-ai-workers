@@ -11,7 +11,7 @@ Each class has a **workspace**: one page you work down in class, with the book l
 1. **Before class, read.** Each workspace starts with **Before class: read in the book**: the one lesson to read if you read only one, then the steps' other *Learn first* lessons. Class time goes on building, not on reading.
 2. **In class, decide first, then build.** With every AI app closed, write the step's design call in the Decisions table of its `NOTES.md` (at least two options, your choice, why) and commit it. Then start a new session for the step, write your own prompts from the brief (keep them in `PROMPTS.md`), let Claude challenge your call, write the tests and eval cases first, and build. Most classes end with a peer check, in which a classmate tries to break your worker; some add a client role-play, an AI-free challenge or a defence rehearsal.
 3. **Before you leave, check and commit.** Ask the work-checker skill, in each step's session, to check the step, then read the whole diff and commit and push in GitHub Desktop. Claude never commits for you.
-4. **At home, follow "Home work after class N"** at the bottom of the workspace: finish the brief's work items and the run evidence, answer the practice questions with the practice-questions skill, write `NOTES.md` and your reflection, check each step before you commit it, tag it `step-NN-done`, and read for the next class. Plan about 8 to 13 hours a week; the heavy classes need more ([your home work budget](../semester-edition.md#your-home-work-budget), with what to cut first when you are short of time).
+4. **At home, follow "Home work after class N"** at the bottom of the workspace: finish the brief's work items and the run evidence, answer the practice questions on [their own pages](https://panaversity.github.io/learn-ambient-ai-workers/practice/) or with the practice-questions skill, write `NOTES.md` and your reflection, check each step before you commit it, tag it `step-NN-done`, and read for the next class. Plan about 8 to 13 hours a week; the heavy classes need more ([your home work budget](../semester-edition.md#your-home-work-budget), with what to cut first when you are short of time).
 
 ## The classes
 
@@ -42,7 +42,7 @@ The [semester timetable](../semester-edition.md#seventeen-classes) gives each st
 Both come with your fork: Claude Code finds them in `.claude/skills/`, Codex and OpenCode in `.agents/skills/`, and [`skills/`](../../skills/) holds their source and a zip for the Claude chat tab ([Step 00, instruction 2](../../step-00-readiness-check/README.md#build-it-with-claude)). Then you use them every week:
 
 - **work-checker** checks a step before you commit it, in the step's session: `Use the work-checker skill to check my step 6 before I commit.` ([how it works](../work-checker.md))
-- **practice-questions** asks you a class's or a step's practice questions one at a time, gives the verdict after you answer, and explains it: `Practice questions for class 5.` ([how it works](../practice-questions.md)). After class 17 it also runs the four mocks as timed sittings with no help until the end (or you sit them on paper).
+- **practice-questions** asks you a class's or a step's practice questions one at a time, gives the verdict after you answer, and explains it: `Practice questions for class 5.` ([how it works](../practice-questions.md)). After class 17 it also runs the four mocks as timed sittings with no help until the end (or you sit them on their own pages or on paper).
 
 ## Submitting and grading
 

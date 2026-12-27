@@ -1,145 +1,246 @@
-# PCSF-F Domain 9 Mock A: Questions
+# PCSF-F Domain 9 Mock A, Version 2: Questions
 
-> ⏱️ **Sit it like the real exam.** 20 questions, 35 minutes, closed book: no notes, no AI help, no other tabs. That is the real exam's pace of about 1 minute 40 seconds a question. Write your answers on paper or in your `NOTES.md` as you go (for example `1. B`), and don't open [answers.md](answers.md) until the 35 minutes are up. Or sit it in the bootcamp's [practice-questions skill](../../docs/practice-questions.md)'s timed mode: in a new session, say `Mock A`; it keeps the 35 minutes, shows one question at a time, records your answers in `step-19-run-it-anywhere-then-decide/work/mock-a/my-answers.md` and gives no verdict and no help until you finish. Never paste a question into a chat yourself.
+> ⏱️ **Sit it like the real exam.** 20 questions, 35 minutes, closed book: no notes, no AI help, no other tabs. That is the real exam's pace of about 1 minute 40 seconds a question. Write your answers on paper or in your `NOTES.md` as you go (for example `1. B`, `2. A, C`), and don't open [answers.md](answers.md) until the 35 minutes are up. Each question says how many answers to choose; a choose-two question scores only if both choices are right. Or sit it in the bootcamp's [practice-questions skill](../../docs/practice-questions.md)'s timed mode: in a new session, say `Mock A`; it keeps the 35 minutes, shows one question at a time, records your answers in `step-19-run-it-anywhere-then-decide/work/mock-a/my-answers.md` and gives no verdict and no help until you finish. You can also sit it on [its own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/mock-a.html), which keeps the time and shows no answer before the end. Never paste a question into a chat yourself.
 
-> 📝 **About this mock.** It covers Domain 9 of the [PCSF-F exam](https://github.com/panaversity/learn-ai-native-startup/blob/main/docs/pcsf-f-exam-guide.md), *Ambient Workers and Model Independence*: 20 questions, the same number the exam gives the domain, across all ten objectives. It shares no question with Mock B, with any step's practice questions or with the Domain 9 questions in the full mocks, so your scores can be compared. Claude wrote the questions for this bootcamp; they are not taken from the exam, and nobody has yet checked the answer key independently.
+> 📝 **About this mock.** It covers Domain 9 of the [PCSF-F exam](https://github.com/panaversity/learn-ai-native-startup/blob/main/docs/pcsf-f-exam-guide.md), *Ambient Workers and Model Independence*: 20 questions, the same number the exam gives the domain, across all ten objectives. 10 of the questions are on three shared cases, three or four on each, and the others stand alone. A case holds for the questions under it, down to the next heading: look in it for the fact or the constraint that decides each question. It shares no question with Mock B, with any step's practice questions or with the Domain 9 questions in the full mocks, so your scores can be compared. Claude wrote the questions for this bootcamp; they are not taken from the exam, and no human expert has checked the answer key yet.
 
-**1.** A founder in Lahore plans Ledger Desk's pitch around Claude Duet, which left research preview on 10 December 2026. An investor asks what changed for the market that week. Which reading fits the bootcamp's opening section? *Choose one.*
+> **Version 2, 27 December 2026.** All of the questions are new. If you sat the first version, don't compare the two scores.
 
-- **A.** Proactive assistants are now an ordinary paid feature, so owners will compare any ambient worker with them.
-- **B.** Duet now keeps the books for small shops itself, so a separate bookkeeping worker has lost its market for good.
-- **C.** Nothing changed for founders: a research preview and a general release offer the same features.
-- **D.** Ambient work is now limited to two labs, as only they can run a worker with its own computer.
+#### Case 1: Before the boats land
 
-**2.** A correction Nadia confirmed says "never suggest paying Metro Flour late". Next week a new invoice arrives and the worker's best option pays it on time. Does the correction let the worker pay without asking? *Choose one.*
+> Tidemark Works, a startup in Tromso, sells a worker to small fish plants in northern Norway. At one plant, Solveig is the manager. The worker reads the boats' messages, keeps one task for each trip, and orders the ice.
+>
+> On the way home, a boat reports its catch and its landing time. It reports again whenever something changes, and every message has a new ID. Boats from different ports often have the same name, so the harbour office gives each trip a number. The ice must be on the quay when the boat lands. The ice factory delivers within an hour, day and night.
+>
+> **Constraints**
+>
+> 1. A trip is unloaded once, and it gets one ice order. That order can be changed until the boat lands. The boat's newest message counts for it.
+> 2. Solveig sleeps from 22:00 to 05:30, when she reads the brief. The worker may wake her only for a decision that can't wait until then.
+> 3. The worker may order ice by itself up to 4,000 kroner for a trip. Above that, Solveig approves the exact order.
+> 4. The plant pays the harbour a fee for each landing, by the weight on the plant's own scale.
 
-- **A.** Yes: the correction shows she wants Metro Flour paid on time, so it counts as a standing grant.
-- **B.** Yes, but only for amounts below the invoice it was first confirmed on.
-- **C.** No: corrections expire as soon as the invoice they came from is paid.
-- **D.** No: a correction shapes which options are offered; payment still needs approval.
+**1.** Each ice order needs a key, so that the same ice is never ordered twice. What should the key be made of? *Choose one.*
 
-**3.** A labelled week has 10 material events. The worker sent 12 alerts: 9 were material, and 1 material event got no alert. What are precision and recall? *Choose one.*
+- **A.** The message's ID and the word "ice"
+- **B.** The boat's name and the landing day
+- **C.** The trip's number and the catch in tonnes
+- **D.** The trip's number and the word "ice"
 
-- **A.** Precision 9 of 12, recall 9 of 10.
-- **B.** Precision 9 of 10, recall 9 of 12.
-- **C.** Precision 12 of 10, recall 1 of 10.
-- **D.** Precision 10 of 12, recall 9 of 10.
+**2.** At 23:40 a boat reports a much bigger catch. It lands at 08:00, and its ice now costs 6,500 kroner. What should the worker do? *Choose one.*
 
-**4.** The 07:30 brief is scheduled by a cron trigger. During a deploy, the old and new versions both fire at 07:30. What stops Nadia getting two briefs? *Choose one.*
+- **A.** Order ice for 4,000 kroner now, and the rest after 05:30
+- **B.** Prepare the order, and put it first in the brief at 05:30
+- **C.** Order the ice now, and explain it in the brief at 05:30
+- **D.** Wake Solveig now, with the order ready for her approval
 
-- **A.** The deploy pipeline, which pauses every cron trigger until the new version is fully live everywhere.
-- **B.** The model, which reads the inbox and notices a brief has already been sent today.
-- **C.** Nadia's quiet hours, which stop a second message arriving within the same hour.
-- **D.** An action key for the brief, built from the duty, the shop and the date, checked before sending.
+**3.** One afternoon, Solveig approves an ice order of 5,200 kroner. Before it is sent, the boat reports a smaller catch, and the ice now costs 3,600 kroner. What should the worker do? *Choose one.*
 
-**5.** At 22:30 Metro Flour sends a routine reminder that MF-2291 is due next week. Nadia happens to be online, reading her inbox. What does the worker do? *Choose one.*
+- **A.** Send no order until the boat has landed and is weighed
+- **B.** Show Solveig the new order, and wait for her approval
+- **C.** Order the ice for 3,600 kroner without a new question
+- **D.** Send the order for 5,200 kroner, as she approved it
 
-- **A.** Sends a WhatsApp alert: she is awake and online to read it now.
-- **B.** Adds it to the task and to the morning brief, with no notification now.
-- **C.** Replies to Metro Flour that the invoice will be paid on its due date.
-- **D.** Moves the item to the top of her work list and marks it as unread.
+**4.** The worker prepares the form for the harbour fee. The boat's last message says 5.2 tonnes, and the plant weighed 4.9 tonnes. What should the form say? *Choose one.*
 
-**6.** Nadia edits the supplier-payment duty at 09:00 while a 08:58 event for MF-2291 is still being processed. Which duty does that run use? *Choose one.*
+- **A.** 4.9 tonnes, once the boat has confirmed it
+- **B.** No weight yet, and a question to Solveig
+- **C.** 4.9 tonnes, with no question to anyone
+- **D.** 5.2 tonnes, with no question to anyone
 
-- **A.** The new version: the owner's latest wishes should always apply at once.
-- **B.** The version recorded on the task when the run started, with the new one applied next.
-- **C.** Whichever version the model reads when it builds the options for MF-2291.
-- **D.** Neither: the run is cancelled and the event is dropped until Nadia confirms the new version.
+#### Single questions
 
-**7.** Duet has a Tasks tab and Dots an Activity View, where owners see what the agent is doing. Which parts of Ledger Desk's worker serve the same purpose? *Choose one.*
+**5.** Varmekloss in Trondheim runs a worker that orders parts for people who repair heaters. It sends an order to a dealer and gets no answer. The dealer saves the key of every order. If a key comes again, the dealer only repeats its first answer. Its list of orders is updated once a day, in the night. The last parcel today leaves in 20 minutes. What should the worker do? *Choose one.*
 
-- **A.** The WhatsApp alerts: every task the worker starts sends one to Nadia.
-- **B.** The model's chat history, which Nadia can scroll back through each evening.
-- **C.** The outbound request log, which lists every call the worker makes to a model.
-- **D.** The work list in the inbox and the decision log, read from the business record.
+- **A.** Send the same order again, with the same key
+- **B.** Wait for the night, and then decide what to do
+- **C.** Look for the order in the dealer's list first
+- **D.** Send the same order again, with a new key
 
-**8.** A learner caches each shop's morning brief in KV under the key `brief:2027-03-03`. Crescent Sweets is onboarded the same week. What is wrong? *Choose one.*
+**6.** Tanti Watch in Rajshahi warns weaving mills when yarn will come late. A mill that isn't warned stands still for a day. The owner reads every warning, and switches the worker off if there are more than 30 in a month. Four sets of rules ran on the same month, in which yarn was late 12 times:
 
-- **A.** The key has no tenant, so one shop's brief can be served to another.
-- **B.** Nothing, as long as each shop's brief is written to KV at a different time.
-- **C.** KV is too slow for briefs; they belong in a Durable Object instead.
-- **D.** The key should use the time as well as the date, to avoid collisions.
+```text
+Rules    Warnings sent   Of these, yarn really late
+Set 1    9               9
+Set 2    20              12
+Set 3    46              12
+Set 4    14              11
+```
 
-**9.** Ledger Desk adds a third provider. Which change, if any, should the duties, tasks and inbox code need? *Choose one.*
+Which set should Tanti Watch use? *Choose one.*
 
-- **A.** A new branch in each duty for the provider's own prompt format, tool syntax and error codes.
-- **B.** A copy of the task tables for the new provider, so its results stay separate.
-- **C.** None: the port and its catalog hold the provider; the worker's code doesn't change.
-- **D.** A switch in the inbox so owners can pick the provider for each item they open.
+- **A.** Set 3
+- **B.** Set 4
+- **C.** Set 2
+- **D.** Set 1
 
-**10.** Imran's spreadsheet lists payroll as 125,000; the payroll rule in the record says 120,000 on the 5th. The worker is drafting options for MF-2291. What does it do? *Choose one.*
+**7.** Kertvonal in Szeged compares its worker for garden centres with a general assistant. Both do ten tasks, three times each. Four tasks need the stock list. The worker gets it as a table. The assistant gets a photo, although it can read tables too. A garden expert scores the answers without the names. In a run of another task, the assistant starts well, then stops with an error. Which two changes does the comparison need? *Choose two.*
 
-- **A.** Uses the record's 120,000 and shows the difference to a person to settle.
-- **B.** Uses 125,000: the higher figure is the safer one to plan payroll around.
-- **C.** Averages the two figures and notes that the two sources disagree by 5,000.
-- **D.** Asks the model which figure looks more recent, and plans with its choice.
+- **A.** Count the run that stopped as a failed run
+- **B.** Give both systems the table, and run those four tasks again
+- **C.** Repeat the run that stopped until it ends normally
+- **D.** Tell the expert which system wrote each answer
 
-**11.** In the matched benchmark, the graders can tell which outputs are Ledger Desk's because they use the inbox's layout. What does step 17 ask for? *Choose one.*
+**8.** Nokshi Loop in Dhaka sells a worker to tailors. A buyer wants a table that compares it with a well-known assistant. One row is called "Offers a morning brief". The assistant isn't sold in Bangladesh, so Nokshi Loop can't try it. Its maker's website, read today, describes the brief. What belongs in the assistant's cell? *Choose one.*
 
-- **A.** Nothing: graders are trusted to score fairly even if they know the source.
-- **B.** Both systems' outputs put into one neutral format before blind scoring.
-- **C.** Graders who have never used Ledger Desk, so its layout means nothing to them.
-- **D.** Scoring Ledger Desk's outputs more strictly, to make up for the known bias.
+- **A.** Unavailable, because Nokshi Loop couldn't run the product itself
+- **B.** Yes, measured, with the screenshots of a tailor who uses it abroad
+- **C.** Yes, documented by the maker, with the link and today's date
+- **D.** Not enough evidence, until both products have run on the same day
 
-**12.** On Wednesday the worker tells Metro Flour, after Nadia's approval, that MF-2291 will be paid on Monday 8 March. Pi Durable's session is lost in a redeploy on Friday. What lets the worker keep the promise on Monday? *Choose one.*
+#### Case 2: Papers for the morning truck
 
-- **A.** The model's long context, which still holds Wednesday's conversation with Nadia and the reply.
-- **B.** The task and its approved revision in Neon, with the due date and the counterparty.
-- **C.** A reminder Nadia sets on her own phone: the worker's memory isn't durable.
-- **D.** Metro Flour's copy of the email, which the worker re-reads from the mail feed.
+> Borvonal, a startup in Eger, sells a worker to small Hungarian wine makers. When an export order arrives by mail, the worker prepares the customs papers. If a detail is missing, it asks the wine maker. The answers and each version of the papers are saved in the record.
+>
+> A wine maker pays 60 dollars a month. A normal month has 40 orders, and the month after the harvest has 120. The present model costs 0.40 dollars for each order. A clerk at Borvonal also checks every order, which costs 1 dollar.
+>
+> **Constraints**
+>
+> 1. The papers must be ready 10 minutes after the order's last detail has arrived.
+> 2. A model that copies even one amount or date wrongly in a test may not do this work.
+> 3. The contract with Torony Cellar forbids the provider Norda. The other customers allow every provider.
+> 4. The rule for a new model was written in May. It must get as many hidden cases right in all three runs as the present model, or more. The model itself, without the clerk, must also cost at least 10 percent less.
 
-**13.** A challenger passes all 40 cases once, beating the incumbent's 38 of 40. High-risk cases need pass^3. What is missing before promotion? *Choose one.*
+**9.** In June, Borvonal tests three new models on the 60 hidden cases:
 
-- **A.** Nothing: 40 of 40 already beats 38 of 40 on the same set of cases.
-- **B.** A cheaper token price than the incumbent on the same provider's list.
-- **C.** A written note from the vendor that the model is suited to bookkeeping.
-- **D.** Three runs of each high-risk case, all passing, and a holdout score.
+```text
+Model            Slowest order  Wrong copies  Right in all 3 runs  Model cost an order
+Alma (present)   4 minutes      0             55 of 60             $0.40
+Korte            3 minutes      0             55 of 60             $0.32
+Szilva           2 minutes      1             58 of 60             $0.19
+Meggy            14 minutes     0             59 of 60             $0.22
+```
 
-**14.** Nadia opens the inbox item for MF-2291 at revision 2 and changes the proposed amount from 84,000 to 50,000 before approving. What does the worker record? *Choose one.*
+Leave Torony Cellar aside. Which model should prepare the papers of all the other customers from July? *Choose one.*
 
-- **A.** An approval of revision 2, with a note that the amount was edited afterwards.
-- **B.** A new revision 3 with 50,000, and her approval bound to revision 3's hash.
-- **C.** An approval of revision 2, and the model then lowers the amount to match hers.
-- **D.** A rejection of revision 2, and a request that she approve a new draft later.
+- **A.** Alma
+- **B.** Szilva
+- **C.** Meggy
+- **D.** Korte
 
-**15.** Model Z passes every floor for the supplier-payment duty and is the cheapest per accepted task, but takes 40 seconds per draft. The duty says an urgent alert must reach Nadia within 5 minutes. What does the league decide? *Choose one.*
+**10.** The last detail for Torony Cellar's papers arrived at 09:58. At 10:02 the papers are half done, and the present provider stops working. It says that it will be back at 10:07. Two other models have passed every test, one from Norda and one from Veld. Each needs up to four minutes for a whole order, and Norda's is cheaper. What should the worker do? *Choose one.*
 
-- **A.** Z is rejected: a 40-second draft is slow for any owner-facing duty.
-- **B.** Z is chosen only for quiet days, and a faster model is used on busy days.
-- **C.** Z may be chosen: its time is measured and fits inside the duty's deadline.
-- **D.** Z is chosen after the provider promises to make it faster in its next release.
+- **A.** Load the saved version, and finish on the Norda model
+- **B.** Start again from the order's mail, on the Veld model
+- **C.** Load the saved version, and finish on the Veld model
+- **D.** Keep the saved version until the provider works again
 
-**16.** A learner's inbox tool takes a `shopId` argument so the MCP App can say which shop's items to list. Imran works for both Sunrise Bakery and Crescent Sweets. What is wrong? *Choose one.*
+**11.** Borvonal loses money in the month after the harvest. It can make one change. Which one leaves the most money from each customer in that month? *Choose one.*
 
-- **A.** The shop must come from the verified sign-in, never from a tool's input.
-- **B.** Nothing: the argument is checked against the list of shops in the database.
-- **C.** The argument should be named `orgId` to match the rest of the worker's code.
-- **D.** Imran should have one account per shop, so that the argument can be trusted.
+- **A.** Raise the monthly price from 60 dollars to 100 dollars
+- **B.** Let the clerk check only every second order from now on
+- **C.** Use a model that costs half as much for each order
+- **D.** Charge 1.50 dollars for each order, and no monthly price
 
-**17.** At 3x volume, one shop's month costs 2,400 in variable cost and the plan price is 3,000. At 10x the cost is 7,500. What does step 18 ask the learner to show? *Choose one.*
+#### Single questions
 
-- **A.** Contribution at 3x only: that is the busy month the plan is priced for.
-- **B.** The 10x cost after a forecast drop in model prices over the next year.
-- **C.** The contribution at each volume, and what the allowance does before 10x.
-- **D.** One higher price for every shop now, set so that 10x is covered.
+**12.** Khady manages four restaurant kitchens in Dakar, two of them for her brother. She tells her worker: "Warn me before my kitchens run out of gas. Never on Sundays." The worker sees the gas level in all four. The gas seller drives to her part of the town on certain days only. Khady places every order herself. Which two questions should the worker ask before it writes the duty? *Choose two.*
 
-**18.** Sunrise Bakery's policy allows only providers that keep data in a named region. A failover route points at a provider outside it. The primary has an outage. What happens? *Choose one.*
+- **A.** Up to what price may I order gas without you?
+- **B.** Do you also mean your brother's two kitchens?
+- **C.** How many days before the end do you need to know?
+- **D.** May I still warn you on a Sunday if a kitchen is almost empty?
 
-- **A.** The failover runs: an outage is an emergency that policy allows for.
-- **B.** The failover runs, and the data sent is logged so it can be deleted later.
-- **C.** The port refuses the failover for this shop and records no qualified model.
-- **D.** The port strips the shop's name from requests and then uses the failover.
+**13.** Buzon Claro in Merida answers mail for museums. Its rule from March says: after a week beside the old model, a new one must do as well on 50 hidden cases, invent nothing and cost 15 percent less. The week is over. Both get 46 right. The new one invented nothing and costs 18 percent less. On the cases used to tune the prompts, it does worse: 38 against 40. What should Buzon Claro do? *Choose one.*
 
-**19.** The close job finished at 09:40, but at 18:00 the worker's computer is still running. What does the computer contract say? *Choose one.*
+- **A.** Let the new model run beside the old one for one more week
+- **B.** Keep the old model until the new one also wins on the tuning cases
+- **C.** Switch to the new model for half of the museums, and compare again
+- **D.** Switch to the new model, and save the results with the decision
 
-- **A.** Nothing is wrong: a sandbox costs nothing while no script is running on it.
-- **B.** Leave it running until next month, so the files stay on its disk for the close.
-- **C.** It should have stopped at its idle limit; idle time is billed and counted.
-- **D.** Restart it every hour, so its memory stays fresh for the next duty run.
+**14.** Pado Parts in Seoul imports boat engines. Its worker plans the trucks. A truck needs the ship to be in two hours earlier. The worker finds:
 
-**20.** On 28 March, Sunrise Bakery's monthly spending limit for its worker is reached while a routine document-filing duty is running. What should happen? *Choose one.*
+```text
+Shipping line's mail    ship arrives 4 May, 23:30 UTC
+Harbour's notice        ship arrives 5 May, 08:30 Korean time (UTC+9)
+Truck                   booked for 5 May, 11:00 Korean time
+```
 
-- **A.** The limit lifts by itself for the rest of the month, so that no duty is interrupted.
-- **B.** The duty moves to a cheaper model without telling anyone, and keeps on going.
-- **C.** Every duty stops without a word until the 1st, urgent payroll alerts included.
-- **D.** The routine spend waits with a reason recorded, and Nadia is told once.
+What should the worker do? *Choose one.*
+
+- **A.** Ask the shipping line which time is right
+- **B.** Keep the truck, and send no message
+- **C.** Show the two times to a person, and wait
+- **D.** Move the truck to the early morning of 5 May
+
+#### Case 3: Night work on city streets
+
+> Cruce Listo, a startup in Monterrey, sells a worker to companies that repair streets at night. For each job, the worker asks the city for a permit. The city has only a website, so the worker uses its own browser there. The upload of a plan takes about 45 minutes.
+>
+> At one customer, Arturo is the director and Lidia runs the office. After the upload, the website sometimes asks for a code that comes to Lidia's phone. It waits an hour for the code. Then it closes the session, and the plan is lost. It shows every request that it has received, with the exact time, and the list is always up to date.
+>
+> **Constraints**
+>
+> 1. Arturo approves each request before it is sent: the street, the dates and the plan.
+> 2. The city takes 900 pesos for every request that it receives, even if the same street is already on its list.
+> 3. A request must be in by 17:00, or the crew can't work the next night.
+> 4. Engineers from outside draw the plans. New dates always need a new plan, and mistakes in it are common. Lidia used to draw such plans, and finds the mistakes.
+
+**15.** At 15:40 the website asks for the code. Lidia is in a meeting until 16:20. What should the worker do? *Choose one.*
+
+- **A.** Tell Lidia now, and ask for the code by message
+- **B.** Tell Lidia now, and open a new session at 16:20
+- **C.** Tell Lidia now, and leave the request to a person
+- **D.** Tell Lidia now, and hold this session till then
+
+**16.** In the morning, Lidia sent a request for Olmo Street with the wrong plan. Arturo then approved a new request with plan 4. The worker sends it at 15:31, and the connection breaks. At 15:35 the city's list shows:
+
+```text
+Street   Dates       Plan     Received
+Olmo     12-16 May   plan 3   09:12
+Roble    14-15 May   plan 1   11:40
+```
+
+What should the worker do now? *Choose one.*
+
+- **A.** Record the result as unknown until the morning
+- **B.** Send the approved request with plan 4 once more
+- **C.** Ask Arturo to approve the request once again
+- **D.** Record the request for Olmo Street as received
+
+**17.** Rain often stops a crew for some days, and the job then needs a new request. Arturo says that he has to approve far too much. Which permission should the worker offer him, to last until the end of June? *Choose one.*
+
+- **A.** To send any request that costs up to 900 pesos
+- **B.** To send a request for a street approved before
+- **C.** To send a request again if only its dates are new
+- **D.** To send a request again after Lidia has checked it
+
+#### Single questions
+
+**18.** Baobab Route in Thies runs a worker for bus companies. Before every model call, code checks three limits for the company. The next call costs 0.25 dollars at most. The meter shows:
+
+```text
+                        Limit      Spent so far
+This task               $2.00      $1.70
+This duty, today        $10.00     $9.60
+This company, May       $150.00    $149.70
+```
+
+What should the code do? *Choose one.*
+
+- **A.** Make the call, and check again before the next one
+- **B.** Stop, because the company would pass its limit
+- **C.** Stop, because the task would pass its limit
+- **D.** Make the call with a cheaper model than planned
+
+**19.** Teranga Care in Saint-Louis runs a worker for private clinics. One clinic forbids the provider Orva. Teranga's own log for one night shows these lines for the clinic, and the gateway's log agrees:
+
+```text
+01:10  Telvi  sent, answer received
+01:14  Orva   refused by policy, 0 bytes sent
+01:15  Telvi  sent, answer received
+02:40  Orva   sent, no answer after 30 seconds
+```
+
+What should Teranga Care tell the clinic about that night? *Choose one.*
+
+- **A.** No request went out to Orva
+- **B.** One request went out to Orva
+- **C.** It isn't known if any went out
+- **D.** Two requests went out to Orva
+
+**20.** Sori Desk in Busan sells a worker to piano repair shops. A shop owner compares it with a general assistant, which can work on the owner's own laptop. Sori Desk's worker can't. The shop needs one thing from the laptop, the price list. Its program can mail the whole list to any address every night. What should the comparison say about work on the laptop? *Choose one.*
+
+- **A.** A gap, which Sori Desk will close with its next version
+- **B.** A gap, so the worker can't use the shop's price list yet
+- **C.** No difference, because this shop gets the price list either way
+- **D.** A gap, though the worker can get the price list another way

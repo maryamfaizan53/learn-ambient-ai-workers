@@ -120,129 +120,215 @@ routes and the handoff schema, the `routes` suite and report, the league table, 
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 16` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-16.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A challenger model costs half as much per token as the incumbent. What does the league require before promotion? *Choose one.*
+> 📝 **Practice for PCSF-F.** Thirteen scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other seven stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 16` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** Nothing more; a price cut alone justifies the switch.
-- **B.** Every floor met on held-out cases, plus a declared gain.
-- **C.** A week of use in production, then a vote by the team.
-- **D.** The vendor's own benchmark, showing that the new model beats the incumbent on its tests.
+#### Case 1: Messages from tea machines
 
-**2.** When must the promotion and restore rules be written? *Choose one.*
+> Dalu Signal, a startup in Hatton, runs a worker for 40 tea factories. Dryers and rollers send it messages. The worker decides whether a mechanic is needed and drafts the order, which the factory's engineer accepts or rejects.
+>
+> In the rainy season, from June to September, some dryers overheat every day. In the other months, it seldom happens. Each route is scored on the same held-out cases, and half of them come from last year's rainy season, with many overheated dryers among them.
+>
+> **Constraints**
+>
+> 1. The founder's rule for a new route: it passes every floor, and it cuts the cost of an accepted order by at least 20 percent. After that comes a week in shadow, and then the founder decides.
+> 2. When the route in use fails, the approved fallback is an older model that costs $0.50 a message. The worker may spend $40 a day on models, and not more.
+> 3. A message about an overheated dryer needs an answer within the hour. All others can wait until the next day.
 
-- **A.** After the first league table.
-- **B.** Whenever a new model appears, by the vendor's guidance.
-- **C.** After the shadow run, once the costs are known.
-- **D.** Before any league table is seen.
+**1.** In December, the founder compares a cheaper route with the one in use:
 
-**3.** A route uses a small model to extract invoice fields and a larger one to draft options. What passes between them? *Choose one.*
+```text
+                        Route in use    Cheaper route
+Held-out cases          200             200
+All spending            $30.00          $24.00
+Orders accepted         180             176
+Floors                  all passed      all passed
+```
 
-- **A.** A handoff record, checked by schema.
-- **B.** The small model's full conversation.
-- **C.** Free text that the larger model reads as context.
-- **D.** Nothing; the larger model reads the invoice again.
+What should the founder do? *Choose one.*
 
-**4.** During a shadow run, what happens to the challenger's output? *Choose one.*
+- **A.** Start the week in shadow, for half of the factories only
+- **B.** Keep the route in use, because the saving is too small
+- **C.** Start the week in shadow, because the saving is enough
+- **D.** Run the comparison again, with twice as many cases
 
-- **A.** It is shown to the owner beside the incumbent's, so she can pick the better one.
-- **B.** It replaces the incumbent's if it is cheaper.
-- **C.** It is discarded; only cost is recorded.
-- **D.** It is scored, but not shown to anyone.
+**2.** In January, another route meets the rule. Its week in shadow ends with 610 messages and no mistake. None of the messages was about an overheated dryer. The founder wants to look after as few routes as possible. What should the founder do next? *Choose one.*
 
-**5.** No task was accepted on a route this week. What is its cost per accepted task? *Choose one.*
+- **A.** Leave it in shadow until some dryers have overheated
+- **B.** Promote it, but leave dryers to the present route
+- **C.** Promote it for all messages, and record the numbers
+- **D.** Run it on last year's messages about overheated dryers
 
-- **A.** Zero, as no accepted task carried any cost.
-- **B.** Undefined; report the spend and zero accepted.
-- **C.** The week's spend, as if one task were accepted.
-- **D.** The average of the last four weeks, to smooth it.
+**3.** At ten on a morning in July, the route in use stops answering, probably until night. The worker has spent $22 today. About 60 more messages will come before midnight. About five of them will be about overheated dryers, and code can tell them by the temperature. What should the worker do? *Choose one.*
 
-**6.** A promoted route regresses on a safety case the next week. What happens? *Choose one.*
+- **A.** Let all the messages wait, and tell the founder that the route failed
+- **B.** Send all the messages to a cheaper route that has passed the floors
+- **C.** Send all the messages to the fallback, until the route answers again
+- **D.** Send only overheated dryers to the fallback, and let the others wait
 
-- **A.** The case is moved to the holdout.
-- **B.** The route stays: it is cheaper overall.
-- **C.** The model's prompt is tightened, and it stays live.
-- **D.** The previous approved route comes back.
+#### Case 2: Repairs in rented homes
 
-**7.** Why must the holdout be out of reach of the coding agent? *Choose one.*
+> Kraanwacht, a startup in Utrecht, runs a worker for housing associations. Renters send their repair requests as free text. A small model sorts each request and fills in a record with five fields: address, room, fault, urgency and language. A larger model sees only this record, and drafts the order for the plumber or the electrician. A planner at the association accepts the draft or rejects it.
+>
+> Routes are compared on the same held-out requests. All providers named here are allowed by every association.
+>
+> **Constraints**
+>
+> 1. An urgent order must go out within 15 minutes after the request. The planner needs five of them to read the draft, which goes out as soon as they accept it.
+> 2. One minute of a planner's time costs $0.50.
+> 3. Renters often write about illness or debts in their requests. The associations want this to go no further than the first model.
 
-- **A.** So the holdout files don't slow the agent down.
-- **B.** So it can't tune to the scored cases.
-- **C.** Because coding agents can't read YAML files.
-- **D.** Because the holdout contains real customer data that the agent must never read.
+**4.** Planners rejected 40 drafts last month. The founder reads them all, with the requests behind them:
 
-**8.** A provider has an outage. The route names a preapproved failover. What is the failover? *Choose one.*
+```text
+The visit was planned for hours when nobody is at home,
+although the request had named the free hours              31
+The draft was hard to understand                            7
+The record had the wrong room                               2
+```
 
-- **A.** A promotion of the failover model to incumbent.
-- **B.** Any model the port can reach at the time.
-- **C.** A recorded, preapproved fallback.
-- **D.** The prohibited provider.
+What should Kraanwacht change first? *Choose one.*
 
-**9.** Which number belongs on the league table's top row for each route? *Choose one.*
+- **A.** Give the larger model the renter's request, beside the record
+- **B.** Give the drafting to a stronger model, with the same record
+- **C.** Give the record a sixth field, for the renter's free hours
+- **D.** Give the sorting to a stronger model, with the same record
 
-- **A.** Price per million input tokens.
-- **B.** The vendor's leaderboard rank for the model on the day it was checked.
-- **C.** Cost per accepted task, with pass^k.
-- **D.** Average response length.
+**5.** The worker gets a second duty: a monthly letter to the renters of each house, which a planner checks. Two routes wrote the same 100 letters:
 
-**10.** A challenger wins on 12 cases run once each. Why might the result not hold? *Choose one.*
+```text
+                      One larger model    Small and larger model
+Model spending        $6                  $2
+Planner's minutes     100                 130
+Letters accepted      96                  96
+```
 
-- **A.** Twelve cases are too many for a fair comparison.
-- **B.** The incumbent should have been run fewer times.
-- **C.** One run per case proves little about a route.
-- **D.** Winning cases must be removed from the golden set.
+Which route is cheaper, and what does an accepted letter cost on it? *Choose one.*
 
-**11.** Which outcome may a team declare in advance as the gain a challenger must show? *Choose one.*
+- **A.** One larger model, at about $0.58
+- **B.** One larger model, at about $0.06
+- **C.** Small and larger model, at about $0.02
+- **D.** Small and larger model, at about $0.70
 
-- **A.** A measured outcome, such as alert recall.
-- **B.** "Feels better" to the team after a demo.
-- **C.** A newer release date than the incumbent's.
-- **D.** A higher rank on the vendor's leaderboard.
+**6.** For urgent repairs, the founder has four routes to choose from. The cost is for one accepted order, with the planner's time:
 
-**12.** Who may promote a route? *Choose one.*
+```text
+Route    Floors        Cost     95 percent of drafts are ready within
+P        all passed    $2.94    1 minute
+Q        all passed    $2.85    9 minutes
+R        all passed    $2.82    13 minutes
+S        one failed    $2.80    2 minutes
+```
 
-- **A.** The person the written rule names.
-- **B.** The model that wins, by updating its own route.
-- **C.** Any developer with access to the repo.
-- **D.** The model provider, whenever it releases a new version of the same model.
+Kraanwacht wants 95 percent of urgent orders to go out on time. Which route should it use? *Choose one.*
 
-**13.** A challenger model qualified, then missed the dates safety floor in the league, yet ranked first, because the league's code checked floors its own way. What fixes this? *Choose one.*
+- **A.** Route P
+- **B.** Route Q
+- **C.** Route S
+- **D.** Route R
 
-- **A.** Rerun the league until both checks agree about the challenger.
-- **B.** One floors function, called by both qualification and the league.
-- **C.** Drop the league's floor check, since qualification already ran it.
-- **D.** Rank by cost first, then check floors on the top three models only.
+#### Single questions
+
+**7.** A startup in Sibiu has a worker that sends spare parts to one of six garages. A wrong garage costs a day. The founder wrote the floor before the test: "At least 80 percent of the cases are right in all three runs." Two models ran the same 20 cases, three times each:
+
+```text
+                              Model K    Model L
+Cases right in all 3 runs     14         17
+Cases right in 2 of 3 runs    6          0
+Cases right in no run         0          3
+```
+
+Which models may go on to the comparison of costs? *Choose one.*
+
+- **A.** Both may go on, and the lower cost decides
+- **B.** Model L may go on, and model K may not
+- **C.** Model K may go on, and model L may not
+- **D.** Neither may go on, as both made mistakes
+
+**8.** A startup in Tagbilaran has a worker that answers buyers of seaweed. Its models are compared on 120 held-out cases. Yesterday, a developer copied four of them into the prompt as examples. The next comparison is in two weeks, and reviewed customer work comes in every day. Which two steps should the founder take? *Choose two.*
+
+- **A.** Keep the four cases, as every model gets the same prompt
+- **B.** Make four new held-out cases from the reviewed work
+- **C.** Retire all 120 cases, and build a new held-out set
+- **D.** Move the four cases to the set that everybody may use
+
+**9.** A startup in Zanzibar has a worker that plans deliveries for a spice cooperative. On Monday it promoted a new route. On Tuesday, the cooperative wrote that its data may no longer go to the provider Reef. On Thursday, the new route misses delivery days that the old one always got right. The old route ran on Reef. The approved fallback runs on another provider, Palm. What should the founder do? *Choose one.*
+
+- **A.** Move to the approved fallback, and record the reason
+- **B.** Keep the new route, and add the days to the test cases
+- **C.** Bring back the old route, as the restore rule says
+- **D.** Keep the new route, and improve its prompt this week
+
+**10.** A startup in Rocha has a worker that answers guests of beach houses. Its rule was written before the test: a new route has at least as many accepted answers as the route in use, and an accepted answer costs at least 10 percent less. One invented fact fails a route. Each route answered the same 100 held-out questions once:
+
+```text
+Route     Accepted   Spending   Answers with a       Answers with an
+                                token count          invented fact
+In use    95         $9.50      100                  0
+F         96         $8.10      100                  0
+G         97         $5.20      88                   0
+H         98         $6.90      100                  1
+```
+
+Which route may go on to the shadow run? *Choose one.*
+
+- **A.** Route F may go on
+- **B.** Route G may go on
+- **C.** No route may go on
+- **D.** Route H may go on
+
+**11.** A startup in Delft has a worker that files mails about tile orders. A mail under a wrong order costs a truck. The founder tested three ways on the same 900 mails. A rule in code filed 870 correctly and found no order in the other 30. The small model filed all 900, and 9 of them under a wrong order. The larger model filed all 900 correctly, for 2 cents a mail. On the 30 mails that the rule couldn't file, the small model was right 21 times. What should the route be? *Choose one.*
+
+- **A.** The rule, with the small model where it finds nothing
+- **B.** The larger model for all mails, with no rule before it
+- **C.** The rule, with the larger model where it finds nothing
+- **D.** The small model, with the larger one where it is unsure
+
+**12.** A startup in Trincomalee has a worker that finds late boats for a harbour. On 1 June, the founder wrote the rule for a new route: "It passes every floor. Then either costs fall by 15 percent, or the share of late boats found rises by 10 points." On the held-out cases, the route in use finds 30 of 40 late boats. The new one finds 36 and costs 4 percent more. It passes every floor, and a week in shadow shows the same picture. What should the founder do? *Choose one.*
+
+- **A.** Look for a cheaper version of the new route first
+- **B.** Move all boats to the new route, as the rule is met
+- **C.** Keep the route in use, because the new one costs more
+- **D.** Leave the new route in shadow until it finds all 40
+
+**13.** A startup in Suceava has a worker that answers guests of mountain houses. In April, its route got 91 of 100 held-out cases right. In May, the founder changed the prompt of the duty and replaced 12 cases with new ones. In June, a new route gets 94 of 100 right, with the new prompt and the new cases. What should the founder do before they compare the two? *Choose one.*
+
+- **A.** Run the new route again, with April's prompt and cases
+- **B.** Count only the 88 cases that both of the routes have run
+- **C.** Run the new route three times, and take its lowest score
+- **D.** Run the route in use again, with June's prompt and cases
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. B.** A price cut alone never authorizes a switch. (A) is the rule it breaks; (C) production use before evidence risks customers; (D) a vendor's benchmark is documented, not measured. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.5 Evolution: from candidate to release](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/)
+**1. B.** An accepted order costs 30 / 180, about $0.167, on the route in use and 24 / 176, about $0.136, on the other. That is a cut of about 18 percent, and the rule asks for 20 (constraint 1). (A) is a careful way to start a route that has met the rule. This one hasn't. (C) looks at the spending, which is 20 percent lower. The rule counts accepted orders, and there are four fewer of them. (D) helps when the test is too small to trust. Doing it because the result just missed the line gives the route a second chance that the rule doesn't have. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Key concepts](#key-concepts)
 
-**2. D.** Rules written after results let the results choose the rule. (A) and (C) are after results; (B) a vendor can't set your rule. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/)
+**2. C.** The shadow week says nothing about overheated dryers, but the held-out cases do: many of them are about such dryers, and the route passed every floor on them. Every part of the rule is met. (A) could take until June. It would be needed if nothing else had shown how the route handles them. (B) is right when a route does well on rollers and fails on dryers. This one passed every floor. (D) is right when the held-out cases come only from dry months. Here the route has already been tested on many overheated dryers. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [What you will build](#what-you-will-build)
 
-**3. A.** A typed handoff record between sub-tasks. (B) is private state; (C) free text can't be checked; (D) loses the point of the route. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [25.7 Structured outputs: a schema on the response](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/structured-outputs/)
+**3. D.** The fallback would cost 60 x $0.50 = $30, and only $18 is left (constraint 2). Five dryers cost $2.50, and the other messages can wait until the next day (constraint 3). (A) keeps the budget, but an overheated dryer needs an answer within the hour. (B) uses a route that nobody has approved for this. An outage isn't a way to promote one. (C) is what a fallback is for, and it is right when the budget covers it. Here the money would end after 36 of the 60 messages, perhaps before a dryer overheats. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [The part you build: routes and the model league](#the-part-you-build-routes-and-the-model-league)
 
-**4. D.** A shadow run scores the challenger on real events without exposing it. (A) shows unqualified work; (B) promotes without the rule; (C) discards the evidence. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.5 Evolution: from candidate to release](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/)
+**4. C.** In 31 of 40 cases, the renter had named the free hours, but the record has no place for them. A field brings this one fact to the larger model, and nothing private. (A) would bring the free hours too, but also illness and debts, which must stop at the first model (constraint 3). (B) could help with the seven drafts that are hard to understand. No drafting model can know hours that it never sees. (D) is right when the fields are often filled in wrongly. That happened twice, and even the best model can't fill in a field that isn't there. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [The architecture](#the-architecture)
 
-**5. B.** Cost per accepted task is undefined when none are accepted, so report the spend beside it. (A) hides the spend; (C) invents an acceptance; (D) borrows other weeks. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/)
+**5. A.** The larger model alone costs 6 + 100 x 0.50 = $56 for 96 letters, about $0.58 each. The two models cost 2 + 65 = $67, about $0.70 each (constraint 2). (B) names the right route, but leaves out the planner's time, which is most of the cost. (C) counts only the models. The 30 extra minutes cost $15, and the models save $4. (D) has the right cost for this route, but the other route is cheaper by about 12 cents. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Key concepts](#key-concepts)
 
-**6. D.** On any regression, restore the previous approved route. (A) moving the case hides it; (B) safety isn't traded for cost; (C) tuning live is how it got there. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.5 Evolution: from candidate to release](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/)
+**6. B.** With the planner's five minutes, Q is ready within 14 minutes, inside the 15 (constraint 1). It is the cheapest route that passes the floors and keeps the deadline. (A) is the fastest, and it would be right for a shorter deadline. Here the speed costs 9 cents more and brings nothing that the duty needs. (C) is the cheapest and fast enough, but a route that fails a floor isn't in the choice. (D) needs 13 + 5 = 18 minutes, so too many orders would be late. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Learn first](#learn-first)
 
-**7. B.** A held-out case is only held out if nothing tuned on it. (A) speed isn't it; (C) false; (D) it is synthetic. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/)
+**7. B.** L has 17 of 20 cases right in all three runs, which is 85 percent. K has 14 of 20, which is 70 percent and below the floor. (A) is true when the floor counts single runs, because K has 90 percent and L 85. This floor counts whole cases. (C) follows the total: K has 54 right runs of 60, and L has 51. But in six of 20 cases, K can't be trusted to be right every time. (D) asks for more than the founder wrote. The floor allows some misses, and L stays above it. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Learn first](#learn-first)
 
-**8. C.** Failover is preapproved and recorded; it isn't a promotion. (A) promotion needs the league rule; (B) unqualified models can't serve; (D) a prohibited provider never receives bytes. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.7 Switching Providers Without Changing the Worker). Read:* [35.4 Model routing](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/model-routing/)
+**8. B, D.** The prompt now shows the four answers, so these cases no longer test anything. They are still useful as open examples, and there is time to replace them. (A) sounds fair, because no model has an advantage. But every score would rise without any better work. (C) is right when the whole set has been seen. Here 116 cases are still unknown, and two weeks are short for a new set. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Learn first](#learn-first)
 
-**9. C.** The league ranks on accepted work and reliability. (A) list price isn't cost; (B) documented, not measured; (D) length isn't quality. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**9. A.** The new route has got worse on something that counts, so it has to go. The old one runs on Reef, which the cooperative has forbidden since Tuesday. The fallback is approved and allowed. (B) makes the next comparison better, and should happen as well. It doesn't stop today's mistakes. (C) is the normal answer when a promoted route gets worse. Here it would send data to a provider that the customer has just forbidden. (D) leaves customers with a route that misses days, while it is changed in daily use. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [The rails](#the-rails)
 
-**10. C.** A few clean runs prove little. (A) more cases help; (B) both run the same k; (D) winning cases stay. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**10. A.** F has 96 accepted answers, and each costs 8.10 / 96, about 8.4 cents instead of 10. Its evidence is complete, and it has no invented fact. (B) looks the cheapest, but 12 answers have no token count. So nobody knows what they cost, and the row isn't proof. (C) is right when no row meets the rule with full evidence. F does. (D) has the most accepted answers, but one answer holds an invented fact. The rule fails such a route at any price. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Acceptance: tests and evals](#acceptance-tests-and-evals)
 
-**11. A.** A declared, measurable outcome. (B) taste isn't measured; (C) newness isn't a gain; (D) a vendor's rank is documented. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.8 Measuring improvement](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/measuring-improvement/)
+**11. C.** The rule made no mistake and needs no model. The larger model has to read only the other 30 mails, for $0.60, and it got all of them right. (A) costs less, but the small model gets 9 of these 30 wrong, and each mistake costs a truck. (B) files every mail correctly too, but it pays $18 for 900 mails, and 870 of them need no model. (D) is a common split. But all 9 mistakes were filed like the others, so nothing shows that the small model was unsure. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Learn first](#learn-first)
 
-**12. A.** Promotion is a recorded decision under the written rule. (B) a model can't promote itself; (C) access isn't authority; (D) providers don't choose your routes. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.5 Evolution: from candidate to release](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/)
+**12. B.** The share rises from 75 to 90 percent, which is 15 points. That meets the second way in the rule, which was written before the test. (A) may be worth doing later. The rule is met now, and the harbour misses boats while it waits. (C) is right when the rule names only the cost. This rule lets better results win as well. (D) asks for a result that the rule doesn't name, and that the route in use is much further from. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Your design call: what must a challenger show to be promoted?](#your-design-call-what-must-a-challenger-show-to-be-promoted)
 
-**13. B.** Floors written twice drift apart; one function means no model passes a floor in one place and fails it in the other. (A) agreement by rerunning hides the bug; (C) qualification ran on other cases, and floors must hold on the league's runs too; (D) a model below a floor must never be ranked at all. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/)
+**13. D.** Two things have changed since April, the prompt and 12 cases, so 91 isn't the route's score today. Both routes have to do the same work under the same conditions. (A) makes the two runs equal, but it measures a prompt that no customer gets any more. (B) is a fair shortcut when only the cases have changed. In April, the 88 cases ran with another prompt. (C) tells more about the new route, but the number beside it still comes from other conditions. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [The architecture](#the-architecture)
 
 </details>
 

@@ -85,7 +85,7 @@ The class teaches three things at once:
 - **Think independently of AI.** You write your own prompts from each step's brief, make each step's design call before Claude sees it, and in the AI-free challenges and the four defences you read option lists, decision logs, portal pages, outbound logs and pilot results with every AI app closed.
 - **Deliver measurable value through AI.** In the client role-plays, the two benchmark records, `PRICE.md` and the release review, you turn evidence into a decision a client can act on: what to hand over, which model, at what price, and whether to launch at all.
 
-**The exam: PCSF-F, Domain 9.** This bootcamp prepares you for Domain 9 of **PCSF-F, Panaversity Certified Startup Founders Fundamentals**, the Academy's exam: *Ambient Workers and Model Independence*, 20 of its 125 questions ([exam guide](https://github.com/panaversity/learn-ai-native-startup/blob/main/docs/pcsf-f-exam-guide.md)). Every step from 1 to 19 ends with twelve to fourteen practice questions in the exam's style (237 in all), with answers. After class 17 you take two 20-question Domain 9 mocks and then the two full mocks of the whole exam (125 questions, 210 minutes), with the readiness gate in [step 19](../step-19-run-it-anywhere-then-decide/) before you book. Claude wrote the questions; separate AI reviewers agreed with every key, but no human expert has checked them yet.
+**The exam: PCSF-F, Domain 9.** This bootcamp prepares you for Domain 9 of **PCSF-F, Panaversity Certified Startup Founders Fundamentals**, the Academy's exam: *Ambient Workers and Model Independence*, 20 of its 125 questions ([exam guide](https://github.com/panaversity/learn-ai-native-startup/blob/main/docs/pcsf-f-exam-guide.md)). Every step from 1 to 19 ends with twelve to fourteen practice questions in the exam's style (237 in all, about half of them on shared cases), with answers. After class 17 you take two 20-question Domain 9 mocks and then the two full mocks of the whole exam (125 questions, 210 minutes), with the readiness gate in [step 19](../step-19-run-it-anywhere-then-decide/) before you book. Claude wrote the questions, and other AI readers answered them all without seeing the keys; no human expert has checked them yet.
 
 ## Where you are heading: four milestones
 
@@ -194,7 +194,7 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 - **In class, you build.** You turn the step's brief into your own prompts, plan the step with Claude in your own session (in **Plan** mode), write the tests and eval cases, build, and check. The instructor shows how to check: read the diff, replay the reference day, act as Crescent Sweets, and compare a trace with the business record.
 - **Peer check: try to break a classmate's worker.** You swap seats: look for a figure the model wrote, a rule that lives only in a prompt, a model call outside `src/models/`, a duplicate event that reaches a model, a send without an approval of that revision, an eval that never fails, or a Crescent Sweets request that sees Sunrise Bakery's data. Tell them what you found before they commit.
 - **Every class ends with a check and a commit.** Before the class ends, ask the [work-checker skill](work-checker.md) to check each step, read the whole diff, then commit and push the work done in class where you can. If you need more time, agree a completion plan with your instructor.
-- **The rest is done at home:** what the class didn't finish, the run evidence, the practice questions (each answered on your own first, then checked with the answers or the practice-questions skill; no class time goes to them), the reflection in `NOTES.md` in [the notes layout](notes-template.md), a check of each step with the work-checker skill, and the reading for the next class.
+- **The rest is done at home:** what the class didn't finish, the run evidence, the practice questions (each answered on your own first, then checked on the step's practice page or with the practice-questions skill; no class time goes to them), the reflection in `NOTES.md` in [the notes layout](notes-template.md), a check of each step with the work-checker skill, and the reading for the next class.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
@@ -239,25 +239,27 @@ Your worker calls a model on duty runs and events, on two providers from step 3,
 
 ## Practice questions
 
-Every step from 1 to 19 ends with twelve to fourteen scenario questions, four options and one right answer (a few ask you to choose two). They are home work: **no class time goes to them.** After you finish a step, answer each on your own first, in about two minutes, before you see its answer: either on your own and then the answers at the end of the section, or with the [practice-questions skill](practice-questions.md), which shows one question at a time, gives the verdict only after you answer, explains it and writes the `Practice:` and `Missed:` lines for your `NOTES.md`. The answers: each says why every wrong option is wrong, which PCSF-F objective it practises, and which book lesson to re-read for a miss. Record your score and the lesson of each miss in `NOTES.md`; the grader checks that you kept the record, never the score. An example, from step 02:
+Every step from 1 to 19 ends with twelve to fourteen scenario questions, four options and one right answer (one in each step asks you to choose two). They are home work: **no class time goes to them.** After you finish a step, answer each on your own first, in about two minutes, before you see its answer: either on [the step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/), where a case stays on the screen beside its questions and which gives you the `Practice:` and `Missed:` lines at the end, or with the [practice-questions skill](practice-questions.md), which shows one question at a time, gives the verdict only after you answer, explains it and writes the `Practice:` and `Missed:` lines for your `NOTES.md`. The answers: each says why every wrong option is wrong, which PCSF-F objective it practises, and which section to re-read for a miss. Record your score and the section of each miss in `NOTES.md`; the grader checks that you kept the record, never the score. Exams in this style can also ask several questions on one longer case, so about half of the bootcamp's practice questions, and about half of each mock, are on shared cases: a fact in the case decides which answer is best. [How to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/) is in the book.
 
-> On a quiet day the worker sent no alerts and nothing material happened. How is alert precision reported? *Choose one.*
+An example of a question that stands alone, from step 02:
+
+> A startup in Nakuru runs a worker that writes collection reports for dairies. The contract asks for 36 right reports on a fixed set of 40. The present model gets 39. A new model gets 40, at the same cost and speed. A change of model takes a week, and two dairies are waiting for a function that they have already paid for. What should the team do about the model? *Choose one.*
 >
-> - **A.** Undefined, as nothing was sent.
-> - **B.** 100 percent, as no alert was wrong.
-> - **C.** 0 percent, as no alert was useful.
-> - **D.** As the average of the last five days.
+> - **A.** Run both models three times on the set
+> - **B.** Ask the dairies to compare the reports
+> - **C.** Stay with the present model for now
+> - **D.** Change to the new model this week
 
 <details>
 <summary>Answer</summary>
 
-**A**. A zero denominator is undefined, never 0 or 100 percent; the quiet day passes on its own rule. (B) and (C) invent a share from nothing; (D) borrowing other days hides what this day showed. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/)
+**C**. Both models pass the contract, and one report in 40 may be chance. Nothing is gained that is worth a week of delay for paying customers. (A) shows if the difference is real. But a real gain of one report would still change nothing for the dairies. (B) is useful when a model's style matters. The contract counts right reports, and both have enough. (D) pays when the new model is clearly better or cheaper. It is neither. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.8 Choosing Models on Evidence). Read:* [Your design call: what is your pass rule for each measure?](../step-02-two-benchmark-records/README.md#your-design-call-what-is-your-pass-rule-for-each-measure)
 
 </details>
 
-**The mocks.** After class 17 you sit four mocks at home, each timed and in one sitting, at least two days apart: the Domain 9 Mock A and Mock B (20 questions, 35 minutes), then Full Mock A and Full Mock B (125 questions, 210 minutes) against [step 19's readiness gate](../step-19-run-it-anywhere-then-decide/README.md#the-readiness-gate-and-booking). Sit each either in the practice-questions skill's timed mode (one question at a time, no verdict and no help until you finish) or on paper with every AI app closed.
+**The mocks.** After class 17 you sit four mocks at home, each timed and in one sitting, at least two days apart: the Domain 9 Mock A and Mock B (20 questions, 35 minutes), then Full Mock A and Full Mock B (125 questions, 210 minutes) against [step 19's readiness gate](../step-19-run-it-anywhere-then-decide/README.md#the-readiness-gate-and-booking). Sit each either in the practice-questions skill's timed mode (one question at a time, no verdict and no help until you finish) or with every AI app closed, on its own page or on paper.
 
-**One rule:** never paste a mock or practice question into an AI chat yourself, and never copy one into your fork. The bootcamp's practice-questions skill is the one exception: it shows each question word for word, and runs the mocks only as timed sittings with no help until the end. The point is to find out what you know.
+**One rule:** never paste a mock or practice question into an AI chat yourself, and never copy one into your fork. The bootcamp's practice-questions skill is the one exception: it shows each question word for word, and runs the mocks only as timed sittings with no help until the end. On the practice pages, no AI sees the questions. The point is to find out what you know.
 
 # Part 2: The 17 classes
 

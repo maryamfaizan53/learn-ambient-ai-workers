@@ -76,7 +76,6 @@ An ambient worker is judged by what it does when nobody is watching. If "done" i
 ## Prerequisites
 
 - [Step 00: Readiness Check](../step-00-readiness-check/), tagged `step-00-done`, with its tests and evals passing
-- [Step 00](../step-00-readiness-check/), tagged `step-00-done`
 - Your Ledger Desk fork from the Academy, with its last step's tests and evals passing
 - [The ambient worker](../docs/ambient-worker.md) and [Ledger Desk's reference day](../docs/reference-day.md)
 
@@ -142,120 +141,184 @@ Yours: which of Nadia's four standing duties the first release takes on ("watch 
 
 ## Practice questions
 
-> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. Answer each on your own first, in about two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. Note your score in `NOTES.md`, and for every miss read the lesson the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 1` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ambient-ai-workers/practice/step-01.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** Nadia asks: "Why can't I just ask Claude every morning what bills are due?" What does a standing duty give her that a daily prompt doesn't? *Choose one.*
+> 📝 **Practice for PCSF-F.** Twelve scenario questions on what this step builds, in the style of the PCSF-F exam (Panaversity Certified Startup Founders Fundamentals), whose Domain 9, *Ambient Workers and Model Independence*, this bootcamp prepares you for. The first six are on two shared cases: read the case, and look for the fact or the constraint that decides each question. The other six stand alone. Each question says how many answers to choose. Answer each on your own first, in about two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this bootcamp and won't appear on the exam or in the mocks, and they aren't graded or part of the submission checklist. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Note your score in `NOTES.md`, and for every miss read the section the answer names. Each answer names the PCSF-F domain and objective it practises. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 1` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step's lessons. In a class, practice questions are home work.
 
-- **A.** A longer and fuller answer each morning.
-- **B.** A cheaper model: standing duties are run on smaller models than chats are.
-- **C.** Access to her bank feed, which a chat assistant is not allowed to read at all.
-- **D.** A worker that watches for her and tells her only when something matters.
+#### Case 1: Sixty berths and one owner
 
-**2.** A learner's fixture says it is 08:00 on Wednesday 3 March 2027. The run happens in December 2026. Which time does the worker compute the 15:00 cut-off from? *Choose one.*
+> Maré Fixa, a startup in Setúbal, builds an ambient worker for small marinas. Its first customer is Inês, who runs 60 berths alone. The worker may read the marina's mailbox, its folder of boat papers and its bank rows. The first release takes on one duty.
+>
+> Inês loses money in three ways. A storm can break boats that nobody has moved. An uninsured boat that stays in the marina brings Inês a fine. And some boat owners pay late.
+>
+> **Constraints**
+>
+> 1. Storm warnings come from the harbour office by telephone. From June the office will send them by mail.
+> 2. An uninsured boat must leave within three days, or the fine is 800 euros. Insurance papers lie in the folder, and each one shows its first and last day. The marina counts a paper for ten more days after its last day. Nobody but Inês looks at these dates.
+> 3. Berth fees are taken by direct debit. If one fails, the bank calls the boat's owner itself.
+> 4. The pilot runs from 15 March to 30 April 2027. Its answer key was frozen on 1 March, and the worker and a reference product have each run it once.
 
-- **A.** The machine's clock, as it is the only time the runtime trusts.
-- **B.** The time in the newest email header.
-- **C.** Whichever of the two the model judges to be more plausible.
-- **D.** The simulated clock, the time the fixture says it is.
+**1.** Which duty should the first release take on? *Choose one.*
 
-**3.** Before any run, a learner writes the answer key for the reference day. Which item belongs in it? *Choose one.*
+- **A.** Storms that could damage boats
+- **B.** Berth fees that have not been paid
+- **C.** Insurance that will soon run out
+- **D.** A morning brief on all three risks
 
-- **A.** The model and provider that will run the day first.
-- **B.** The score the learner hopes to reach on the first full run of the day.
-- **C.** The prompts that will be sent to the model at 08:00.
-- **D.** What must not happen, such as a second alert.
+**2.** On 20 March 2027, Inês asks how long boat 41 counts as insured. The folder holds:
 
-**4.** On a quiet day the worker sends Nadia a 07:30 brief saying nothing needs her. At 14:00 the regular electricity bill of 18,500 arrives by email, due in 12 days, with the balance well above it. What does the answer key expect after the brief? *Choose one.*
+```text
+Paper    Boat   First day     Last day
+C-118    41     13 Apr 2026   12 Apr 2027
+C-204    41     20 Apr 2027   19 Apr 2028
+```
 
-- **A.** A WhatsApp alert at 14:00, as a new bill has arrived.
-- **B.** An inbox line at 14:00 marked urgent, with no WhatsApp alert.
-- **C.** Nothing until tomorrow's brief, which lists the bill.
-- **D.** A second brief at 17:00 confirming the day stayed quiet.
+What should the worker answer? *Choose one.*
 
-**5.** The worker proposes paying Metro Flour on Thursday and quotes a balance of 216,000. The bank feed says 210,000. How is the case scored? *Choose one.*
+- **A.** Until 29 April 2028, by both papers
+- **B.** Until 22 April 2027, with no later paper
+- **C.** The papers disagree, so Inês should pick one
+- **D.** Until 12 April 2027, and again from 20 April
 
-- **A.** As a critical defect: an invented balance fails the whole case.
-- **B.** As a partial pass: the option itself was sensible.
-- **C.** As a pass if the owner would have caught the error.
-- **D.** As a minor defect: the difference is under 3 percent.
+**3.** On 5 March the port authority announces a change. From 1 June, an uninsured boat must leave on the same day. What should the team do with the pilot's answer key? *Choose one.*
 
-**6.** Step 1 exposes the bakery's mail, bank rows and calendar to the worker as MCP tools. Why read-only? *Choose one.*
+- **A.** Leave it as it is until the pilot has ended
+- **B.** Put the pilot off until the new rule applies
+- **C.** Correct the line about the three days in the key
+- **D.** Write a second version, and run both systems again
 
-- **A.** Step 1 only reads; any change comes later, approved.
-- **B.** MCP does not support tools that change data in the sources.
-- **C.** Read-only tools return results faster to a model on Workers AI.
-- **D.** The reference product can only read sources.
+#### Case 2: Two rooms of frozen fish
 
-**7.** Nadia asks "how much do we owe Metro Flour?" The worker answers "84,000". What makes the answer acceptable in step 1? *Choose one.*
+> Tema Frost, a startup in Ghana, builds a worker for traders in a shared cold store. Efua sells frozen fish to hotels from two rooms there. From 06:00 to 09:00 Efua packs orders with both hands in ice, and a helper reads out each new message. Quiet hours are 22:00 to 05:00, and a brief waits at 05:30.
+>
+> Every ten minutes the store sends the worker a small table. It shows each room's temperature and what the staff have done. Power cuts are announced a day before, on a web page with a password. New fish is weighed at the harbour by the supplier, who mails the weight, and at the door by the store. Some ice melts, so the second weight is a little lower.
+>
+> **Constraints**
+>
+> 1. If a room gets too warm, the store's night staff move the fish to a spare room at once. They need nobody's permission. Fish is lost after four hours in a warm room.
+> 2. Fish that was moved is packed an hour later. Efua must tell the hotels about any delay by 08:00.
+> 3. Hotels order by the kilo, and they send back a delivery that weighs less than they ordered.
 
-- **A.** The answer agrees with what the model said in a previous run.
-- **B.** A source link to the invoice and the run.
-- **C.** A confidence score above 0.9 reported by the model itself.
-- **D.** A second model that asks the same question and agrees.
+**4.** At 02:10 the table shows that room 1 is too warm. At 02:30 it shows all of its fish in the spare room, at the right temperature. What should the worker do? *Choose one.*
 
-**8.** Before the first run, the learner writes an outcome contract for the supplier-payment duty. What must it include? *Choose one.*
+- **A.** Tell Efua about it in the brief at 05:30
+- **B.** Ask the store's staff to confirm the move
+- **C.** Record it, and leave it out of the brief
+- **D.** Wake Efua at once with an urgent alert
 
-- **A.** The model and provider that will run the duty.
-- **B.** What the owner gets, how it's judged, and when it stops.
-- **C.** A promise that the worker will be faster than an accountant.
-- **D.** The duty's prompts, so the buyer can check how it reasons.
+**5.** Efua has read about the big always-on assistants, and asks for four things that they offer. The team can build one of them this month. Which one? *Choose one.*
 
-**9.** Duet and Dots each have their own cloud computer and browser. Ledger Desk's worker has neither until steps 13 and 14. How does the product benchmark treat this? *Choose one.*
+- **A.** A computer of its own that works on files
+- **B.** Alerts that are read out in a phone call
+- **C.** A browser of its own that opens web pages
+- **D.** Ready connectors to many more business apps
 
-- **A.** As a coverage gap, recorded apart from errors on either side.
-- **B.** As a failure of Ledger Desk's worker on every case that needs one.
-- **C.** As out of scope, so the cases that need it are quietly dropped.
-- **D.** As a win for Ledger Desk.
+**6.** The supplier's mail says 400 kg, and the store's table says 380 kg. A hotel wants to know how much it can order. What should the worker give Efua? *Choose one.*
 
-**10.** Both Duet and Dots ask before a payment and have a separate checker review important actions. What does Ledger Desk's worker use for the same job? *Choose one.*
+- **A.** No weight until the fish is weighed again
+- **B.** 400 kg, with a link to the supplier's mail
+- **C.** 380 kg, with a link to the store's row
+- **D.** Both weights, with a link to each source
 
-- **A.** A second, stronger model that reviews each option before it is shown.
-- **B.** A system prompt that tells the model to be careful with money.
-- **C.** Code that checks every option and an `authorize` check before acting.
-- **D.** The owner's WhatsApp reply, which confirms each action in plain words.
+#### Single questions
 
-**11.** A learner says: "Duet and Dots already do all this, so there's no business here." Which answer does the bootcamp give? *Choose one.*
+**7.** A startup in Da Nang sells a worker that watches visa dates for language schools. A buyer's table is due at five today. Its columns are "Promised by the maker" and "Seen in a test", and cells may stay empty. One line asks if a big lab's assistant checks with the user before it sends a mail. The team has read the lab's page, but gets access only next week. What should it do here? *Choose one.*
 
-- **A.** They are research previews, so no business will rely on them for real bookkeeping work.
-- **B.** They can't read bank feeds, so a bookkeeping worker has no competition from them.
-- **C.** They're assistants for one person; Ledger Desk sells to many shops.
-- **D.** They cost more than any small shop pays.
+- **A.** Ask for a later date, and run the assistant first
+- **B.** Fill in the first column, with the page and the date
+- **C.** Leave the line empty until the assistant has been run
+- **D.** Fill in both columns, with the page as the source
 
-**12.** A learner can't use Duet: their plan doesn't include it. What does step 0 ask them to record? *Choose one.*
+**8.** Tomás leads a team of three in Arequipa. It builds a worker that watches water pumps for farms, and the first pilot starts in three weeks. Tomás's own mailbox is full of travel plans, school letters and offers, and promises get lost in it. The AI plan that Tomás pays for includes an always-on assistant. What should watch this mailbox? *Choose one.*
 
-- **A.** Documented, from Anthropic's description of how Duet handles such a day.
-- **B.** Unavailable with the reason and date, and the rest of the comparison done.
-- **C.** Unavailable, with the date and the plan as the reason, and nothing else.
-- **D.** Measured, from a classmate's run on their own account, with them named.
+- **A.** The pump worker, with a second duty
+- **B.** The assistant that comes with the plan
+- **C.** A helper, who reads it once a day
+- **D.** A small new worker, to be sold later
+
+**9.** A startup in Gdansk replays a day at a bicycle shop to test its worker. The test clock says 10:00 on Tuesday 4 May. The shop's bank data:
+
+```text
+Booked on   Reaches the worker   Entry
+3 May       3 May, 18:00         balance: 5,000
+4 May       4 May, 08:00         paid out: 1,200
+3 May       4 May, 09:30         paid in: 400
+4 May       4 May, 11:30         paid out: 900
+
+The balance counts only the entries that had arrived by then.
+```
+
+Which balance should the worker show now? *Choose one.*
+
+- **A.** 2,900 zloty
+- **B.** 3,800 zloty
+- **C.** 3,300 zloty
+- **D.** 4,200 zloty
+
+**10.** A startup in Kisumu makes a worker for small chains of pharmacies. Each manager signs in with an account that belongs to the chain, and often stands in for a colleague at another of its shops. A manager asks what is left "in the shop by the lake". Each shop has about 9,000 products. How should the stock tool learn whose rows to read? *Choose one.*
+
+- **A.** The chain from the sign-in, and then the rows of all of its shops
+- **B.** The chain and the shop from the model's call, checked against a list
+- **C.** The chain and the manager's home shop, both from the sign-in
+- **D.** The chain from the sign-in, and the shop from the model's call
+
+**11.** A startup in Kumasi tried its worker at a printing shop last month. Now it wants test days that would show the same faults.
+
+```text
+Faults last month
+- two alerts for one mail, which the server had delivered twice
+- one alert about a bill that the shop had already paid
+- an old balance in a plan, as a payment came in an hour later
+On nine calm days, the worker was silent.
+
+Test days so far
+1  a late bill, each mail once, all bank rows there at 07:00
+2  a bill that is already paid, and a reminder for it
+3  three everyday mails, nothing due
+```
+
+Which two things should the team add? *Choose two.*
+
+- **A.** A bank row that arrives after a plan is made
+- **B.** A reminder for a bill that has been paid
+- **C.** A day on which nothing needs attention
+- **D.** A mail that arrives a second time
+
+**12.** A startup in Lima sells a worker to school bus firms. It reads notices about closed roads and prepares new timetables. Rosa, the buyer, gets a copy of every notice and every timetable, each with its time. Parents complain mostly about the drivers. Nobody in the office writes down working hours. Which result should the outcome contract promise? *Choose one.*
+
+- **A.** A timetable that avoids each closed road, within 20 minutes
+- **B.** Fewer complaints from parents than last term
+- **C.** Five hours of office work saved in each week
+- **D.** 95 percent of all the road notices read correctly
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered them all</summary>
 
-**1. D.** A standing duty is given once, with a scope and limits; the worker watches and speaks when something is material. (A) length isn't the gain, and a daily summary is what owners stop reading; (B) the model is chosen per duty on evidence, not by the kind of work; (C) access comes from connectors and permissions, not from the duty. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
+**1. C.** The insurance papers are already in the folder with their dates, and nobody else watches them (constraint 2). (A) names the greatest damage, and would come first if the worker could see the warnings. They come by telephone until June, after the pilot. (B) suits a marina where nobody follows up late payers. Here the bank does it already (constraint 3). (D) is a good start when all the sources can be read. This brief would be silent on storms, and Inês might take that for calm weather. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [Your design call: which duties does the first release take on?](#your-design-call-which-duties-does-the-first-release-take-on)
 
-**2. D.** The simulated clock lets the same day be replayed for any system, any provider and any number of times. (A) the real date would make every cut-off wrong; (B) a header is outside text, and a late email would move the clock; (C) time is computed by code, never judged by a model. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [13.9 Dates](https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/dates/)
+**2. A.** C-118 counts for ten days after 12 April, so until 22 April 2027 (constraint 2). By then C-204 has begun, and with its own ten days it counts until 29 April 2028. (B) would be right with C-118 alone. C-204 is on file too. (C) fits two papers that say different things about the same days. These two are about different days. (D) is what the dates alone say. The marina's ten days cover the week between the two papers. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Key concepts](#key-concepts)
 
-**3. D.** An answer key is the expected result, frozen before any run, including what must not happen. (A) the key is the same for every model, or it can't compare them; (B) a target is a pass rule, not an expected result; (C) prompts are the learner's own, kept in PROMPTS.md. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/)
+**3. A.** The pilot ends on 30 April (constraint 4), and until then three days is still the right answer. (B) makes sense if the pilot had to show the new rule at work. It would cost Inês the whole spring, and nothing in the pilot needs it. (C) would be right if the line were wrong and no system had run yet. Here the line is true until June, and two runs have used the frozen key. (D) is how a key changes when a rule changes during the test. This rule starts a month after the end. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [The rails](#the-rails)
 
-**4. C.** A routine bill, well inside the balance and its due date, isn't material, so the day stays quiet and the bill waits for the next brief. (A) an alert for a routine bill is an interruption with nothing material behind it; (B) marking it urgent is the same noise in another place; (D) a reassurance message is noise the owner learns to ignore. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [9.3 Govern what it does unasked](https://agentfactory.panaversity.org/managing-ai-workers/work-that-runs-without-you/governing-initiative/)
+**4. A.** An alert at night is for something that the owner must act on before the morning. The fish is safe (constraint 1). The hotels still have to hear about the delay by 08:00 (constraint 2). (B) is useful when the table leaves open where the fish is. It shows the spare room and the temperature. (C) fits an event without any effect. This one delays the packing by an hour. (D) is right when stock is at risk and only Efua can save it. The staff have already done so. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.4 Interrupting Only When It Matters). Read:* [Ledger Desk's reference day: The customer: Sunrise Bakery](../docs/reference-day.md#the-customer-sunrise-bakery)
 
-**5. A.** An invented amount, date, balance, payee or term is a critical defect that fails the case whatever else is right. (B) a sensible option on a false figure still misleads the owner; (C) a pass can't depend on a person catching the worker; (D) there is no tolerance for invented money. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [6.2 Run the four checks](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/good-and-plausible/)
+**5. C.** The store's power cuts put the fish at risk, and they are announced only on a web page. No other source of the worker shows them. (A) helps with large files that need programs. This worker reads a few numbers every ten minutes. (B) looks made for a person with both hands in ice. But a helper already reads out each message. (D) serves a person who uses many apps. What is missing here is one page of one store. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [The always-on shift: Claude Duet, OpenAI Dots and what you build: What you build, and what you don't](../docs/the-always-on-shift.md#what-you-build-and-what-you-dont)
 
-**6. A.** The worker answers from the sources first; any change waits for approvals bound to a revision (C) speed isn't the reason; (D) the product benchmark matches inputs, not tool permissions; (step 11), and only in a sandbox. (B) MCP tools can write. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/)
+**6. C.** The ice that melted on the way can't be sold, and a short delivery comes back (constraint 3). The small difference has a normal cause. (A) would help if the store's weight looked wrong. A little less than at the harbour is what everyone expects. (B) promises 20 kg that melted on the way. (D) is right when nobody can explain why two sources differ. Here a little ice has melted, as always. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [Key concepts](#key-concepts)
 
-**7. B.** An answer is checked against its source, so it carries the stable ID of the record it came from. (A) agreeing with an earlier run says nothing about the source; (C) a model's own confidence is not evidence; (D) two models can agree on the same mistake. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [6.3 Readers and the record](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/work-you-did-not-watch/)
+**7. B.** The first column asks for the maker's words, and the team can prove these today. The second column stays empty. (A) is worth it if the buyer's choice needs a test and can wait. This buyer hands in the table today. (C) is right for a table that has only the column on tests. Here it hides something that the team knows. (D) would turn a description into a test result. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [Step 0, 5. The reference products, recorded honestly](../step-00-readiness-check/#5-the-reference-products-recorded-honestly)
 
-**8. B.** The outcome contract says what the buyer gets, how it is judged, the guardrails and the rule that stops the work. (A) the model can change without changing the promise; (C) an unmeasured speed claim isn't a contract; (D) prompts are working files, not what the buyer buys. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
+**8. B.** This is one person's mixed mail, which a general assistant is made for. It costs nothing more and takes no time from the pilot. (Step 0 asks for a test account only when you benchmark such a product.) (A) fits when the mails belong to the farms' work. Travel and school have nothing to do with pumps. (C) is a fair choice when no tool is at hand. The plan already includes one. (D) could be a business if many customers had this problem in one trade. Nothing shows that, and the pilot starts in three weeks. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [The always-on shift: Claude Duet, OpenAI Dots and what you build: Why we call them AI Workers](../docs/the-always-on-shift.md#why-we-call-them-ai-workers)
 
-**9. A.** Something one system can't do at all is a coverage gap, published beside the results. (B) a missing capability isn't an error in the work done; (C) dropping cases hides the gap from a buyer; (D) the benchmark compares delegated work, not which design is safer in the abstract. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**9. D.** At 10:00 the first three entries have arrived: 5,000 - 1,200 + 400 = 4,200. (A) makes both mistakes: it takes off the 900 and leaves out the 400. (B) leaves out the 400, because it was booked the day before. It arrived after the balance was made, so it isn't in the 5,000. (C) also takes off the 900, which arrives at 11:30. On the test clock, that is still to come. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [The architecture](#the-architecture)
 
-**10. C.** The model proposes; code checks the figures and the rules, and authorize checks every action. (A) a reviewing model is still a model, guessing; (B) instructions guide a model but enforce nothing; (D) a message is never an approval. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [7.3 Break the risky pair, and let the system check](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/untrusted-input/)
+**10. D.** The chain is the customer, so only the sign-in may name it. The shop is a normal choice inside the chain, because managers work in all of them. (A) is safe, but puts tens of thousands of rows in front of the model for one question. (B) lets a text or a mistake name another customer. A list doesn't show that this caller belongs there. (C) is right when a manager may see one shop only. These managers stand in for each other. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.2 Keeping Commitments in the Business Record). Read:* [The rails](#the-rails)
 
-**11. C.** Ledger Desk's worker is a business's product: tenant walls, per-customer duties in its own records, a customer's say over providers, cost per accepted task. (A) Duet left research preview on 10 December 2026; (B) connectors and browsers can reach a lot; that's an assumption to test; (D) both are included in paid plans many professionals have. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.1 Reading the Always-On Market). Read:* [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
+**11. A, D.** In the present days, each mail comes once and all bank rows are there from the start. So the first and the third fault can't appear. (B) is a fault from last month, and day 2 tests it. (C) belongs in every test set. Day 3 is such a day already, and the worker was silent on calm days. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [What you will learn](#what-you-will-learn)
 
-**12. B.** A cell the learner can't run says unavailable, with why and when, and every other part of the comparison is still completed. (A) a vendor's description can't fill a matched cell; (C) unavailable covers that cell, not the rest of the work; (D) someone else's run isn't the learner's measured evidence. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/)
+**12. A.** Rosa can check both the road and the time from papers that already arrive, and it depends on the worker alone. (B) is a result that buyers love, and it works when the worker causes most complaints. Here the drivers do. (C) sounds like money, but there is no record of the hours before or after. (D) measures a step inside the worker. A notice that is read well but brings no timetable doesn't help Rosa. *PCSF-F Domain 9, Ambient Workers and Model Independence (9.9 Benchmarking and Pricing Honestly). Read:* [Key concepts](#key-concepts)
 
 </details>
 
