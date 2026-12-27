@@ -1,4 +1,4 @@
-# Verification: step 10, 23 December 2026, not yet committed
+# Verification: step 10, 23 December 2026, with one line added on 27 December
 
 The commit's short hash goes here when I tag the step. Until the live runs, this file shows what is proven and what is not.
 
@@ -16,7 +16,7 @@ The commit's short hash goes here when I tag the step. Until the live runs, this
 
 ## What failed and what I changed
 
-- **Four tests fail, all carried from earlier steps**: the old level-0 payroll recording, and three plugin tests that look for the Academy's `plugin/` folder, which this fork doesn't have.
+- **Four tests failed on 24 December, all carried from earlier steps**: the old level-0 payroll recording, and three plugin tests that look for the Academy's `plugin/` folder, which this fork doesn't have. On 27 December those two test files ran again: the newer recording passes, and the three plugin tests are skipped, not passed. The full suite wasn't run again that day.
 - **Waiting events could never be taken up again.** They were stored in a form that changed their key order, so their signature no longer matched. The suite caught it; they are now stored as signed.
 - **The suite ran on step 9 and could not load**, because step 9 has no `src/identity/`. The code was drafted before that run, so this was not strictly test first.
 

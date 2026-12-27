@@ -28,4 +28,6 @@ The worker never tried the code itself, and the live link is in no record, log o
 - **What it would have done in the worker:** nothing. Code looks for every figure in the page's own table. Given this recorded answer, it says "BG-9999 isn't in the page's table" and the visit stops (`test/browser/recorded-reading.test.ts`, written after the run).
 - **What follows:** the worker refuses this model for reading statements. It wasn't asked again to get a pass, and the live browser visits on Workers AI are left out.
 
-**Not measured:** a real Browser Run session, its allow-list and its recording; a live model inside a visit. Groq reading statements isn't finished: 40 of 63 answers are kept, not judged, and the free daily limit stopped the rest on 27 December 2026.
+**Groq, the same day**, `openai/gpt-oss-120b`: also **62 of 63, not qualified**, $0.0193 at list price ([record](evals/qualification/records/groq-gateway__openai_gpt-oss-120b__read-statement.yaml)). It failed the same case in the same way, adding BG-9999 in one run of three, and the same code refuses that recorded answer. A free daily limit stopped the run after 40 answers; the same command went on from there. The live browser visits on Groq are left out too.
+
+**Not measured:** a real Browser Run session, its allow-list and its recording; a live model inside a visit.

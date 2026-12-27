@@ -140,7 +140,9 @@ if (P === "switch") {
   if (await qualify("13", "read-statement", 0.15, { must: false })) await once("the browser visits", "13", `npm run browser -- --provider ${P} --k 3`);
   else console.log("left out: the browser visits, because no qualified model may read a statement");
   await bring("14", { "morning-brief": "03" });
-  await once("the computer's tools", "14", `npm run computer -- --provider ${P} --k 3`);
+  // Two runs of 27 Dec 2026 lost the workbook (Workers AI 3 of 3, Groq 1 of 3) and are kept in step 14, evals/reports/earlier.
+  // This is the run after the repairs: code keeps the result as soon as a script made it.
+  await once("the computer's tools, with the result kept by code", "14", `npm run computer -- --provider ${P} --k 3`);
   if (P === "workers-ai") {
     await bring("17", day);
     await once("my worker in the matched benchmark", "17", `npm run matched -- --worker --provider ${P} --budget 0.40`);

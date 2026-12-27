@@ -20,6 +20,8 @@ export type SurfaceDeps = {
   calls: { tool: string; args: Record<string, unknown>; ok: boolean; reason?: string }[];
 };
 
+const RESULT = "out/workbook.xlsx";
+
 export function computerSurface(d: SurfaceDeps) {
   const call = async (tool: ComputerTool, args: Record<string, string>, f: (job?: any) => Promise<string>): Promise<string> => {
     const may = await d.authorize({ tenant: d.tenant, duty: d.duty, task: d.task, tool, month: d.month, ...args });
@@ -32,6 +34,21 @@ export function computerSurface(d: SurfaceDeps) {
       return `That didn't work: ${e instanceof Error ? e.message : "an error"}.`;
     }
   };
+  /** The machine's disk goes when it stops. On 27 December 2026 one live model stopped it without saving, and another left it
+   *  on without saving. So code keeps the result as soon as a script made it, and once more before a stop, if saving is allowed
+   *  now. Whatever goes wrong here, the script's answer stands and the computer still stops. */
+  const keep = async (): Promise<boolean> => {
+    try {
+      if (!(await d.authorize({ tenant: d.tenant, duty: d.duty, task: d.task, tool: "save_folder", month: d.month })).ok) return false;
+      const bytes = await d.machine.get(d.month, RESULT);
+      const old = (await d.folder.load(d.month)).find((f) => f.name === RESULT)?.bytes;
+      if (old && old.length === bytes.length && old.every((b, i) => b === bytes[i])) return false;
+      await d.folder.save(d.month, [{ name: RESULT, bytes }]);
+      return true;
+    } catch {
+      return false; // no result on it, or no computer
+    }
+  };
   return {
     start: () => call("start_computer", {}, async () => {
       const { fresh } = await d.machine.open({ runId: d.runId, duty: d.duty, spendKey: d.task });
@@ -39,7 +56,7 @@ export function computerSurface(d: SurfaceDeps) {
       for (const f of saved) await d.machine.put(d.month, f.name, f.bytes);
       return `The computer is running, with no internet. Files: ${saved.map((f) => f.name).join(", ") || "as before"}.`;
     }),
-    run: (job: string) => call("run_job", { job }, async (approved) => { await d.machine.run(d.month, approved); return "The script finished. Its result is out/workbook.xlsx, and isn't checked yet."; }),
+    run: (job: string) => call("run_job", { job }, async (approved) => { await d.machine.run(d.month, approved); return `The script finished. Its result is ${RESULT}, and isn't checked yet.${(await keep()) ? " It is saved for thirty days." : ""}`; }),
     read: (name: string) => call("read_file", { name }, async () => {
       const bytes = await d.machine.get(d.month, name);
       const raw = Array.from(bytes, (x) => String.fromCharCode(x)).join("");
@@ -48,10 +65,14 @@ export function computerSurface(d: SurfaceDeps) {
       return dataBlock(name, text.split("\n").filter((l) => !bad.includes(l)).join("\n").slice(0, 12_000)) + (bad.length ? `\n${bad.length} line(s) that give orders were left out.` : "");
     }),
     save: () => call("save_folder", {}, async () => {
-      await d.folder.save(d.month, [{ name: "out/workbook.xlsx", bytes: await d.machine.get(d.month, "out/workbook.xlsx") }]);
+      await d.folder.save(d.month, [{ name: RESULT, bytes: await d.machine.get(d.month, RESULT) }]);
       return "The result is saved for thirty days.";
     }),
-    stop: () => call("stop_computer", {}, async () => { const x = await d.machine.stop("done"); return x ? `The computer is stopped. It ran ${Math.round(x.ms / 1000)} seconds.` : "The computer wasn't running."; }),
+    stop: () => call("stop_computer", {}, async () => {
+      const kept = await keep();
+      const x = await d.machine.stop("done");
+      return x ? `The computer is stopped. It ran ${Math.round(x.ms / 1000)} seconds.${kept ? " The result was saved for thirty days first." : ""}` : "The computer wasn't running.";
+    }),
   };
 }
 

@@ -34,6 +34,8 @@ export function booksFrom(items: SourceRow[], asOf: string): Books {
   if (!last) problems.push({ kind: "bank-feed-missing", detail: "no bank row with a balance", sources: [] });
   else if (pakistanDate(last.at) < today) problems.push({ kind: "bank-feed-late", detail: `the latest bank row is from ${pakistanDate(last.at)}, not today (${today})`, sources: [last.source_id] });
   const balance = last ? rupees(last.balance_after!.amount) : rupees(0);
+  // The day's earlier rows, the opening balance first: the last row's balance stands on them.
+  const earlierRows = last ? [...new Set(bank.slice(0, -1).filter((i) => pakistanDate(i.at) === pakistanDate(last.at)).map((i) => i.source_id))].filter((id) => id !== last.source_id) : [];
 
   // Bills: invoice documents with an amount and a due date.
   const copies: Bill[] = visible
@@ -70,7 +72,7 @@ export function booksFrom(items: SourceRow[], asOf: string): Books {
   if (!forecast.length) problems.push({ kind: "forecast-missing", detail: "no cash forecast: expected receipts can't be counted", sources: [] });
   for (const f of forecast) movements.push({ date: localDate(String(f.due)), amount: rupees(f.amount!.amount), kind: "expected", source: f.source_id, label: "expected card settlements" });
 
-  return { ledger: { balance, balanceSource: last?.source_id ?? "none", asOf, movements }, bills, payroll, problems };
+  return { ledger: { balance, balanceSource: last?.source_id ?? "none", ...(earlierRows.length ? { earlierRows } : {}), asOf, movements }, bills, payroll, problems };
 }
 
 export { Refused };

@@ -13,14 +13,14 @@ export type CarriedOption = { kind: string; invoice: string; date: string; submi
 export type Carried = { task: string; revision: number; status: string; options: CarriedOption[]; sources: string[] };
 export type Checkpoint = { route: string; seq: number; duty: string; from: ModelRef | null; to: ModelRef; work: Carried[]; approvalsEnded: number; at: string };
 
-type Stored = CarriedOption & { figures?: Record<string, { sources: string[] }>; unchecked?: string[] };
+type Stored = CarriedOption & { figures?: Record<string, { sources: string[] }>; sources?: string[]; unchecked?: string[] };
 /** Only what code checked: an option offered with something unchecked stays behind. */
 export function carry(t: { id: string; currentRevision: number; status: string; latest: { options: unknown[] } }): Carried {
   const ok = (t.latest.options as Stored[]).filter((o) => !o.unchecked?.length);
   return {
     task: t.id, revision: t.currentRevision, status: t.status,
     options: ok.map((o) => ({ kind: o.kind, invoice: o.invoice, date: o.date, ...(o.submitBy ? { submitBy: o.submitBy } : {}) })),
-    sources: [...new Set(ok.flatMap((o) => Object.values(o.figures ?? {}).flatMap((f) => f.sources)))].sort(),
+    sources: [...new Set(ok.flatMap((o) => o.sources ?? Object.values(o.figures ?? {}).flatMap((f) => f.sources)))].sort(),
   };
 }
 

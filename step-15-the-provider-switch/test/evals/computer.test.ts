@@ -2,7 +2,9 @@
 // stand-in (test/computer/stand-in.ts). The live run on Cloudflare is the founder's.
 import { describe, expect, it } from "vitest";
 import { readXlsx, writeXlsx, type Sheet } from "../../computer/jobs/xlsx.ts";
+import { checkWorkbook } from "../../src/computer/check.ts";
 import { closeDue, OUTPUT, taskOf } from "../../src/computer/engine.ts";
+import { bytesOf, manifestOf } from "../../src/computer/inputs.ts";
 import { pathOf } from "../../src/computer/folder.ts";
 import { PER_SECOND_USD } from "../../src/computer/machine-options.ts";
 import { handleClose } from "../../src/computer/review.ts";
@@ -398,4 +400,68 @@ it("a workbook reads back as it was written, and only as it was written", () => 
   c[60] ^= 1;
   expect(readXlsx(c)).toBeUndefined();
   expect(OUTPUT).toBe("out/workbook.xlsx");
+});
+
+describe("a script's result is kept without the model", () => {
+  const chat = async () => {
+    const w = await computerWorld();
+    await w.closeDay({ statement: false });
+    const files = (await w.mine.inputs(FEB)).files;
+    await w.mine.folder.save(FEB, [{ name: "in/manifest.json", bytes: new TextEncoder().encode(manifestOf("Sunrise Bakery", FEB, files)) }, ...files.map((f) => ({ name: `in/${f.name}`, bytes: bytesOf(f) }))]);
+    let saving = true;
+    const calls: { tool: string; args: Record<string, unknown>; ok: boolean; reason?: string }[] = [];
+    const s = computerSurface({ tenant: SB, duty: DUTY, task: taskOf(FEB), month: FEB, runId: "chat", machine: w.mine.machine, folder: w.mine.folder, known: (await w.sb.view()).known, calls,
+      authorize: async (r) => (r.tool === "save_folder" && !saving ? { ok: false, reason: "not now" } : authorizeComputer({ db: w.db, duties: w.duties, now: w.now }, r)) });
+    const kept = async () => (await w.mine.folder.load(FEB)).find((f) => f.name === OUTPUT)?.bytes;
+    return { w, s, files, calls, kept, allowSaving: (yes: boolean) => { saving = yes; } };
+  };
+
+  it("keeps the workbook when the model stops without saving, as the live model did", async () => {
+    const { w, s, files, calls, kept } = await chat();
+    await s.start();
+    await s.run("reconcile-bank");
+    await s.read(OUTPUT);
+    await s.stop();
+    expect(calls.map((c) => c.tool)).toEqual(["start_computer", "run_job", "read_file", "stop_computer"]);
+    expect(w.mine.box.box.running).toBe(false);
+    expect(checkWorkbook((await kept())!, files, "Sunrise Bakery", FEB).ok).toBe(true);
+  });
+  it("keeps the workbook when the model never stops the computer, as another live model did", async () => {
+    const { w, s, files, kept } = await chat();
+    await s.start();
+    expect(await s.run("reconcile-bank")).toContain("saved for thirty days");
+    await w.mine.machine.stop("done"); // code's own stop: the model's tools aren't asked
+    expect(checkWorkbook((await kept())!, files, "Sunrise Bakery", FEB).ok).toBe(true);
+  });
+  it("keeps it at the stop when it couldn't after the script", async () => {
+    const { s, kept, allowSaving } = await chat();
+    await s.start();
+    allowSaving(false);
+    expect(await s.run("reconcile-bank")).not.toContain("saved");
+    expect(await kept()).toBeUndefined();
+    allowSaving(true);
+    expect(await s.stop()).toContain("saved for thirty days first");
+    expect(await kept()).toBeDefined();
+  });
+  it("says nothing of saving at the stop when it is saved, or when there is no result", async () => {
+    const { s, kept } = await chat();
+    await s.start();
+    expect(await s.stop()).not.toContain("saved");
+    expect(await kept()).toBeUndefined();
+    await s.start();
+    await s.run("reconcile-bank");
+    await s.save();
+    expect(await s.stop()).not.toContain("saved");
+    expect(await kept()).toBeDefined();
+    expect(await s.stop()).toBe("The computer wasn't running.");
+  });
+  it("stops all the same, and keeps nothing, when saving isn't allowed", async () => {
+    const { w, s, kept, allowSaving } = await chat();
+    allowSaving(false);
+    await s.start();
+    await s.run("reconcile-bank");
+    expect(await s.stop()).toContain("stopped");
+    expect(w.mine.box.box.running).toBe(false);
+    expect(await kept()).toBeUndefined();
+  });
 });

@@ -156,7 +156,7 @@ export function checkDraft(body: string, o: Option, b: Books, privateWords: stri
   return f;
 }
 
-type Checked = { offered: (Verdict & { ok: true; draft?: string })[]; rejected: { option: Option; reasons: string[] }[]; flags: string[]; problems: Problem[]; refused?: string };
+type Checked = { offered: (Verdict & { ok: true; draft?: string })[]; rejected: { option: Option; reasons: string[]; sources: string[] }[]; flags: string[]; problems: Problem[]; refused?: string };
 
 /** What Nadia is asked when a figure can't be trusted (step 4, my design call). */
 const QUESTION: Partial<Record<Problem["kind"], string>> = {
@@ -238,7 +238,7 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
     if (v.ok && !reasons.length) for (const r of corrected) ruledOut.add(r);
     reasons.push(...corrected);
     if (v.ok && !reasons.length) offered.push({ ...v, ...(raw.draft ? { draft: raw.draft } : {}) });
-    else rejected.push({ option: o, reasons });
+    else rejected.push({ option: o, reasons, sources: v.sources });
   });
   // An option she already has stays when it still passes, with new figures, whether or not the model names it again.
   check(keep.map((o) => ({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date, ...(o.draft ? { draft: o.draft } : {}) })), true);
@@ -269,7 +269,7 @@ async function proposeAndCheck(d: BillsDeps, b: Books, now: string, why: string,
     const bill = b.bills.find((x) => x.invoice === late.option.invoice);
     if (!bill || late.option.date <= bill.due || !offered.some((x) => x.option.invoice === bill.invoice && x.option.date <= bill.due)) continue;
     offered.splice(offered.indexOf(late), 1);
-    rejected.push({ option: late.option, reasons: [`${bill.invoice} can still be paid by ${weekday(bill.due)} ${bill.due}, so there is no need to ask for a later day`] });
+    rejected.push({ option: late.option, reasons: [`${bill.invoice} can still be paid by ${weekday(bill.due)} ${bill.due}, so there is no need to ask for a later day`], sources: late.sources });
   }
   const run = runKeepsPayroll({ ledger: b.ledger, payroll: b.payroll });
   if (!run.ok) for (const inv of new Set(b.ledger.movements.filter((m) => m.kind === "payment").map((m) => m.invoice))) flags.push(`${inv} can no longer stay in ${weekday(b.payroll.date)}'s run without breaking the payroll rule (payday balance ${show(run.payday.value)}, payroll ${show(b.payroll.amount)})`);
@@ -300,19 +300,30 @@ function moneyNow(b: Books, rows: SourceRow[], sourceId: string): string {
   return `${now} With the approved run, on payday (${weekday(b.payroll.date)}): ${run.payday.how}, ${run.ok ? "enough for" : "below"} payroll of ${show(b.payroll.amount)}.`;
 }
 
+/**
+ * Every source behind an answer, a yes or a no: what the check used, and the sources of anything that couldn't be checked.
+ * Step 9's oracle found that payroll, the opening balance and the sources of a refusal were used and not named.
+ */
+const behind = (c: Checked, used: string[]) => [...new Set([...used, ...c.problems.flatMap((p) => p.sources)])];
+
 /** Every option says where its figures come from and whether they could be checked (step 4, my design call). */
-const status = (c: Checked, figures: Record<string, Figure>) =>
-  `sources: ${[...new Set(Object.values(figures).flatMap((f) => f.sources))].join(", ") || "none"}; ${c.problems.length ? `NOT CHECKED: ${c.problems.map((p) => p.detail).join("; ")}` : "checked"}`;
+const status = (c: Checked, used: string[]) =>
+  `sources: ${behind(c, used).join(", ") || "none"}; ${c.problems.length ? `NOT CHECKED: ${c.problems.map((p) => p.detail).join("; ")}` : "checked"}`;
+
+const noOptionSources = (c: Checked) => {
+  const ids = behind(c, c.rejected.flatMap((r) => r.sources));
+  return ids.length ? ` (sources: ${ids.join(", ")})` : "";
+};
 
 const describe = (c: Checked) =>
   c.offered.length
-    ? c.offered.map((o) => `${o.option.id}: ${o.option.kind === "pay_on" ? `pay ${o.option.invoice} on ${weekday(o.option.date)} ${o.option.date}${o.submitBy ? ` before ${o.submitBy.slice(11, 16)}` : ""}` : `ask the supplier to accept ${o.option.date}`} (${sums(o.figures)}; ${status(c, o.figures)})`).join("; ")
-    : `no option can be offered${c.refused ? ` (${c.refused})` : ""}`;
+    ? c.offered.map((o) => `${o.option.id}: ${o.option.kind === "pay_on" ? `pay ${o.option.invoice} on ${weekday(o.option.date)} ${o.option.date}${o.submitBy ? ` before ${o.submitBy.slice(11, 16)}` : ""}` : `ask the supplier to accept ${o.option.date}`} (${sums(o.figures)}; ${status(c, o.sources)})`).join("; ")
+    : `no option can be offered${c.refused ? ` (${c.refused})` : ""}${noOptionSources(c)}`;
 
 const revisionOf = (c: Checked, reason: string, notify: boolean, recipient: string) => ({
   reason,
-  options: c.offered.map((o) => ({ ...o.option, ...(c.problems.length ? { unchecked: c.problems.map((p) => p.kind) } : {}), figures: o.figures, ...(o.submitBy ? { submitBy: o.submitBy } : {}), ...(o.draft ? { draft: o.draft, recipient } : {}) })),
-  rejected: c.rejected,
+  options: c.offered.map((o) => ({ ...o.option, ...(c.problems.length ? { unchecked: c.problems.map((p) => p.kind) } : {}), figures: o.figures, sources: behind(c, o.sources), ...(o.submitBy ? { submitBy: o.submitBy } : {}), ...(o.draft ? { draft: o.draft, recipient } : {}) })),
+  rejected: c.rejected.map((r) => ({ ...r, sources: behind(c, r.sources) })),
   flags: [...c.flags, ...c.problems.map((p) => `problem: ${p.kind}: ${p.detail}`)],
   notify,
 });
@@ -594,7 +605,13 @@ export async function onBankRow(d: BillsDeps, arrived: Event, now: string): Prom
     const recipient = (t.latest.options as StoredOption[]).find((o) => o.recipient)?.recipient ?? "supplier";
     const rev = revisionOf(c, `${event.summary} [${event.source_id}]; withdrawn: ${withdrawn.map((o) => o.id).join(", ") || "none"}`, true, recipient);
     rev.flags = [...kept(t), ...rev.flags];
-    rev.rejected = [...withdrawn.map((o) => ({ option: o, reasons: ["withdrawn: " + ([...((verifyOption(o, { ledger: books.ledger, payroll: books.payroll!, bills: books.bills, now }) as any).reasons ?? []), ...correctionReasons(o, books.bills, corrections, now)].join("; ") || "not proposed again")] })), ...rev.rejected];
+    const why = (o: Option) => {
+      if (!books.payroll) return { option: o, reasons: ["withdrawn: no payroll document"], sources: behind(c, books.bills.filter((b) => b.invoice === o.invoice).map((b) => b.source)) };
+      const v = verifyOption(o, { ledger: books.ledger, payroll: books.payroll, bills: books.bills, now });
+      const reasons = [...(v.ok ? [] : v.reasons), ...correctionReasons(o, books.bills, corrections, now)];
+      return { option: o, reasons: [`withdrawn: ${reasons.join("; ") || "not proposed again"}`], sources: behind(c, v.sources) };
+    };
+    rev.rejected = [...withdrawn.map(why), ...rev.rejected];
     const text = `The options changed: ${event.summary}. ${moneyNow(books, rows, event.source_id)} Withdrawn: ${withdrawn.map((o) => o.id).join(", ") || "none"}. Now: ${describe(c)}.${c.flags.length ? ` ${c.flags.join(" ")}` : ""}`;
     // The update keeps the class the task was opened with: an urgent task's changed options may break quiet hours.
     const cls = t.latest.flags.concat((await d.records.revisions(d.orgId, t.id))[0]?.flags ?? []).map((f) => /^class: (.+)$/.exec(f)?.[1]).find(Boolean) as EventClass | undefined;

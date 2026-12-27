@@ -114,7 +114,8 @@ export function sameDayPossible(date: LocalDate, now: string | number): { ok: tr
 
 /** A movement on the account: a bank row that posted, or one expected on a date (a payment, payroll, a settlement). */
 export type Movement = { date: LocalDate; amount: Money; kind: "posted" | "payment" | "payroll" | "expected"; source: string; label: string; invoice?: string };
-export type Ledger = { balance: Money; balanceSource: string; asOf: string; movements: Movement[] };
+/** `earlierRows`: that day's bank rows before the one the balance comes from, so she can follow it from the opening balance. */
+export type Ledger = { balance: Money; balanceSource: string; earlierRows?: string[]; asOf: string; movements: Movement[] };
 
 const add = (a: Money, b: Money): Money => {
   if (a.currency !== b.currency) throw new Refused(`can't add ${a.currency} and ${b.currency}: convert by an approved rate first`);
@@ -130,7 +131,7 @@ export function balanceAt(l: Ledger, date: LocalDate, opts: { before?: Movement[
   const today = pakistanDate(l.asOf);
   if (date < today) throw new Refused(`${date} is before the ledger's date ${today}`);
   let value = l.balance;
-  const sources = [l.balanceSource];
+  const sources = [l.balanceSource, ...(l.earlierRows ?? [])];
   const parts: string[] = [`${show(l.balance)}`];
   for (const m of l.movements.filter((m) => m.kind !== "posted" && m.date <= date && m.date >= today)) {
     if (opts.before?.includes(m.kind) && m.date === date) continue;
@@ -156,9 +157,10 @@ export type Option =
   | { id: string; kind: "pay_on"; invoice: string; date: LocalDate }
   | { id: string; kind: "ask_supplier_to_accept"; invoice: string; date: LocalDate };
 
+/** `sources`: every source behind the answer, a yes or a no: the bill, the run that held it, payroll, and each figure's own. */
 export type Verdict =
-  | { ok: true; option: Option; figures: Record<string, Figure>; submitBy?: string }
-  | { ok: false; option: Option; reasons: string[]; figures: Record<string, Figure> };
+  | { ok: true; option: Option; figures: Record<string, Figure>; sources: string[]; submitBy?: string }
+  | { ok: false; option: Option; reasons: string[]; figures: Record<string, Figure>; sources: string[] };
 
 /**
  * Checks one proposed option against the ledger and the payroll rule: the balance on payday, before payroll, must
@@ -169,11 +171,11 @@ export function verifyOption(o: Option, ctx: { ledger: Ledger; payroll: Payroll;
   const reasons: string[] = [];
   const figures: Record<string, Figure> = {};
   const bill = ctx.bills.find((b) => b.invoice === o.invoice);
-  if (!bill) return { ok: false, option: o, reasons: [`invoice ${o.invoice} is not in this company's sources`], figures };
+  if (!bill) return { ok: false, option: o, reasons: [`invoice ${o.invoice} is not in this company's sources`], figures, sources: [] };
   try {
     localDate(o.date);
   } catch (e) {
-    return { ok: false, option: o, reasons: [(e as Refused).reason], figures };
+    return { ok: false, option: o, reasons: [(e as Refused).reason], figures, sources: [bill.source] };
   }
   // The ledger without this bill's scheduled payment: the option decides when it is paid.
   const others = ctx.ledger.movements.filter((m) => !(m.kind === "payment" && m.invoice === bill.invoice));
@@ -185,7 +187,7 @@ export function verifyOption(o: Option, ctx: { ledger: Ledger; payroll: Payroll;
     else submitBy = p.submitBy;
   } else if (!isBankDay(o.date)) reasons.push(`${weekday(o.date)} ${o.date} is not a bank day`);
   if (o.date < pakistanDate(ctx.now)) reasons.push(`${o.date} has passed`);
-  if (reasons.length) return { ok: false, option: o, reasons, figures };
+  if (reasons.length) return { ok: false, option: o, reasons, figures, sources: [bill.source] };
 
   const payday = balanceAt(withPayment, ctx.payroll.date, { before: ["payroll"] });
   figures.payday_balance = payday;
@@ -196,7 +198,10 @@ export function verifyOption(o: Option, ctx: { ledger: Ledger; payroll: Payroll;
   } else figures.balance_after_payment = balanceAt(withPayment, o.date);
   const lowest = figures.balance_after_payment;
   if (lowest.value.minor < 0) reasons.push(`the balance on ${o.date} would be ${show(lowest.value)}, below zero`);
-  return reasons.length ? { ok: false, option: o, reasons, figures } : { ok: true, option: o, figures, ...(submitBy ? { submitBy } : {}) };
+  // The run is behind it too when it held this bill, and payroll is what the payday balance was compared with.
+  const held = ctx.ledger.movements.filter((m) => m.kind === "payment" && m.invoice === bill.invoice).map((m) => m.source);
+  const sources = [...new Set([...Object.values(figures).flatMap((f) => f.sources), bill.source, ...held, ctx.payroll.source])];
+  return reasons.length ? { ok: false, option: o, reasons, figures, sources } : { ok: true, option: o, figures, sources, ...(submitBy ? { submitBy } : {}) };
 }
 
 /** Does the approved run, as it stands, keep payroll covered? (The flag Nadia needs at 08:30.) */

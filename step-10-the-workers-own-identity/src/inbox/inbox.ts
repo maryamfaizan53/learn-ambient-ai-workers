@@ -113,7 +113,7 @@ export async function itemView(d: InboxDeps, who: Viewer, taskId: string): Promi
   await d.records.openReview(who.companyId, who.userId, t.id, t.currentRevision, d.now());
   const view: ItemView = { taskId: t.id, revision: t.currentRevision, state: stateOf(t), headline: headline(t, who.role), duty: duty ? { id: duty.id, status: duty.status, title: duty.spec.title, ...(role.actions.includes("disconnect") ? { sources: duty.spec.sources } : {}), ...(role.actions.includes("narrow") ? { minAmountPkr: duty.spec.scope.min_amount_pkr ?? 0 } : {}) } : null, sections, actions: t.status === "open" ? role.actions : role.actions.filter((a) => a !== "decide" && a !== "edit-draft") };
   const opts = t.latest.options as StoredOption[];
-  const turnedDown = t.latest.rejected as { option: StoredOption; reasons: string[] }[];
+  const turnedDown = t.latest.rejected as { option: StoredOption; reasons: string[]; sources?: string[] }[];
   const rows = sections.includes("figures") || sections.includes("sources") ? await sourceRows(d) : [];
   if (sections.includes("approved") && approved) view.approved = { label: label(approved.option), at: approved.at };
   if (sections.includes("figures")) {
@@ -123,7 +123,7 @@ export async function itemView(d: InboxDeps, who: Viewer, taskId: string): Promi
       options: opts.map((o) => ({ id: o.id, label: label(o), unchecked: !!o.unchecked?.length, ...(o.submitBy ? { submitBy: o.submitBy } : {}), figures: figs(o) })),
     };
   }
-  if (sections.includes("reason")) view.reason = { text: t.latest.reason, notOffered: turnedDown.map((r) => ({ id: r.option.id, why: r.reasons.join("; ") })), flags: t.latest.flags };
+  if (sections.includes("reason")) view.reason = { text: t.latest.reason, notOffered: turnedDown.map((r) => ({ id: r.option.id, why: `${r.reasons.join("; ")}${r.sources?.length ? `; from ${r.sources.join(", ")}` : ""}` })), flags: t.latest.flags };
   if (sections.includes("decision")) view.decision = { question: opts.length ? "Approve one, or no?" : "Nothing can be offered yet; the reason is above.", options: opts.map((o) => ({ id: o.id, label: label(o), unchecked: !!o.unchecked?.length })) };
   if (sections.includes("draft")) {
     const draft = (await d.records.drafts(who.companyId, t.id)).find((x) => x.status === "draft" && x.revision === t.currentRevision);

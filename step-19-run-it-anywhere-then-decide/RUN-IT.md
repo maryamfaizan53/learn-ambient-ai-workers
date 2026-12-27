@@ -33,7 +33,7 @@ npm run evals:portability
 
 - `npm run replay` runs the whole reference day with a stand-in for the model and scores it against the frozen key. The log, the score and the bill are in `evals/reports/`.
 - `npm run evals:portability` is the export, the restore and the three modes.
-- `npm test` runs everything, in about 40 minutes. Three tests in `test/plugin/plugin.test.ts` fail: they look for a `plugin/` folder that this repo doesn't have.
+- `npm test` runs everything, in about 40 minutes. Three tests in `test/plugin/plugin.test.ts` are skipped, not passed: they check a `plugin/` folder that this repo doesn't have.
 
 With a key of their own, the live day is `npm run replay -- --provider workers-ai --k 3 --budget 0.20`. It needs `CLOUDFLARE_ACCOUNT_ID` and the Workers AI values in `.env`, and a model with a passing record for all three duties. gpt-oss-120b has passed all three on both providers, in steps 3 and 7, and since 26 December 2026 those records are in this folder too. **No live day has finished with this step's code yet.** One was started on Groq on 26 December 2026 and stopped after one answer, because the day's 100 free requests were used up. That answer is kept. The live day last passed in step 9.
 

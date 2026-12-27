@@ -1,7 +1,7 @@
 // Step 40: the plugin in venture/plugin is checked like code: valid JSON, an https connector, commands that
 // name only tools the server really offers, and the same skill text the server would serve.
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/client";
 import { InMemoryTransport } from "@modelcontextprotocol/server";
 import { buildMcpServer } from "../../src/mcp/server.ts";
@@ -12,7 +12,9 @@ const root = new URL("../../../plugin/", import.meta.url);
 // Line endings are normalized: a Windows checkout turns LF into CRLF, which is not a content change.
 const read = (p: string) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
 
-describe("venture/plugin", () => {
+// The plugin is part of the Academy fork (venture/plugin). This repo has no copy, so there is nothing here to check and
+// these three are skipped, not passed. Beside a plugin they run as before.
+describe.skipIf(!existsSync(root))("venture/plugin", () => {
   it("has a manifest with a name and version, and an https connector", () => {
     const m = JSON.parse(read(".claude-plugin/plugin.json"));
     expect(m.name).toBe("ledger-desk");

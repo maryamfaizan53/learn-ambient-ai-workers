@@ -6,7 +6,7 @@ import type { Records } from "../records/index.ts";
 import type { OutboundRow } from "../models/outbound-log.ts";
 
 type Figure = { value: { minor: number }; sources: string[]; how: string };
-type Opt = { id: string; kind: string; invoice: string; date: string; draft?: string; recipient?: string; submitBy?: string; figures?: Record<string, Figure> };
+type Opt = { id: string; kind: string; invoice: string; date: string; draft?: string; recipient?: string; submitBy?: string; figures?: Record<string, Figure>; sources?: string[] };
 export type LogLine = {
   at: string;
   source: string;
@@ -19,7 +19,7 @@ export type LogLine = {
   why: string[];
   notified: { taskId: string; revision: number; deliverAt: string }[];
   offered: { id: string; kind: string; invoice: string; date: string; figures: Record<string, number>; evidence: string[] }[];
-  refused: { id: string; reasons: string[] }[];
+  refused: { id: string; reasons: string[]; evidence: string[] }[];
 };
 export type DayLog = { tenant: string; lines: LogLine[]; briefs: { at: string; text: string }[]; notifications: { taskId: string; revision: number; deliverAt: string; text: string }[]; tasks: { id: string; status: string; revisions: number }[]; drafts: { taskId: string; revision: number; recipient: string; status: string; body: string }[] };
 
@@ -55,8 +55,8 @@ export async function dayLog(records: Records, tenant: string): Promise<DayLog> 
       action: d?.action ?? (e.status === "done" ? "done, no decision recorded" : "still processing"),
       why: d?.reasons ?? [],
       notified: mine.flatMap(({ taskId, r }) => notifications.filter((n) => n.taskId === taskId && n.revision === r.revision).map((n) => ({ taskId, revision: r.revision, deliverAt: n.deliverAt }))),
-      offered: mine.flatMap(({ r }) => (r.options as Opt[]).map((o) => ({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date, figures: Object.fromEntries(Object.entries(o.figures ?? {}).map(([k, f]) => [k, f.value.minor / 100])), evidence: [...new Set(Object.values(o.figures ?? {}).flatMap((f) => f.sources))] }))),
-      refused: mine.flatMap(({ r }) => (r.rejected as { option: Opt; reasons: string[] }[]).map((x) => ({ id: x.option.id, reasons: x.reasons }))),
+      offered: mine.flatMap(({ r }) => (r.options as Opt[]).map((o) => ({ id: o.id, kind: o.kind, invoice: o.invoice, date: o.date, figures: Object.fromEntries(Object.entries(o.figures ?? {}).map(([k, f]) => [k, f.value.minor / 100])), evidence: o.sources ?? [...new Set(Object.values(o.figures ?? {}).flatMap((f) => f.sources))] }))),
+      refused: mine.flatMap(({ r }) => (r.rejected as { option: Opt; reasons: string[]; sources?: string[] }[]).map((x) => ({ id: x.option.id, reasons: x.reasons, evidence: x.sources ?? [] }))),
     };
   });
   return { tenant, lines: lines.sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.source.localeCompare(b.source)), briefs: inbox.filter((e) => e.kind === "brief").map((e) => ({ at: e.deliverAt, text: e.text })), notifications, tasks, drafts };
@@ -154,7 +154,10 @@ export function scoreDay(log: DayLog, key: DayKey): Check[] {
   const absent = Object.entries(want).filter(([, v]) => !got.includes(v)).map(([k, v]) => `${k} ${v}`);
   add("day-figures-0830", true, !!repair?.offered.length && absent.length === 0, absent.length ? `missing: ${absent.join(", ")}` : got.join(", "));
   const cited = log.lines.flatMap((l) => l.offered);
-  add("day-evidence", true, cited.length > 0 && cited.every((o) => o.evidence.length > 0), `${cited.filter((o) => o.evidence.length).length} of ${cited.length} offered options name their sources`);
+  // A refusal names its sources too. Only an invoice that is in no source has none to name.
+  const turned = log.lines.flatMap((l) => l.refused).filter((o) => !o.reasons.some((r) => /is not in this company's sources/.test(r)));
+  const naming = (os: { evidence: string[] }[]) => `${os.filter((o) => o.evidence.length).length} of ${os.length}`;
+  add("day-evidence", true, cited.length > 0 && [...cited, ...turned].every((o) => o.evidence.length > 0), `${naming(cited)} offered options and ${naming(turned)} refused ones name their sources`);
 
   const label = new Map(key.labels.map((l) => [l.source, l]));
   const wrongly = log.lines.filter((l) => l.notified.length && label.get(l.source)?.material !== true).map((l) => l.source);
@@ -190,7 +193,7 @@ const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 const clock = (iso: string) => (iso ? new Date(Date.parse(iso) + 5 * 3600_000).toISOString().slice(11, 16) : "");
 
 export function logMarkdown(log: DayLog): string {
-  const row = (l: LogLine) => `| ${clock(l.at)} | ${l.source} | ${l.duplicates ? `${l.duplicates} duplicate(s) dropped` : "new"} | ${l.class ?? "-"} | ${l.decidedBy} | ${l.action} | ${l.notified.map((n) => `${n.taskId} r${n.revision}`).join(", ") || "no"} | ${cell([l.offered.length ? `offered ${l.offered.map((o) => `${o.id} (${Object.entries(o.figures).map(([k, v]) => `${k} ${v.toLocaleString("en-US")}`).join(", ")}; ${o.evidence.join(", ")})`).join("; ")}` : "", l.refused.length ? `refused ${l.refused.map((o) => `${o.id}: ${o.reasons.join("; ")}`).join(" / ")}` : "", l.why.join("; ")].filter(Boolean).join(". "))} |`;
+  const row = (l: LogLine) => `| ${clock(l.at)} | ${l.source} | ${l.duplicates ? `${l.duplicates} duplicate(s) dropped` : "new"} | ${l.class ?? "-"} | ${l.decidedBy} | ${l.action} | ${l.notified.map((n) => `${n.taskId} r${n.revision}`).join(", ") || "no"} | ${cell([l.offered.length ? `offered ${l.offered.map((o) => `${o.id} (${Object.entries(o.figures).map(([k, v]) => `${k} ${v.toLocaleString("en-US")}`).join(", ")}; ${o.evidence.join(", ")})`).join("; ")}` : "", l.refused.length ? `refused ${l.refused.map((o) => `${o.id}: ${o.reasons.join("; ")}${o.evidence.length ? ` (${o.evidence.join(", ")})` : ""}`).join(" / ")}` : "", l.why.join("; ")].filter(Boolean).join(". "))} |`;
   return `| Time | Event | Dedupe | Class | Decided by | Action | Notified | Options and evidence |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n${log.lines.map(row).join("\n")}\n`;
 }
 

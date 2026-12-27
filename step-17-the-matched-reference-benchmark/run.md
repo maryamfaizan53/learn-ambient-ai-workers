@@ -11,4 +11,6 @@ What is ready: the protocol, the files both systems would read, the scorer and t
 
 The 19 transcripts haven't been labelled or scored, so the scorecard doesn't use them yet.
 
+The worker changed after these 19 runs, on 27 December 2026: an alert now lists every source behind an option, not only some. So the two day-g runs still to come will have longer source lists than day-g run 1. The IDs are hidden before anyone labels a text. I scored the 19 transcripts with their own lists and again with longer ones: no score changed.
+
 No cell is filled from a vendor's description. What the vendor's pages say is labelled documented, in `benchmarks/SUMMARY.md`.
