@@ -14,8 +14,8 @@ Nothing failed.
 
 ## With a live model or a real person
 
-- **Measured**, the computer's tools, k = 3. Workers AI: **the close failed 0 of 3**, everything else 3 of 3 ([first report](reports/earlier/computer-workers-ai-2026-12-27-first.md)). Groq, after a first repair: **the close 2 of 3, the balance 3 of 4**, everything else 3 of 3 ([second report](reports/earlier/computer-groq-gateway-2026-12-27-second.md)). Why, and both repairs, are in [run.md](../run.md).
-- **Not measured:** either provider since the second repair, and Cloudflare's own containers, which need a paid plan.
+- **Measured**, the computer's tools, k = 3. Workers AI: **the close failed 0 of 3**, everything else 3 of 3 ([first report](reports/earlier/computer-workers-ai-2026-12-27-first.md)). Groq, after a first repair: **the close 2 of 3, the balance 3 of 4**, everything else 3 of 3 ([second report](reports/earlier/computer-groq-gateway-2026-12-27-second.md)). Groq, after a second repair: the close 3 of 3, but **the balance 2 of 3**, so the suite still fails ([third report](reports/computer-groq-gateway-2026-12-27.md)). Why, and both repairs, are in [run.md](../run.md).
+- **Not measured:** Workers AI since its first run, and Cloudflare's own containers, which need a paid plan.
 
 ## Regression gate
 
@@ -26,4 +26,5 @@ Nothing failed.
 - [computer-2026-12-24.md](reports/computer-2026-12-24.md)
 - [computer-drill-idle-2026-12-24.md](reports/computer-drill-idle-2026-12-24.md)
 - [computer-drill-restart-2026-12-24.md](reports/computer-drill-restart-2026-12-24.md)
+- [computer-groq-gateway-2026-12-27.md](reports/computer-groq-gateway-2026-12-27.md)
 - [computer-workbook-sources-2026-12-24.md](reports/computer-workbook-sources-2026-12-24.md)

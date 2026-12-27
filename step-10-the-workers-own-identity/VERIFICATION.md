@@ -1,6 +1,6 @@
 # Verification: step 10, 23 December 2026, with one line added on 27 December
 
-The commit's short hash goes here when I tag the step. Until the live runs, this file shows what is proven and what is not.
+The code and tests here are those of commit `487e434` (27 December 2026). Until the live runs, this file shows what is proven and what is not.
 
 | Level | What ran | Result | Evidence |
 | --- | --- | --- | --- |
