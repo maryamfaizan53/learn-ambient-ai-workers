@@ -18,7 +18,7 @@ Nothing failed.
 
 ## With a live model or a real person
 
-- **Measured, not scored**: 19 of my worker's 21 runs are kept, on Workers AI. **Not measured:** the reference product, so no comparison is claimed ([run.md](../run.md)).
+- **Measured, not scored**: all 21 of my worker's runs are kept, on Workers AI. **Not measured:** the reference product, so no comparison is claimed ([run.md](../run.md)).
 
 ## Regression gate
 

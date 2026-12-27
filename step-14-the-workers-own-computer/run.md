@@ -64,4 +64,8 @@ Code now kept an unsaved result when the model stopped the computer. **Measured 
 - **The balance that failed:** no machine was started and nothing changed, so what the check missed was the bank source's ID in the answer. The answer itself isn't kept. This isn't repaired, and I didn't run it again to get a pass.
 - The close passed after I had read its earlier failures and repaired the code, so it is weaker evidence than a first pass.
 
-**Not measured:** Workers AI since its first run, because its free daily limit was used up; Cloudflare's own isolation, start time and bill. Containers need the paid plan, and I use free plans only (my decision, 26 December 2026).
+### After the second repair: Workers AI
+
+**Measured on 27 December 2026**, Workers AI, `@cf/openai/gpt-oss-120b`, three runs, 41 requests, $0.0257 at list price ([report](evals/reports/computer-workers-ai-2026-12-27.md)). **Every check passes, 3 of 3.** It failed the close 0 of 3 before the repairs, and the repairs came after reading that failure, so this is weaker evidence than a first pass. Groq still fails its balance check, so the suite passes on one provider, not both.
+
+**Not measured:** Cloudflare's own isolation, start time and bill. Containers need the paid plan, and I use free plans only (my decision, 26 December 2026).
